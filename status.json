@@ -1,0 +1,1 @@
+{"fetched_at":"2026-12-12T12:30:47Z","sources":{"World Bank WDI":"35/36","World Bank WGI":"6/6","IMF WEO":"13/13","FRED":"52/52"},"errors":["WB FS.AST.PRVT.GD.ZS: https://api.worldbank.org/v2/country/all/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=20000&date=1970:2026&page=1 -> The read operation timed out"],"log":[]}
