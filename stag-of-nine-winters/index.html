@@ -11,7 +11,7 @@
 <script>window.PUBLIC=1</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d1317">
-<link rel="stylesheet" href="style.css?v=f41793466f">
+<link rel="stylesheet" href="style.css?v=347fd20b95">
 </head><body>
 <canvas id="view" aria-label="The game world"></canvas>
 <div id="load"><p id="lt">Raising the mountains</p><div class="track"><i id="bar"></i></div><p id="pct">0%</p></div>
@@ -27,7 +27,7 @@
 <div id="hud" hidden>
  <div id="bars" role="img"><div id="hpw" class="bar"><i id="hp"></i></div><div id="stw" class="bar thin"><i id="st"></i></div><div id="kit"><span class="k1" id="dr">2</span><span class="k2" id="ar">12</span><span class="k3" id="em" hidden>3</span></div></div>
  <canvas id="compass"></canvas><div id="goal"></div>
- <div id="corner"><button id="bmap">Map</button><button id="bmenu">Menu</button></div>
+ <div id="corner"><button id="bbag" aria-label="Satchel"><svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2M5 8h14l1 12H4zM4.500 13h15M10 12v3h4v-3"/></svg><span>Satchel</span></button><button id="bmap" aria-label="Map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></button><button id="bmenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
  <div id="boss" hidden><b id="bossn"></b><div class="bar"><i id="bossb"></i></div></div>
  <div id="mark"><i></i><span id="md"></span></div><div id="lock"></div><div id="dot"></div><div id="aim"></div>
  <button id="use" hidden><kbd>E</kbd><span id="ul"></span></button>
@@ -39,6 +39,9 @@
 <div id="choose" class="sheet" hidden><h2 id="cq"></h2><div id="co" class="two"></div></div>
 <div id="cards" hidden><p id="card"></p><span>Tap to go on</span></div>
 <div id="hearth" class="sheet" hidden><header><h2 id="hname"></h2><button id="hx">Get up</button></header><p id="hpts"></p><div id="hup" class="three"></div><h3>Travel by hearth</h3><p id="hnone">Find more hearths to travel between them.</p><div id="hgo" class="row"></div><h3>Wait until</h3><div id="hh" class="seg"></div></div>
+<div id="found" role="status"><b id="f1"></b><span id="f2"></span></div>
+<section id="bag" class="side" hidden aria-label="Satchel"><header><h2 id="bt">Satchel</h2><span id="bc"></span><button id="bx">Close</button></header><div id="btabs" class="seg"></div><div id="bl"></div><div id="bd"></div></section>
+<section id="look" class="side" hidden aria-label="Your looks"><header><h2 id="kt">Who goes north?</h2><button id="kx">Back</button></header><div id="ktabs" class="seg"></div><div id="kl"></div><div id="kf" class="row"></div></section>
 <div id="map" class="sheet wide" hidden><header><h2>The north country</h2><button data-x>Close</button></header><div class="split"><div id="mapl"><div id="mapw"><canvas id="mapc" width="1000" height="1000" aria-label="Map"></canvas></div><p class="dim">Tap the map to look closer. Drag to move about.</p></div><div id="jlist"></div></div></div>
 <div id="menu" class="sheet" hidden><header><h2 id="mhead">Settings</h2><button data-x>Close</button></header>
  <div class="row"><button id="mgo" class="big">Keep playing</button><button id="mquit">Save and quit to title</button><button id="full">Full screen</button></div>
@@ -53,12 +56,12 @@
  <h3>Difficulty</h3><div class="seg"><button data-o="hard:0">Gentle</button><button data-o="hard:1">Fair</button><button data-o="hard:2">Fierce</button></div>
  <h3>Sound</h3><div class="seg"><button data-o="snd:true">On</button><button data-o="snd:false">Off</button></div>
  <h3>Move your tale to another device</h3><div class="row"><button id="tcopy">Copy tale code</button><button id="tuse">Use a tale code</button></div><div id="tbox" hidden><textarea id="tcode" rows="3" aria-label="Tale code" placeholder="Paste the code here" spellcheck="false" autocapitalize="off"></textarea><button id="tgo" class="big">Open this tale</button></div><p id="tmsg" class="dim" role="status" hidden></p>
- <h3>Controls</h3><dl class="pc"><dt>Walk, run, jump</dt><dd>WASD, Shift, Space</dd><dt>Strike, heavy blow</dt><dd>Click, hold click (or Q)</dd><dt>Block, roll</dt><dd>Right mouse (or C), F</dd><dt>Bow</dt><dd>Hold R, let go to loose</dd><dt>Emberfire</dt><dd>T, once Orrin has taught you</dd><dt>Lock on</dt><dd>Tab</dd><dt>Drink, use</dt><dd>H, E</dd><dt>Call the elk</dt><dd>G</dd><dt>Map, menu</dt><dd>M, Esc</dd></dl><dl class="ph"><dt>Walk, run</dt><dd>Left thumb, push further</dd><dt>Keep running</dt><dd>Push up into the lock, let go</dd><dt>Look</dt><dd>Right thumb, anywhere</dd><dt>Strike, heavy blow</dt><dd>Tap the sword, keep holding</dd><dt>Face a foe</dt><dd>Tap it</dd><dt>Bow</dt><dd>Hold the bow, slide to aim, let go</dd><dt>Block, roll</dt><dd>Hold the shield, tap the arrow</dd><dt>Emberfire</dt><dd>Tap the flame, once Orrin has taught you</dd></dl><p class="dim ph">No sound? Check the silent switch on the side of the phone.</p><div class="row"><button id="hints">Show the hints again</button></div>
+ <h3>Controls</h3><dl class="pc"><dt>Walk, run, jump</dt><dd>WASD, Shift, Space</dd><dt>Strike, heavy blow</dt><dd>Click, hold click (or Q)</dd><dt>Block, roll</dt><dd>Right mouse (or C), F</dd><dt>Bow</dt><dd>Hold R, let go to loose</dd><dt>Emberfire</dt><dd>T, once Orrin has taught you</dd><dt>Lock on</dt><dd>Tab</dd><dt>Drink, use</dt><dd>H, E</dd><dt>Satchel</dt><dd>I</dd><dt>Whistle for your mount</dt><dd>G</dd><dt>Climb, vault, swim</dt><dd>Walk into it, or Space</dd><dt>Map, menu</dt><dd>M, Esc</dd></dl><dl class="ph"><dt>Walk, run</dt><dd>Left thumb, push further</dd><dt>Keep running</dt><dd>Push up into the lock, let go</dd><dt>Look</dt><dd>Right thumb, anywhere</dd><dt>Strike, heavy blow</dt><dd>Tap the sword, keep holding</dd><dt>Face a foe</dt><dd>Tap it</dd><dt>Bow</dt><dd>Hold the bow, slide to aim, let go</dd><dt>Block, roll</dt><dd>Hold the shield, tap the arrow</dd><dt>Emberfire</dt><dd>Tap the flame, once Orrin has taught you</dd><dt>Climb and vault</dt><dd>Walk into it, or tap jump</dd></dl><p class="dim ph">No sound? Check the silent switch on the side of the phone.</p><div class="row"><button id="hints">Show the hints again</button></div>
  <div class="row"><button id="restart">Start over</button></div></div>
 <div id="make" hidden><div class="mbox"><span id="mk"></span><h2 id="mt"></h2><p id="mx"></p><div id="mh" class="seg" hidden><button data-h="dawn">Dawn</button><button data-h="day">Day</button><button data-h="dusk">Dusk</button><button data-h="night">Night</button></div><details><summary>See the idea as code <span id="mf"></span></summary><pre id="mc"></pre></details><div class="row"><button id="mb">Back</button><button id="mn" class="big">Next step</button><button id="mxit">Leave</button></div><div id="mdots"></div></div></div>
 <div id="lost" hidden><p>The picture was interrupted. Your tale is saved.</p><button class="big">Go on</button></div>
 <div id="fps" hidden></div><div id="fade"></div>
-<script type="module">import('./app.js?v=f41793466f').catch(e=>{document.getElementById('lt').textContent='The game could not load. Check your connection, then reload the page.';console.error(e)})</script>
+<script type="module">import('./app.js?v=347fd20b95').catch(e=>{document.getElementById('lt').textContent='The game could not load. Check your connection, then reload the page.';console.error(e)})</script>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:15vh 8vw;background:#0d1317;color:#f2eadb;font:20px sans-serif;z-index:99">This game needs JavaScript switched on.</p></noscript>
 <script>
 // after the first load the game stays on this device
