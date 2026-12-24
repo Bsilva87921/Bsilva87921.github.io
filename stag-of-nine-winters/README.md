@@ -4,7 +4,13 @@ An original third-person fantasy adventure that runs in the browser, on a comput
 
 **Play:** https://bsilva87921.github.io/stag-of-nine-winters/
 
-Spring has been stolen. Travel a snowbound open world of autumn forests, a hidden village of small folk, a goblin camp, a drowned town, a mountain forge and a castle, and ask for it back. Sword, bow and fire, companions, a riding elk, bosses, side quests, choices and two endings.
+Spring has been stolen. Travel a snowbound open world of autumn forests, a hidden village of small folk, a goblin camp, a drowned town, a mountain forge and a castle, and ask for it back. Sword, bow and fire, companions, bosses, side quests, choices and two endings.
+
+- **Make your own traveller:** human, elf, dwarf or burrkin, with your own face, hair, build, clothes and name.
+- **Go inside:** village houses, burrkin burrows, the elves' woven nests, the dwarves' boiler hall and five caves.
+- **Climb and ride:** vault fences, climb rock and trees, ride horses and an elk, and befriend a great owl who will carry you over all of it.
+- **Meet the neighbours:** elves, dwarves, goblins, trolls, warlocks, a tree giant, lantern spiders and a wyrm who makes pots.
+- **Find and trade:** swords, axes, spears, bows, shields, cloaks, rings and hats, worn where you can see them.
 
 - No sign-in, no ads, no tracking. The game saves in your own browser. Settings has a tale code for moving a save to another device.
 - The first visit loads roughly 40 to 55 MB. After that it opens from the device and also plays offline.
@@ -18,7 +24,8 @@ Spring has been stolen. Travel a snowbound open world of autumn forests, a hidde
 | Strike, heavy blow | Click, hold click or Q | Sword, keep holding |
 | Block, roll | Right mouse or C, F | Shield, curved arrow |
 | Bow | Hold R | Hold, slide, let go |
-| Use, drink, elk | E, H, G | On-screen buttons |
-| Map, menu | M, Esc | Top right |
+| Use, drink, whistle for your mount | E, H, G | On-screen buttons |
+| In the air | W dives, S climbs, A and D turn, E lands | Left thumb, Land |
+| Satchel, map, menu | I, M, Esc | Top right |
 
 The story, characters and world are original. Open-source and public-domain work used in the game is listed in [licenses.txt](licenses.txt).
