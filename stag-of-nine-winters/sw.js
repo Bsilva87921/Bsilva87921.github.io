@@ -1,6 +1,6 @@
 /* The Stag of Nine Winters: keeps the game on the device after the first visit, so it opens fast and plays offline.
    Every file carries its version in its address, so an update is picked up on the next visit. */
-const CODE='stag-code-347fd20b95',ART='stag-art-4c8b0936cf',SHELL=["./", "index.html", "app.js?v=347fd20b95", "style.css?v=347fd20b95", "manifest.webmanifest", "icons/icon-192.png", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2", "fonts/vollkorn-latin-500-normal.woff2", "fonts/vollkorn-latin-500-italic.woff2", "fonts/vollkorn-latin-600-normal.woff2"];
+const CODE='stag-code-3189f05149',ART='stag-art-4c8b0936cf',SHELL=["./", "index.html", "app.js?v=3189f05149", "style.css?v=3189f05149", "manifest.webmanifest", "icons/icon-192.png", "fonts/alegreya-sans-latin-400-normal.woff2", "fonts/alegreya-sans-latin-500-normal.woff2", "fonts/alegreya-sans-latin-700-normal.woff2", "fonts/vollkorn-latin-500-normal.woff2", "fonts/vollkorn-latin-500-italic.woff2", "fonts/vollkorn-latin-600-normal.woff2"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CODE).then(c=>c.addAll(SHELL)))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('stag-')&&k!==CODE&&k!==ART)await caches.delete(k);await self.clients.claim()})()));
 // the page hands over the list of pictures it has just used, and they are kept without loading them twice
