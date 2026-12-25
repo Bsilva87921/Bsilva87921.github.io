@@ -71,7 +71,7 @@ FULL = {
     'EIA': dict(lic='pd', how='page', cap=18, at='tie-article', stop=r'^More recent articles', cut=r'^(In-brief analysis|In-depth analysis|Data source|Note:)'), 'USGS': dict(lic='pd', how='page', cap=10),
     'NIST': dict(lic='pd', how='page', cap=10), 'CDC': dict(lic='pd', how='page', cap=10, at='cdc-dfe-body__center', stop=r'^###|^Sources and Page Info|^Content Source$', cut=r'^Release$|^CDC Media Relations|^\(\d{3}\) \d{3}|^https?://\S+$|^For immediate release'),
     'FDA': dict(lic='pd', how='page', cap=10, cut=r'^(For Immediate Release|Media|Consumer|Inquiries)\s*:|^#+$'), 'NASA': dict(lic='pd', how='feed', cap=10, at='entry-content', stop=r'^(Keep Exploring|Related Multimedia|Discover More Topics|Explore More|Share|Details|Related Terms|(News )?Media Contacts?)\b|^-end-$', cut=r'^\d+ min read$'),
-    'NOAA': dict(lic='pd', how='feed', cap=8), 'GAO': dict(lic='pd', how='feed', cap=10, heads=r'(What GAO Found|Why GAO Did This Study|What GAO Recommends)'), 'FDIC': dict(lic='pd', how='feed', cap=10, stop=r'^MEDIA CONTACT'), 'CBO': dict(lic='pd', how='page', cap=8), 'USDA research': dict(lic='pd', how='feed', cap=8),
+    'NOAA': dict(lic='pd', how='feed', cap=8), 'GAO': dict(lic='pd', how='feed', cap=10, heads=r'(What GAO Found|Why GAO Did This Study|What GAO Recommends)'), 'FDIC': dict(lic='pd', how='feed', cap=10, stop=r'^MEDIA CONTACT'), 'USDA research': dict(lic='pd', how='feed', cap=8),
     'The Guardian': dict(lic='guardian', how='guardian', cap=40, rules='https://www.theguardian.com/open-platform/terms-and-conditions'),
 }
 # headline feeds whose own terms are for non-commercial use

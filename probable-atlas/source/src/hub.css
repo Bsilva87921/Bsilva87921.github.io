@@ -25,6 +25,10 @@
 .hb-wall .w-c{display:flex;flex-wrap:wrap;gap:2px}.hb-wall .w-c i{width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer}@media (hover:hover){.hb-wall .w-c i:hover{outline:2px solid var(--ink);outline-offset:1px}}
 .hb-leg{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:13px;color:var(--ink-2)}.hb-leg i{flex:0 1 220px;height:9px;border-radius:5px}
 .hb-peek{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px 16px;min-height:62px;margin-top:12px;padding:9px 14px;border-radius:16px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--hair);font-size:14px}.hb-peek>.muted{grid-column:1/-1}.hb-peek .t{min-width:0;display:grid;gap:2px}.hb-peek .t b{font-weight:600;font-size:15px;line-height:1.3}.hb-peek .t small{font-size:13px;color:var(--muted)}.hb-peek .k{width:90px;color:var(--accent)}.hb-peek .k svg{display:block;width:90px;height:28px}.hb-peek .v{display:grid;justify-items:end;line-height:1.3}.hb-peek .v b{font-size:16px;font-weight:600}.hb-peek .v small{font-size:13px}
+/* every topic, by module */
+.hb-tpc{padding-top:14px}.hb-tps{columns:4;column-gap:26px}.hb-tps details{--accent:color-mix(in srgb,var(--ad) var(--dk),var(--al));break-inside:avoid;padding:10px 0 12px}.hb-tps summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:4px 0 6px}.hb-tps summary::-webkit-details-marker{display:none}.hb-tps summary svg{width:18px;height:18px;flex:none;color:var(--accent)}.hb-tps summary b{font:600 15.500px/1.3 var(--f-sans)}.hb-tps summary small{margin-left:auto;font-size:13px;color:var(--muted)}
+.hb-tps details>div{display:grid}.hb-tps details button{appearance:none;border:0;background:none;font:inherit;color:var(--ink-2);text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:9px;font-size:14.500px;line-height:1.35}.hb-tps details button small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}@media (hover:hover){.hb-tps details button:hover{background:var(--accent-wash);color:var(--ink)}}
+.hb-dg{margin:0 0 18px}.hb-row .p small{display:block;line-height:1.35;font-variant-numeric:lining-nums tabular-nums}
 .hb-mts{margin:0}.hb-mt{appearance:none;border:0;padding:0;margin:0;width:100%;font:inherit;text-align:left;cursor:pointer}.hb-mts .ag-mt{aspect-ratio:1/.74}
 .hb-top{display:flex;align-items:end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}.hb-top .sec-h{flex:1 1 420px}.hb-top>.picker{margin-bottom:16px}
 .btn.sm{padding:8px 14px;font-size:13.5px}
@@ -80,8 +84,10 @@
 .hb-inchat{margin:6px 0 10px}.hb-inchat .hb-fan{height:110px}
 .card>.hb-find+.rg .presets{margin-top:0}
 
-@media (max-width:1100px){.hb-wall{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-bar{grid-template-columns:1fr auto}.hb-bar .hb-find{grid-column:1/-1}.hb-fc{grid-template-columns:minmax(0,1.7fr) 80px 90px minmax(130px,1.2fr) 74px 120px;gap:6px 12px}.hb-reg{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.hb-tps{columns:3}.hb-wall{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-bar{grid-template-columns:1fr auto}.hb-bar .hb-find{grid-column:1/-1}.hb-fc{grid-template-columns:minmax(0,1.7fr) 80px 90px minmax(130px,1.2fr) 74px 120px;gap:6px 12px}.hb-reg{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
+  [data-mod="hub"] .hb-dg>.tile:last-child:nth-child(even){grid-column:auto}[data-mod="hub"] .hb-dg>.tile:last-child:nth-child(odd){grid-column:1/-1}
+  .hb-tps{columns:1}.hb-tps details{padding:3px 0;border-top:1px solid var(--hair)}.hb-tps details:first-child{border-top:0}.hb-tps summary{min-height:46px}.hb-tps details[open]{padding-bottom:12px}.hb-tps details button{min-height:42px;align-items:center;font-size:15px}
   .hb-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}.hb-wall .w-c i{width:14px;height:14px}
   .hb-peek{grid-template-columns:minmax(0,1fr) auto;padding:11px 13px}.hb-peek .k{display:none}.hb-peek .btn{grid-column:1/-1;justify-self:stretch;text-align:center}
   .hb-bar{grid-template-columns:minmax(0,1fr)}.hb-sel{display:grid;grid-template-columns:1fr 1fr}.hb-sel .sel,.hb-sel .picker,.hb-bar.two .picker,.hb-bar.two .sel{width:100%;max-width:none}.hb-bar.two{display:grid;grid-template-columns:1fr 1fr}.hb-bar .seg{justify-self:start}.hb-top>.picker{width:100%;margin-bottom:12px}.hb-top>.picker .sel{width:100%}

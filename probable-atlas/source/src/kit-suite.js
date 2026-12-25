@@ -145,7 +145,7 @@ const SUITE = (() => {
   }
   /* the colored part of a slider follows its thumb */
   const fill = r => r.style.setProperty('--p', ((r.value - (r.min || 0)) / ((r.max || 100) - (r.min || 0)) * 100).toFixed(1) + '%');
-  function toTop() { const b = document.querySelector('.bar') || document.getElementById('main'); if (!b) return; const y = b.getBoundingClientRect().top + scrollY - (document.getElementById('agTop') || { offsetHeight: 0 }).offsetHeight - 14; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); else if (innerWidth <= 760 && scrollY < y - 60) scrollTo({ top: y, behavior: 'smooth' }); }
+  function toTop() { const b = document.querySelector('.bar'), m = document.getElementById('main'); if (!m) return; /* the tab bar sticks, so its place in the page is read from what follows it */ const cs = b && getComputedStyle(b), over = cs && cs.position === 'sticky' ? (parseFloat(cs.top) || 0) + b.getBoundingClientRect().height + 4 : (b ? b.offsetHeight : 0) + (document.getElementById('agTop') || { offsetHeight: 0 }).offsetHeight + 14, y = m.getBoundingClientRect().top + scrollY - over; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); else if (innerWidth <= 760 && scrollY < y - 60) scrollTo({ top: y, behavior: 'smooth' }); }
   const hubLink = (at, label = 'Every statistic', cls = 'btn') => `<a class="${cls}" href="${esc(url('hub', { at }))}"${ext()}>${icon('hub')}${esc(label)}</a>`;
   return { MODS, HUB: EXTRA.hub, hubLink, get, url, go, ext, pic, blur, vars, icon, ui, mark, face, sheet, closeSheet, switcher, more, mount, tile, readings, find, syncTab, toTop, headerHTML, heroHTML, dockHTML, get cur() { return cur; }, SNAP, LIVE };
 })();

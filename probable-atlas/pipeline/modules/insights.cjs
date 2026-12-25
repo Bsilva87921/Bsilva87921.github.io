@@ -12,7 +12,7 @@ const out = { at: new Date().toISOString().slice(0, 16) + 'Z', mods: {} }, CT = 
 const say = k => log(`${k}: ${out.mods[k].reads.length} readings, ${out.mods[k].items.length} insights. ${out.mods[k].find.slice(0, 110)}`);
 (async () => {
   const P = page([]), PL = { c: [], r: {} }, put = (c, vals) => { const j = PL.c.push(c) - 1; for (const [i, v] of Object.entries(vals)) if (v != null && isFinite(v)) (PL.r[i] = PL.r[i] || [])[j] = v; };
-  for (const f of fs.readdirSync(SRC).filter(x => /^mod-\w+\.js$/.test(x))) {
+  for (const f of fs.readdirSync(SRC).filter(x => /^mod-\w+\.js$/.test(x) && x !== 'mod-hub.js')) {
     const k = f.slice(4, -3), d = load(`m-${k}.json`); if (!d) { log(`${k}: no data`); continue; }
     try { P.run(f); P.g.__d = d; P.g.__c = CT; P.g.__k = k; out.mods[k] = JSON.parse(P.js('JSON.stringify(ATL.brief(__k, __d, __c))')); say(k); } catch (e) { log(`${k}: FAILED ${why(e)}`); continue; }
     for (const [m, id, dp] of COLS) if (m === k) { try { P.g.__id = id; const r = JSON.parse(P.js('(() => { const D = ATL.makeData(__d, __c), p = D.c(__id); if (!p) return "null"; const L = p.latest(), ys = Object.values(L).map(x => x.y).sort((a, b) => a - b); return JSON.stringify({ n: p.n, u: p.u, y0: ys[Math.floor(ys.length * 0.1)], y: p.y1, v: Object.fromEntries(Object.entries(L).map(([i, x]) => [i, x.v])) }); })()')); if (r) put({ k, id, n: r.n, u: r.u, y0: r.y0, y: r.y }, Object.fromEntries(Object.entries(r.v).map(([i, v]) => [i, +v.toFixed(dp)]))); else log(`   no panel ${k}.${id}`); } catch (e) { log(`   ${k}.${id}: ${why(e)}`); } }

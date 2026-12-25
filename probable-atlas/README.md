@@ -46,6 +46,7 @@ nine: Overview, Metrics, Charts, Statistics, Analytics, Advanced analytics, Pred
 `pipeline/modules/hub.cjs` runs every module's own page code in Node, finds each series and country table, gives it a plain name and a
 topic, and keeps a metric once when several modules use it. It then works out, for every metric:
 
+- **Topics:** 116 of them, each with its own list, charts and a short analysis: what rose, what stands at a record, which forecasts work.
 - **Statistics:** averages, spread, shape, memory, trend with an error that allows for memory, seasonality, a test for return to normal,
   breaks in pace, records and unusual jumps.
 - **Links:** every pair is compared by yearly change with the trend removed, at leads and lags. A pair is kept only if it clears a 5%

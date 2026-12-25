@@ -237,7 +237,7 @@ const ATL = (() => {
   function bind() {
     document.addEventListener('click', e => {
       const t = e.target, a = t.closest('[data-ask]'); if (a) { e.preventDefault(); K.drawer.close(); SUITE.closeSheet(); CH.open(a.dataset.ask || ''); return; }
-      const tb = t.closest('#tabs [data-tab]'); if (tb) { go(tb.dataset.tab); return; } if (t.closest('[data-close]') || t.id === 'scrim') { K.drawer.close(); return; }
+      const tb = t.closest('#tabs [data-tab]'); if (tb) { go(tb.dataset.tab); SUITE.toTop(); return; } if (t.closest('[data-close]') || t.id === 'scrim') { K.drawer.close(); return; }
       const s = t.closest('[data-set]'); if (s) { setv(s.dataset.set, isNaN(+s.dataset.v) || s.dataset.v === '' ? s.dataset.v : +s.dataset.v); return; }
       const pr = t.closest('[data-preset]'); if (pr) { const o = JSON.parse(pr.dataset.preset); for (const k in o) setv(k, o[k]); if (window.HAPTIC) HAPTIC.tick(); return; }
       const pl = t.closest('[data-play]'); if (pl) { play(pl.dataset.play); return; }
@@ -272,7 +272,7 @@ const ATL = (() => {
     $('#fresh').innerHTML = `<span><span class="dot"></span>${SUITE.SNAP ? 'Saved copy from ' + esc(K.isoLab((D.at || '').slice(0, 10))) + '. The live version is at bsilva87921.github.io/probable-atlas' : 'Refreshed ' + esc(K.ago((D.at || '').replace('Z', ':00Z')) || K.isoLab((D.at || '').slice(0, 10)))}</span>`;
     const L = insights(DEF, D).map(x => Object.assign({}, x, { go: actOf(x) })); REEL.set(L, k); INS.mount({ parent: document.getElementById('agTick'), ask: q_ => CH.open(q_) }); INS.set(L.map(x => ({ id: x.id, tag: x.tag, tone: x.tone, text: x.title || x.text, val: String(x.val), go: () => REEL.open(REEL.items, REEL.items.findIndex(i => i.id === x.id)) })));
     try { localStorage.setItem('atlas-ins-' + k, JSON.stringify({ t: Date.now(), items: L.slice(0, 8).map(({ id, tag, tone: t, text, val, ask, story, chart, sub, title, kicker }) => ({ id, tag, tone: t, text, val, ask, story, chart, sub, title, kicker })) })); } catch (e) { /* storage full */ }
-    SRCH.mount({ key: 'atlas-' + k, placeholder: 'Search countries, series, sections, modules', source: index, suggest: () => index().filter(x => x.kind === 'Section' || x.kind === 'Module').slice(0, 14), groups: ['Section', 'Data', 'Country', 'Module', 'News', 'Action'], ask: q_ => CH.open(q_), host: '#agActs', prepend: true });
+    SRCH.mount({ key: 'atlas-' + k, placeholder: 'Search countries, series, sections, modules', source: index, suggest: () => index().filter(x => x.kind === 'Section' || x.kind === 'Module').slice(0, 14), groups: ['Section', 'Topic', 'Data', 'Country', 'Module', 'News', 'Action'], ask: q_ => CH.open(q_), host: '#agActs', prepend: true });
     PAPP.init({ sw: (window.ATLAS_ROOT || '../') + 'sw.js', scope: '/probable-atlas/', host: '#agActs', before: document.getElementById('themeBtn'), name: 'Probable Atlas' }); PAPP.ask(q_ => CH.open(q_));
     TABS.forEach(([t, l], i) => UX.key(String(i + 1), `Open ${l}`, () => go(t))); UX.key('m', 'Switch module', () => SUITE.switcher()); UX.key('a', GUIDE.ask, () => CH.open('')); UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('t', 'Switch light or dark theme', () => document.getElementById('themeBtn').click()); UX.ptr({ onRefresh: async () => { if (!window.ATLAS_MOD_DATA) location.reload(); } });
     if (!(x0 && DEF.route && DEF.route(x0, true))) { render(true); if (x0 && D.ct[x0.toUpperCase()]) openCountry(x0.toUpperCase()); }

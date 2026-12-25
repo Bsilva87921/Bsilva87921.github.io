@@ -17,7 +17,7 @@ on:
         required: false
   push:
     branches: ["main"]
-    paths: ["probable-atlas/pipeline/modules/**", ".github/workflows/atlas-modules.yml"]
+    paths: ["probable-atlas/pipeline/modules/*.py"]   # the .js and .cjs files run at each deploy instead
 
 permissions:
   contents: write
