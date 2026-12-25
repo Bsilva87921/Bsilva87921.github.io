@@ -79,7 +79,7 @@ def page(m, ver, saved=None):
     if saved:
         return (f'<title>{e(title)}</title>\n<meta name="claude:search" content="{e(DESC[k])}">\n<style>{saved["css"]}</style>{BOOT}{body}<script>{saved["head"]}</script>' + ''.join(f'<script>{t}</script>' for t in saved['js']) + start)
     v = lambda n: f'{root}kit/{n}?v={ver[n]}'
-    url = LIVE + m['slug']; img = f'{LIVE}pics/{k}-w.webp'
+    url = LIVE + m['slug']; img = f'{LIVE}pics/{k}-og.jpg'
     head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title)}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icons/atlas-192.png"><link rel="apple-touch-icon" href="{root}icons/atlas-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Atlas"><meta name="theme-color" content="{m["t2"]}">'
@@ -98,4 +98,8 @@ if __name__ == '__main__':
         d = os.path.join(SITE, m['slug']); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(m, ver))
         done.append(m['k'])
+    # the offline worker lists every page and file of this build, and its version changes with them
+    shell = ['/probable-atlas/' + m['slug'] for m in mods() if m['k'] in done] + [f'/probable-atlas/kit/{n}?v={ver[n]}' for n in files] + ['/probable-atlas/kit/fonts/' + f for f in sorted(os.listdir(os.path.join(KIT, 'fonts'))) if f.endswith('.woff2')] + ['/probable-atlas/manifest.webmanifest', '/probable-atlas/icons/atlas-192.png', '/probable-atlas/icons/atlas-512.png', '/probable-atlas/ai-config.js', '/probable-atlas/pics/mercator-face.webp']
+    shell.sort(key=lambda u: not u.endswith('/app/'))
+    with open(os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8') as f: f.write(read('sw.js').replace('__VER__', hashlib.sha1(''.join(ver[n] for n in files).encode()).hexdigest()[:8]).replace('__SHELL__', json.dumps(shell)))
     print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', done)

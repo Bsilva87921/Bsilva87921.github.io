@@ -26,7 +26,7 @@ const SUITE = (() => {
   const SNAP = !!(window.ATLAS_DATA || window.ATLAS_FIN_DATA || window.ATLAS_MOD_DATA);
   const ROOT = () => SNAP && !window.ATLAS_SUITE_LOCAL ? LIVE : (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../');
   let cur = 'home';
-  function url(k, o = {}) { const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; return ROOT() + get(k).slug + (window.ATLAS_SUITE_LOCAL ? 'index.html' : '') + q + (o.tab ? '#' + o.tab : ''); }
+  function url(k, o = {}) { const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; return ROOT() + get(k).slug + (window.ATLAS_SUITE_LOCAL || window.PROBABLE_NATIVE ? 'index.html' : '') + q + (o.tab ? '#' + o.tab : ''); }
   const ext = () => SNAP && !window.ATLAS_SUITE_LOCAL ? ' target="_blank" rel="noopener"' : '';
   const go = (k, o) => { const u = url(k, o); if (ext()) window.open(u, '_blank', 'noopener'); else location.href = u; };
 

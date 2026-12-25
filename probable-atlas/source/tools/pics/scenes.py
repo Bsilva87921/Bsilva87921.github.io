@@ -437,8 +437,21 @@ def sc_home(s):
             mesh("n1", [(0, 0.25, 0), (0.035, 0, 0), (-0.035, 0, 0)], [(0, 2, 1)], mat("nr", "#a8322c", 0.35, coat=0.6), (0, 0, 0.135), (0, 0, 32)); mesh("n2", [(0, -0.25, 0), (-0.035, 0, 0), (0.035, 0, 0)], [(0, 2, 1)], mat("nw", "#26343c", 0.35, coat=0.6), (0, 0, 0.135), (0, 0, 32))
     shot(s, 9.6, 3.9, (0.2, 0.35, 0.85), 58, 4.4, (0.3, -0.2, 0.8), sx=-0.13, tk=1.3, tsy=-0.10)
 
+def sc_icon(s):
+    """the app icon: a globe with gold continents inside a brass meridian ring, alone on deep teal (kept out of the picture set)"""
+    stage(s, "#0f4650", env=0.36, depth=5.0, key=1.15, warm=(1.0, 0.92, 0.8)); wash("#0a2a3c", (-4, 0, 5), (-3.5, 6, 2.4), 900, 2.0); wash("#38b7a6", (3.6, 1, 4.2), (2.6, 6, 2.6), 620, 2.0, 70)
+    msk = os.path.join(TEX, "icon_m.png"); a = tex("icon_w.png", lambda p: world_png(p, "#0d5357", "#ffd685", "#3fa79c", msk, grid=30, lw=9)); zc = 2.4; br = brass()
+    with group((0, 0, zc), (0, 23.4, 0)):
+        ball(1.0, (0, 0, 0), image_mat("mapicon", a, 0.24, 0.5, msk, extension="REPEAT"), 192, rot=(0, 0, -76))
+        for k in (-1, 1): cyl(0.045, 0.2, (0, 0, k * 1.07), br); ball(0.085, (0, 0, k * 1.2), br, 32)
+    with group((0, 0, zc), (90, 0, 0)): o = torus(1.17, 0.052, (0, 0, 0), br); o.scale = (1, 1, 1.5)
+    light("AREA", (-1.6, -6.5, zc + 3.4), 260, (1.0, 0.95, 0.86), (0, 0, zc), 3.2); light("AREA", (2.8, -5.0, zc - 0.6), 90, (0.72, 0.95, 1.0), (0, 0, zc), 2.4)
+    camera(s, (0, -9.2, zc + 1.1), (0, 0, zc), 106, 5.6, (0, -0.95, zc), (0, 0))
+
 def build(name, scale, samples, shape):
-    SHAPE[0] = shape; w, h = (1600, 1000) if shape == "wide" else (960, 1440); s = reset(int(w * scale), int(h * scale), samples); SCENES[name](s); rig.link_strips(s); return s
+    SHAPE[0] = shape
+    if name == "icon": s = reset(int(1024 * scale), int(1024 * scale), samples); sc_icon(s); rig.link_strips(s); return s
+    w, h = (1600, 1000) if shape == "wide" else (960, 1440); s = reset(int(w * scale), int(h * scale), samples); SCENES[name](s); rig.link_strips(s); return s
 
 if __name__ == "__main__":
     out, scale, samples, shapes, only = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5:]

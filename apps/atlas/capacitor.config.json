@@ -3,11 +3,11 @@
   "appName": "Probable Atlas",
   "webDir": "www",
   "server": { "androidScheme": "https" },
-  "backgroundColor": "#0C1A22",
-  "ios": { "contentInset": "never", "backgroundColor": "#0C1A22" },
-  "android": { "backgroundColor": "#0C1A22" },
+  "backgroundColor": "#081E2A",
+  "ios": { "contentInset": "never", "backgroundColor": "#081E2A" },
+  "android": { "backgroundColor": "#081E2A" },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "launchAutoHide": true, "backgroundColor": "#0C1A22", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#0C1A22", "overlaysWebView": false }
+    "SplashScreen": { "launchShowDuration": 900, "launchAutoHide": true, "backgroundColor": "#081E2A", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#081E2A", "overlaysWebView": false }
   }
 }

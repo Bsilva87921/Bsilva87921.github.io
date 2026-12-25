@@ -23,6 +23,7 @@ for k in NAMES:
         im = Image.open(p).convert('RGB')
         for w, h, suf, qa, qw in sizes: save(im.resize((w, h), Image.LANCZOS) if im.size != (w, h) else im, f'{k}-{suf}', qa, qw)
         if s == 'wide':
+            g = im.resize((1200, 750), Image.LANCZOS).crop((0, 60, 1200, 690)); g.save(os.path.join(OUT, f'{k}-og.jpg'), quality=80, optimize=False, progressive=True)   # link previews: LinkedIn wants a JPEG
             t = im.resize((32, 20), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.1)); b = io.BytesIO(); t.save(b, 'WEBP', quality=52); blur[k] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
         if k == 'mercator' and s == 'tall':   # the guide's face: a square crop around the globe
             W, Hh = im.size; c = json.load(open(os.path.join(H, 'face.json'))) if os.path.exists(os.path.join(H, 'face.json')) else {'x': .5, 'y': .4, 'r': .3}; r = c['r'] * W

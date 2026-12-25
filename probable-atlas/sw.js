@@ -1,12 +1,13 @@
-/* Probable Atlas — service worker: the app shell is cached for instant, offline starts; pages and data are fetched
+/* Probable Atlas service worker. Built by source/build_suite.py: the version and the file list come from the bundle.
+   The home screen, every module page, the shared code and the fonts are cached for instant, offline starts; pages and data are fetched
    fresh when online (network first, with a time limit) and the last good copy is served when offline. */
-const V = 'atlas-v3', DATA = 'atlas-data';
-const SHELL = ["/probable-atlas/app/", "/probable-atlas/", "/probable-atlas/finance/", "/probable-atlas/manifest.webmanifest", "/probable-atlas/icons/atlas-192.png", "/probable-atlas/icons/atlas-512.png", "/assets/probable-3d/probable-3d.js?v=3", "/probable-atlas/ai-config.js"];
+const V = 'atlas-432f16b7', DATA = 'atlas-data', PICS = 'atlas-pics';
+const SHELL = ["/probable-atlas/app/", "/probable-atlas/", "/probable-atlas/finance/", "/probable-atlas/commodities/", "/probable-atlas/weather/", "/probable-atlas/agriculture/", "/probable-atlas/hunger/", "/probable-atlas/wealth/", "/probable-atlas/tech/", "/probable-atlas/conflict/", "/probable-atlas/politics/", "/probable-atlas/health/", "/probable-atlas/pulse/", "/probable-atlas/kit/atlas.css?v=60eb4320", "/probable-atlas/kit/atlas.js?v=7277d96b", "/probable-atlas/kit/econ.js?v=718a7f72", "/probable-atlas/kit/fin.js?v=8a5b372d", "/probable-atlas/kit/home.js?v=8e19559a", "/probable-atlas/kit/mod-comm.js?v=514a06c0", "/probable-atlas/kit/mod-wx.js?v=de42ecef", "/probable-atlas/kit/mod-ag.js?v=f7f938de", "/probable-atlas/kit/mod-hunger.js?v=1c6afd26", "/probable-atlas/kit/mod-wealth.js?v=ff948916", "/probable-atlas/kit/mod-tech.js?v=a7fbbefc", "/probable-atlas/kit/mod-conflict.js?v=805263c8", "/probable-atlas/kit/mod-pol.js?v=764335cb", "/probable-atlas/kit/mod-health.js?v=b12a0d5f", "/probable-atlas/kit/mod-pulse.js?v=ab1dfd8b", "/probable-atlas/kit/fonts/instrument-sans.woff2", "/probable-atlas/kit/fonts/newsreader.woff2", "/probable-atlas/manifest.webmanifest", "/probable-atlas/icons/atlas-192.png", "/probable-atlas/icons/atlas-512.png", "/probable-atlas/ai-config.js", "/probable-atlas/pics/mercator-face.webp"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('atlas-') && k !== V && k !== DATA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('atlas-') && k !== V && k !== DATA && k !== PICS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const withTimeout = (p, ms) => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(r => { clearTimeout(t); res(r); }, e => { clearTimeout(t); rej(e); }); });
 async function trim(cache, max) { const ks = await cache.keys(); for (let i = 0; i < ks.length - max; i++) await cache.delete(ks[i]); }
@@ -32,8 +33,8 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin && u.pathname.startsWith('/probable-atlas/') && /\/data\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 20000)); return; }
-  if (false) { e.respondWith(networkFirst(req, DATA, 9000, 240)); return; }
+  // pictures and the 3D engine rarely change: keep them apart so a new version does not download them again
+  if (u.origin === location.origin && (u.pathname.startsWith('/probable-atlas/pics/') || u.pathname.startsWith('/assets/'))) { e.respondWith(staleWhileRevalidate(req, PICS)); return; }
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, V, 6000)); return; }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(staleWhileRevalidate(req, V)); return; }
   if (u.origin === location.origin) { e.respondWith(staleWhileRevalidate(req, V)); return; }
 });

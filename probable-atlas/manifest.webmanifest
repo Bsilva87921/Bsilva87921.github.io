@@ -2,30 +2,114 @@
   "id": "/probable-atlas/",
   "name": "Probable Atlas",
   "short_name": "Atlas",
-  "description": "World and US economics and financial markets in one app: live data, tested forecasts, 3D views, what-if labs, recommendations and an AI analyst. Educational, not investment advice.",
+  "description": "The world in twelve modules: economics, markets, commodities, weather, food, hunger, wealth, technology, conflict, politics, health and one pulse for them all. Live public data, tested forecasts, what-if labs, an insights reel and Mercator, the AI guide. Educational.",
   "lang": "en-US",
   "start_url": "/probable-atlas/app/?source=app",
   "scope": "/probable-atlas/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
-  "background_color": "#071318",
-  "theme_color": "#0c1a22",
-  "categories": ["finance", "education", "news"],
+  "background_color": "#081e2a",
+  "theme_color": "#081e2a",
+  "categories": [
+    "education",
+    "news",
+    "finance",
+    "weather"
+  ],
   "icons": [
-    { "src": "icons/atlas-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/atlas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/atlas-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/atlas-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/atlas-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/atlas-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Economics", "url": "/probable-atlas/", "icons": [{ "src": "icons/atlas-192.png", "sizes": "192x192" }] },
-    { "name": "Finance & markets", "short_name": "Finance", "url": "/probable-atlas/finance/", "icons": [{ "src": "icons/atlas-192.png", "sizes": "192x192" }] },
-    { "name": "Portfolio lab", "url": "/probable-atlas/finance/#whatif", "icons": [{ "src": "icons/atlas-192.png", "sizes": "192x192" }] },
-    { "name": "Ask AI about the economy", "short_name": "Ask AI", "url": "/probable-atlas/?ask=How%20is%20the%20world%20economy%20doing%3F", "icons": [{ "src": "icons/atlas-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Economics",
+      "url": "/probable-atlas/",
+      "icons": [
+        {
+          "src": "icons/atlas-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "url": "/probable-atlas/finance/",
+      "icons": [
+        {
+          "src": "icons/atlas-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "World Pulse",
+      "url": "/probable-atlas/pulse/",
+      "icons": [
+        {
+          "src": "icons/atlas-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ask Mercator",
+      "url": "/probable-atlas/app/?ask=What%20matters%20most%20right%20now%3F",
+      "icons": [
+        {
+          "src": "icons/atlas-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ],
   "screenshots": [
-    { "src": "icons/screen-econ.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Economics with the 3D data globe" },
-    { "src": "icons/screen-fin.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Finance with the 3D yield-curve terrain" },
-    { "src": "icons/screen-narrow.jpg", "sizes": "390x844", "type": "image/jpeg", "form_factor": "narrow", "label": "Economics on a phone" }
+    {
+      "src": "icons/screen-home.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "The Atlas home: today's readings and the insights reel"
+    },
+    {
+      "src": "icons/screen-fin.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Finance, with today's market skyline"
+    },
+    {
+      "src": "icons/screen-narrow.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The Atlas home on a phone"
+    },
+    {
+      "src": "icons/screen-narrow-2.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "One country, every module"
+    }
   ]
 }
