@@ -1,35 +1,62 @@
 #!/usr/bin/env python3
-"""Probable news: headlines from public feeds for the Atlas (economics and markets) and the Sports Lab.
+"""Probable news: headlines from public feeds for the Atlas (economics and markets) and the Sports Lab, with whole articles from
+the publishers that allow it.
 
 Writes OUT_DIR/news-atlas.json and OUT_DIR/news-sports.json:
-  {"asOf": ISO, "sources": [{"id", "name", "kind", "n", "ok"}], "items": [{"id", "t", "u", "s", "src", "d", "x", "img", "tp", ...}]}
-Each item is a headline, its link, the publisher, the time, the feed's own summary (trimmed) and an image when the
-feed offers one; nothing else is copied from news outlets' articles. Official releases that may be reproduced (the
-Federal Reserve Board and BEA, as US government works; the ECB, with the ECB cited as the source) also carry their
-text ("body"), so the pages can show them in full. Sports headlines come from ESPN and other outlets' public feeds
-(CBS Sports, BBC Sport, Sky Sports, The Guardian, MLB.com, The Athletic, MMA Fighting).
+  {"asOf": ISO, "sources": [{"id", "name", "kind", "about", "n", "ok"}], "items": [{"id", "t", "u", "s", "src", "d", "x", "img", "tp", ...}]}
+and OUT_DIR/news-full-atlas.json (and news-full-gu-*.json with a Guardian key): {"a": {id: article}}, see fulltext.py.
+A story is a headline, its link, the publisher, the time, the feed's own summary (trimmed) and the feed's picture. "fx" marks the
+stories whose whole text is in the news-full file. Who is read, and on what terms, is in news_sources.py.
 A feed that fails keeps its stories from the previous run (PREV_DIR), so one outage never empties the page.
 Standard library only.
 """
-import hashlib, html, json, os, re, sys, time, urllib.request
+import hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
+from collections import Counter, namedtuple
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
-from html.parser import HTMLParser
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fulltext as FT
+import news_sources as SRC
 
 OUT = os.environ.get('OUT_DIR', 'out')
 PREV = os.environ.get('PREV_DIR', 'prev')
 UA = 'ProbableNews/1.0 (portfolio project; +https://bsilva87921.github.io/)'
 NOW = datetime.now(timezone.utc)
 
+GOV = 'https://www.gov.uk/search/news-and-communications.atom?organisations[]='
+DJ, NYT, CONV = 'https://feeds.content.dowjones.io/public/rss/', 'https://rss.nytimes.com/services/xml/rss/nyt/', 'https://theconversation.com/'
+WB = 'https://search.worldbank.org/api/v2/news?format=json&rows=60&lang_exact=English&sort=lnchdt&order=desc'
 # id, publisher, url (or a list of addresses to try in order), kind (official | outlet), topics the whole feed belongs to.
-# Left out: BLS (refuses automated readers without a contact address), the IMF (rate-limits automated readers)
-# and Yahoo Finance (its feeds were retired).
+# Left out: BLS (refuses automated readers without a contact address), the IMF (rate-limits automated readers), AP and Reuters
+# (no public feeds; both sell their text).
 ATLAS_FEEDS = [
     ('fed-press', 'Federal Reserve', 'https://www.federalreserve.gov/feeds/press_all.xml', 'official', ['fed', 'policy']),
     ('fed-speech', 'Federal Reserve', 'https://www.federalreserve.gov/feeds/speeches.xml', 'official', ['fed', 'policy']),
+    ('stlfed', 'St. Louis Fed', 'https://www.stlouisfed.org/rss/page%20resources/publications/blog-entries', 'official', ['growth', 'data']),
     ('ecb', 'European Central Bank', 'https://www.ecb.europa.eu/rss/press.xml', 'official', ['global', 'policy']),
+    ('boc', 'Bank of Canada', 'https://www.bankofcanada.ca/content_type/press-releases/feed/', 'official', ['global', 'policy']),
+    ('rba', 'Reserve Bank of Australia', 'https://www.rba.gov.au/rss/rss-cb-media-releases.xml', 'official', ['global', 'policy']),
+    ('rba-speech', 'Reserve Bank of Australia', 'https://www.rba.gov.au/rss/rss-cb-speeches.xml', 'official', ['global', 'policy']),
+    ('boe', 'Bank of England', 'https://www.bankofengland.co.uk/rss/news', 'official', ['global', 'policy']),
     ('bea', 'BEA', 'https://apps.bea.gov/rss/rss.xml', 'official', ['growth', 'data']),
+    ('fdic', 'FDIC', 'https://public.govdelivery.com/topics/USFDIC_26/feed.rss', 'official', ['policy']),
+    ('hmt', 'HM Treasury', GOV + 'hm-treasury', 'official', ['global', 'policy']),
+    ('ec', 'European Commission', 'https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=60', 'official', ['global', 'policy']),
+    ('wb', 'World Bank', WB, 'official', ['global', 'growth']),
+    ('eia', 'EIA', 'https://www.eia.gov/rss/todayinenergy.xml', 'official', ['commodities']),
+    ('wsj-econ', 'The Wall Street Journal', DJ + 'socialeconomyfeed', 'outlet', ['growth']),
+    ('wsj-mkt', 'The Wall Street Journal', DJ + 'RSSMarketsMain', 'outlet', ['markets']),
+    ('wsj-biz', 'The Wall Street Journal', DJ + 'WSJcomUSBusiness', 'outlet', []),
+    ('nyt-econ', 'The New York Times', NYT + 'Economy.xml', 'outlet', ['growth']),
+    ('nyt-biz', 'The New York Times', NYT + 'Business.xml', 'outlet', []),
+    ('bbg-econ', 'Bloomberg', 'https://feeds.bloomberg.com/economics/news.rss', 'outlet', ['growth']),
+    ('bbg-mkt', 'Bloomberg', 'https://feeds.bloomberg.com/markets/news.rss', 'outlet', ['markets']),
+    ('bbg-crypto', 'Bloomberg', 'https://feeds.bloomberg.com/crypto/news.rss', 'outlet', ['crypto']),
+    ('ft-econ', 'Financial Times', 'https://www.ft.com/global-economy?format=rss', 'outlet', ['global', 'growth']),
+    ('ft-mkt', 'Financial Times', 'https://www.ft.com/markets?format=rss', 'outlet', ['markets']),
+    ('ft-cmd', 'Financial Times', 'https://www.ft.com/commodities?format=rss', 'outlet', ['commodities']),
+    ('eco-fin', 'The Economist', 'https://www.economist.com/finance-and-economics/rss.xml', 'outlet', ['growth']),
     ('cnbc-econ', 'CNBC', 'https://www.cnbc.com/id/20910258/device/rss/rss.html', 'outlet', ['growth']),
     ('cnbc-top', 'CNBC', 'https://www.cnbc.com/id/100003114/device/rss/rss.html', 'outlet', []),
     ('cnbc-fin', 'CNBC', 'https://www.cnbc.com/id/10000664/device/rss/rss.html', 'outlet', ['markets']),
@@ -37,19 +64,19 @@ ATLAS_FEEDS = [
     ('cnbc-earn', 'CNBC', 'https://www.cnbc.com/id/15839135/device/rss/rss.html', 'outlet', ['earnings', 'stocks']),
     ('mw-top', 'MarketWatch', 'https://feeds.marketwatch.com/marketwatch/topstories', 'outlet', ['markets']),
     ('mw-bull', 'MarketWatch', 'https://feeds.marketwatch.com/marketwatch/bulletins', 'outlet', ['markets']),
-    ('inv-econ', 'Investing.com', 'https://www.investing.com/rss/news_14.rss', 'outlet', ['growth']),
-    ('inv-ind', 'Investing.com', 'https://www.investing.com/rss/news_95.rss', 'outlet', ['data']),
-    ('inv-stocks', 'Investing.com', 'https://www.investing.com/rss/news_25.rss', 'outlet', ['markets', 'stocks']),
-    ('inv-cmd', 'Investing.com', 'https://www.investing.com/rss/news_11.rss', 'outlet', ['commodities']),
-    ('inv-fx', 'Investing.com', 'https://www.investing.com/rss/news_1.rss', 'outlet', ['currency']),
-    ('inv-crypto', 'Investing.com', 'https://www.investing.com/rss/news_301.rss', 'outlet', ['crypto']),
-    ('ft-econ', 'Financial Times', 'https://www.ft.com/global-economy?format=rss', 'outlet', ['global', 'growth']),
-    ('ft-mkt', 'Financial Times', 'https://www.ft.com/markets?format=rss', 'outlet', ['markets']),
+    ('npr-econ', 'NPR', 'https://feeds.npr.org/1017/rss.xml', 'outlet', ['growth']),
+    ('pbs-econ', 'PBS News', 'https://www.pbs.org/newshour/feeds/rss/economy', 'outlet', ['growth']),
     ('bbc-biz', 'BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml', 'outlet', []),
     ('guardian-econ', 'The Guardian', 'https://www.theguardian.com/business/economics/rss', 'outlet', ['growth']),
-    ('sa-currents', 'Seeking Alpha', 'https://seekingalpha.com/market_currents.xml', 'outlet', ['markets', 'stocks']),
     ('coindesk', 'CoinDesk', 'https://www.coindesk.com/arc/outboundfeeds/rss/', 'outlet', ['crypto']),
+    ('conv-us', 'The Conversation', CONV + 'us/business/articles.atom', 'outlet', []),
+    ('conv-uk', 'The Conversation', CONV + 'uk/business/articles.atom', 'outlet', []),
+    ('conv-ca', 'The Conversation', CONV + 'ca/business/articles.atom', 'outlet', []),
+    ('conv-au', 'The Conversation', CONV + 'au/business/articles.atom', 'outlet', []),
 ]
+# what a story must mention to belong, for feeds that cover much more than the economy and markets
+ECON = r'\b(econom|inflation|prices?|gdp|growth|recession|tariffs?|trade|exports?|imports?|jobs?|wages?|labou?r|unemploy|interest rates?|central bank|federal reserve|fed\b|bank(s|ing)?|budget|deficit|debt|tax(es)?|fiscal|investment|investors?|stocks?|markets?|shares|bonds?|currenc|dollar|euro|crypto|bitcoin|oil|gas|energy|housing|mortgage|financ|fund|industr|manufactur|supply chain|consumer|spending|productivity|pension|insur|competition|merger|antitrust|state aid|single market)'
+ATLAS_GATE = {x: re.compile(ECON, re.I) for x in ('ec', 'wb', 'conv-us', 'conv-uk', 'conv-ca', 'conv-au', 'hmt', 'wsj-biz', 'nyt-biz', 'cnbc-top', 'fdic')}
 # topic rules on headline + summary; the page groups these into its filters
 RULES = {
     'fed': r'\b(fed|federal reserve|fomc|powell|rate cuts?|rate hikes?|interest rates?|central bank)\b',
@@ -66,7 +93,8 @@ RULES = {
     'currency': r'\b(dollar|yen|euro|yuan|sterling|currenc(y|ies)|forex)\b',
 }
 RULES = {k: re.compile(v, re.I) for k, v in RULES.items()}
-PAYWALLED = {'ft-econ', 'ft-mkt'}   # the publisher may ask readers to subscribe
+# publishers that may ask readers to subscribe
+PAYWALLED = {'Financial Times', 'The Wall Street Journal', 'The New York Times', 'Bloomberg', 'The Economist', 'The Washington Post', 'The Athletic', 'STAT', 'Science', 'Scientific American', 'MIT Technology Review', 'MarketWatch', 'Nature'}
 
 # Sports Lab leagues: id, ESPN path, label (tennis, golf and MMA included)
 LEAGUES = [('nfl', 'football/nfl', 'NFL'), ('ncaaf', 'football/college-football', 'NCAAF'), ('mlb', 'baseball/mlb', 'MLB'), ('nba', 'basketball/nba', 'NBA'),
@@ -143,86 +171,6 @@ def soccer_league(text):
         if rx.search(text):
             return lg
     return None
-
-
-class Paras(HTMLParser):
-    """Paragraph text grouped by the element that holds it: the group with the most text is the article."""
-    SKIP = {'script', 'style', 'nav', 'header', 'footer', 'aside', 'form', 'noscript', 'button', 'svg', 'select', 'figure', 'table'}
-    VOID = {'br', 'img', 'hr', 'meta', 'link', 'input', 'source', 'wbr', 'area', 'col', 'embed', 'param', 'track', 'base'}
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.st, self.n, self.skip, self.buf, self.par, self.out = [], 0, 0, None, 0, []
-
-    def _end_p(self):
-        if self.buf is not None:
-            txt = re.sub(r'\s+', ' ', ''.join(self.buf)).strip()
-            if txt:
-                self.out.append((self.par, txt))
-            self.buf = None
-
-    def handle_starttag(self, tag, attrs):
-        if tag in self.VOID:
-            if tag == 'br' and self.buf is not None:
-                self.buf.append(' ')
-            return
-        if tag in ('p', 'div', 'section', 'article', 'ul', 'ol', 'h1', 'h2', 'h3', 'h4'):
-            self._end_p()                      # a new block closes an open paragraph
-        self.n += 1
-        self.st.append((tag, self.n))
-        if tag in self.SKIP:
-            self.skip += 1
-        if tag == 'p' and not self.skip:
-            self.buf, self.par = [], (self.st[-2][1] if len(self.st) > 1 else 0)
-
-    def handle_endtag(self, tag):
-        for i in range(len(self.st) - 1, -1, -1):
-            if self.st[i][0] == tag:
-                for t, _ in self.st[i:]:
-                    if t in self.SKIP:
-                        self.skip -= 1
-                    if t == 'p':
-                        self._end_p()
-                del self.st[i:]
-                break
-
-    def handle_data(self, d):
-        if self.buf is not None and not self.skip:
-            self.buf.append(d)
-
-
-BOILER = re.compile(r'^(last update|for release|for immediate release|(for )?media (contact|inquiries)|back to top|share|print|related (links|information)|implementation note|subscribe|accessible version|return to text|footnotes?)\b|\[email[^\]]*protected\]', re.I)
-DATELINE = re.compile(r'^[A-Z][\w .\'-]{2,40}, \d{1,2} [A-Z][a-z]+ \d{4}\.?$|^[A-Z][a-z]+ \d{1,2}, \d{4}$')
-
-
-def article_text(raw, limit=4200):
-    """The longest run of paragraphs in a page, trimmed to about `limit` characters; returns (paragraphs, complete)."""
-    if raw.lstrip(b'\xef\xbb\xbf \t\r\n')[:1] != b'<':   # a PDF or another file, not a page
-        return [], False
-    p = Paras()
-    try:
-        p.feed(raw.decode('utf-8', 'replace'))
-        p.close()
-    except Exception:
-        pass
-    groups = {}
-    for par, txt in p.out:
-        groups.setdefault(par, []).append(txt)
-    if not groups:
-        return [], False
-    best = max(groups.values(), key=lambda g: sum(len(x) for x in g))
-    out, n, complete = [], 0, True
-    for txt in best:
-        if len(txt) < 30 or BOILER.search(txt) or DATELINE.match(txt):
-            continue
-        if n + len(txt) > limit:
-            complete = False
-            if not out:                       # one endless paragraph: keep its opening
-                out.append(txt[:limit].rsplit(' ', 1)[0] + '…')
-            break
-        out.append(txt)
-        n += len(txt)
-    return out, complete
 
 
 NS = {'media': 'http://search.yahoo.com/mrss/', 'content': 'http://purl.org/rss/1.0/modules/content/', 'atom': 'http://www.w3.org/2005/Atom', 'dc': 'http://purl.org/dc/elements/1.1/'}
@@ -305,26 +253,62 @@ def feed_root(raw):
         return ET.fromstring(tidy_xml(raw))
 
 
+# a story as a feed gives it: headline, link, summary, time, picture, the article's HTML when the feed carries it, byline, categories
+Row = namedtuple('Row', 't u desc d img body by cats')
+
+
+def loose(raw):
+    """Items from a feed too broken for an XML reader: each tag is found by its name."""
+    s, out = raw.decode('utf-8', 'replace'), []
+    def tag(x, name):
+        m = re.search(rf'<{name}\b[^>]*>(.*?)</{name}>', x, re.S | re.I)
+        if not m: return ''
+        v = m[1].strip(); c = re.fullmatch(r'<!\[CDATA\[(.*?)\]\]>', v, re.S)
+        return c[1].strip() if c else html.unescape(v)
+    for x in re.findall(r'<item\b[^>]*>.*?</item>', s, re.S | re.I):
+        desc, body = tag(x, 'description'), tag(x, 'content:encoded')
+        im = re.search(r'<(?:media:content|media:thumbnail|enclosure)[^>]+url=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', x, re.I) or re.search(r'<img[^>]+src=["\'](https?://[^"\']+)', body or desc)
+        out.append(Row(html.unescape(tag(x, 'title')), tag(x, 'link') or tag(x, 'guid'), desc or body, when(tag(x, 'pubDate') or tag(x, 'dc:date')), html.unescape(im[1]) if im else None, body, tag(x, 'dc:creator'), re.findall(r'<category[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</category>', x, re.S)))
+    return out
+
+
+def worldbank(raw):
+    j, out = json.loads(raw), []
+    g = lambda v: (v.get('cdata!') if isinstance(v, dict) else v) or ''
+    for d in (j.get('documents') or {}).values():
+        if not isinstance(d, dict) or not d.get('url'): continue
+        kind = g(d.get('conttype'))
+        if kind not in ('Press Release', 'Feature Story', 'Speeches and Transcripts', 'Statement', 'Factsheet', 'Results', 'Results Briefs', 'Blogs', 'Immersive Story', 'Story'): continue
+        body = g(d.get('content')); u = d['url'].replace('http://', 'https://')
+        out.append(Row(g(d.get('title')), u, g(d.get('descr')) or body[:400], when(d.get('lnchdt')), None, body, '', [kind]))
+    return out
+
+
 def parse_feed(raw):
-    root = feed_root(raw)
+    if raw.lstrip()[:1] == b'{': return worldbank(raw)
+    try: root = feed_root(raw)
+    except ET.ParseError:
+        out = loose(raw)
+        if out: return out
+        raise
     out = []
-    if root.tag.endswith('rss') or root.find('channel') is not None:
-        for it in root.iter('item'):
-            t = (it.findtext('title') or '').strip()
-            u = (it.findtext('link') or '').strip() or (it.findtext('guid') or '').strip()
-            desc = it.findtext('description') or it.findtext('content:encoded', namespaces=NS) or ''
+    txt = lambda e: re.sub(r'\s+', ' ', ''.join(e.itertext())).strip() if e is not None else ''
+    items = list(root.iter('item'))
+    if items or root.find('channel') is not None:
+        for it in items:
+            t, u = txt(it.find('title')), (it.findtext('link') or '').strip() or (it.findtext('guid') or '').strip()
+            body = it.findtext('content:encoded', namespaces=NS) or ''; desc = it.findtext('description') or body
             d = when(it.findtext('pubDate') or it.findtext('dc:date', namespaces=NS))
-            out.append((t, u, desc, d, img_of(it, desc + (it.findtext('content:encoded', namespaces=NS) or ''))))
+            out.append(Row(t, u, desc, d, img_of(it, desc + body), body or desc, '; '.join(x.text.strip() for x in it.findall('dc:creator', NS) if x.text) or (it.findtext('author') or ''), [txt(c) for c in it.findall('category')]))
     else:  # Atom
         for en in root.findall('atom:entry', NS):
-            t = (en.findtext('atom:title', namespaces=NS) or '').strip()
             u = ''
             for l in en.findall('atom:link', NS):
                 if l.get('rel', 'alternate') == 'alternate' and l.get('href'):
                     u = l.get('href'); break
-            desc = en.findtext('atom:summary', namespaces=NS) or en.findtext('atom:content', namespaces=NS) or ''
+            body = en.findtext('atom:content', namespaces=NS) or ''; desc = en.findtext('atom:summary', namespaces=NS) or body
             d = when(en.findtext('atom:published', namespaces=NS) or en.findtext('atom:updated', namespaces=NS))
-            out.append((t, u, desc, d, img_of(en, desc)))
+            out.append(Row(txt(en.find('atom:title', NS)), u, desc, d, img_of(en, desc + body), body, '; '.join(x.text.strip() for x in en.findall('atom:author/atom:name', NS) if x.text), [c.get('term', '') for c in en.findall('atom:category', NS)]))
     return out
 
 
@@ -337,14 +321,17 @@ def topics_of(text, base):
 
 
 # headlines that are not news about the subject: advice columns, letters, cartoons, galleries, puzzles, holiday filler
-SOFT = re.compile(r"\b(moneyist|cartoons?|in pictures|slideshow|photos? of the (day|week)|image of the day|quiz|crossword|horoscope|wordle|recipes?|secret santa|norad|santa|gift guide|best deals|sponsored|podcast|newsletter|inside science|top 10 stories)\b|\| letters?$|^apod\b|hurricane season (runs|begins|starts|officially)|no tropical cyclones", re.I)
-ADVICE = re.compile(r"^[\u2018\u201c'\"]?(i|i[\u2019']m|i[\u2019']ve|my|we|we[\u2019']re|our)\s.*\?$", re.I)   # first person and a question: an advice column
+SOFT = re.compile(r"\b(moneyist|cartoons?|in pictures|slideshow|photos? of the (day|week)|image of the day|quiz|crossword|horoscope|wordle|recipes?|secret santa|norad|santa|father christmas|gift guide|best deals|sponsored|podcast|newsletter|inside science|top 10 stories|daily news \d|weekly meetings|(top|weekly|commission) (events|agenda|appointments)|calendar of|most[- ]read|editors[\u2019'] picks|favou?rite stories)\b|\| letters?$|^apod\b|^(watch|video|listen|live|opinion|editorial|commentary|letters?|column|review|quiz|podcast)\s*[:|]|hurricane season (runs|begins|starts|officially)|no tropical cyclones", re.I)
+ADVICE = re.compile(r"^[\u2018\u201c'\"]?(i|i[\u2019']m|i[\u2019']ve|my|we|we[\u2019']re|our)\s.*\?$|^(is it (fair|ok|okay|wrong|rude|wise|too late)|should (i|you|we)|can i|am i|do i|how (do|can|should) i|what should i)\b.*\?$|\bdo this\b.*\b(before|when) you\b", re.I)   # an advice column
 FOREIGN = re.compile(r'\b(dans|aux|pour|avec|rapport de|situation humanitaire|janvier|f[e\u00e9]vrier|d[e\u00e9]cembre|informe|para|una|por|uma|n[a\u00e3]o|und|nicht)\b', re.I)
+# opinion pages, left out for every publisher alike, and pages that are not articles
+OPINION = re.compile(r'/(opinions?|commentisfree|commentary|editorials?|op-?eds?|columns?|columnists?|letters|leaders|by-invitation|voices|perspectives?|viewpoints?|guest-essays?|premium/opinion|in_focus|restoring-america|beltway-confidential|community-family|videos?|audio|podcasts?|live-updates|picture-gallery|newsletters?)(/|$)', re.I)
+OPCAT = re.compile(r'^(opinions?|commentary|editorials?|op-?ed|columns?|letters|podcasts?|videos?|newsletters?)$', re.I)
 
 
-def soft(t):
-    """True for a headline to leave out: filler, too short to say anything, or not in English."""
-    return bool(SOFT.search(t) or ADVICE.search(t)) or len(t.split()) < 4 or len(FOREIGN.findall(t)) >= 1
+def soft(t, u='', cats=()):
+    """True for a story to leave out: opinion, advice, filler, too short to say anything, or not in English."""
+    return bool(SOFT.search(t) or ADVICE.search(t) or OPINION.search(urllib.parse.urlparse(u).path if u else '') or any(OPCAT.match(c.strip()) for c in cats)) or len(t.split()) < 4 or len(FOREIGN.findall(t)) >= 1
 
 
 def iid(u, t):
@@ -359,102 +346,158 @@ def previous(name):
         return {'items': [], 'sources': []}
 
 
-def finish(items, keep_days, cap, official_days=21, official_cap=40):
-    cut, cut_off = (NOW - timedelta(days=keep_days)).isoformat(), (NOW - timedelta(days=official_days)).isoformat()
-    seen, out, off = set(), [], []
+def rows_of(url):
+    """A feed's stories, from the first of its addresses that answers."""
+    err = None
+    for cand in ([url] if isinstance(url, str) else url):
+        try:
+            r = parse_feed(fetch_once(cand))
+            if r: return r
+        except Exception as e:
+            err = e
+    raise err or ValueError('empty feed')
+
+
+ONCE = {}
+
+
+def fetch_once(url, timeout=25):
+    """The same feed serves several lists: read it once a run."""
+    if url not in ONCE:
+        try: ONCE[url] = get(url, timeout)
+        except Exception as e: ONCE[url] = e
+    if isinstance(ONCE[url], Exception): raise ONCE[url]
+    return ONCE[url]
+
+
+def story(r, fid, name, kind, tp):
+    """One list entry from a feed row, or None when it is not news."""
+    t = re.sub(r'\s+\d{6,}$', '', clean(r.t, 200)); t = re.sub(r'^(STAT\+|WATCH|EXCLUSIVE|Press [Rr]elease)\s*[:-]\s*', '', t)
+    if not t or not r.u.startswith('http') or soft(t, r.u, r.cats): return None
+    x = clean(r.desc)
+    if x.lower().startswith(t.lower()[:40]): x = clean(x[len(t):]) if len(x) > len(t) + 20 else ''
+    it = {'id': iid(r.u, t), 't': t, 'u': r.u, 's': name, 'src': fid, 'k': kind, 'd': (r.d or NOW).isoformat(timespec='seconds'), 'x': x, 'img': None if r.img and NO_HOTLINK.search(r.img) else r.img, 'tp': tp(t + ' ' + x)}
+    if name in PAYWALLED: it['pw'] = True
+    if SRC.policy(name):
+        by = FT.clean_by(r.by)
+        if by: it['by'] = by
+        if r.body: it['_h'] = r.body
+    return it
+
+
+def finish(items, keep_days, cap, official_days=21, official_cap=40, per=None, each=22):
+    """Newest first, nothing twice, nothing stale. Publishers that share whole articles keep theirs longer, up to their own limit."""
+    seen, out, full, n = set(), [], [], Counter()
     for it in sorted(items, key=lambda x: x.get('d') or '', reverse=True):
         k = re.sub(r'[^a-z0-9]+', '', (it.get('t') or '').lower())[:80]
-        if not it.get('t') or not it.get('u') or it['u'] in seen or k in seen:
-            continue
-        official = it.get('k') == 'official'
-        if it.get('d') and it['d'] < (cut_off if official else cut):
-            continue
-        seen.add(it['u']); seen.add(k)
-        (off if official else out).append(it)
-    return sorted(out[:cap] + off[:official_cap], key=lambda x: x.get('d') or '', reverse=True)
+        if not it.get('t') or not it.get('u') or it['u'] in seen or k in seen: continue
+        pol = SRC.policy(it['s']); shared = pol and pol['how'] != 'guardian'
+        days = official_days if shared or it.get('k') == 'official' else keep_days
+        if it.get('d') and it['d'] < (NOW - timedelta(days=days)).isoformat(): continue
+        if n[it['s']] >= (pol['cap'] if shared else (per or {}).get(it['s'], each)): continue
+        n[it['s']] += 1; seen.add(it['u']); seen.add(k)
+        (full if shared else out).append(it)
+    return sorted(out[:cap] + full[:official_cap], key=lambda x: x.get('d') or '', reverse=True)
 
 
-def atlas():
-    prev = previous('news-atlas.json')
+PREV_TEXT = {}
+
+
+def previous_text():
+    """Every article text saved by the last run, by story."""
+    if not PREV_TEXT and os.path.isdir(PREV):
+        for f in os.listdir(PREV):
+            if f.startswith('news-full-') and not f.startswith('news-full-gu'): PREV_TEXT.update((previous(f) or {}).get('a') or {})
+    return PREV_TEXT
+
+
+def save(name, j):
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+        json.dump(j, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def whole_only(items):
+    """Publishers that share whole articles are listed when the text is there; without it, only official sources stay as headlines."""
+    return [it for it in items if it.get('fx') or it.get('k') == 'official' or not SRC.policy(it['s']) or it['s'] == 'The Guardian']
+
+
+def sources_row(fid, name, kind, n, ok):
+    return {'id': fid, 'name': name, 'kind': kind, 'about': SRC.ABOUT.get(name, ''), 'n': n, 'ok': ok, **({'full': 1} if SRC.policy(name) and SRC.policy(name)['how'] != 'guardian' else {})}
+
+
+def gather(feeds, prev, topics, gates):
+    """All feeds of one list: (stories, sources). A feed that fails keeps its stories from the last run."""
     items, sources = [], []
-    for fid, name, url, kind, base in ATLAS_FEEDS:
+    for fid, name, url, kind, base in feeds:
+        if not SRC.allowed(name): continue
         try:
-            rows, err = None, None
-            for cand in ([url] if isinstance(url, str) else url):
-                try:
-                    rows = parse_feed(get(cand))
-                    if rows:
-                        break
-                except Exception as e:
-                    err = e
-            if not rows:
-                raise err or ValueError('empty feed')
-            n = 0
-            for t, u, desc, d, im in rows[:40]:
-                if not t or not u.startswith('http'):
-                    continue
-                t = re.sub(r'\s+\d{6,}$', '', t)   # a feed sometimes appends its article number to the headline
-                if soft(clean(t, 200)):
-                    continue
-                if im and NO_HOTLINK.search(im):    # hosts that refuse pictures shown on other sites
-                    im = None
-                x = clean(desc)
-                if x.lower().startswith(t.lower()[:40]):
-                    x = clean(x[len(t):]) if len(x) > len(t) + 20 else ''
-                it = {'id': iid(u, t), 't': clean(t, 200), 'u': u, 's': name, 'src': fid, 'k': kind,
-                      'd': (d or NOW).isoformat(timespec='seconds'), 'x': x, 'img': im, 'tp': topics_of(t + ' ' + x, base)}
-                if fid in PAYWALLED:
-                    it['pw'] = True
-                items.append(it)
-                n += 1
-            sources.append({'id': fid, 'name': name, 'kind': kind, 'n': n, 'ok': True})
-            print(f'  {fid:14s} {n:3d} items')
+            n = 0; g = gates.get(fid)
+            for r in rows_of(url)[:60]:
+                it = story(r, fid, name, kind, lambda x: topics(x, base))
+                if not it or (g and not g.search(it['t'] + ' ' + it['x'])): continue
+                items.append(it); n += 1
+            sources.append(sources_row(fid, name, kind, n, True)); print(f'  {fid:14s} {n:3d} items')
         except Exception as e:
-            old = [it for it in prev.get('items', []) if it.get('src') == fid]
-            items.extend(old)
-            sources.append({'id': fid, 'name': name, 'kind': kind, 'n': len(old), 'ok': False})
+            old = [{k: v for k, v in it.items() if k not in ('body', 'full', 'credit')} for it in prev.get('items', []) if it.get('src') == fid]
+            items.extend(old); sources.append(sources_row(fid, name, kind, len(old), False))
             print(f'  {fid:14s} failed ({type(e).__name__}: {str(e)[:80]}); kept {len(old)} previous')
-        time.sleep(0.3)
-    out = finish(items, 4, 260)
-    full_text(out, prev)
-    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': out}
+    return items, sources
 
 
-# official sources whose releases may be shown in full, with the credit the page shows
-REUSE = {'fed-press': 'Federal Reserve Board', 'fed-speech': 'Federal Reserve Board', 'bea': 'U.S. Bureau of Economic Analysis', 'ecb': 'European Central Bank'}
+def atlas(gu):
+    prev = previous('news-atlas.json')
+    items, sources = gather(ATLAS_FEEDS, prev, topics_of, ATLAS_GATE)
+    items = gu.merge('atlas', items, prev, 'guardian-econ', lambda x: topics_of(x, ['growth']))
+    out = finish(items, 5, 130, 24, 110, {'CoinDesk': 12, 'MarketWatch': 14, 'The Economist': 10})
+    recs = FT.attach(out, previous_text(), fetch_once, 40)
+    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': whole_only(out)}, recs
 
 
-def readable(body, limit=9000):
-    """True when saved text is really text: not a file read as text, and not endless."""
-    txt = ''.join(body or [])
-    return bool(txt) and len(txt) <= limit and txt.count('\ufffd') < 5
+# ---------- The Guardian, once there is a key (repository secret GUARDIAN_API_KEY) ----------
+class Guardian:
+    """Guardian stories with their text. Read at most once in 50 minutes, because the free key allows 500 calls a day. Its terms allow
+    a copy for 24 hours, so the text sits in its own file (news-full-<tag>.json), with an expiry on every article, which the site
+    never stores on a reader's device."""
+    def __init__(self, tag, jobs):
+        self.tag, self.rows, self.text, self.keep, self.at = tag, {}, {}, False, NOW.isoformat(timespec='seconds')
+        key = os.environ.get('GUARDIAN_API_KEY', '').strip(); self.on = bool(key) and not SRC.COMMERCIAL
+        if not self.on: return
+        p = previous(f'news-full-{tag}.json')
+        if p.get('at') and datetime.fromisoformat(p['at']) > NOW - timedelta(minutes=50):
+            self.keep, self.at, self.text = True, p['at'], {k: v for k, v in (p.get('a') or {}).items() if v.get('exp', '') > self.at}
+        else: self.rows = FT.guardian(key, jobs)
+
+    def merge(self, k, items, prev, fid, tp, extra=None):
+        """Swaps the feed's Guardian headlines for the same stories with their text."""
+        if not self.on: return items
+        if self.keep: out = [i for i in prev.get('items', []) if i.get('ff') == self.tag and i['id'] in self.text]
+        else:
+            out = []
+            for r in self.rows.get(k) or []:
+                it = story(Row(r['t'], r['u'], r['x'], when(r['d']), r['img'], '', '', []), fid, 'The Guardian', 'outlet', tp)
+                if not it or (extra and not extra(it, r)): continue
+                if r['by']: it['by'] = r['by']
+                t = FT.guardian_text(it, r['_h'], r['_exp'])
+                if t: self.text[it['id']] = t; it['fx'] = 1; it['ff'] = self.tag; it['rt'] = FT.minutes(t['b'])
+                out.append(it)
+        have = {i['u'] for i in out}
+        return out + [i for i in items if i['u'] not in have]
+
+    def save(self):
+        if self.on: save(f'news-full-{self.tag}.json', {'at': self.at, 'a': self.text})
 
 
-def full_text(items, prev, budget=24):
-    """Adds the text of official releases (kept from the previous run when already read)."""
-    known = {it['id']: it for it in prev.get('items', []) if readable(it.get('body'))}
-    fetched = kept = 0
-    for it in items:
-        if it.get('src') not in REUSE:
-            continue
-        if it['id'] in known:
-            it['body'], it['full'] = known[it['id']]['body'], known[it['id']].get('full', False)
-            it['credit'] = REUSE[it['src']]; kept += 1
-            continue
-        if fetched >= budget:
-            continue
-        fetched += 1
-        try:
-            body, complete = article_text(get(it['u'], timeout=20))
-            if sum(len(x) for x in body) >= 200 and readable(body):
-                it['body'], it['full'], it['credit'] = body, complete, REUSE[it['src']]
-        except Exception as e:
-            print(f'  text {it["src"]:10s} failed ({type(e).__name__}: {str(e)[:60]})')
-        time.sleep(0.4)
-    print(f'  official text: {sum(1 for it in items if it.get("body"))} releases ({fetched} read now, {kept} kept)')
+GU_LEAGUE = {'sport/nfl': 'nfl', 'sport/nba': 'nba', 'sport/mlb': 'mlb', 'sport/nhl': 'nhl', 'sport/wnba': 'wnba', 'sport/tennis': 'tennis', 'sport/golf': 'golf', 'sport/ufc': 'ufc', 'sport/mma': 'ufc', 'sport/college-football': 'ncaaf',
+             'football/premierleague': 'epl', 'football/championsleague': 'ucl', 'football/laligafootball': 'laliga', 'football/serieafootball': 'seriea', 'football/bundesligafootball': 'bund', 'football/ligue1football': 'ligue1', 'football/mls': 'mls'}
 
 
-def sports():
+def in_league(it, r):
+    lg = next((GU_LEAGUE[t] for t in r.get('tags', []) if t in GU_LEAGUE), None)
+    if not lg: return False
+    it.update(lg=lg, lgName=LABEL.get(lg, lg), tm=[], pl=[], tp=[lg]); return True
+
+
+def sports(gu):
     prev = previous('news-sports.json')
     items, sources = [], []
     for lg, path, label in LEAGUES:
@@ -497,8 +540,8 @@ def sports():
             if not rows:
                 raise err or ValueError('empty feed')
             n = 0
-            for t, u, desc, d, im in rows[:30]:
-                if not t or not u.startswith('http'):
+            for t, u, desc, d, im in (r[:5] for r in rows[:30]):
+                if not t or not u.startswith('http') or OPINION.search(urllib.parse.urlparse(u).path):
                     continue
                 t = re.sub(r'\s+\d{6,}$', '', t)
                 x = clean(desc)
@@ -526,7 +569,8 @@ def sports():
             sources.append({'id': fid, 'name': name, 'kind': 'outlet', 'n': len(old), 'ok': False})
             print(f'  {fid:14s} failed ({type(e).__name__}: {str(e)[:80]}); kept {len(old)} previous')
         time.sleep(0.25)
-    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': balance(finish(items, 10, 100000), 480)}
+    items = gu.merge('sport', gu.merge('football', items, prev, 'gu-football', lambda x: [], in_league), prev, 'gu-sport', lambda x: [], in_league)
+    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': balance(finish(items, 10, 100000, each=10 ** 6), 480)}
 
 
 PER_PUB = {'The Athletic': 45, 'MLB.com': 30, 'MMA Fighting': 25}   # others: 160
@@ -535,7 +579,6 @@ PER_PUB = {'The Athletic': 45, 'MLB.com': 30, 'MMA Fighting': 25}   # others: 16
 def balance(items, cap, floor=14, recent_days=4):
     """Newest first, a ceiling per publisher, and every league's newest `floor` stories kept whatever the cap (from
     the last ten days, so quieter leagues still show); beyond those, only stories from the last `recent_days`."""
-    from collections import Counter
     pub, kept = Counter(), []
     for it in items:
         if pub[it['s']] >= PER_PUB.get(it['s'], 160):
@@ -557,18 +600,19 @@ def balance(items, cap, floor=14, recent_days=4):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    gu = Guardian('gu-a', [('atlas', {'section': 'business'}), ('football', {'section': 'football'}), ('sport', {'tag': '|'.join(t for t in GU_LEAGUE if t.startswith('sport/'))})])
     print('Atlas feeds')
-    a = atlas()
+    a, recs = atlas(gu)
     print('Sports leagues')
-    s = sports()
+    s = sports(gu)
     for name, j in (('news-atlas.json', a), ('news-sports.json', s)):
         if not j['items']:  # never publish an empty file over a good one
             old = previous(name)
             if old.get('items'):
                 j = old
-        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
-            json.dump(j, f, ensure_ascii=False, separators=(',', ':'))
-        print(f'{name}: {len(j["items"])} stories from {sum(1 for x in j["sources"] if x.get("ok"))}/{len(j["sources"])} sources')
+        save(name, j)
+        print(f'{name}: {len(j["items"])} stories, {sum(1 for x in j["items"] if x.get("fx"))} to read in full, from {sum(1 for x in j["sources"] if x.get("ok"))}/{len(j["sources"])} sources')
+    save('news-full-atlas.json', {'a': recs}); gu.save()
     return 0
 
 

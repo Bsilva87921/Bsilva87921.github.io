@@ -8,6 +8,7 @@ import html, os, re, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_news as N
+import fulltext as FT
 import xml.etree.ElementTree as ET
 
 C = 'https://theconversation.com/'
@@ -267,8 +268,8 @@ def one(c):
         tail = re.sub(r'\s+', ' ', re.sub(r'<(?!a |/a|img|script)[^>]+>', ' ', rows[0][2]))[-420:]
         out.append('   feed text ends: ' + tail)
         try:
-            pg = N.get(rows[0][1], 20).decode('utf-8', 'replace'); body, whole = N.article_text(pg.encode(), 60000)
-            out.append(f'   article page: {len(pg) // 1000} KB, licences {sorted(set(CCURL.findall(pg)))[:3]}, "republish" x{len(re.findall("republish", pg, re.I))}, counters {[p[:110] for p in PIXEL.findall(pg)][:3]}, longest run of paragraphs {len(body)} ({sum(map(len, body))} characters)')
+            pg = N.get(rows[0][1], 20).decode('utf-8', 'replace'); body = [FT.words_of(x) for x in FT.blocks(FT.body_of(FT.tree(pg), pg), rows[0][1])]
+            out.append(f'   article page: {len(pg) // 1000} KB, licences {sorted(set(CCURL.findall(pg)))[:3]}, "republish" x{len(re.findall("republish", pg, re.I))}, counters {[p[:110] for p in PIXEL.findall(pg)][:3]}, text found {len(body)} blocks ({sum(map(len, body))} characters)')
             links = sorted({urllib.parse.urljoin(rows[0][1], html.unescape(u)) for u in RULES_LINK.findall(pg)})
             out.append('   rules links: ' + ' | '.join(links[:7]))
         except Exception as e:

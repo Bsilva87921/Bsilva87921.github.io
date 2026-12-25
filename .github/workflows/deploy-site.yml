@@ -35,7 +35,8 @@ jobs:
           if git fetch --depth=1 origin news-data; then git archive FETCH_HEAD | tar -x -C news-tmp || true; fi
           cp news-tmp/news-atlas.json probable-atlas/data/news.json 2>/dev/null || true
           cp news-tmp/news-sports.json live-sports-lab/data/news.json 2>/dev/null || true
-          cp news-tmp/news-m-*.json news-tmp/news-suite.json probable-atlas/data/ 2>/dev/null || true
+          cp news-tmp/news-m-*.json news-tmp/news-suite.json news-tmp/news-full-*.json probable-atlas/data/ 2>/dev/null || true
+          cp news-tmp/news-full-gu-a.json live-sports-lab/data/ 2>/dev/null || true
           rm -rf news-tmp
           ls -la probable-atlas/data live-sports-lab/data
       # The home screen, World Pulse and answers that cross modules read one small file with every module's headline,
