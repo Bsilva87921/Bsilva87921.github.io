@@ -1,0 +1,142 @@
+/* Probable Atlas · the suite shell shared by every page: the twelve modules and their colours, the glass header with the
+   module switcher, the picture hero, the phone dock, sheets that follow a finger, light that catches the glass edges and
+   the short opening. The name of the AI guide lives here too: change GUIDE.name and every page follows. */
+const GUIDE = { name: 'Mercator', ask: 'Ask Mercator', who: 'Named for Gerardus Mercator, the mapmaker who first called a book of maps an atlas.' };
+window.GUIDE = GUIDE;
+const SUITE = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // a: accent on dark, on light. t: the picture's own two colours. f: points of interest in the picture (x %, y %, zoom) for close crops
+  const MODS = [
+    { k: 'econ', slug: '', name: 'Economics', full: 'Global and national economics', a: ['#56d3c3', '#0b6f69'], t: ['#17696a', '#07262c'], blurb: 'Growth, inflation, jobs and debt for 214 economies', q: 'How is the world economy doing?', f: [[62, 38, 1.5], [44, 74, 2.1], [84, 62, 2.0], [60, 22, 2.0]] },
+    { k: 'fin', slug: 'finance/', name: 'Finance', full: 'Finance and markets', a: ['#f4bd5a', '#875a06'], t: ['#1f3a70', '#0a1228'], blurb: 'Stocks, bonds, rates and crypto, daily since 1990', q: 'Is a correction likely?', f: [[72, 36, 1.5], [92, 30, 1.9], [44, 60, 1.9], [62, 44, 2.0]] },
+    { k: 'comm', slug: 'commodities/', name: 'Commodities', full: 'Commodities, resources and scarcity', a: ['#f2a873', '#9a4d14'], t: ['#5b3f33', '#1b1212'], blurb: 'Metals, energy, crops and what is running short', q: 'Which minerals are most at risk?', f: [[40, 46, 1.8], [66, 58, 1.9], [80, 40, 2.0], [54, 62, 2.2]] },
+    { k: 'wx', slug: 'weather/', name: 'Weather', full: 'Weather and climate', a: ['#7cc3ff', '#165d9c'], t: ['#3a78b4', '#12264a'], blurb: 'Forecasts for any city and the planet\'s vital signs', q: 'Will 2027 set a heat record?', f: [[64, 40, 1.6], [70, 26, 2.1], [62, 78, 1.9], [56, 46, 2.3]] },
+    { k: 'ag', slug: 'agriculture/', name: 'Agriculture', full: 'Agriculture and food', a: ['#d9c763', '#6a5d08'], t: ['#8a6420', '#231a08'], blurb: 'Harvests, stocks, prices and the yield gap', q: 'What if the US corn harvest fails?', f: [[58, 26, 1.6], [24, 48, 1.8], [80, 62, 1.8], [44, 66, 2.0]] },
+    { k: 'hunger', slug: 'hunger/', name: 'Hunger', full: 'Hunger and food security', a: ['#ff9d70', '#a63f18'], t: ['#8f4a30', '#2c120e'], blurb: 'Who goes hungry, where it is rising and what helps', q: 'Where is hunger rising fastest?', f: [[66, 50, 1.6], [40, 34, 2.0], [74, 80, 2.0], [86, 28, 2.0]] },
+    { k: 'wealth', slug: 'wealth/', name: 'Wealth', full: 'Wealth, poverty and inequality', a: ['#6ad8a2', '#0d6a43'], t: ['#17614c', '#062a22'], blurb: 'Who owns what, and where your income falls', q: 'Where does my income rank in the world?', f: [[86, 40, 1.6], [62, 66, 1.9], [34, 78, 2.1], [76, 58, 2.2]] },
+    { k: 'tech', slug: 'tech/', name: 'Technology', full: 'Technology and innovation', a: ['#ab9bff', '#5340bd'], t: ['#352b83', '#0f0b2b'], blurb: 'AI, research, patents and how fast things spread', q: 'How fast is AI training compute growing?', f: [[62, 42, 1.4], [24, 18, 1.9], [80, 12, 2.0], [16, 62, 2.0]] },
+    { k: 'conflict', slug: 'conflict/', name: 'Conflict', full: 'Global conflict and security', a: ['#f0a096', '#93372e'], t: ['#4d3c47', '#141016'], blurb: 'Wars, displacement, risk and where aid falls short', q: 'Is the world getting more violent?', f: [[64, 42, 1.5], [70, 28, 2.1], [56, 60, 2.1], [66, 84, 2.2]] },
+    { k: 'pol', slug: 'politics/', name: 'Politics', full: 'Politics and governance', a: ['#9db3fb', '#35509f'], t: ['#3b508c', '#121a3c'], blurb: 'Democracy, elections, Congress and policy uncertainty', q: 'How polarized is Congress?', f: [[63, 52, 1.6], [40, 50, 2.0], [64, 66, 2.2], [84, 48, 2.0]] },
+    { k: 'health', slug: 'health/', name: 'Health', full: 'Healthcare and medicine', a: ['#ff9dba', '#a42d58'], t: ['#8a4460', '#2b1120'], blurb: 'Longer lives, outbreaks, drugs and trials', q: 'Which country gets the most health for its money?', f: [[66, 44, 1.5], [78, 18, 2.0], [54, 78, 2.0], [64, 56, 2.3]] },
+    { k: 'pulse', slug: 'pulse/', name: 'World Pulse', full: 'World Pulse', a: ['#a5dcff', '#1f5f8f'], t: ['#1d3477', '#05080f'], blurb: 'One risk reading across all twelve modules', q: 'What is the biggest risk right now?', f: [[62, 48, 1.3], [54, 34, 1.9], [74, 66, 2.0], [30, 52, 1.8]] }
+  ];
+  const EXTRA = { home: { k: 'home', slug: 'app/', name: 'Home', full: 'Probable Atlas', a: ['#eec27c', '#0b6f69'], t: ['#17606a', '#081e2a'], blurb: '', f: [[60, 60, 1.4]] }, mercator: { k: 'mercator', name: GUIDE.name, a: ['#eec27c', '#0b6f69'], t: ['#14595f', '#07202e'], f: [[62, 44, 1.5]] } };
+  const get = k => MODS.find(m => m.k === k) || EXTRA[k] || EXTRA.home;
+  const LIVE = 'https://bsilva87921.github.io/probable-atlas/';
+  const SNAP = !!(window.ATLAS_DATA || window.ATLAS_FIN_DATA || window.ATLAS_MOD_DATA);
+  const ROOT = () => SNAP && !window.ATLAS_SUITE_LOCAL ? LIVE : (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../');
+  let cur = 'home';
+  function url(k, o = {}) { const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; return ROOT() + get(k).slug + (window.ATLAS_SUITE_LOCAL ? 'index.html' : '') + q + (o.tab ? '#' + o.tab : ''); }
+  const ext = () => SNAP && !window.ATLAS_SUITE_LOCAL ? ' target="_blank" rel="noopener"' : '';
+  const go = (k, o) => { const u = url(k, o); if (ext()) window.open(u, '_blank', 'noopener'); else location.href = u; };
+
+  /* ---------- pictures: wide for desktops, tall for phones, a tiny blurred copy first ---------- */
+  const PB = () => window.ATLAS_PICS_URL || ROOT().replace(LIVE, 'https://bsilva87921.github.io/probable-atlas/') + 'pics/';
+  const blur = k => (typeof ATLAS_BLUR !== 'undefined' && ATLAS_BLUR[k]) || '';
+  const fmts = () => window.PROBABLE_MEDIA_FORMATS || ['avif', 'webp'];
+  function pic(k, o = {}) {   // shape: 'hero' (wide or tall by screen), 'wide', 'tall'
+    const b = PB(), F = fmts(), shape = o.shape || 'wide', sz = o.sizes || '100vw', pos = o.pos ? `object-position:${o.pos}` : '', inl = window.ATLAS_PIC_DATA && window.ATLAS_PIC_DATA[k];
+    const set = (s, f) => s === 'tall' ? `${b}${k}-t5.${f} 480w, ${b}${k}-t.${f} 960w` : `${b}${k}-w8.${f} 800w, ${b}${k}-w.${f} 1600w`;
+    const src = [];
+    if (!inl) for (const f of F) { if (shape === 'hero') src.push(`<source media="(max-width:760px)" type="image/${f}" srcset="${set('tall', f)}" sizes="${sz}">`); src.push(`<source type="image/${f}" srcset="${set(shape === 'tall' ? 'tall' : 'wide', f)}" sizes="${sz}">`); }
+    const fb = inl || `${b}${k}-${shape === 'tall' ? 't5' : 'w8'}.webp`;
+    return `<picture class="ag-img ${o.cls || ''}" style="background-image:url(${blur(k)})">${src.join('')}<img src="${fb}" alt="${esc(o.alt || '')}" decoding="async" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="${pos}" onload="this.classList.add('in')" onerror="this.remove()"></picture>`;
+  }
+  const vars = k => { const m = get(k); return `--t1:${m.t[0]};--t2:${m.t[1]};--ad:${m.a[0]};--al:${m.a[1]}`; };
+  const icon = k => window.MEDIA ? MEDIA.icon(k) : '';
+  const UI = {
+    chev: '<path d="M7 10l5 5 5-5"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+    now: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>', lab: '<path d="M9.5 3.5h5M10.5 3.5v6L5.4 18a1.7 1.7 0 0 0 1.5 2.5h10.2a1.7 1.7 0 0 0 1.5-2.5l-5.1-8.5v-6"/><path d="M7.8 14.5h8.4"/>', more: '<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>', home: '<path d="M4 11.2 12 4l8 7.2V19a1.4 1.4 0 0 1-1.4 1.4h-3.9v-5.6H9.3v5.6H5.4A1.4 1.4 0 0 1 4 19z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', moon: '<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>', heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>', share: '<path d="M12 15V4M8 7.5 12 3.5l4 4M5 13v5.6A1.4 1.4 0 0 0 6.4 20h11.2a1.4 1.4 0 0 0 1.4-1.4V13"/>', ask: '<path d="M4.5 5.5h15v10.5h-8L7 20v-4H4.5z"/><path d="M8.5 9.2h7M8.5 12.4h4.5"/>', open: '<path d="M8 6h10v10M18 6 6.5 17.5"/>', play: '<path d="M8 5.2v13.6L19 12z"/>', pause: '<path d="M8.5 5.5v13M15.5 5.5v13"/>', up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', left: '<path d="M14.5 6 8.5 12l6 6"/>', right: '<path d="M9.5 6l6 6-6 6"/>', sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/>', search: '<circle cx="11" cy="11" r="6.2"/><path d="M15.7 15.7 20 20"/>', book: '<path d="M12 6.2C10 4.8 7.4 4.3 4 4.5v13.6c3.4-.2 6 .3 8 1.7 2-1.4 4.6-1.9 8-1.7V4.5c-3.4-.2-6 .3-8 1.7zM12 6.2v13.6"/>', news: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h6M7 12.5h10M7 16h10M16 9h1"/>', model: '<path d="M4 19V5M4 19h16"/><path d="M7 15c3 0 3-7 6-7s3 4 6 4"/>', check: '<path d="M5 12.5 10 17.5 19.5 7"/>', hist: '<path d="M4.5 12a7.5 7.5 0 1 1 2.4 5.5M4.5 12 3 9.6M4.5 12l2.6-1.4"/><path d="M12 8v4.3l3 1.8"/>', table: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/>'
+  };
+  const ui = (n, c) => `<svg class="ag-i ${c || ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${UI[n] || ''}</svg>`;
+  const TABIC = { live: 'now', news: 'news', indicators: 'table', markets: 'table', explore: 'table', models: 'model', whatif: 'lab', lab: 'lab', recs: 'check', history: 'hist', how: 'book' };
+  const mark = `<svg class="ag-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.2"/><ellipse cx="16" cy="16" rx="5.6" ry="13.2"/><path d="M3.2 12.4c4 2 21.600 2 25.600 0M3.200 19.600c4-2 21.600-2 25.600 0"/></svg>`;
+  const face = c => `<span class="ag-face ${c || ''}" aria-hidden="true"><img src="${window.ATLAS_FACE || PB() + 'mercator-face.webp'}" alt="" onerror="this.remove()"></span>`;
+
+  /* ---------- sheets: slide up on phones and follow the finger, settle in the centre on wide screens ---------- */
+  let sheetEl = null, back = null;
+  function sheet(html, o = {}) {
+    closeSheet(true); back = document.activeElement;
+    sheetEl = document.createElement('div'); sheetEl.className = 'ag-sheet' + (o.cls ? ' ' + o.cls : ''); sheetEl.setAttribute('role', 'dialog'); sheetEl.setAttribute('aria-modal', 'true'); sheetEl.setAttribute('aria-label', o.label || '');
+    sheetEl.innerHTML = `<div class="ag-scrim" data-shut></div><div class="ag-panel glass"><div class="ag-grab" aria-hidden="true"></div>${o.title ? `<div class="ag-sh"><h2>${esc(o.title)}</h2><button type="button" class="ag-ib" data-shut aria-label="Close">${ui('x')}</button></div>` : ''}<div class="ag-sb">${html}</div></div>`;
+    document.body.appendChild(sheetEl); document.documentElement.classList.add('kx-lock');
+    const p = sheetEl.querySelector('.ag-panel'), body = sheetEl.querySelector('.ag-sb'); let y0 = null, dy = 0, t0 = 0;
+    sheetEl.addEventListener('click', e => { if (e.target.closest('[data-shut]')) closeSheet(); });
+    p.addEventListener('pointerdown', e => { if (innerWidth > 760 || (body.scrollTop > 0 && body.contains(e.target))) return; y0 = e.clientY; t0 = performance.now(); dy = 0; });
+    p.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); if (dy > 6) { p.style.transition = 'none'; p.style.transform = `translateY(${dy}px)`; } });
+    const end = () => { if (y0 == null) return; const v = dy / Math.max(1, performance.now() - t0); y0 = null; p.style.transition = ''; if (dy > 120 || (v > 0.6 && dy > 30)) closeSheet(); else p.style.transform = ''; };
+    p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
+    sheetEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeSheet(); } if (e.key === 'Tab') { const f = [...sheetEl.querySelectorAll('button,a[href],input,select')].filter(x => x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
+    requestAnimationFrame(() => { if (sheetEl) sheetEl.classList.add('on'); }); const f = sheetEl.querySelector('.ag-sh .ag-ib, button'); if (f) f.focus({ preventScroll: true });
+    if (window.HAPTIC) HAPTIC.tap(); return sheetEl;
+  }
+  function closeSheet(now) { const s = sheetEl; if (!s) return; sheetEl = null; s.classList.remove('on'); document.documentElement.classList.remove('kx-lock'); setTimeout(() => s.remove(), now ? 0 : 320); if (!now && back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) { /* gone */ } }
+
+  const tile = (m, i, o = {}) => `<a class="ag-mt${m.k === cur ? ' on' : ''}" href="${esc(url(m.k))}"${ext()} style="${vars(m.k)}" data-mt="${m.k}"${m.k === cur ? ' aria-current="page"' : ''}>${pic(m.k, { sizes: o.sizes || '(max-width:760px) 45vw, 220px', pos: `${m.f[0][0]}% ${m.f[0][1]}%` })}<span class="ag-mt-t"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></span></a>`;
+  function switcher() {
+    sheet(`<div class="ag-mts">${MODS.map((m, i) => tile(m, i)).join('')}</div><div class="ag-sh-row"><a class="ag-btn" href="${esc(url('home'))}"${ext()}>${ui('home')}Atlas home</a><button type="button" class="ag-btn" data-ask="" data-shut>${face('sm')}${esc(GUIDE.ask)}</button></div>`, { title: 'Twelve modules', label: 'Switch module', cls: 'wide' });
+  }
+  function more() {
+    const T = O.tabs || [];
+    sheet(`<div class="ag-list">${T.map(([k, l]) => `<button type="button" class="ag-li" data-tabgo="${esc(k)}" data-shut>${ui(TABIC[k] || 'now')}<span>${esc(l)}</span></button>`).join('')}</div><h3 class="ag-sub">Modules</h3><div class="ag-mts sm">${MODS.map((m, i) => tile(m, i, { sizes: '30vw' })).join('')}</div><div class="ag-sh-row"><a class="ag-btn" href="${esc(url('home'))}"${ext()}>${ui('home')}Atlas home</a><button type="button" class="ag-btn" data-suite="search" data-shut>${ui('search')}Search</button></div>`, { title: get(cur).name, label: 'More' });
+  }
+
+  /* ---------- header, hero, dock ---------- */
+  let O = {};
+  const headerHTML = k => { const m = get(k); return `<header class="ag-top" id="agTop"><div class="ag-top-in glass">
+    <a class="ag-brand" href="${esc(url('home'))}"${ext()} aria-label="Probable Atlas home">${mark}<span>Probable Atlas</span></a>
+    <button type="button" class="ag-switch" data-suite="switch" aria-haspopup="dialog" aria-label="Switch module: ${esc(k === 'home' ? 'all modules' : m.name)}">${k === 'home' ? ui('grid') : icon(k)}<b>${k === 'home' ? 'Modules' : esc(m.name)}</b>${ui('chev')}</button>
+    <div class="ag-tick" id="agTick"></div>
+    <div class="ag-acts strip"><span class="r" id="agActs"><button type="button" class="ag-ib" id="themeBtn" data-icon>${ui('sun', 'sun')}${ui('moon', 'moon')}</button></span><button type="button" class="ag-ask" data-ask="" aria-label="${esc(GUIDE.ask)}">${face('sm')}<span>${esc(GUIDE.ask)}</span></button></div>
+  </div></header>`; };
+  const heroHTML = (k, o = {}) => { const m = get(k); return `<section class="ag-hero mast${o.cls ? ' ' + o.cls : ''}" id="agHero" style="${vars(k)}"><div class="ag-pic">${pic(k, { shape: 'hero', eager: true, alt: '' })}</div><div class="ag-shade" aria-hidden="true"></div>
+    <div class="ag-hero-in wrap"><div class="ag-pane glass light"><h1>${esc(o.title || m.full)}</h1><p class="ag-find" id="agFind">${esc(o.find || m.blurb + '.')}</p><div class="ag-reads" id="agReads" aria-live="off">${'<span class="ag-rd sk"></span>'.repeat(4)}</div><div class="ag-cta" id="agCta"><button type="button" class="ag-btn pri" data-ask="${esc(m.q || '')}">${face('sm')}<span>${esc(m.q || GUIDE.ask)}</span></button></div><p class="ag-fresh" id="fresh">Loading the latest data…</p></div></div></section>`; };
+  function readings(list) {   // up to four: {lab, val, d (change text), tone, spark: [..], go}
+    const el = document.getElementById('agReads'); if (!el) return; const L = (list || []).filter(Boolean).slice(0, 4); el.hidden = !L.length;
+    el.innerHTML = L.map((r, i) => `<button type="button" class="ag-rd" data-rd="${i}"><span class="l">${esc(r.lab)}</span><b class="v" data-count>${esc(r.val)}</b><span class="d ${esc(r.tone || '')}">${esc(r.d || '')}</span>${r.spark ? REELVIZ.spark(r.spark, { w: 96, h: 26 }) : ''}</button>`).join('');
+    el.onclick = e => { const b = e.target.closest('[data-rd]'); if (b && L[+b.dataset.rd].go) L[+b.dataset.rd].go(); };
+  }
+  const find = t => { const el = document.getElementById('agFind'); if (el && t) el.textContent = t; };
+  function dockHTML(k) {
+    const b = (id, ic, l, x = '') => `<button type="button" class="ag-dk" data-dock="${id}" ${x}>${ic}<span>${esc(l)}</span></button>`, home = k === 'home';
+    return `<nav class="ag-dock" id="agDock" aria-label="Main"><a class="ag-dk${home ? ' on' : ''}" href="${esc(url('home'))}"${ext()}${home ? ' aria-current="page"' : ''}>${ui('home')}<span>Atlas</span></a>${home ? b('modules', ui('grid'), 'Modules') : b('live', ui('now'), 'Now')}<button type="button" class="ag-dk ask" data-ask="" aria-label="${esc(GUIDE.ask)}">${face()}<span>${esc(GUIDE.name)}</span></button>${home ? b('news', ui('news'), 'News') : b('whatif', ui('lab'), 'Lab')}${home ? b('search', ui('search'), 'Search') : b('more', ui('more'), 'More', 'aria-haspopup="dialog"')}</nav>`;
+  }
+  function syncTab(t) { document.querySelectorAll('.ag-dock [data-dock]').forEach(b => { const on = b.dataset.dock === t || (b.dataset.dock === 'more' && t && !['live', 'whatif'].includes(t)); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+
+  /* ---------- light: the edge of the glass brightens towards the pointer; on phones it turns as cards travel ---------- */
+  function shine() {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, ev = null;
+    document.addEventListener('pointermove', e => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const g = ev.target.closest && ev.target.closest('.glass,.card,.tile,.rl-c,.ag-mt'); if (!g) return; const r = g.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; g.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); g.style.setProperty('--my', (y * 100).toFixed(1) + '%'); g.style.setProperty('--ang', (Math.atan2(y - 0.5, x - 0.5) * 57.3 + 90).toFixed(0) + 'deg'); if (g.dataset.tilt != null) { g.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg'); g.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg'); } }); }, { passive: true });
+  }
+  /* ---------- the opening: a small pane of glass grows into the page (once a visit) ---------- */
+  function opening(k) {
+    try { if (sessionStorage.getItem('atlas-open') || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return; sessionStorage.setItem('atlas-open', '1'); } catch (e) { return; }
+    const d = document.createElement('div'); d.className = 'ag-open'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = vars(k) + `;--b:url(${blur(k)})`; d.innerHTML = `<div class="ag-open-bg"></div><div class="ag-open-p"><i></i>${mark}<b>Probable Atlas</b><small>${esc(k === 'home' ? 'The world in twelve modules' : get(k).full)}</small></div>`;
+    document.body.appendChild(d); d.addEventListener('animationend', e => { if (e.target === d) d.remove(); }); setTimeout(() => d.remove(), 1800);
+  }
+  function scrolling() {
+    const top = document.getElementById('agTop'), hero = document.getElementById('agHero'); let y = scrollY, acc = 0;
+    const f = () => { const n = scrollY, d = n - y; y = n; acc = Math.sign(d) === Math.sign(acc) ? acc + d : d; if (n < 80 || acc < -24) top.classList.remove('up'); else if (acc > 40) top.classList.add('up'); document.documentElement.classList.toggle('ag-past', n > (hero ? hero.offsetHeight - 90 : 300)); };
+    addEventListener('scroll', f, { passive: true }); f();
+  }
+
+  /* mount(k, opts): opts.tabs [[key,label]], opts.onTab(key), opts.hero false to keep a page's own hero, opts.search() */
+  function mount(k, o = {}) {
+    cur = k; O = o; const root = document.documentElement; root.style.cssText += ';' + vars(k); root.dataset.mod = k;
+    const w = document.createElement('div'); w.className = 'ag-wash'; w.setAttribute('aria-hidden', 'true'); w.style.backgroundImage = `url(${blur(k)})`; document.body.prepend(w);
+    const hd = document.getElementById('agHead'); if (hd) hd.outerHTML = headerHTML(k) + (o.hero === false ? '' : heroHTML(k, o));
+    if (!document.getElementById('agDock')) document.body.insertAdjacentHTML('beforeend', dockHTML(k));
+    document.addEventListener('click', e => {
+      const s = e.target.closest('[data-suite]'); if (s) { const a = s.dataset.suite; if (a === 'switch') switcher(); if (a === 'more') more(); if (a === 'search' && window.SRCH) SRCH.open(''); return; }
+      const t = e.target.closest('.ag-sheet [data-tabgo]'); if (t && O.onTab) { O.onTab(t.dataset.tabgo); toTop(); return; }
+      const dk = e.target.closest('.ag-dock [data-dock]'); if (dk) { const a = dk.dataset.dock; if (window.HAPTIC) HAPTIC.tick(); if (a === 'more') more(); else if (a === 'modules') switcher(); else if (a === 'search') { if (window.SRCH) SRCH.open(''); } else if (O.onTab) { O.onTab(a); toTop(); } return; }
+      const mt = e.target.closest('[data-mt]'); if (mt) { const pc = mt.querySelector('.ag-img'); if (pc) { document.querySelectorAll('.ag-pic').forEach(x => { x.style.viewTransitionName = 'none'; }); pc.style.viewTransitionName = 'mod-pic'; } }
+    });
+    shine(); scrolling(); opening(k);
+  }
+  function toTop() { const b = document.querySelector('.bar') || document.getElementById('main'); if (!b) return; const y = b.getBoundingClientRect().top + scrollY - (document.getElementById('agTop') || { offsetHeight: 0 }).offsetHeight - 14; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); else if (innerWidth <= 760 && scrollY < y - 60) scrollTo({ top: y, behavior: 'smooth' }); }
+  return { MODS, get, url, go, ext, pic, blur, vars, icon, ui, mark, face, sheet, closeSheet, switcher, more, mount, tile, readings, find, syncTab, toTop, headerHTML, heroHTML, dockHTML, get cur() { return cur; }, SNAP, LIVE };
+})();
+window.SUITE = SUITE;

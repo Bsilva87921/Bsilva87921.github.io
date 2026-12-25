@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Build Probable Atlas. One shared bundle (kit/atlas.css, kit/atlas.js, fonts) and one page per module.
+
+  python3 build_suite.py                 pages and bundle, written into probable-atlas/
+  python3 build_suite.py --saved <data>  also the self-contained copies for claude.ai, into dist/
+
+Economics and Finance keep their own engines (build lists below); modules 3 to 12 are one small file each (src/mod-<key>.js) on
+the shared engine (src/atlas-engine.js). Names, colours and web addresses come from src/kit-suite.js."""
+import hashlib, html, json, os, re, shutil, subprocess, sys
+R = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(R, 'src'); SITE = os.path.dirname(R); KIT = os.path.join(SITE, 'kit')
+read = lambda f: open(f if os.path.isabs(f) else os.path.join(SRC, f), encoding='utf-8').read()
+PX3D = os.path.join(R, '..', '..', 'assets', 'probable-3d', 'source', 'src', 'px3d.css')
+ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/npm-tools/node_modules/.bin/esbuild', shutil.which('esbuild') or '') if p and os.path.exists(p)), None)
+LIVE = 'https://bsilva87921.github.io/probable-atlas/'
+
+CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css']
+JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-reel.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
+ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
+FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
+HOME = ['globe-geo.js', 'home.js']
+# what each page says about itself to search engines and link previews
+DESC = {
+    'econ': 'Live economics for 214 economies: growth, inflation, jobs and debt, with tested forecasts, a what-if lab and an AI guide.', 'fin': 'Live markets since 1990: stocks, bonds, rates and crypto, with tested forecasts, a portfolio lab and an AI guide.',
+    'comm': 'Prices for 60 raw materials, supply risk for 37 minerals, energy and water by country, and a lab for supply shocks.', 'wx': 'Forecasts for any city, warming, carbon dioxide, sea ice and storms, and a lab for the path of emissions.', 'ag': 'Harvests, stocks and prices for ten crops, weather in 16 farm regions, and a lab for a failed harvest.',
+    'hunger': 'Who goes hungry, where it is rising, an early-warning map you can adjust, and what works.', 'wealth': 'Who owns what, poverty in 172 economies, and where your own income falls in the world.', 'tech': 'AI models, patents, research and how fast technology spreads, with forecasts you can check.', 'conflict': 'Wars, displacement, forecasts of violence and where humanitarian money falls short.',
+    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
+FOOT = {
+    'econ': 'Data: World Bank, IMF World Economic Outlook, FRED (Federal Reserve Bank of St. Louis). Analytical and educational, not investment or policy advice.', 'fin': 'Data: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Robert Shiller (Yale), Kenneth French (Dartmouth). Educational analytics, not investment advice.',
+    'comm': 'Data: World Bank, USGS, EIA, Yahoo Finance, Our World in Data. Educational, not investment advice.', 'wx': 'Data: NOAA, NASA, Open-Meteo, Our World in Data, EM-DAT. For safety decisions, follow your national weather service.', 'ag': 'Data: USDA, FAO, World Bank, Open-Meteo. Educational, not trading advice.', 'hunger': 'Data: FAO, World Bank, UNICEF, WHO, IPC, Our World in Data. If you need food in the United States, call 211.',
+    'wealth': 'Data: World Bank, Federal Reserve, US Census Bureau, World Inequality Database. Educational, not financial advice.', 'tech': 'Data: Epoch AI, World Bank, OECD, GitHub, Our World in Data. Educational, not investment advice.', 'conflict': 'Data: Uppsala Conflict Data Program, UNHCR, IDMC, VIEWS, SIPRI, UN OCHA. Analytical and educational.', 'pol': 'Data: V-Dem, Voteview, World Bank, International IDEA, US Government. Every party is measured the same way.',
+    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
+
+
+def mods():
+    s = read('kit-suite.js'); out = []
+    for m in re.finditer(r"\{ k: '(\w+)', slug: '([^']*)', name: '([^']+)', full: '([^']+)', a: \['([^']+)', '([^']+)'\], t: \['([^']+)', '([^']+)'\]", s): out.append(dict(k=m[1], slug=m[2], name=m[3], full=m[4], ad=m[5], al=m[6], t1=m[7], t2=m[8]))
+    return out + [dict(k='home', slug='app/', name='Home', full='Probable Atlas', ad='#eec27c', al='#0b6f69', t1='#17606a', t2='#081e2a')]
+
+
+def minify(text, kind):
+    if not ESBUILD: return text
+    r = subprocess.run([ESBUILD, '--minify-whitespace', '--minify-syntax', '--loader=' + kind, '--target=es2021' if kind == 'js' else '--target=chrome111,safari16.4,firefox113', '--log-level=error', '--charset=utf8', '--legal-comments=none'], input=text.encode(), capture_output=True)
+    if r.returncode: sys.exit(r.stderr.decode()[:2000])
+    return r.stdout.decode()
+
+
+def bundle():
+    os.makedirs(os.path.join(KIT, 'fonts'), exist_ok=True)
+    css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify('\n'.join(read(f) for f in JS) + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
+    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify('\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify('\n'.join(read(f) for f in FIN), 'js')}
+    if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify('\n'.join(read(f) for f in HOME), 'js')
+    for m in mods():
+        p = os.path.join(SRC, f"mod-{m['k']}.js")
+        if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify(read(p), 'js')
+    ver = {}
+    for n, t in files.items():
+        ver[n] = hashlib.sha1(t.encode()).hexdigest()[:8]
+        with open(os.path.join(KIT, n), 'w', encoding='utf-8') as f: f.write(t)
+    return files, ver
+
+
+BOOT = "<script>try{var t=localStorage.getItem('atlas-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}catch(e){if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}</script>"
+SHELL_END = '<div class="tip" id="tip" hidden></div><div class="scrim" id="scrim" hidden></div><aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="drTitle"></aside><div id="chatRoot"></div>'
+BAR = '<div class="bar"><div class="wrap"><div class="bar-in glass">{scope}<div class="tabs" role="tablist" id="tabs" aria-label="Sections"></div></div></div></div>'
+SCOPE = {
+    'econ': '<div class="scope"><div class="seg" id="scopeSeg" role="group" aria-label="Scope"><button type="button" data-scope="WLD" aria-pressed="true">World</button><button type="button" data-scope="USA" aria-pressed="false">United States</button></div><label class="picker"><span class="sr">Choose a country</span><select id="countrySel" aria-label="Choose a country"><option value="">Any country</option></select></label></div>',
+    'fin': '<div class="scope"><label class="picker"><span class="sr">Open a market</span><select id="assetSel" aria-label="Open a market"><option value="">Any market or rate</option></select></label></div>'}
+
+
+def page(m, ver, saved=None):
+    """saved: a dict with the files to put inside the page, for the self-contained copies."""
+    k, root = m['k'], '' if m['k'] == 'econ' else '../'
+    title = 'Probable Atlas' if k == 'home' else f"Probable Atlas {m['name']}"; e = html.escape
+    body = f'<a class="skip" href="#main">Skip to the content</a><div id="agHead"></div>'
+    if k == 'home': body += read('home.html')
+    else: body += '<section id="agReel"></section>' + BAR.format(scope=SCOPE.get(k, '')) + '<main class="wrap" id="main"><div class="loading">Loading the latest data</div></main>'
+    body += f'<footer class="foot"><div class="wrap"><span><a href="https://bsilva87921.github.io/">Probable Atlas by Bruno Silva</a>. {e(FOOT[k])}</span><span id="footVer"></span></div></footer>{SHELL_END}'
+    run = {'econ': 'econ.js', 'fin': 'fin.js', 'home': 'home.js'}.get(k, f'mod-{k}.js'); start = '' if k in ('econ', 'fin', 'home') else f"<script>ATL.start('{k}')</script>"
+    if saved:
+        return (f'<title>{e(title)}</title>\n<meta name="claude:search" content="{e(DESC[k])}">\n<style>{saved["css"]}</style>{BOOT}{body}<script>{saved["head"]}</script>' + ''.join(f'<script>{t}</script>' for t in saved['js']) + start)
+    v = lambda n: f'{root}kit/{n}?v={ver[n]}'
+    url = LIVE + m['slug']; img = f'{LIVE}pics/{k}-w.webp'
+    head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title)}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
+            f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icons/atlas-192.png"><link rel="apple-touch-icon" href="{root}icons/atlas-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Atlas"><meta name="theme-color" content="{m["t2"]}">'
+            f"{BOOT}<script>window.ATLAS_ROOT='{root}'</script>"
+            f'<link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/newsreader.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/instrument-sans.woff2" crossorigin>'
+            f'<link rel="stylesheet" href="{v("atlas.css")}"><style>:root{{--t1:{m["t1"]};--t2:{m["t2"]};--ad:{m["ad"]};--al:{m["al"]}}}</style><script src="{root}ai-config.js"></script>')
+    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}</body></html>\n'
+
+
+if __name__ == '__main__':
+    files, ver = bundle(); done = []
+    only = set(a for a in sys.argv[1:] if not a.startswith('-'))
+    for m in mods():
+        run = {'econ': 'econ.js', 'fin': 'fin.js', 'home': 'home.js'}.get(m['k'], f"mod-{m['k']}.js")
+        if run not in files: continue
+        d = os.path.join(SITE, m['slug']); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(m, ver))
+        done.append(m['k'])
+    print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', done)

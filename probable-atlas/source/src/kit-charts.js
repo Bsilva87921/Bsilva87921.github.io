@@ -34,6 +34,7 @@ const C = (() => {
   }
 
   /* ---------------- time-series / line chart ---------------- */
+  let LCN = 0;
   function line(opts) { const cid = K.uid('c'); return (opts.legend !== false ? legendHTML(legendItems(opts)) : '') + place(cid, 'line', opts); }
   function legendItems(o) {
     const it = (o.series || []).filter(s => s.name && !s.noLegend).map((s, i) => ({ name: s.name, color: s.color || PAL[i] }));
@@ -72,7 +73,7 @@ const C = (() => {
     let sh = '';
     for (const [a, b] of o.shade || []) { const A = Math.max(a, x0), B = Math.min(b, x1); if (B > A) sh += `<rect class="rec" x="${sx(A)}" y="${m.t}" width="${Math.max(1, sx(B) - sx(A))}" height="${ih}"/>`; }
     for (const z of o.zones || []) { const A = Math.max(z.a, x0), B = Math.min(z.b, x1); if (B > A) sh += `<rect x="${sx(A).toFixed(1)}" y="${m.t}" width="${Math.max(0.6, sx(B) - sx(A)).toFixed(1)}" height="${ih}" style="fill:${z.color};opacity:${z.op || 0.16}"/>`; }
-    if (o.projFrom != null && o.projFrom < x1) sh += `<rect x="${sx(Math.max(o.projFrom, x0))}" y="${m.t}" width="${sx(x1) - sx(Math.max(o.projFrom, x0))}" height="${ih}" style="fill:var(--accent-wash)"/><text x="${sx(Math.max(o.projFrom, x0)) + 4}" y="${m.t + 11}" class="lbl" style="font-size:10.5px">${esc(o.projLabel || 'Projection')}</text>`;
+    if (o.projFrom != null && o.projFrom < x1) sh += `<rect x="${sx(Math.max(o.projFrom, x0))}" y="${m.t}" width="${sx(x1) - sx(Math.max(o.projFrom, x0))}" height="${ih}" style="fill:var(--accent-wash)"/><text x="${sx(Math.max(o.projFrom, x0)) + (sx(x1) - sx(Math.max(o.projFrom, x0)) < 66 ? -4 : 4)}" y="${m.t + 11}" class="lbl" style="font-size:10.5px"${sx(x1) - sx(Math.max(o.projFrom, x0)) < 66 ? ' text-anchor="end"' : ''}>${esc(o.projLabel || 'Projection')}</text>`;
     if (!LG && Y0 < 0 && Y1 > 0) g += `<line class="zero" x1="${m.l}" x2="${m.l + iw}" y1="${sy(0)}" y2="${sy(0)}"/>`;
     for (const hl of o.hlines || []) g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${sy(ty(hl.y))}" y2="${sy(ty(hl.y))}" style="stroke:${hl.color || 'var(--ink-2)'};stroke-dasharray:4 4;stroke-width:1.2"/>${hl.label ? `<text x="${m.l + iw - 4}" y="${sy(ty(hl.y)) - 5}" text-anchor="end" class="lbl" style="font-size:10.5px">${esc(hl.label)}</text>` : ''}`;
     let bd = '';
@@ -109,7 +110,7 @@ const C = (() => {
     }
     const tF = o.tipFmt ? (LG ? (v => o.tipFmt(Math.pow(10, v))) : o.tipFmt) : yF;
     const model = { m, iw, ih, x0, x1, Y0, Y1, ser, bands, tipX: o.tipX || (x => xF(x)), yF: tF, tipFn: o.tipFn };
-    return { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${sh}${g}${bd}${ls}${mk}${el}<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" visibility="hidden"/><g class="hov"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></svg>`, model };
+    return { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${sh}${g}${o.y0 != null || o.y1 != null ? `<clipPath id="lc${++LCN}"><rect x="${m.l - 6}" y="${m.t - 5}" width="${iw + 12}" height="${ih + 10}"/></clipPath><g clip-path="url(#lc${LCN})">${bd}${ls}</g>` : bd + ls}${mk}${el}<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" visibility="hidden"/><g class="hov"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></svg>`, model };
   }
   function nearest(pts, x) { let lo = 0, hi = pts.length - 1; if (hi < 0) return null; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid][0] < x) lo = mid; else hi = mid; } return Math.abs(pts[lo][0] - x) <= Math.abs(pts[hi][0] - x) ? pts[lo] : pts[hi]; }
   function hoverLine(el, mdl, ev) {
@@ -137,7 +138,7 @@ const C = (() => {
     const H = o.h || 220, m = { l: o.ml || 40, r: 10, t: 12, b: o.rotate ? 44 : 24 };
     const it = o.items.filter(d => ok(d.y)); if (!it.length) return `<div class="empty">No data.</div>`;
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    let lo = Math.min(0, ...it.map(d => Math.min(d.lo != null ? d.lo : d.y, ok(d.mark) ? d.mark : d.y))), hi = Math.max(0, ...it.map(d => d.hi != null ? d.hi : d.y));
+    let lo = Math.min(0, ...it.map(d => Math.min(d.lo != null ? d.lo : d.y, ok(d.mark) ? d.mark : d.y))), hi = Math.max(0, ...it.map(d => Math.max(d.hi != null ? d.hi : d.y, ok(d.mark) ? d.mark : d.y)), ...(o.hlines || []).map(l => l.y));
     if (o.y0 != null) lo = o.y0; if (o.y1 != null) hi = o.y1;
     const yt = yTicks(lo, hi, Math.max(3, Math.floor(ih / 40))), Y0 = yt.lo, Y1 = yt.hi;
     const sy = y => m.t + ih - (y - Y0) / (Y1 - Y0) * ih, n = o.items.length, bw = iw / n, gap = Math.min(2, bw * 0.25);
@@ -183,6 +184,7 @@ const C = (() => {
     const xs = allP.map(p => tx(p.x)), ys = allP.map(p => p.y);
     const xt = yTicks(o.x0 != null ? tx(o.x0) : Math.min(...xs), o.x1 != null ? tx(o.x1) : Math.max(...xs), Math.max(3, Math.floor(iw / 80)));
     const yt = yTicks(o.y0 != null ? o.y0 : Math.min(...ys), o.y1 != null ? o.y1 : Math.max(...ys), Math.max(3, Math.floor(ih / 44)));
+    if (o.logX) { const a = o.x0 != null ? tx(o.x0) : Math.min(...xs), b = o.x1 != null ? tx(o.x1) : Math.max(...xs), pad = (b - a) * 0.03 || 0.1; xt.lo = a - pad; xt.hi = b + pad; xt.ticks = logTicks(xt.lo, xt.hi, Math.max(3, Math.floor(iw / 62))); }
     const X0 = xt.lo, X1 = xt.hi, Y0 = yt.lo, Y1 = yt.hi;
     const sx = v => m.l + (tx(v) - X0) / (X1 - X0) * iw, sy = v => m.t + ih - (v - Y0) / (Y1 - Y0) * ih;
     const xF = o.xFmt || (v => num(v, 0)), yF = o.yFmt || (v => num(v, 0));
@@ -227,6 +229,8 @@ const C = (() => {
 
   /* ---------------- choropleth map ---------------- */
   function map(opts) { const cid = K.uid('c'); return place(cid, 'map', Object.assign({ h: 10 }, opts)); }
+  /* a place on the map (Equal Earth projection, the one the country shapes use) */
+  function xy(la, lo) { const A = [1.340264, -0.081106, 0.000893, 0.003796], M = Math.sqrt(3) / 2, t = Math.asin(M * Math.sin(la * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2, k = MAP.w / 2 / (Math.PI / (M * A[0])); return [MAP.w / 2 + k * (lo * Math.PI / 180) * Math.cos(t) / (M * (A[0] + 3 * A[1] * t2 + t6 * (7 * A[2] + 9 * A[3] * t2))), MAP.h / 2 - k * t * (A[0] + A[1] * t2 + t6 * (A[2] + A[3] * t2))]; }
   function drawMap(o, W) {
     const H = Math.round(W * MAP.h / MAP.w);
     let p = `<path class="sea" d="${MAP.outline}"/>`;
@@ -234,6 +238,8 @@ const C = (() => {
       const v = o.vals[iso];
       p += ok(v) ? `<path class="c${o.hl === iso ? ' on' : ''}" data-iso="${iso}" d="${MAP.p[iso]}" style="fill:${o.color(v, iso)}"/>` : `<path class="c nd" data-iso="${iso}" d="${MAP.p[iso]}"/>`;
     }
+    for (const q of o.arcs || []) { const [x1, y1] = xy(q.a[0], q.a[1]), [x2, y2] = xy(q.b[0], q.b[1]), d = Math.hypot(x2 - x1, y2 - y1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.min(110, 14 + d * 0.28); p += `<path class="marc" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" style="stroke:${q.color || 'var(--accent)'};stroke-width:${(q.w || 2).toFixed(1)}"${q.act ? ` data-act="${esc(q.act)}"` : ''}${q.tip ? ` data-tip="${esc(q.tip)}"` : ''}/>`; }
+    const z = Math.max(1, 640 / W); for (const d of o.dots || []) { const [x, y] = xy(d.la, d.lo); p += `<circle class="mdot${d.cls ? ' ' + d.cls : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((d.r || 5) * z).toFixed(1)}" style="fill:${d.color || 'var(--accent)'}"${d.act ? ` data-act="${esc(d.act)}"` : ''}${d.tip ? ` data-tip="${esc(d.tip)}"` : ''}/>`; }
     return { svg: `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet">${p}</svg>`, model: o };
   }
 
@@ -329,5 +335,5 @@ const C = (() => {
     addEventListener('resize', K.debounce(() => mount(), 150));
     addEventListener('scroll', () => K.tip.hide(), { passive: true });
   }
-  return { PAL, seq, div, line, bars, scatter, map, spark, gauge, dial, hbars, rampHTML, mount, gc, init, REG, yTicks };
+  return { xy, PAL, seq, div, line, bars, scatter, map, spark, gauge, dial, hbars, rampHTML, mount, gc, init, REG, yTicks };
 })();

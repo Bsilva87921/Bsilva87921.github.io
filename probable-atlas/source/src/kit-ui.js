@@ -17,7 +17,7 @@ const U = (() => {
   /* ---- theme: light/dark switch, remembered on this device; follows the system until chosen ---- */
   const KEY = 'atlas-theme';
   function current() { const t = document.documentElement.dataset.theme; if (t === 'light' || t === 'dark') return t; return matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-  function paint() { const b = document.getElementById('themeBtn'); if (!b) return; const t = current(); b.textContent = t === 'dark' ? '☀︎ Light mode' : '☾ Dark mode'; b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+  function paint() { const b = document.getElementById('themeBtn'); if (!b) return; const t = current(); if (b.dataset.icon == null) b.textContent = t === 'dark' ? '☀︎ Light mode' : '☾ Dark mode'; else b.title = t === 'dark' ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
   function theme() {
     try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* storage blocked */ }
     paint();
@@ -26,7 +26,7 @@ const U = (() => {
       const next = current() === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked */ }
-      paint(); document.dispatchEvent(new CustomEvent('atlas:theme', { detail: next }));
+      paint(); document.dispatchEvent(new CustomEvent('atlas:theme', { detail: next })); if (window.HAPTIC) HAPTIC.tick();
     });
     if (matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => paint(); mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
   }

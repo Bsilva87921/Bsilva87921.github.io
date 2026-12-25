@@ -48,15 +48,15 @@ const T = (() => {
     }
     const heat = o.view === 'heat';
     const shown = rows.slice(0, o.shown);
-    const th = o.cols.map(c => `<th scope="col" ${o.sort.k === c.k ? `aria-sort="${o.sort.dir < 0 ? 'descending' : 'ascending'}"` : ''} title="${esc(c.title || c.lab)}"><button type="button" data-tsort="${c.k}">${esc(c.lab)}</button></th>`).join('');
+    const th = o.cols.map((c, i) => `<th scope="col"${i && !c.num ? ' class="txt"' : ''} ${o.sort.k === c.k ? `aria-sort="${o.sort.dir < 0 ? 'descending' : 'ascending'}"` : ''} title="${esc(c.title || c.lab)}"><button type="button" data-tsort="${c.k}">${esc(c.lab)}</button></th>`).join('');
     const tr = shown.map(r => {
       const attr = r._country ? ` class="click" data-country="${esc(r._country)}" tabindex="0"` : r._series ? ` class="click" data-series="${esc(r._series)}" tabindex="0"` : r._asset ? ` class="click" data-asset="${esc(r._asset)}" tabindex="0"` : '';
       return `<tr${attr}>${o.cols.map((c, i) => {
         const v = r[c.k];
-        if (c.html) return `<td${i === 0 ? ' class="name"' : ''}>${c.html(r)}</td>`;
+        if (c.html) return `<td${i === 0 ? ' class="name"' : !c.num ? ' class="txt"' : ''}>${c.html(r)}</td>`;
         const txt = c.fmt ? c.fmt(v, r) : (typeof v === 'number' ? num(v, c.d != null ? c.d : 1) : esc(v == null ? '–' : v));
         const st = heat && c.num ? heatBg(o, c, v) : '';
-        return `<td class="${i === 0 ? 'name' : ''}${!ok(v) && c.num ? ' na' : ''}${st ? ' heat' : ''}"${st ? ` style="${st}"` : ''}>${txt}</td>`;
+        return `<td class="${i === 0 ? 'name' : c.num ? '' : 'txt'}${!ok(v) && c.num ? ' na' : ''}${st ? ' heat' : ''}"${st ? ` style="${st}"` : ''}>${txt}</td>`;
       }).join('')}</tr>`;
     }).join('');
     const more = rows.length > o.shown ? `<button type="button" class="more" data-tmore>Show ${Math.min(o.limit, rows.length - o.shown)} more of ${rows.length - o.shown}</button>` : '';

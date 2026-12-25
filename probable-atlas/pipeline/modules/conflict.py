@@ -154,13 +154,20 @@ def views(m):
 
 def aid(m):
     j = jget(f"https://api.hpc.tools/v2/public/plan/year/{YEAR}", tries=3, timeout=90)["data"]; g = {}
-    for u, pick in ((f"https://api.hpc.tools/v2/public/plan/overview/progress/{YEAR}", lambda d: {str(x["id"]): (x.get("funding") or {}).get("totalFunding") for x in d["plans"]}), (f"https://api.hpc.tools/v2/public/fts/flow?year={YEAR}&groupby=plan", lambda d: {str(x.get("id")): x.get("totalFunding") for x in d["report3"]["fundingTotals"]["objects"][0]["singleFundingObjects"]})):
+    try:   # funding received by each plan, from the tracking service's flow totals
+        q = jget(f"https://api.hpc.tools/v1/public/fts/flow?year={YEAR}&groupby=plan", tries=2, timeout=120)["data"]["report3"]["fundingTotals"]["objects"]
+        g = {str(x.get("id")): x.get("totalFunding") for o_ in q for x in o_.get("singleFundingObjects", []) if x.get("id")}; log("  fts flow", len(g), list(g.items())[:3])
+    except Exception as e:  # noqa
+        log("  fts flow", str(e)[:140])
+    if not g:   # the same totals as published on the Humanitarian Data Exchange
         try:
-            g = {a: b for a, b in pick(jget(u, tries=2, timeout=120)["data"]).items() if b}
-            log("  fts funding", u[-40:], len(g), list(g.items())[:3])
-            if g: break
+            pk = jget("https://data.humdata.org/api/3/action/package_show?id=global-requirements-and-funding-data", tries=2)["result"]["resources"]; log("  hdx fts", [r["name"] for r in pk][:8])
+            u = next(r["url"] for r in pk if "global.csv" in r["name"].lower() or "requirements_funding_global" in r["url"].lower())
+            for r in rows(text(u, timeout=120)):
+                if str(r.get("year")) == str(YEAR) and r.get("id") and f(r.get("funding")): g[str(int(float(r["id"])))] = (g.get(str(int(float(r["id"])))) or 0) + f(r["funding"])
+            log("  hdx fts funding", len(g), list(g.items())[:3])
         except Exception as e:  # noqa
-            log("  fts", u[-40:], str(e)[:140])
+            log("  hdx fts", str(e)[:140])
     out = []
     for p in j:
         req = f((p.get("revisedRequirements") if p.get("revisedRequirements") is not None else p.get("origRequirements"))); nm = (p.get("planVersion") or {}).get("name") or p.get("name")

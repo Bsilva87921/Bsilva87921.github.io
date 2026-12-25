@@ -29,6 +29,10 @@ if __name__ == "__main__":
     except Exception as e:  # noqa
         log("countries failed", str(e)[:200])
     with ThreadPoolExecutor(5) as ex: res = dict(ex.map(one, want))
+    try:
+        import links; links.link(OUT, log)
+    except Exception as e:  # noqa
+        log("links failed", str(e)[:200])
     st = {"at": NOW.strftime("%Y-%m-%dT%H:%MZ"), "run": res, "mods": {}}
     for k in ALL:
         p = os.path.join(OUT, f"m-{k}.json")

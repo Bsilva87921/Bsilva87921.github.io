@@ -4,6 +4,12 @@
 const CH = (() => {
   const esc = (typeof K !== 'undefined' && K.esc) || (s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const mountCharts = el => { if (A && A.mount) A.mount(el); else if (typeof C !== 'undefined' && C.mount) { C.mount(el); if (C.gc) C.gc(); } };
+  const SR = typeof window !== 'undefined' && !window.PROBABLE_NATIVE && (window.SpeechRecognition || window.webkitSpeechRecognition); let rec = null;
+  function mic(b) {   // speak a question instead of typing it, where the browser offers it
+    if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; b.classList.add('on'); const t = document.getElementById('chatIn');
+    rec.onresult = e => { t.value = [...e.results].map(r => r[0].transcript).join(' '); grow(t); }; rec.onend = () => { rec = null; b.classList.remove('on'); if (t.value.trim()) document.getElementById('chatForm').requestSubmit(); }; rec.onerror = () => { b.classList.remove('on'); }; rec.start();
+  }
+  function say(b) { if (!('speechSynthesis' in window)) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } const m = b.closest('.msg').cloneNode(true); m.querySelectorAll('.meta,.sugg,.src,.stat,svg,table,.chart,.hbars,.pill-row,button,.tiles').forEach(x => x.remove()); speechSynthesis.speak(new SpeechSynthesisUtterance(m.textContent.replace(/\s+/g, ' ').trim())); }
   let A = null, ST = null, built = false, opened = false, busy = false, ctl = null;
   let engine = 'analyst', sample = null, sampleTools = false, sampleChecked = false;
   const turns = []; // LLM conversation (role/content strings)
@@ -49,12 +55,12 @@ const CH = (() => {
     if (built) return; built = true;
     const root = document.getElementById('chatRoot') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'chatRoot' }));
     const title = A.title || 'Ask AI';
-    root.innerHTML = `<button type="button" class="askfab" id="askFab" aria-label="${esc(title)}: ask a question about this page"><b aria-hidden="true">✦</b>${esc(title)}</button>
+    root.innerHTML = `<button type="button" class="askfab" id="askFab" aria-label="${esc(A.ask || title)}: ask a question about this page">${A.face ? A.face.replace(' lg', '') : '<b aria-hidden="true">✦</b>'}${esc(A.ask || title)}</button>
       <aside class="chat" id="chat" hidden role="dialog" aria-modal="false" aria-labelledby="chatTitle">
-        <div class="chd"><div><div class="eng" id="chatEng"></div><h2 id="chatTitle">${esc(title)}</h2></div><div class="acts"><button type="button" data-chat="settings" aria-label="Chat settings" title="Settings">⚙</button><button type="button" data-chat="new" aria-label="New conversation" title="New conversation">⟲</button><button type="button" data-chat="close" aria-label="Close chat">×</button></div></div>
+        <div class="chd">${A.face ? `<div class="who">${A.face}<div><h2 id="chatTitle">${esc(title)}</h2><div class="eng" id="chatEng"></div></div></div>` : `<div><div class="eng" id="chatEng"></div><h2 id="chatTitle">${esc(title)}</h2></div>`}<div class="acts"><button type="button" data-chat="settings" aria-label="Chat settings" title="Settings">⚙</button><button type="button" data-chat="new" aria-label="New conversation" title="New conversation">⟲</button><button type="button" data-chat="close" aria-label="Close chat">×</button></div></div>
         <div class="set" id="chatSet" hidden></div>
         <div class="msgs" id="chatMsgs" aria-live="polite"></div>
-        <form id="chatForm"><textarea id="chatIn" rows="1" placeholder="${esc(A.placeholder || 'Ask about the data, models, forecasts or your own scenario…')}" aria-label="Your question"></textarea><button type="submit" id="chatSend">Ask</button></form>
+        <form id="chatForm"><textarea id="chatIn" rows="1" placeholder="${esc(A.placeholder || 'Ask about the data, models, forecasts or your own scenario…')}" aria-label="Your question"></textarea>${A.face && SR ? `<button type="button" class="mic" data-chat="mic" aria-label="Ask by voice" title="Ask by voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg></button>` : ''}<button type="submit" id="chatSend">Ask</button></form>
         <div class="foot">${esc(A.footer || 'Answers come from this page\'s data and models. Educational, not investment advice.')}</div>
       </aside>`;
     document.getElementById('askFab').addEventListener('click', () => open(''));
@@ -95,11 +101,13 @@ const CH = (() => {
   function onClick(ev) {
     const b = ev.target.closest('[data-chat]'), q = ev.target.closest('[data-q]:not([data-game])');
     if (q) { send(q.dataset.q); return; }
-    if (!b) { const lnk = ev.target.closest('[data-goto],[data-asset],[data-anchor],[data-game],[data-tabgo]'); if (lnk && window.matchMedia('(max-width:900px)').matches) close(); return; }
+    if (!b) { const lnk = ev.target.closest('[data-goto],[data-asset],[data-anchor],[data-game],[data-tabgo],[data-act],[data-country],[data-series]'); if (lnk && window.matchMedia('(max-width:900px)').matches) close(); return; }
     const a = b.dataset.chat;
     if (a === 'close') close();
     if (a === 'new') { turns.length = 0; welcome(); }
     if (a === 'settings') settings();
+    if (a === 'mic') mic(b);
+    if (a === 'say') say(b);
     if (a === 'savekey') { const v = document.getElementById('apiKey').value.trim(); if (!/^sk-ant-/.test(v)) { alertMsg('That does not look like an Anthropic API key (it should start with sk-ant-).'); return; } store.del(KEYS.key); store.set(KEYS.key, v, !document.getElementById('keyKeep').checked); engine = 'key'; store.set(KEYS.engine, 'key'); paintEng(); document.getElementById('chatSet').hidden = true; alertMsg('Key saved. Questions now go to Claude with this page\'s data and models as tools.'); }
     if (a === 'forget') { store.del(KEYS.key); if (engine === 'key') engine = 'analyst'; paintEng(); document.getElementById('chatSet').hidden = true; alertMsg('Key removed from this browser.'); }
   }
@@ -108,6 +116,7 @@ const CH = (() => {
     const m = document.getElementById('chatMsgs'), d = document.createElement('div'); d.className = 'msg ' + role; d.innerHTML = html; m.appendChild(d);
     d.scrollIntoView({ block: 'end', behavior: 'smooth' }); return d;
   }
+  function toAnswer(d) { const m = document.getElementById('chatMsgs'), u = d.previousElementSibling && d.previousElementSibling.classList.contains('user') ? d.previousElementSibling : d; m.scrollTo({ top: m.scrollTop + u.getBoundingClientRect().top - m.getBoundingClientRect().top - 14, behavior: 'smooth' }); }
   function scrollEnd() { const m = document.getElementById('chatMsgs'); m.scrollTop = m.scrollHeight; }
   function setBusy(v) { busy = v; const b = document.getElementById('chatSend'); b.textContent = v ? 'Stop' : 'Ask'; }
 
@@ -145,11 +154,11 @@ const CH = (() => {
     if (engine === 'endpoint' && EP.up === false) { probe(); return analyst(q, 'Claude is unavailable right now'); }
     return llm(q);
   }
-  function analyst(q, note) {
+  async function analyst(q, note) {
     let res;
-    try { res = A.answer(q, ST); } catch (e) { console.error(e); res = { html: `<p class="err">Sorry, that question tripped up the built-in analyst (${esc(e.message)}).</p>`, follow: A.suggestions(ST).slice(0, 3) }; }
-    const d = bubble('bot', `<div class="meta">Built-in analyst${note ? ' · ' + esc(note) : ''}</div>${res.html}${followHTML(res.follow)}`);
-    mountCharts(d); scrollEnd();
+    try { res = A.answer(q, ST); if (res && typeof res.then === 'function') { const w = bubble('bot', '<span class="think"><i></i><i></i><i></i></span>'); scrollEnd(); try { res = await res; } finally { w.remove(); } } } catch (e) { console.error(e); res = { html: `<p class="err">Sorry, that question tripped up the built-in analyst (${esc(e.message)}).</p>`, follow: A.suggestions(ST).slice(0, 3) }; }
+    const d = bubble('bot', `<div class="meta"><span>${A.face ? 'From the page\'s data' : 'Built-in analyst'}${note ? (A.face ? '. ' : ' · ') + esc(note) : ''}</span>${A.face && 'speechSynthesis' in window ? '<button type="button" class="say" data-chat="say" aria-label="Read this answer aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.5v-13L7.500 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.600 7.600 0 0 1 0 11"/></svg></button>' : ''}</div>${res.html}${followHTML(res.follow)}`);
+    mountCharts(d); if (A.face) toAnswer(d); else scrollEnd();
   }
   function toolList(attach) { // the adapter's tools plus a chart tool that draws into the current answer
     const tools = A.tools(ST).slice();

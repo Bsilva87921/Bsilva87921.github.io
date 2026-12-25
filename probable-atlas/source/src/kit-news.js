@@ -114,7 +114,7 @@ const NEWS = (() => {
     const L = items.filter(test || (() => true)).slice(0, n || 5);
     if (!L.length) return opts && opts.empty ? `<p class="kx-n-empty sm">${esc(opts.empty)}</p>` : '';
     const pics = L.some(it => it.img);   // thumbnails only when the list has pictures, so the rows stay aligned
-    return `<ul class="kx-n-list${pics ? '' : ' nopics'}" data-nlist>${L.map(it => `<li><a href="${esc(it.u)}" ${nid(it)} target="_blank" rel="noopener">${pics ? img(it, 'kx-n-thumb') : ''}<span><b>${esc(it.t)}</b><small>${esc(it.s || host(it.u))} · ${esc(ago(it.d))}</small></span></a></li>`).join('')}</ul>`;
+    return `<ul class="kx-n-list${pics ? '' : ' nopics'}" data-nlist>${L.map(it => `<li><a href="${esc(it.u)}" ${nid(it)} target="_blank" rel="noopener">${pics ? img(it, 'kx-n-thumb') : ''}<span><b>${esc(it.t)}</b><small>${esc(it.s || host(it.u))}, ${esc(ago(it.d))}</small></span></a></li>`).join('')}</ul>`;
   }
 
   /* ---------- the reader ---------- */
@@ -142,7 +142,7 @@ const NEWS = (() => {
       ? `${it.full ? 'Official release, in full.' : 'Official release: the opening paragraphs; the rest is in the original.'} Source: ${esc(it.credit || it.s)}.`
       : `This is the publisher's summary. ${app ? 'The full article opens right here in the app.' : 'The full article opens on the publisher’s site.'}${it.pw ? ` ${name} may ask you to subscribe.` : ''}`;
     const more = related(it, 4);
-    return `<header class="kx-r-bar"><span class="kx-r-src"><span class="kx-r-ini" aria-hidden="true">${esc((it.s || '?').trim().charAt(0).toUpperCase())}</span><span><b>${name}</b><small><span class="kx-r-when">${esc(ago(it.d))}</span>${it.d ? `<span class="kx-r-at"> · ${esc(new Date(it.d).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</span>` : ''}</small></span></span>
+    return `<header class="kx-r-bar"><span class="kx-r-src"><span class="kx-r-ini" aria-hidden="true">${esc((it.s || '?').trim().charAt(0).toUpperCase())}</span><span><b>${name}</b><small><span class="kx-r-when">${esc(ago(it.d))}</span>${it.d ? `<span class="kx-r-at">, ${esc(new Date(it.d).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</span>` : ''}</small></span></span>
         <span class="kx-r-nav">${rList.length > 1 ? `<button type="button" class="kx-r-b" data-rprev aria-label="Previous story"${rIdx ? '' : ' disabled'}>‹</button><span class="kx-r-pos">${pos}</span><button type="button" class="kx-r-b" data-rnext aria-label="Next story"${rIdx < rList.length - 1 ? '' : ' disabled'}>›</button>` : ''}</span>
         <button type="button" class="kx-r-b kx-r-x" data-rclose aria-label="Close the story">×</button></header>
       <div class="kx-r-in">
@@ -153,7 +153,7 @@ const NEWS = (() => {
         ${body ? `<div class="kx-r-body">${body}</div>` : ''}
         <div class="kx-r-cta"><a class="kx-btn pri" href="${esc(it.u)}" target="_blank" rel="noopener" data-rout>${body ? (it.full ? 'View the original' : 'Continue reading') : app ? 'Read the full story' : `Read the full story on ${name}`} <span aria-hidden="true">${app ? '→' : '↗'}</span></a>${O.ask ? '<button type="button" class="kx-btn" data-rask>✦ What it means</button>' : ''}<button type="button" class="kx-btn kx-ico" data-rshare aria-label="Share this story">${window.SHARE ? SHARE.ICON : '↗'}</button></div>
         <p class="kx-r-note">${note}</p>
-        ${more.length ? `<section class="kx-r-more"><h3>More on this</h3><ul class="kx-n-list${more.some(x => x.img) ? '' : ' nopics'}">${more.map(x => `<li><a href="${esc(x.u)}" data-rrel="${esc(key(x))}">${more.some(y => y.img) ? img(x, 'kx-n-thumb') : ''}<span><b>${esc(x.t)}</b><small>${esc(x.s || host(x.u))} · ${esc(ago(x.d))}</small></span></a></li>`).join('')}</ul></section>` : ''}
+        ${more.length ? `<section class="kx-r-more"><h3>More on this</h3><ul class="kx-n-list${more.some(x => x.img) ? '' : ' nopics'}">${more.map(x => `<li><a href="${esc(x.u)}" data-rrel="${esc(key(x))}">${more.some(y => y.img) ? img(x, 'kx-n-thumb') : ''}<span><b>${esc(x.t)}</b><small>${esc(x.s || host(x.u))}, ${esc(ago(x.d))}</small></span></a></li>`).join('')}</ul></section>` : ''}
       </div>`;
   }
   function paintReader() {
