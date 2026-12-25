@@ -1,3 +1,5 @@
+Everybody who opens the game has a game of their own: tales are saved in each player's browser, there are no accounts, and nothing is sent anywhere. Several people can share a device, too. **Players** on the title page gives each of them a name, a hero, a tale and settings.
+
 # The Stag of Nine Winters
 
 An original third-person fantasy adventure that runs in the browser, on a computer or a phone. A game by Bruno Silva.
