@@ -108,7 +108,7 @@ export async function globe(el, data, opts) {
     const top = target.slice().sort((a, b) => Math.abs(b.c.value - center) - Math.abs(a.c.value - center)).slice(0, el.clientWidth < 520 ? 3 : 6);
     for (const t of top) {
       const e = st.label(t.c.name + ' ' + (t.c.text || t.c.value), 'px3d-glabel');
-      const lab = { el: e, pos: new THREE.Vector3(), dy: -10, t };
+      const lab = { el: e, pos: new THREE.Vector3(), dy: -10, t, fit: 1 };
       lab.hidden = () => facing(lab.pos) < 0.25;
       st.labels.push(lab);
     }

@@ -108,6 +108,13 @@
       "label": "Finance, with today's market skyline"
     },
     {
+      "src": "icons/screen-hub.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "The data hub: one square for every metric"
+    },
+    {
       "src": "icons/screen-narrow.jpg",
       "sizes": "390x844",
       "type": "image/jpeg",
@@ -120,6 +127,13 @@
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "One country, every module"
+    },
+    {
+      "src": "icons/screen-narrow-3.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "One metric in the data hub"
     }
   ]
 }

@@ -131,7 +131,8 @@ export class Stage {
       const hide = s.z > 1 || s.x < -40 || s.x > this.w + 40 || s.y < -20 || s.y > this.h + 20 || (l.hidden && l.hidden());
       l.el.style.opacity = hide ? '0' : '';
       if (hide) continue;
-      const x = s.x + (l.dx || 0), y = s.y + (l.dy || 0);
+      let x = s.x + (l.dx || 0); const y = s.y + (l.dy || 0);
+      if (l.fit) { const m = (l.w || (l.w = l.el.offsetWidth || 60)) / 2 + 8; x = Math.max(m, Math.min(this.w - m, x)); }   // centered labels stay inside the frame
       if (l.group) { (groups[l.group] || (groups[l.group] = [])).push({ l, x, y }); continue; }
       l.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
     }
