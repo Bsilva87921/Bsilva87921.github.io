@@ -11,7 +11,8 @@ def voteview(m):
     for x in r:
         c = int(x["congress"])
         if c < 46 or x["chamber"] == "President": continue
-        G.setdefault((x["chamber"], c), []).append((x["party_code"], f(x.get("nominate_dim1")), x["bioname"], x["state_abbrev"], x["icpsr"]))
+        pc = str(int(f(x["party_code"]) or 0))   # some Congresses are published as 100.0 and 200.0
+        G.setdefault((x["chamber"], c), []).append((pc, f(x.get("nominate_dim1")), x["bioname"], x["state_abbrev"], x["icpsr"]))
     out = {}
     for ch in ("House", "Senate"):
         L = []
@@ -58,6 +59,9 @@ def calendar(m):
             if not t: continue
             c = t.split(",")[0].split(":")[0].strip(); i = iso3(c); k = t[len(c):].strip(" ,:")
             if i and k: out.append([day or (f"{y}-{M.index(mon) + 1:02d}" if mon in M else str(y)), i, k[:90]])
+    # France's official dates (service-public.gouv.fr), where the calendar page still shows the earlier ones
+    fix = {("2027-04-11", "FRA"): "2027-04-18", ("2027-04-25", "FRA"): "2027-05-02"}
+    out = [[fix.get((d, i), d), i, k] for d, i, k in out if "by-election" not in k.lower()]
     if len(out) < 20: raise RuntimeError(f"calendar {len(out)}")
     m.o["x"]["elections"] = out; m.src("wiki", "Wikipedia, national electoral calendars", f"https://en.wikipedia.org/wiki/{YEAR + 1}_national_electoral_calendar", TODAY, "CC BY-SA 4.0"); return f"{len(out)}: {out[-6:]}"
 
@@ -85,6 +89,13 @@ def rules(m):
     m.src("fr", "Federal Register API", "https://www.federalregister.gov/developers/documentation/api/v1", TODAY); return {k: list(v.items())[-3:] for k, v in out.items()}
 
 
+def fundamentals(m):
+    """Real growth over the year to the second quarter of each year, for the election model."""
+    d = fred("GDPC1", "1947-01-01"); q = {(int(k[:4]), int(k[5:7])): v for k, v in d.items()}; g = {y: round((q[(y, 4)] / q[(y - 1, 4)] - 1) * 100, 2) for y in range(1948, YEAR + 1) if (y, 4) in q and (y - 1, 4) in q}
+    ly, lm = max(q); m.o["x"]["fund"] = {"g": g, "last": [f"{ly} Q{(lm + 2) // 3}", round((q[(ly, lm)] / q[(ly - 1, lm)] - 1) * 100, 2)]}
+    m.src("bea", "US Bureau of Economic Analysis, via FRED", "https://fred.stlouisfed.org/series/GDPC1", max(d)); return f"{len(g)} years, last {m.o['x']['fund']['last']}"
+
+
 def run():
     m = Mod("pol")
     for slug, cid, nm, u, y0 in (("electoral-democracy-index", "edi", "Electoral democracy index", "0–1", 1900), ("liberal-democracy-index", "ldi", "Liberal democracy index", "0–1", 1945), ("political-corruption-index", "corr", "Political corruption index (higher is more corrupt)", "0–1", 1945), ("freedom-of-expression-index", "expr", "Freedom of expression index", "0–1", 1945), ("rule-of-law-index", "rol", "Rule of law index (V-Dem)", "0–1", 1945), ("voter-turnout", "turn", "Voter turnout", "%", 1945), ("voter-turnout-of-registered-voters", "turnr", "Voter turnout, registered voters", "%", 1945), ("share-of-women-in-parliament", "wip0", "Women in parliament", "%", 1945), ("political-polarization-score", "polz", "Political polarization (V-Dem)", "", 1945), ("oecd-average-trust-in-governments", "trusto", "Trust in government", "%", 2006)):
@@ -100,6 +111,7 @@ def run():
     m.block("calendar", lambda: calendar(m), ["x:elections", "src:wiki"])
     m.block("regime", lambda: regime(m), ["c:row", "src:o_row"])
     m.block("rules", lambda: rules(m), ["s:fr_rules", "s:fr_eo", "src:fr"])
+    m.block("fundamentals", lambda: fundamentals(m), ["x:fund", "src:bea"])
     for sid, nm, fr in (("USEPUINDXD", "US economic policy uncertainty", "M"), ("GEPUCURRENT", "Global economic policy uncertainty", "M"), ("USEPUINDXM", "US economic policy uncertainty (monthly)", "M")):
         def b(sid=sid, nm=nm):
             d = fred(sid, "1985-01-01"); m.series(sid.lower(), nm, "index", "M", "epu", to_month(d), 1, extra={"g": "Policy uncertainty"}); return max(d)

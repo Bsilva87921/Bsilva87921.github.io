@@ -207,9 +207,9 @@ const C = (() => {
     for (const p of sorted) d += `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="${p.r || 4.5}" class="dotring" style="fill:${p.color || 'var(--s1)'};${p.dim ? 'opacity:.35' : ''}"/>`;
     const placed = [];
     for (const p of pts.filter(q => q.lab).sort((a, b) => (b.r || 4) - (a.r || 4))) {
-      const x = sx(p.x) + (p.r || 4.5) + 3, y = sy(p.y) + 3.5, w = p.lab.length * 6.6 + 2;
-      if (placed.some(b => x < b.x + b.w && x + w > b.x && Math.abs(y - b.y) < 12) || x + w > m.l + iw + 10) continue;
-      placed.push({ x, y, w }); lab += `<text x="${x}" y="${y}" class="lbl">${esc(p.lab)}</text>`;
+      const y = sy(p.y) + 3.5, w = p.lab.length * 6.6 + 2, r = sx(p.x) + (p.r || 4.5) + 3, x = r + w > m.l + iw + 10 ? sx(p.x) - (p.r || 4.5) - 3 - w : r;
+      if (placed.some(b => x < b.x + b.w && x + w > b.x && Math.abs(y - b.y) < 12) || x < m.l) continue;
+      placed.push({ x, y, w }); lab += `<text x="${x === r ? x : x + w}" y="${y}" class="lbl"${x === r ? '' : ' text-anchor="end"'}>${esc(p.lab)}</text>`;
     }
     const model = { pts: pts.map(p => Object.assign({ px: sx(p.x), py: sy(p.y) }, p)), tip: o.tip, xF, yF, xLab: o.xLab, yLab: o.yLab };
     return { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}${bg}${fit}${d}${lab}<g class="hov"></g><rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></svg>`, model };

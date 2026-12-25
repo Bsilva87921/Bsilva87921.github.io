@@ -168,6 +168,8 @@ class Mod:
 
     def panel(self, cid, name, unit, src, d, y0=None, nd=None, min_countries=5, extra=None):
         """d: {ISO3: {year: v}}."""
+        cap = {"rd": 12, "tax": 100}.get(cid, 10000 if unit == "%" else None)   # the source sometimes publishes impossible shares
+        if cap: d = {i: {y: (v if v is None or abs(v) <= cap else None) for y, v in s.items()} for i, s in d.items()}
         yrs = [int(y) for s in d.values() for y, v in s.items() if v is not None and (y0 is None or int(y) >= y0)]
         if len(d) < min_countries or not yrs:
             raise RuntimeError(f"thin panel {cid}: {len(d)}")

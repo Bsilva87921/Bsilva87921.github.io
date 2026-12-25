@@ -5,7 +5,7 @@ import json, os, sys
 SERIES = {
     "ag": {"comm": "p_wheat p_maize p_soy p_rice p_sugar p_arabica p_cotton p_palm p_barley p_sorghum p_urea p_dap"},
     "hunger": {"ag": "ffpi f_cereal", "comm": "p_rice p_wheat p_maize"},
-    "pulse": {"comm": "i_energy brent natgas copper gold p_gaseu", "wx": "gt oni co2 ice_n", "ag": "ffpi f_cereal drought", "conflict": "deaths refug idps", "health": "ed_all", "pol": "usepuindxd gepucurrent", "wealth": "tdsp psavert"},
+    "pulse": {"comm": "i_energy brent natgas copper gold p_gaseu", "wx": "gt oni co2 ice_n", "ag": "ffpi f_cereal drought", "conflict": "gpr refug idps", "health": "ed_all", "pol": "usepuindxd gepucurrent", "wealth": "tdsp psavert"},
 }
 
 

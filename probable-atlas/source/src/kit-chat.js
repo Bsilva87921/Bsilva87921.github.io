@@ -146,10 +146,14 @@ const CH = (() => {
     return fetch(base() + '/health', { cache: 'no-store', signal: withTimeout(6000) }).then(r => r.ok ? r.json() : { ok: false }).then(j => { EP.up = !!(j && j.ok); EP.model = (j && j.model) || ''; return EP.up; }).catch(() => { EP.up = false; return false; });
   }
   const followHTML = list => list && list.length ? `<div class="sugg">${list.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : '';
+  /* someone in distress gets a person's number at once, whichever engine is on */
+  const CRISIS = /\b(kill(ing)? myself|end(ing)? (it all|my (own )?life)|suicidal|want(ed)? to die|don'?t want to (live|be alive|be here)|wish i (was|were) dead|better off dead|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|take my (own )?life)\b/i;
+  const CARE = `<p><b>I am glad you wrote that, and I am sorry it hurts this much.</b> I am only a guide to data. You deserve a person right now.</p><p>If you might act on this, call your local emergency number. In the US you can <a href="tel:988">call</a> or <a href="sms:988">text 988</a> at any hour. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists who to call.</p><p>If someone you trust is near, please tell them, and stay with them while you call.</p>`;
   function send(q) {
     if (!built) build();
     if (!opened) { opened = true; document.getElementById('chat').hidden = false; document.getElementById('askFab').hidden = true; }
     bubble('user', esc(q));
+    if (CRISIS.test(q)) { bubble('bot', CARE); return scrollEnd(); }
     if (engine === 'analyst') return analyst(q);
     if (engine === 'endpoint' && EP.up === false) { probe(); return analyst(q, 'Claude is unavailable right now'); }
     return llm(q);
