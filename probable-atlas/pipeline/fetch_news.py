@@ -4,7 +4,7 @@ the publishers that allow it.
 
 Writes OUT_DIR/news-atlas.json and OUT_DIR/news-sports.json:
   {"asOf": ISO, "sources": [{"id", "name", "kind", "about", "n", "ok"}], "items": [{"id", "t", "u", "s", "src", "d", "x", "img", "tp", ...}]}
-and OUT_DIR/news-full-atlas.json (and news-full-gu-*.json with a Guardian key): {"a": {id: article}}, see fulltext.py.
+and OUT_DIR/news-full-atlas.json and news-full-sports.json (and news-full-gu-*.json with a Guardian key): {"a": {id: article}}, see fulltext.py.
 A story is a headline, its link, the publisher, the time, the feed's own summary (trimmed) and the feed's picture. "fx" marks the
 stories whose whole text is in the news-full file. Who is read, and on what terms, is in news_sources.py.
 A feed that fails keeps its stories from the previous run (PREV_DIR), so one outage never empties the page.
@@ -164,6 +164,11 @@ SOCCER = [(lg, re.compile(rx, re.I)) for lg, rx in [
 ]]
 NBA_RE = re.compile(r'\bnba\b|hawks|celtics|brooklyn nets|hornets|chicago bulls|cavaliers|mavericks|nuggets|pistons|warriors|rockets|pacers|clippers|lakers|grizzlies|miami heat|bucks|timberwolves|pelicans|knicks|thunder|orlando magic|76ers|sixers|phoenix suns|trail blazers|sacramento kings|san antonio spurs|raptors|utah jazz|wizards|wembanyama|lebron', re.I)
 FANTASY = re.compile(r'\bfantasy\b', re.I)
+
+
+# whole articles about sport that may be shown here: The Conversation's sports pages
+SPORT_FULL = [('conv-sports', CONV + 'topics/sports-4768/articles.atom'), ('conv-sport', CONV + 'topics/sport-480/articles.atom'), ('conv-football', CONV + 'topics/football-482/articles.atom'), ('conv-nfl', CONV + 'topics/american-football-4974/articles.atom')]
+SPORT_OF = [(lg, re.compile(rx, re.I)) for lg, rx in [('wnba', r'\bwnba\b'), ('ncaaf', r'college football|college athlet'), ('nfl', r'\bnfl\b|super bowl|american football|quarterback'), ('nba', r'\bnba\b'), ('mlb', r'\bmlb\b|baseball|world series'), ('nhl', r'\bnhl\b|ice hockey|stanley cup'), ('tennis', r'\btennis\b|wimbledon'), ('golf', r'\bgolf'), ('ufc', r'\bufc\b|\bmma\b|mixed martial')]]
 
 
 def soccer_league(text):
@@ -379,7 +384,7 @@ def story(r, fid, name, kind, tp):
     it = {'id': iid(r.u, t), 't': t, 'u': r.u, 's': name, 'src': fid, 'k': kind, 'd': (r.d or NOW).isoformat(timespec='seconds'), 'x': x, 'img': None if r.img and NO_HOTLINK.search(r.img) else r.img, 'tp': tp(t + ' ' + x)}
     if name in PAYWALLED: it['pw'] = True
     if SRC.policy(name):
-        by = FT.clean_by(r.by)
+        by = FT.clean_by(r.by, name)
         if by: it['by'] = by
         if r.body: it['_h'] = r.body
     return it
@@ -394,7 +399,7 @@ def finish(items, keep_days, cap, official_days=21, official_cap=40, per=None, e
         pol = SRC.policy(it['s']); shared = pol and pol['how'] != 'guardian'
         days = official_days if shared or it.get('k') == 'official' else keep_days
         if it.get('d') and it['d'] < (NOW - timedelta(days=days)).isoformat(): continue
-        if n[it['s']] >= (pol['cap'] if shared else (per or {}).get(it['s'], each)): continue
+        if n[it['s']] >= (per or {}).get(it['s'], pol['cap'] if shared else each): continue
         n[it['s']] += 1; seen.add(it['u']); seen.add(k)
         (full if shared else out).append(it)
     return sorted(out[:cap] + full[:official_cap], key=lambda x: x.get('d') or '', reverse=True)
@@ -419,6 +424,18 @@ def save(name, j):
 def whole_only(items):
     """Publishers that share whole articles are listed when the text is there; without it, only official sources stay as headlines."""
     return [it for it in items if it.get('fx') or it.get('k') == 'official' or not SRC.policy(it['s']) or it['s'] == 'The Guardian']
+
+
+def mostly(items, floor=20, ratio=.67):
+    """Most of a list should be readable right here, so headlines from publishers that keep their articles on their own site never
+    outnumber the whole articles: about two for every three, publishers taking turns, newest first. A quiet list keeps at least
+    `floor` headlines, so the news is never missing."""
+    full = [i for i in items if i.get('fx')]; heads = [i for i in items if not i.get('fx')]
+    turn = Counter(); ranked = []
+    for i in heads: turn[i['s']] += 1; ranked.append((turn[i['s']], i))
+    ranked.sort(key=lambda p: p[1].get('d') or '', reverse=True); ranked.sort(key=lambda p: (p[0] - 1) // 2)
+    keep = [i for _, i in ranked[:max(floor, round(len(full) * ratio))]]
+    return sorted(full + keep, key=lambda x: x.get('d') or '', reverse=True)
 
 
 def sources_row(fid, name, kind, n, ok):
@@ -448,9 +465,9 @@ def atlas(gu):
     prev = previous('news-atlas.json')
     items, sources = gather(ATLAS_FEEDS, prev, topics_of, ATLAS_GATE)
     items = gu.merge('atlas', items, prev, 'guardian-econ', lambda x: topics_of(x, ['growth']))
-    out = finish(items, 5, 130, 24, 110, {'CoinDesk': 12, 'MarketWatch': 14, 'The Economist': 10})
-    recs = FT.attach(out, previous_text(), fetch_once, 40)
-    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': whole_only(out)}, recs
+    out = finish(items, 5, 160, 24, 130, {'CoinDesk': 8, 'MarketWatch': 8, 'The Economist': 8, 'The Conversation': 16}, 16)
+    recs = FT.attach(out, previous_text(), fetch_once, 80)
+    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': mostly(whole_only(out), 30)}, recs
 
 
 # ---------- The Guardian, once there is a key (repository secret GUARDIAN_API_KEY) ----------
@@ -570,7 +587,25 @@ def sports(gu):
             print(f'  {fid:14s} failed ({type(e).__name__}: {str(e)[:80]}); kept {len(old)} previous')
         time.sleep(0.25)
     items = gu.merge('sport', gu.merge('football', items, prev, 'gu-football', lambda x: [], in_league), prev, 'gu-sport', lambda x: [], in_league)
-    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': balance(finish(items, 10, 100000, each=10 ** 6), 480)}
+    whole = []
+    for fid, url in SPORT_FULL:
+        try:
+            n = 0
+            for r in parse_feed(get(url))[:40]:
+                it = story(r, fid, 'The Conversation', 'outlet', lambda x: [])
+                if not it: continue
+                text = it['t'] + ' ' + it['x']; lg = next((k for k, rx in SPORT_OF if rx.search(text)), None) or soccer_league(text) or 'depth'
+                it.update(lg=lg, lgName=LABEL.get(lg, 'In depth'), tm=[], pl=[], tp=[lg]); whole.append(it); n += 1
+            sources.append(sources_row(fid, 'The Conversation', 'outlet', n, True)); print(f'  {fid:14s} {n:3d} items')
+        except Exception as e:
+            sources.append(sources_row(fid, 'The Conversation', 'outlet', 0, False)); print(f'  {fid:14s} failed ({type(e).__name__}: {str(e)[:80]})')
+        time.sleep(0.25)
+    whole = finish(whole, 60, 0, 60, 30, {'The Conversation': 30})
+    recs = FT.attach(whole, previous_text(), fetch_once, 0)
+    for it in whole:
+        if it.get('fx'): it['ff'] = 'sports'
+    out = balance(finish(items, 10, 100000, each=10 ** 6), 480) + [i for i in whole if i.get('fx')]
+    return {'asOf': NOW.isoformat(timespec='seconds'), 'sources': sources, 'items': sorted(out, key=lambda x: x.get('d') or '', reverse=True)}, recs
 
 
 PER_PUB = {'The Athletic': 45, 'MLB.com': 30, 'MMA Fighting': 25}   # others: 160
@@ -604,7 +639,7 @@ def main():
     print('Atlas feeds')
     a, recs = atlas(gu)
     print('Sports leagues')
-    s = sports(gu)
+    s, srecs = sports(gu)
     for name, j in (('news-atlas.json', a), ('news-sports.json', s)):
         if not j['items']:  # never publish an empty file over a good one
             old = previous(name)
@@ -612,7 +647,7 @@ def main():
                 j = old
         save(name, j)
         print(f'{name}: {len(j["items"])} stories, {sum(1 for x in j["items"] if x.get("fx"))} to read in full, from {sum(1 for x in j["sources"] if x.get("ok"))}/{len(j["sources"])} sources')
-    save('news-full-atlas.json', {'a': recs}); gu.save()
+    save('news-full-atlas.json', {'a': recs}); save('news-full-sports.json', {'a': srecs}); gu.save()
     return 0
 
 

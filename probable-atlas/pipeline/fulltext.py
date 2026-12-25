@@ -20,7 +20,7 @@ MIN, MAX = 480, 42000   # characters; shorter is a notice, longer is a report
 VOID = {'br', 'img', 'hr', 'meta', 'link', 'input', 'source', 'wbr', 'area', 'col', 'embed', 'param', 'track', 'base'}
 SKIP = {'script', 'style', 'nav', 'aside', 'form', 'noscript', 'button', 'svg', 'select', 'figure', 'figcaption', 'iframe', 'object', 'audio', 'video', 'canvas', 'template', 'textarea', 'label', 'dialog', 'picture', 'math', 'footer'}
 CLOSES_P = {'address', 'article', 'aside', 'blockquote', 'details', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'section', 'table', 'ul'}
-FURNITURE = re.compile(r'(?:^|[\s_-])(?:share|sharing|social|newsletters?|sign-?up|subscribe|subscription|related|promos?|adverts?|advertisement|ads?|sponsor|donat\w*|comments?|breadcrumbs?|toolbar|nav|menu|pagination|pager|cookie|modal|popup|captions?|credits?|gallery|slideshow|carousel|sidebar|recirc\w*|read-?more|readnext|recommend\w*|republish\w*|syndicat\w*|(?<!fine-)print|feedback|survey|sr-only|screen-reader(?:-text)?|visually-?hidden|jp-relatedposts|wp-block-embed|tweet|instagram|post-tags|tag-?list|topics|byline|dateline|author-?bio|usa-banner|back-to-top|skip|next-prev|post-navigation|smd-next-prev\w*)(?:$|[\s_-])', re.I)
+FURNITURE = re.compile(r'(?:^|[\s_-])(?:share|sharing|social|newsletters?|sign-?up|subscribe|subscription|related|promos?|adverts?|advertisement|ads?|sponsor|donat\w*|comments?|breadcrumbs?|toolbar|nav|menu|pagination|pager|cookie|modal|popup|captions?|credits?|gallery|slideshow|carousel|sidebar|recirc\w*|read-?more|readnext|recommend\w*|republish\w*|syndicat\w*|(?<!fine-)print|feedback|survey|sr-only|screen-reader(?:-text)?|visually-?hidden|jp-relatedposts|wp-block-embed|tweet|instagram|post-tags|tag-?list|topics|byline|dateline|tooltips?|popover|footnote-(?:text|content|popup)|author-?bio|usa-banner|back-to-top|skip|next-prev|post-navigation|smd-next-prev\w*)(?:$|[\s_-])', re.I)
 OUTSIDE = [re.compile(r'\bthis\s+(?:\w+\s+){0,2}(?:story|article|piece|post|essay|interview|investigation|commentary|op-ed|feature|dispatch|report|reporting|project|version)\b[^.]{0,90}\b(?:originally|first (?:published|appeared|ran)|republished|reprinted|co-published|cross-posted|produced by|published (?:by|in partnership|on|with)|appeared (?:on|in))\b[^.]{0,220}', re.I),
            re.compile(r'(?:[Oo]riginally|[Ff]irst) (?:published|appeared|reported|ran) (?:in|on|by|at) (?:the |The )?[A-Z][^.]{0,120}'),
            re.compile(r'(?:content[- ]sharing|media partnership|partnership) agreement[^.]{0,120}|republished (?:here )?(?:from|with permission)[^.]{0,120}', re.I)]
@@ -93,11 +93,28 @@ class Tree(HTMLParser):
     def handle_data(self, d): self.cur.kids.append(d)
 
 
+SUP = str.maketrans('0123456789+-\u2212', '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207b')
+
+
+def sups(n):
+    """Raised text: a footnote mark (and a note that pops up from one) is dropped; km\u00b2, 10\u2079 and 21st keep theirs."""
+    last = ''
+    for i, k in enumerate(n.kids):
+        if isinstance(k, str): last = k; continue
+        sups(k)
+        if k.tag == 'sup':
+            t = plain(k).strip()
+            if re.fullmatch(r'[23]', t) and re.search(r'(?:^|[\s\d/(])[kcm\u00b5]?m$', last) or re.search(r'10$', last) and re.fullmatch(r'[-\u2212+]?\d{1,2}', t): n.kids[i] = t.translate(SUP)
+            elif re.fullmatch(r'st|nd|rd|th|TM|\u2122|\u00ae', t): n.kids[i] = t
+            else: n.kids[i] = ''
+        last = plain(n.kids[i]) or last
+
+
 def tree(src):
     t = Tree()
     try: t.feed(src); t.close()
     except Exception: pass
-    measure(t.root, False); return t.root
+    sups(t.root); measure(t.root, False); return t.root
 
 
 def measure(n, inp):
@@ -108,8 +125,8 @@ def measure(n, inp):
     return n.n
 
 
-def body_of(root, raw):
-    """The element that holds the article on a full page."""
+def body_of(root, raw, at=None):
+    """The element that holds the article on a full page; `at` names it for publishers whose pages hide it well."""
     best = None
     def find(n, ok):
         nonlocal best
@@ -117,6 +134,10 @@ def body_of(root, raw):
             if isinstance(k, Node):
                 if ok(k) and (best is None or k.n > best.n): best = k
                 find(k, ok)
+    if at:
+        rx = re.compile(r'(?:^|\s)(?:' + at + r')(?:\s|$)'); find(root, lambda k: rx.search(k.a.get('class') or ''))
+        if best and best.n > 200: return best
+        best = None
     for ok in (lambda k: k.a.get('itemprop') == 'articleBody', lambda k: k.tag == 'article', lambda k: k.tag == 'main' or k.a.get('role') == 'main'):
         find(root, ok)
         if best and best.n >= .45 * root.n and best.n > 300: break
@@ -130,7 +151,7 @@ def body_of(root, raw):
 
 def plain(n):
     if isinstance(n, str): return n
-    if n.tag in SKIP or n.tag == 'sup' and re.fullmatch(r'\s*\[?\d{1,2}\]?\s*', ''.join(plain(k) for k in n.kids)): return ''
+    if n.tag in SKIP: return ''
     return ' ' if n.tag == 'br' else ''.join(plain(k) for k in n.kids)
 
 
@@ -191,7 +212,6 @@ def blocks(node, base):
                 else: inline(k, fmt, into)
             elif t in ('b', 'strong'): inline(k, 'b', into)
             elif t in ('i', 'em', 'cite'): inline(k, 'i', into)
-            elif t == 'sup' and not plain(k).strip(): continue
             else: inline(k, fmt, into)
 
     def items(n):
@@ -261,22 +281,38 @@ def outside(text, own):
     return False
 
 
-def clean_by(s):
-    """A byline worth printing: real names, not mail addresses or login names."""
+def clean_by(s, name=''):
+    """A byline worth printing: real names, once each, not mail addresses, login names or the publisher itself."""
     s = squeeze(html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip(' ,;|')
     s = re.sub(r'^by\s+', '', s, flags=re.I); s = re.sub(r'\s*\|\s*', ', ', s)
-    if not s or '@' in s or len(s) > 1400 or re.fullmatch(r'[a-z0-9._-]+|[A-Z][A-Za-z]*[A-Z][a-z]+', s) or s.lower() in ('staff', 'admin', 'editor', 'rss feed', 'guest contributor', 'web editor', 'newsroom', 'editorial team'): return ''
-    return s
+    if not s or '@' in s or len(s) > 1400 or re.fullmatch(r'[a-z0-9._-]+|[A-Z][A-Za-z]*[A-Z][a-z]+', s) or s.lower() in ('staff', 'admin', 'editor', 'rss feed', 'guest contributor', 'web editor', 'newsroom', 'editorial team', name.lower()): return ''
+    parts = [x.strip() for x in s.split(';') if x.strip()]
+    keep = [x for i, x in enumerate(parts) if not any(j != i and x.lower() in y.lower() and (len(y) > len(x) or j < i) for j, y in enumerate(parts))]
+    return '; '.join(keep)
+
+
+def trim(bl, pol):
+    """Only the article: page furniture around it goes, by the publisher's own markers. Texts that may be changed lose a little more."""
+    stop, cut, out = pol.get('stop') and re.compile(pol['stop'], re.I), pol.get('cut') and re.compile(pol['cut'], re.I), []
+    free = pol['lic'] in ('pd', 'ogl', 'perm', 'perm-nc') and pol['how'] in ('page', 'feed')
+    if pol.get('heads'):   # one long paragraph with its headings inside
+        bl = [q for b in bl for q in ([x.strip() if i % 2 == 0 else ['h', x] for i, x in enumerate(re.split(pol['heads'], b))] if isinstance(b, str) and re.search(pol['heads'], b) else [b]) if q]
+    for b in bl:
+        s = squeeze(words_of(b)).strip()
+        if not s or RSS_TAIL.match(s): continue
+        if stop and stop.search(s): break
+        if re.fullmatch(r'\d\d\.\d\d\.\d{4}', s) and out and isinstance(out[-1], list) and out[-1][0] == 'h': out.pop(); break   # cards for other stories
+        if cut and cut.search(s): continue
+        if free and (isinstance(b, str) or b[0] in ('p', 'h')) and len(s) < 160 and (BOILER.search(s) or DATELINE.match(s)): continue
+        out.append(b)
+    if free:   # tags and stray labels after the last sentence
+        while len(out) > 1 and (isinstance(out[-1], str) or out[-1][0] == 'p') and len(words_of(out[-1])) < 60 and not re.search(r'[.!?:\u201d"\')\d]\s*$', words_of(out[-1])): out.pop()
+    return out
 
 
 def finish(bl, name, pol, by):
     """Last checks on an article: furniture off the ends, everything there, and really this publisher's own."""
-    out = []
-    for b in bl:
-        s = words_of(b).strip()
-        if not s or RSS_TAIL.match(s): continue
-        if pol['lic'] in ('pd', 'ogl', 'perm', 'perm-nc') and pol['how'] in ('page', 'feed') and not isinstance(b, list) and (BOILER.search(s) or DATELINE.match(s)): continue
-        out.append(b)
+    out = trim(bl, pol)
     while out and isinstance(out[-1], list) and out[-1][0] == 'h': out.pop()      # a heading with nothing under it
     text = '\n'.join(words_of(b) for b in out)
     if not (300 if pol['lic'] in ('pd', 'ogl', 'perm', 'by4') else MIN) <= len(text) <= MAX or text.count('\ufffd') > 4: return None
@@ -309,12 +345,15 @@ def minutes(bl): return max(1, round(sum(len(words_of(b).split()) for b in bl) /
 
 # ---------- where the text comes from ----------
 def from_html(it, src, pol, name, page):
-    root = tree(src); node = body_of(root, src) if page else root
+    root = tree(src); node = body_of(root, src, pol.get('at')) if page or pol.get('at') and re.search(r'class=["\'][^"\']*(?:' + pol['at'] + ')', src) else root
     bl = blocks(node, it['u']); by, tail = it.get('by') or '', []
+    for b in bl if name == 'EIA' else []:
+        m = re.match(r'Principal contributors?:\s*(.+)', squeeze(words_of(b)).strip())
+        if m: by = clean_by(m[1]); bl.remove(b); break
     if name == 'The Conversation':   # the closing note says who funds the authors: kept, in small type
         while bl and re.search(r'(?:does|do) not work for, consult|receives? funding|is affiliated|has (?:never )?received|nothing to disclose|disclosed no relevant', words_of(bl[-1])): tail.insert(0, words_of(bl.pop()))
     if page and not by:
-        m = re.search(r'<meta[^>]+(?:name|property)=["\'](?:author|article:author|citation_author|dc\.creator)["\'][^>]+content=["\']([^"\']{3,120})', src, re.I); by = clean_by(m[1]) if m else ''
+        m = re.search(r'<meta[^>]+(?:name|property)=["\'](?:author|article:author|citation_author|dc\.creator)["\'][^>]+content=["\']([^"\']{3,120})', src, re.I); by = clean_by(m[1], name) if m else ''
     if bl and isinstance(bl[0], str) and it.get('t') and squeeze(bl[0]).strip().lower() == it['t'].strip().lower(): bl.pop(0)
     bl = finish(bl, name, pol, by)
     if not bl: return None
@@ -326,7 +365,7 @@ def from_html(it, src, pol, name, page):
 def govuk(it, get, pol, name):
     j = json.loads(get('https://www.gov.uk/api/content' + urllib.parse.urlparse(it['u']).path)); src = (j.get('details') or {}).get('body') or ''
     bl = finish(blocks(tree(src), 'https://www.gov.uk/'), name, pol, '')
-    who = ', '.join(o.get('title', '') for o in ((j.get('links') or {}).get('speaker') or (j.get('links') or {}).get('people') or [])[:2])
+    who = ', '.join(o.get('title', '') for o in ((j.get('links') or {}).get('speaker') or [])[:2])   # a speech has a speaker; a press release has no byline
     return record(it, bl, who, pol) if bl else None
 
 
@@ -349,7 +388,7 @@ def attach(items, prev, get, budget=26, log=print):
         r = None; old = prev.get(it['id'])
         try:
             if pol['how'] in ('feed', 'worldbank') and src: r = from_html(it, src, pol, name, False)
-            elif old: r = old; kept += 1
+            elif old: r = dict(old, b=trim(old['b'], pol)); kept += 1
             elif pol['how'] in ('page', 'govuk', 'ec') and read < budget:
                 read += 1; time.sleep(.25)
                 if pol['how'] == 'govuk': r = govuk(it, get, pol, name)
