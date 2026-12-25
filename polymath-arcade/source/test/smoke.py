@@ -1,112 +1,31 @@
-"""Headless smoke test: plays every game to its results screen and records errors."""
-import sys, time, random
-from playwright.sync_api import sync_playwright
-
-import os
+#!/usr/bin/env python3
+"""Plays every game to its results screen, once to win and once to lose, on a hand-wound clock.
+   Serve the site first:  python3 -m http.server 8765
+   then:  python3 test/smoke.py [ids|all] [levels, like 1,23,50] [win|lose|both] [folder for screenshots]"""
+import sys, os, time, json
 from pathlib import Path
-URL = os.environ.get("SMOKE_URL", (Path(__file__).resolve().parent.parent / "dist" / "polymath-arcade.html").as_uri())
-SPEEDUP = """
-(() => { const pn = performance.now.bind(performance), t0 = pn(); performance.now = () => t0 + (pn() - t0) * 12; })();
-"""
-errors = []
-only = sys.argv[1:] or None
-
-def results_open(page):
-    return page.evaluate("() => !!document.querySelector('#modal:not([hidden]) .results')")
-
-def play_until_results(page, step, limit=90):
-    t = time.time()
-    while time.time() - t < limit:
-        if results_open(page):
-            return True
-        step()
-        page.wait_for_timeout(60)
-    return results_open(page)
-
-def quiz_step(page):
-    def step():
-        page.evaluate("""() => {
-          const fb = document.querySelector('.q-feedback.show .btn'); if (fb) { fb.click(); return; }
-          const cs = [...document.querySelectorAll('.choice:not([disabled])')]; if (cs.length) cs[Math.floor(Math.random()*cs.length)].click();
-        }""")
-    return step
-
-def run_game(page, gid, opts="{}"):
-    page.evaluate(f"() => openGame('{gid}', {opts})")
-    page.wait_for_timeout(250)
-    if gid in ('lexicon', 'science', 'formula', 'tracer', 'money', 'econ', 'breakeven', 'shopper', 'pattern', 'elements', 'globe', 'daily'):
-        ok = play_until_results(page, quiz_step(page))
-    elif gid == 'sprint':
-        ok = play_until_results(page, lambda: page.keyboard.press(str(random.randint(0, 9))))
-    elif gid == 'clash':
-        ok = play_until_results(page, lambda: page.keyboard.press(random.choice(['ArrowLeft', 'ArrowRight'])))
-    elif gid == 'memory':
-        ok = play_until_results(page, lambda: page.evaluate("() => { const c=[...document.querySelectorAll('.mm-grid:not(.locked) .mm-cell:not(.hit)')]; if(c.length) c[Math.floor(Math.random()*c.length)].click(); }"))
-    elif gid == 'target':
-        def st():
-            page.evaluate("""() => { const t=[...document.querySelectorAll('.tn-tile')], o=[...document.querySelectorAll('.tn-op')];
-              if (Math.random() < 0.15) { [...document.querySelectorAll('#gbody .btn')].find(b => b.textContent.startsWith('Skip'))?.click(); return; }
-              if (t.length > 1) { t[0].click(); o[Math.floor(Math.random()*4)].click(); t[1].click(); }
-              else [...document.querySelectorAll('#gbody .btn')].find(b => b.textContent === 'Reset')?.click(); }""")
-        ok = play_until_results(page, st)
-    elif gid == 'scramble':
-        def st():
-            page.evaluate("""() => { const L=[...document.querySelectorAll('.ws-letter:not(.used)')]; if (L.length && Math.random()<0.7) L[0].click(); else [...document.querySelectorAll('#gbody .btn')].find(b => b.textContent === 'Hint (−40)')?.click(); }""")
-        ok = play_until_results(page, st)
-    elif gid == 'launch':
-        ok = play_until_results(page, lambda: page.evaluate("() => { const b=[...document.querySelectorAll('#gbody .btn')].find(b=>b.textContent==='Launch'); if (b && !b.disabled) b.click(); }"), limit=400)
-    elif gid == 'robot':
-        for k in ['ArrowUp', 'ArrowUp', 'ArrowUp']:
-            page.keyboard.press(k)
-        page.keyboard.press('Enter')
-        ok = play_until_results(page, lambda: None, limit=15)
-    elif gid == 'market':
-        ok = play_until_results(page, lambda: page.evaluate("() => { const b=[...document.querySelectorAll('#gbody .btn.big')].find(b=>!b.disabled); b?.click(); }"))
-    elif gid == 'tycoon':
-        ok = play_until_results(page, lambda: page.evaluate("() => { const b=[...document.querySelectorAll('#gbody .btn.big')].find(b=>!b.disabled); b?.click(); }"), limit=150)
-    elif gid == 'estimate':
-        def st():
-            page.evaluate("""() => { const r=document.getElementById('esRange'); if (r && !r.disabled) { r.value = String(Math.floor(Math.random()*1000)); r.dispatchEvent(new Event('input')); }
-              const lock=[...document.querySelectorAll('#gbody .btn')].find(b=>b.textContent==='Lock in guess' && !b.disabled); if (lock) { lock.click(); return; }
-              const nx=[...document.querySelectorAll('#gbody .btn.big')].find(b=>!b.hidden); nx?.click(); }""")
-        ok = play_until_results(page, st)
-    else:
-        ok = False
-    return ok
-
+from playwright.sync_api import sync_playwright
+HERE = Path(__file__).parent; URL = os.environ.get("SMOKE_URL", "http://127.0.0.1:8765/polymath-arcade/"); A = sys.argv[1:] + [None] * 4
+ids = A[0] or "all"; levels = [int(x) for x in (A[1] or "6").split(",")]; modes = {"win": [True], "lose": [False], "both": [True, False]}[A[2] or "both"]; shots = A[3]
+W, H, THEME = int(os.environ.get("W", 390)), int(os.environ.get("H", 844)), os.environ.get("THEME", "light"); LUCK = ("launch", "market", "tycoon", "estimate")
+STEP = {"echo": 120, "orbs": 200, "glance": 60, "robot": 500, "launch": 400, "hunt": 900, "memory": 90, "scramble": 80, "budget": 300}
+PLAY = """([g, lvl, win, step]) => { AP.reset(); if (g === 'daily') startDaily(); else if (g === 'review') openGame('review'); else openGame(g, { lvl }); VC.run(120); let k = 0, st = 'play'; const t = VC.now; while (st !== 'done' && k < 2500) { st = AP.tick(g, win); VC.run(step); k++; } VC.run(2600);
+  const m = document.querySelector('.rs-score'); return m ? { title: document.querySelector('.rs-h h2').textContent, stars: document.querySelectorAll('.stars-row svg.on').length, score: m.querySelector('b').textContent, secs: Math.round((VC.now - t) / 1000), sum: [...document.querySelectorAll('.res-stats div')].map(d => d.firstChild.textContent + ' ' + d.lastChild.textContent).join(' | ') } : null; }"""
+errors, rows = [], []
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-    for vw in [(1280, 900), (390, 844)]:
-        ctx = browser.new_context(viewport={"width": vw[0], "height": vw[1]})
-        page = ctx.new_page()
-        page.add_init_script(SPEEDUP)
-        page.add_init_script("try { if (!localStorage.getItem('polymath-arcade-v1')) localStorage.setItem('polymath-arcade-v1', JSON.stringify({ tour: 1 })); } catch (e) {}")
-        page.on("pageerror", lambda e: errors.append(f"pageerror {vw}: {e}"))
-        page.on("console", lambda m: errors.append(f"console {vw}: {m.text}") if (m.type == "error" and "fonts.g" not in m.text and "net::" not in m.text) or "disabled" in m.text else None)
-        page.goto(URL)
-        page.wait_for_timeout(500)
-        print("BG3D ok:", page.evaluate("() => BG3D.ok"), "quality:", page.evaluate("() => BG3D.quality"))
-        games = page.evaluate("() => GAMES.map(g => g.id)") + ["daily"]
-        if only: games = [g for g in games if g in only]
-        if vw[0] < 500: games = games[::4]  # sample on mobile
-        for gid in games:
-            t0 = time.time()
-            opts = "{daily:true, rng: makeRng(hashStr('polymath-daily-' + dayKey()))}" if gid == 'daily' else "{}"
-            ok = run_game(page, gid, opts)
-            title = page.evaluate("() => document.querySelector('#modal .results h2')?.textContent || ''")
-            stars = page.evaluate("() => document.querySelectorAll('#modal .stars-row svg.on').length")
-            print(f"{vw[0]}px {gid:10s} {'OK ' if ok else 'FAIL'} {time.time()-t0:5.1f}s  stars={stars} {title}")
-            if not ok:
-                errors.append(f"{gid} did not reach results at {vw}")
-                page.screenshot(path=f"/tmp/fail_{gid}.png")
-            page.evaluate("() => closeGame()")
-            page.wait_for_timeout(100)
-        # views
-        for v in ['home', 'daily', 'profile']:
-            page.evaluate(f"() => go('{v}')")
-            page.wait_for_timeout(150)
-        state = page.evaluate("() => ({xp: S.xp, rounds: S.stats.rounds, badges: Object.keys(S.badges).length, streak: S.streak})")
-        print("state", state)
-        ctx.close()
-    browser.close()
-print("\n".join(errors) if errors else "NO ERRORS")
+    b = p.chromium.launch(); c = b.new_context(viewport={"width": W, "height": H}, color_scheme=THEME, service_workers="block", has_touch=W < 700, device_scale_factor=1.5 if shots else 1); pg = c.new_page(); pg.set_default_timeout(120000)
+    pg.on("pageerror", lambda e: errors.append("page: " + str(e)[:300])); pg.on("console", lambda m: errors.append("console: " + m.text[:300]) if m.type == "error" else None)
+    pg.add_init_script(HERE.joinpath("clock.js").read_text()); pg.add_init_script("try{ if(!localStorage.getItem('polymath-arcade-v1')) localStorage.setItem('polymath-arcade-v1',JSON.stringify({v:3,tour:1,name:'Bruno',sound:false})) }catch(e){}"); pg.goto(URL); pg.evaluate("VC.run(1500)"); pg.evaluate(HERE.joinpath("players.js").read_text())
+    todo = pg.evaluate("GAMES.map(g=>g.id)") if ids == "all" else ids.split(",")
+    for g in todo:
+        for lvl in levels:
+            for win in modes:
+                n = len(errors); t = time.time(); r = None
+                try: r = pg.evaluate(PLAY, [g, lvl, win, STEP.get(g, 160)])
+                except Exception as e: errors.append(f"player {g} level {lvl}: {str(e)[:420]}")
+                ok = bool(r) and len(errors) == n and (r["stars"] >= 1 if win and g not in LUCK else True) and (win or r["stars"] <= 2)
+                rows.append((g, lvl, win, ok, r)); print(f"{'ok ' if ok else 'BAD'} {g:10s} L{lvl:<2d} {'win ' if win else 'lose'} {time.time()-t:5.1f}s", json.dumps(r, ensure_ascii=False) if r else "no results", errors[n:n + 2] if len(errors) > n else "", flush=True)
+                if shots and r: pg.wait_for_timeout(500); pg.screenshot(path=f"{shots}/r-{g}-{lvl}-{'win' if win else 'lose'}.png")
+                pg.evaluate("closeGame(); VC.run(300)")
+    s = pg.evaluate("({xp:S.xp,rounds:S.stats.rounds,levels:S.stats.levels,badges:Object.keys(S.badges).length,deck:S.deck.length,hold:Object.keys(S.hold).length})"); b.close()
+bad = [r for r in rows if not r[3]]; print("state", s); print(f"{len(rows)-len(bad)}/{len(rows)} rounds fine,", len(errors), "errors"); [print(e) for e in errors[:12]]; sys.exit(1 if bad or errors else 0)

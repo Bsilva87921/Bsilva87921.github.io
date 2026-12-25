@@ -1,71 +1,31 @@
 #!/usr/bin/env python3
-"""Render the app icons from live CSS 3D (the same cube as the logo) and save every size the app needs."""
-import io, os
+"""App icons and the link-preview card, from the renders made by tools/pics.
+   python3 make_icons.py <folder with icon_day.png, icon_night.png and hero_w_day.png> [app folder]"""
+import base64, io, sys
 from pathlib import Path
-from PIL import Image
-from playwright.sync_api import sync_playwright
-
-ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(os.environ.get("PA_APP_DIR") or ROOT / "app") / "icons"
-FONTS = (ROOT / "src" / "fonts.css").read_text(encoding="utf-8")
-
-def icon_html(cube_px, rounded, full_bleed):
-    half = cube_px / 2
-    radius = "22.5%" if rounded else "0"
-    return f"""<!DOCTYPE html><html><head><style>{FONTS}
-html,body{{margin:0;width:1024px;height:1024px;background:transparent;overflow:hidden}}
-.bg{{position:absolute;inset:0;border-radius:{radius};overflow:hidden;
-  background:radial-gradient(60% 55% at 22% 18%,rgba(61,85,120,.95),transparent 70%),
-             radial-gradient(55% 50% at 86% 88%,rgba(122,51,65,.8),transparent 70%),
-             radial-gradient(45% 40% at 90% 12%,rgba(47,111,143,.6),transparent 70%),#0c1424}}
-.bg::before{{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 54%,rgba(255,255,255,.16),transparent 46%)}}
-.bg::after{{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(255,255,255,.08)}}
-.stars i{{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;opacity:.8}}
-.stage{{position:absolute;inset:0;display:grid;place-items:center;perspective:2400px}}
-.cube{{position:relative;width:{cube_px}px;height:{cube_px}px;transform-style:preserve-3d;transform:translateY({cube_px*0.04}px) rotateX(-27deg) rotateY(-38deg)}}
-.cube i{{position:absolute;inset:0;border-radius:{cube_px*0.13}px;display:grid;place-items:center;font:800 {cube_px*0.3}px/1 "PA Display",sans-serif;font-style:normal;color:#fff;
-  border:{max(3, cube_px*0.012)}px solid rgba(255,255,255,.45);box-shadow:inset 0 0 {cube_px*0.18}px rgba(255,255,255,.28);text-shadow:0 {cube_px*0.01}px {cube_px*0.04}px rgba(0,0,0,.25);backface-visibility:hidden}}
-.cube i:nth-child(1){{transform:translateZ({half}px);background:linear-gradient(135deg,#3d5578,#7a3341)}}
-.cube i:nth-child(2){{transform:rotateY(90deg) translateZ({half}px);background:linear-gradient(135deg,#2f6f8f,#1f3354)}}
-.cube i:nth-child(3){{transform:rotateX(90deg) translateZ({half}px);background:linear-gradient(135deg,#a8771a,#7a3341)}}
-.glow{{position:absolute;left:50%;top:76%;width:{cube_px*1.3}px;height:{cube_px*0.26}px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(154,174,203,.55),transparent);filter:blur(6px)}}
-</style></head><body><div class="bg"><div class="stars"><i style="left:16%;top:22%"></i><i style="left:80%;top:30%;width:4px;height:4px"></i><i style="left:24%;top:78%;width:4px;height:4px"></i><i style="left:74%;top:72%"></i></div><div class="glow"></div></div>
-<div class="stage"><div class="cube"><i>Pm</i><i>Ar</i><i>Ec</i></div></div></body></html>"""
-
-GLYPHS = {
-    "daily": '<circle cx="12" cy="12" r="4.2" fill="#fff" fill-opacity=".35"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="4.2"/>',
-    "profile": '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/>',
-    "tour": '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="#fff"/>',
-}
-
-def glyph_html(name):
-    return f"""<!DOCTYPE html><html><head><style>html,body{{margin:0;width:1024px;height:1024px;background:transparent}}
-.b{{position:absolute;inset:0;border-radius:22.5%;background:linear-gradient(135deg,#3d5578,#7a3341);display:grid;place-items:center;box-shadow:inset 0 0 0 8px rgba(255,255,255,.15)}}
-svg{{width:58%;height:58%}}</style></head><body><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{GLYPHS[name]}</svg></div></body></html>"""
-
-def shot(page, html, transparent=True):
-    page.set_content(html)
-    page.wait_for_timeout(250)
-    return Image.open(io.BytesIO(page.screenshot(omit_background=transparent))).convert("RGBA")
-
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+R = Path(sys.argv[1]); APP = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parents[2]; SRC = Path(__file__).resolve().parents[1] / "src"
+def icon():
+    """navy studio, ivory solid, and the brass face from the daylight take (same camera, warmer metal)"""
+    n, d = Image.open(R / "icon_night.png").convert("RGB"), Image.open(R / "icon_day.png").convert("RGB"); h, s, v = n.convert("HSV").split()
+    m = ImageChops.multiply(ImageChops.multiply(h.point(lambda x: 255 if 28 <= x <= 58 else 0), s.point(lambda x: 255 if x > 78 else 0)), v.point(lambda x: 255 if x > 50 else 0)); box = Image.new("L", n.size, 0)
+    ImageDraw.Draw(box).polygon([(258, 572), (556, 392), (572, 746)], fill=255); m = ImageChops.multiply(m, box).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(1.6))
+    face = ImageEnhance.Contrast(ImageEnhance.Color(ImageEnhance.Brightness(d).enhance(.93)).enhance(1.42)).enhance(1.12); return ImageEnhance.Contrast(Image.composite(face, n, m)).enhance(1.04)
+def crop(im, k): w = im.width / k; cx, cy = 534, 490; x, y = min(max(0, cx - w / 2), im.width - w), min(max(0, cy - w / 2), im.height - w); return im.crop((round(x), round(y), round(x + w), round(y + w)))
+def rounded(im, r=.225):
+    S = im.width; a = Image.new("L", (S * 2, S * 2), 0); ImageDraw.Draw(a).rounded_rectangle([0, 0, S * 2 - 1, S * 2 - 1], r * S * 2, fill=255); im = im.convert("RGBA"); im.putalpha(a.resize((S, S), Image.LANCZOS)); return im
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = APP / "icons"; out.mkdir(parents=True, exist_ok=True); im = icon(); big = crop(im, 1.34); size = lambda i, n: i.resize((n, n), Image.LANCZOS)
+    for n in (192, 512): rounded(size(big, n)).save(out / f"icon-{n}.png"); size(crop(im, 1.06), n).save(out / f"maskable-{n}.png")
+    size(big, 180).save(out / "apple-touch-icon.png"); rounded(size(crop(im, 1.62), 32), .2).save(out / "favicon-32.png")
+    for old in ("shortcut-daily.png", "shortcut-profile.png", "shortcut-tour.png"): (out / old).unlink(missing_ok=True)
+    from playwright.sync_api import sync_playwright
+    uri = lambda i, q=90: "data:image/jpeg;base64," + base64.b64encode((lambda b: (i.convert("RGB").save(b, "JPEG", quality=q), b.getvalue())[1])(io.BytesIO())).decode(); hero = Image.open(R / "hero_w_day.png").convert("RGB"); png = io.BytesIO(); rounded(size(big, 128)).save(png, "PNG")
+    html = f"""<!DOCTYPE html><style>{(SRC / 'fonts.css').read_text()}*{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;overflow:hidden;font-family:"PA Text",sans-serif;color:#1a2230;background:#bbafa0 url({uri(hero)}) 100% 46%/1330px auto no-repeat}}
+.p{{position:absolute;left:46px;top:50%;transform:translateY(-50%);width:432px;padding:38px 38px 36px;border-radius:40px;background:rgba(252,251,248,.76);border:1.5px solid rgba(255,255,255,.85);backdrop-filter:saturate(150%) blur(26px);box-shadow:0 30px 70px -26px rgba(26,34,48,.55)}}img{{width:66px;height:66px;display:block}}h1{{margin-top:22px;font-size:56px;line-height:1.02;font-weight:650;letter-spacing:-.036em}}p{{margin-top:18px;font-size:25px;line-height:1.36;color:#434c5c}}small{{display:block;margin-top:24px;font-size:19px;font-weight:600;color:#8a6526}}</style>
+<div class="p"><img src="data:image/png;base64,{base64.b64encode(png.getvalue()).decode()}"><h1>Polymath<br>Arcade</h1><p>42 brain games and 2,100 levels in ten subjects.</p><small>A Probable app by Bruno Silva</small></div>"""
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        page = b.new_page(viewport={"width": 1024, "height": 1024})
-        anyicon = shot(page, icon_html(430, True, False))
-        full = shot(page, icon_html(430, False, True), transparent=False)
-        mask = shot(page, icon_html(330, False, True), transparent=False)
-        for size in (512, 192):
-            anyicon.resize((size, size), Image.LANCZOS).save(OUT / f"icon-{size}.png", optimize=True)
-            mask.convert("RGB").resize((size, size), Image.LANCZOS).save(OUT / f"maskable-{size}.png", optimize=True)
-        full.convert("RGB").resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png", optimize=True)
-        anyicon.resize((32, 32), Image.LANCZOS).save(OUT / "favicon-32.png", optimize=True)
-        for name in GLYPHS:
-            shot(page, glyph_html(name)).resize((96, 96), Image.LANCZOS).save(OUT / f"shortcut-{name}.png", optimize=True)
-        b.close()
-    for f in sorted(OUT.iterdir()):
-        print(f.name, Image.open(f).size, f"{f.stat().st_size/1024:.1f} KB")
-
-if __name__ == "__main__":
-    main()
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630}); pg.set_content(html); pg.wait_for_timeout(500); shot = pg.screenshot(); b.close()
+    Image.open(io.BytesIO(shot)).convert("RGB").save(APP / "og-image.jpg", quality=88)
+    for f in sorted(out.iterdir()) + [APP / "og-image.jpg"]: print(f.name, Image.open(f).size, f"{f.stat().st_size / 1024:.0f} KB")
+if __name__ == "__main__": main()

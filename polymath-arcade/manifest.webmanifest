@@ -1,7 +1,7 @@
 {
   "name": "Polymath Arcade · Probable",
   "short_name": "Polymath",
-  "description": "Adaptive 3D brain games across 10 subjects: math, English, physics, coding, science, finance, economics, business and the real world. A Probable app by Bruno Silva.",
+  "description": "42 games and 2,100 levels across math, science, coding, money, language and the real world. A Probable app by Bruno Silva.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#0a0f18",
-  "theme_color": "#0a0f18",
+  "background_color": "#f3f1ec",
+  "theme_color": "#f3f1ec",
   "lang": "en-US",
   "dir": "ltr",
   "categories": [
@@ -48,40 +48,37 @@
   ],
   "shortcuts": [
     {
-      "name": "Daily Challenge",
-      "short_name": "Daily",
-      "description": "Today's 10-subject challenge",
-      "url": "./#daily",
+      "name": "Today",
+      "short_name": "Today",
+      "url": "./#today",
       "icons": [
         {
-          "src": "icons/shortcut-daily.png",
-          "sizes": "96x96",
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "Profile and badges",
-      "short_name": "Profile",
-      "description": "Skill radar, levels and badges",
-      "url": "./#profile",
+      "name": "All games",
+      "short_name": "Games",
+      "url": "./#games",
       "icons": [
         {
-          "src": "icons/shortcut-profile.png",
-          "sizes": "96x96",
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "Take the tour",
-      "short_name": "Tour",
-      "description": "A one-minute walkthrough",
-      "url": "./#tour",
+      "name": "Your progress",
+      "short_name": "You",
+      "url": "./#you",
       "icons": [
         {
-          "src": "icons/shortcut-tour.png",
-          "sizes": "96x96",
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
           "type": "image/png"
         }
       ]
@@ -93,14 +90,42 @@
       "sizes": "1280x800",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "The game browser: 21 games on a 3D periodic table"
+      "label": "Today: the daily challenge and a workout picked for you"
+    },
+    {
+      "src": "screenshots/wide-games.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "The whole library, 42 games"
     },
     {
       "src": "screenshots/narrow.jpg",
       "sizes": "780x1688",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Polymath Arcade on a phone"
+      "label": "Today: the daily challenge and a workout picked for you"
+    },
+    {
+      "src": "screenshots/narrow-games.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "42 games in ten subjects"
+    },
+    {
+      "src": "screenshots/narrow-levels.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "A 50-level journey in every game"
+    },
+    {
+      "src": "screenshots/narrow-play.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Laser Lab, level 17"
     }
   ]
 }

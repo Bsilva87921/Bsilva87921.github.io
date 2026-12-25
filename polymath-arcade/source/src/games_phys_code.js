@@ -4,10 +4,10 @@
 
 /* ---------- Planet Launch ---------- */
 const PLANETS = {
-  earth: { name: 'Earth', g: 9.81, sky: ['#5fa9e3', '#d4ecfb'], ground: '#4c9a48', edge: '#357033' },
-  moon: { name: 'the Moon', g: 1.62, sky: ['#03040a', '#1d2136'], ground: '#a3a5ad', edge: '#757884', stars: true },
-  mars: { name: 'Mars', g: 3.71, sky: ['#c97b52', '#f1c9a8'], ground: '#b4532e', edge: '#843a1e' },
-  jupiter: { name: 'Jupiter', g: 24.79, sky: ['#b5865b', '#efdab6'], ground: '#9c6b3c', edge: '#73502b', bands: true }
+  earth: { name: 'Earth', g: 9.81, sky: ['#86a7c9', '#e4eaeb'], ground: '#7e8d69', edge: '#596a4c' },
+  moon: { name: 'the Moon', g: 1.62, sky: ['#070b14', '#1d2839'], ground: '#a7a59f', edge: '#77756f', stars: true },
+  mars: { name: 'Mars', g: 3.71, sky: ['#b78a70', '#ecd6c2'], ground: '#9c6149', edge: '#6f4334' },
+  jupiter: { name: 'Jupiter', g: 24.79, sky: ['#a68f74', '#e9dcc6'], ground: '#8f785c', edge: '#685641', bands: true }
 };
 function launchTargets(d, r) {
   const seq = d <= 1 ? ['earth', 'earth', 'earth'] : d === 2 ? ['earth', 'earth', 'moon'] : d === 3 ? ['earth', 'moon', 'mars'] : r.shuffle(['earth', 'moon', 'mars', 'jupiter']).slice(0, 3);
@@ -43,7 +43,7 @@ function collideShot(x1, y1, x2, y2, T) {
 const STARFIELD = Array.from({ length: 60 }, (_, i) => [((i * 7919) % 1000) / 1000, ((i * 4111) % 1000) / 1000, (i % 3) + 1]);
 IMPL.launch = {
   play(ctx) {
-    const r = ctx.r, d = ctx.diff, targets = launchTargets(d, r), SHOTS = 12;
+    const r = ctx.r, d = ctx.diff, targets = launchTargets(d, r), SHOTS = ctx.stage ? [14, 12, 8, 10, 12][ctx.L.si] : 12, PAR = ctx.stage ? [6, 5, 5, 4, 5][ctx.L.si] : 5;
     let ti = 0, shotsUsed = 0, shotsThis = 0, hits = 0, score = 0, firstShotHit = false, ghosts = [], flight = null;
     let angle = 45, speed = Math.round(targets[0].vmax * 5) / 10;
     let cw = 600, chh = 336, dpr = 1, shakeT = 0, flash = 0, lastNow = 0, beam = 0;
@@ -128,7 +128,7 @@ IMPL.launch = {
         const sun = c.createRadialGradient(cw * 0.86, chh * 0.16, 2, cw * 0.86, chh * 0.16, 70); sun.addColorStop(0, 'rgba(255,250,220,1)'); sun.addColorStop(0.25, 'rgba(255,236,160,.85)'); sun.addColorStop(1, 'rgba(255,236,160,0)');
         c.fillStyle = sun; c.fillRect(cw * 0.86 - 70, chh * 0.16 - 70, 140, 140);
         for (let k = 0; k < 3; k++) { const cx = ((tt * (10 + k * 4) + k * 260) % (cw + 240)) - 120, cy = chh * (0.18 + k * 0.1); c.fillStyle = 'rgba(255,255,255,.82)'; ellipse(c, cx, cy, 46, 13); c.fill(); ellipse(c, cx - 18, cy - 9, 22, 14); c.fill(); ellipse(c, cx + 14, cy - 11, 26, 16); c.fill(); }
-        c.fillStyle = 'rgba(52,120,64,.45)'; c.beginPath(); c.moveTo(0, G); for (let x = 0; x <= cw; x += 12) c.lineTo(x, G - 18 - Math.sin(x / 70) * 12 - Math.sin(x / 23) * 4); c.lineTo(cw, G); c.fill();
+        c.fillStyle = 'rgba(96,116,86,.4)'; c.beginPath(); c.moveTo(0, G); for (let x = 0; x <= cw; x += 12) c.lineTo(x, G - 18 - Math.sin(x / 70) * 12 - Math.sin(x / 23) * 4); c.lineTo(cw, G); c.fill();
       } else if (t.planet === 'moon') {
         const ex = cw * 0.82, ey = chh * 0.2, er = Math.max(14, cw * 0.03);
         const eg = c.createRadialGradient(ex - er * 0.3, ey - er * 0.3, 1, ex, ey, er); eg.addColorStop(0, '#9be3ff'); eg.addColorStop(0.55, '#2f7bd8'); eg.addColorStop(1, '#173f7a');
@@ -136,7 +136,7 @@ IMPL.launch = {
         c.fillStyle = 'rgba(70,170,90,.85)'; ellipse(c, ex - er * 0.2, ey + er * 0.1, er * 0.35, er * 0.22); c.fill();
       } else if (t.planet === 'mars') {
         c.fillStyle = 'rgba(255,240,220,.9)'; ellipse(c, cw * 0.8, chh * 0.18, 9, 9); c.fill();
-        c.fillStyle = 'rgba(140,55,28,.5)'; c.beginPath(); c.moveTo(0, G); for (let x = 0; x <= cw; x += 10) c.lineTo(x, G - 10 - Math.abs(Math.sin(x / 90)) * 22); c.lineTo(cw, G); c.fill();
+        c.fillStyle = 'rgba(120,72,52,.4)'; c.beginPath(); c.moveTo(0, G); for (let x = 0; x <= cw; x += 10) c.lineTo(x, G - 10 - Math.abs(Math.sin(x / 90)) * 22); c.lineTo(cw, G); c.fill();
       } else {
         for (let i = 0; i < 6; i++) { const y = chh * (0.04 + i * 0.13), off = (tt * (i % 2 ? 9 : -7)) % 80; const bg = c.createLinearGradient(0, y, 0, y + chh * 0.07); bg.addColorStop(0, 'rgba(120,62,24,0)'); bg.addColorStop(0.5, `rgba(${110 + i * 8},${58 + i * 5},26,.22)`); bg.addColorStop(1, 'rgba(120,62,24,0)'); c.fillStyle = bg; c.fillRect(-80 + off, y, cw + 160, chh * 0.07); }
         c.fillStyle = 'rgba(190,80,50,.45)'; ellipse(c, cw * 0.72 + Math.sin(tt * 0.2) * 12, chh * 0.32, 34, 15); c.fill();
@@ -146,14 +146,14 @@ IMPL.launch = {
       c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(-20, G, cw + 40, 2);
       if (t.planet === 'moon') { [[0.18, 0.5, 16], [0.42, 0.75, 10], [0.66, 0.45, 20], [0.88, 0.8, 9]].forEach(([fx, fy, rr]) => { c.fillStyle = 'rgba(80,82,92,.45)'; ellipse(c, cw * fx, G + (chh - G) * fy, rr, rr * 0.35); c.fill(); }); }
       const step = s * 10 < 36 ? 20 : 10;
-      c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '600 10px "JetBrains Mono", monospace'; c.textAlign = 'center';
+      c.fillStyle = 'rgba(255,255,255,.92)'; c.font = '500 10.5px "PA Text", system-ui, sans-serif'; c.textAlign = 'center';
       for (let m = 0; m <= t.W; m += step) { const x = X(m); c.fillRect(x - 0.5, G + 4, 1, 6); c.fillText(m + ' m', x, G + 22); }
       if (t.wall) {
         const wx = X(t.wall.x - 0.6), wy = Y(t.wall.h), ww = 1.2 * s, wh = t.wall.h * s;
         const wg = c.createLinearGradient(wx, 0, wx + ww, 0); wg.addColorStop(0, '#2b3044'); wg.addColorStop(0.5, '#5a6178'); wg.addColorStop(1, '#2b3044');
         c.fillStyle = wg; c.fillRect(wx, wy, ww, wh); c.fillStyle = '#9aa3bd'; c.fillRect(wx, wy, ww, 3);
       }
-      const tc = cssVar('--d-physics') || '#22d3ee', pulse = (Math.sin(tt * 4) + 1) / 2;
+      const tc = '#ffc98a', pulse = (Math.sin(tt * 4) + 1) / 2;
       const px = X(t.D), py = Y(t.H);
       const bm = c.createLinearGradient(0, py, 0, 0); bm.addColorStop(0, hexA(tc, 0.32 + beam * 0.4)); bm.addColorStop(1, hexA(tc, 0));
       c.fillStyle = bm; c.fillRect(X(t.D - t.w), 0, 2 * t.w * s, py - 4);
@@ -173,7 +173,7 @@ IMPL.launch = {
         c.save(); c.shadowColor = '#ffffff'; c.shadowBlur = 12; strokePath(c, flight.path, 'rgba(255,255,255,.95)', 2.5); c.restore();
         const n = flight.path.length;
         for (let k = Math.max(0, n - 14); k < n; k++) { const q = flight.path[k], f = (k - (n - 14)) / 14; c.fillStyle = `rgba(255,210,140,${0.08 + f * 0.35})`; ellipse(c, X(q[0]), Y(q[1]), 2 + f * 6, 2 + f * 6); c.fill(); }
-        const bx = X(flight.px), by = Y(flight.py), ac = cssVar('--accent-2') || '#f472b6';
+        const bx = X(flight.px), by = Y(flight.py), ac = '#e79a3c';
         if (by < 6) { c.fillStyle = ac; c.beginPath(); c.moveTo(bx, 4); c.lineTo(bx - 7, 16); c.lineTo(bx + 7, 16); c.fill(); c.fillStyle = '#fff'; c.fillText(fmt(flight.py, 0) + ' m', bx, 30); }
         else { const og = c.createRadialGradient(bx - 2, by - 2, 1, bx, by, 9); og.addColorStop(0, '#ffffff'); og.addColorStop(0.4, '#ffe08a'); og.addColorStop(1, ac); c.save(); c.shadowColor = ac; c.shadowBlur = 18; c.fillStyle = og; ellipse(c, bx, by, 7, 7); c.fill(); c.restore(); }
       }
@@ -230,7 +230,7 @@ IMPL.launch = {
         const pts = [500, 350, 250][shotsThis - 1] || 150;
         score += pts; if (shotsThis === 1) firstShotHit = true;
         SFX.good(); readout.className = 'readout good'; beam = 1; shakeT = 0.35;
-        spawn(ix, iy, cssVar('--d-physics') || '#22d3ee', 34, 'spark'); spawn(ix, iy, '#ffffff', 12, 'spark');
+        spawn(ix, iy, '#ffc98a', 34, 'spark'); spawn(ix, iy, '#ffffff', 12, 'spark');
         readout.textContent = `Hit${shotsThis === 1 ? ' on the first shot' : ''}! +${pts} · flight ${fmt(f.tt, 1)} s · peak ${fmt(f.maxY, 1)} m`;
         updHud();
         ctx.timeout(() => { ti++; if (ti >= targets.length) end(); else setupTarget(); }, 1700);
@@ -250,10 +250,10 @@ IMPL.launch = {
       else fireB.disabled = false;
     }
     function end() {
-      const stars = hits === 3 ? (shotsUsed <= 5 ? 3 : shotsUsed <= 8 ? 2 : 1) : 0;
+      const stars = hits === 3 ? (shotsUsed <= PAR ? 3 : shotsUsed <= PAR + 3 ? 2 : 1) : 0;
       ctx.finish({
         score, stars, perf: hits / 3, badges: firstShotHit ? ['bullseye'] : [],
-        summary: [['Targets hit', `${hits}/3`], ['Shots used', `${shotsUsed}/${SHOTS}`], ['Goal for 3★', '3 hits in 5 shots']],
+        summary: [['Targets hit', `${hits}/3`], ['Shots used', `${shotsUsed}/${SHOTS}`], ['For 3 stars', `3 hits in ${PAR} shots`]],
         lesson: 'On flat ground, range = v² × sin(2 × angle) / g. Double the speed and the range quadruples. On the Moon, with 1/6 of Earth’s gravity, the same shot flies about 6 times farther.'
       });
     }
@@ -427,23 +427,53 @@ function rcSimulate(L, prog, onStep) {
   }
   return { won: false, steps, why: 'end', left: left.size };
 }
+/* A fresh puzzle: write a random program in the chapter's style, walk it on open ground, and wall off everything it doesn't touch.
+   Because the puzzle comes from a working program, it can always be solved. */
+const RC_STYLE = [
+  { c: 'Move forward and turn until every gem is yours.', t: 'Computers follow instructions exactly, one at a time, in order. That is called sequencing.' },
+  { c: 'Plan the turns before you press Run.', t: 'Tracing a program in your head before you run it is how programmers catch bugs early.' },
+  { c: 'Several gems, one route. Which order is shortest?', t: 'Finding the shortest route first, then writing it down, is algorithm design.' },
+  { c: 'Look for a stretch that repeats, and put it in P1.', t: 'Functions let you write a pattern once and use it many times.' },
+  { c: 'The room in Main is tight. Let P1 do the walking.', t: 'Good functions are small, and useful in more than one place.' },
+  { c: 'The same moves, facing a new way each time.', t: 'A function that ends with a turn can walk around a whole shape.' },
+  { c: 'P1 can call itself. Use it to go on and on.', t: 'A function that calls itself is recursion, one way to make a loop.' },
+  { c: 'One step of the pattern, then P1 again.', t: 'Recursion handles a pattern of any length with the same few commands.' },
+  { c: 'A start in Main, then a loop in P1.', t: 'Setup first, loop second: the shape of a great many real programs.' },
+  { c: 'A long pattern and very little room. Find the smallest loop.', t: 'Short programs come from seeing the pattern under the path.' }
+];
+const RC_NAMES = ['Straight shot', 'Side street', 'Zigzag', 'The long way', 'Switchback', 'Crossroads', 'Back alley', 'Stepping stones', 'The bend', 'Round the block', 'Hairpin', 'Lighthouse path', 'Garden walk', 'Old bridge', 'Quiet lane', 'Harbor steps'];
+function rcMake(r, tier, si) {
+  const st = RC_STYLE[tier - 1], turn = () => r.pick(['L', 'R']), body = n => { const b = ['F']; while (b.length < n) b.push(b[b.length - 1] === 'F' && r.chance(0.5) ? turn() : 'F'); return b; };
+  for (let t = 0; t < 900; t++) {
+    const extra = si === 4 ? 1 : 0, prog = { main: [], p1: [] }; let loops = 0;
+    if (tier <= 3) { const n = 3 + tier * 2 + extra * 2 + r.int(0, 1); while (prog.main.length < n) prog.main.push(prog.main.length && prog.main[prog.main.length - 1] === 'F' && r.chance(0.36) ? turn() : 'F'); while (prog.main[prog.main.length - 1] !== 'F') prog.main[prog.main.length - 1] = 'F'; }
+    else if (tier <= 6) { prog.p1 = body(tier === 4 ? 3 : 3 + r.int(0, 1) + extra); if (tier === 6) prog.p1.push(turn()); const k = r.int(2, 3 + extra); for (let i = 0; i < k; i++) { prog.main.push('P'); if (tier === 5 && i < k - 1 && r.chance(0.5)) prog.main.push(turn()); } }
+    else { prog.p1 = body(2 + r.int(0, Math.min(3, tier - 6)) + extra); prog.p1.push('P'); if (tier >= 9) prog.main.push(...body(r.int(1, 2))); prog.main.push('P'); loops = r.int(3, tier >= 9 ? 5 : 4); }
+    /* walk it on open ground */
+    let x = 0, y = 0, d = 0; const path = [[0, 0]], run = (list, depth) => { for (const c of list) { if (path.length > 40) return false; if (c === 'L') d = (d + 3) % 4; else if (c === 'R') d = (d + 1) % 4; else if (c === 'F') { x += RC_DIRS[d][0]; y += RC_DIRS[d][1]; path.push([x, y]); } else if (c === 'P') { if (loops && depth >= loops) return true; run(prog.p1, depth + 1); if (loops) return true; } } return true; };
+    if (!run(prog.main, 0)) continue; const xs = path.map(p => p[0]), ys = path.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0 + 1, H = Math.max(...ys) - y0 + 1, uniq = new Set(path.map(p => p.join()));
+    if (W > 9 || H > 7 || path.length < 4 || uniq.size < path.length * 0.75 || (tier > 1 && (H < 2 || W < 2))) continue;
+    const end = path[path.length - 1]; if (end.join() === '0,0') continue; const gems = new Set([end.join()]), pool = path.slice(1, -1).filter(p => p.join() !== '0,0'), want = Math.min(pool.length, r.int(tier === 1 ? 0 : 1, 1 + Math.floor(tier / 3))); r.sample(pool, want).forEach(p => gems.add(p.join()));
+    const map = [...Array(H)].map((_, yy) => [...Array(W)].map((_, xx) => { const k = (xx + x0) + ',' + (yy + y0); return k === '0,0' ? 'S' : gems.has(k) ? 'G' : uniq.has(k) ? '.' : '#'; }).join('')), L = { map, main: 0, p1: 0 };
+    if (!rcSimulate(L, prog).won) continue; const used = prog.main.length + prog.p1.length, way = rcFlat(L), flat = way.length; if (!flat) continue; if (tier > 3 && flat <= used + 1) continue;
+    const best = tier <= 3 ? flat : Math.min(used, flat);
+    return { name: r.pick(RC_NAMES), map, main: tier <= 3 ? Math.max(6, flat + 3) : prog.main.length + (tier <= 6 ? 2 : 1), p1: tier <= 3 ? 0 : prog.p1.length + 1, best, concept: st.c, take: st.t, sol: tier <= 3 ? way + '|' : prog.main.join('') + '|' + prog.p1.join('') };
+  }
+  return Object.assign({}, RC_LEVELS[tier - 1]);
+}
+/* the fewest plain moves (no functions) that collect every gem: breadth-first over place, direction and gems held */
+function rcFlat(L) {
+  const M = rcParse(L), idx = new Map(M.gems.map((g, i) => [g.x + ',' + g.y, i])), all = (1 << M.gems.length) - 1; if (M.gems.length > 8) return ''; let q = [[M.start.x, M.start.y, 0, 0, '']], n = 0; const seenS = new Set(['0']);
+  while (q.length && n++ < 60) { const nq = []; for (const [x, y, d, m, way] of q) { if (m === all) return way; for (const c of 'FLR') { let nx = x, ny = y, nd = d, nm = m; if (c === 'L') nd = (d + 3) % 4; else if (c === 'R') nd = (d + 1) % 4; else { nx += RC_DIRS[d][0]; ny += RC_DIRS[d][1]; if (nx < 0 || ny < 0 || nx >= M.W || ny >= M.H || M.walls.has(nx + ',' + ny)) continue; const g = idx.get(nx + ',' + ny); if (g !== undefined) nm |= 1 << g; } const k = nx + ',' + ny + ',' + nd + ',' + nm; if (!seenS.has(k)) { seenS.add(k); nq.push([nx, ny, nd, nm, way + c]); } } } q = nq; }
+  return '';
+}
+/* one model solution for each hand-made level, Main then P1 */
+['FFF|', 'FRFFLF|', 'FFFRFF|', 'FRFLFRFLFRFLF|', 'FPPP|RFLF', 'PPP|FFFR', 'P|FP', 'P|FRFLP', 'PPP|FFFFR', 'P|FFFFRP'].forEach((w, i) => { RC_LEVELS[i].sol = w; });
 IMPL.robot = {
-  intro() {
-    const grid = h('div', { class: 'lvl-grid' });
-    RC_LEVELS.forEach((L, i) => {
-      const n = i + 1, st = S.robot.stars[n] || 0, locked = n > S.robot.unlocked;
-      grid.append(h('button', { type: 'button', disabled: locked, title: L.name, 'aria-label': `Level ${n}: ${L.name}${locked ? ' (locked)' : ''}`, onclick: () => openGame('robot', { level: n }) }, n, h('span', { class: 's', html: starsHTML(st) })));
-    });
-    const nextLvl = Math.min(S.robot.unlocked, RC_LEVELS.length);
-    return h('div', null, h('h3', null, 'Levels'), grid,
-      h('div', { class: 'sheet-actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeModal }, 'Back'), h('button', { class: 'btn primary', type: 'button', onclick: () => openGame('robot', { level: nextLvl }) }, `Play level ${nextLvl}`)));
-  },
   play(ctx) {
-    const n = clamp(ctx.opts.level || Math.min(S.robot.unlocked, RC_LEVELS.length), 1, RC_LEVELS.length);
-    const L = RC_LEVELS[n - 1], M = rcParse(L);
+    const si = ctx.L ? ctx.L.si : 1, L = ctx.L && si === 0 ? RC_LEVELS[ctx.L.chap] : rcMake(ctx.r, ctx.L ? ctx.L.tier : ctx.diff, si), M = rcParse(L), MAXRUN = si === 2 ? 3 : 0;
     const prog = { main: [], p1: [] };
-    let active = 'main', running = false, runs = 0, cell = 48, fast = false;
-    $('#gSub').textContent = `Coding · Level ${n} of ${RC_LEVELS.length}`;
+    let active = 'main', running = false, runs = 0, cell = 48, fast = false, helped = false;
     const GAP = 5;
     const stage = h('div', { class: 'rc-stage', role: 'img', 'aria-label': `Level map, ${M.W} by ${M.H} tiles, ${M.gems.length} gems` });
     const board = h('div', { class: 'rc-board' });
@@ -529,7 +559,7 @@ IMPL.robot = {
     function run() {
       if (running || ctx.done) return;
       if (!prog.main.length) { say('Add commands to Main first.', 'bad'); return; }
-      resetBot(); running = true; runs++; say('Running…');
+      resetBot(); running = true; runs++; if (MAXRUN) ctx.hud('runs', 'Runs left', String(MAXRUN - runs)); say('Running…');
       const events = [];
       const res = rcSimulate(L, prog, ev => events.push(ev));
       const stepT = fast ? 120 : 250;
@@ -543,7 +573,7 @@ IMPL.robot = {
         if (ev.cmd === 'L') rot -= 90; else if (ev.cmd === 'R') rot += 90;
         rx = ev.x; ry = ev.y; placeBot(ev.bump);
         if (ev.bump) SFX.thud();
-        if (ev.got) { const ge = gemEls[ev.x + ',' + ev.y]; ge.classList.add('got'); SFX.coin(); burstFrom(ge, cssVar('--d-coding'), 16); }
+        if (ev.got) { const ge = gemEls[ev.x + ',' + ev.y]; ge.classList.add('got'); SFX.coin(); burstFrom(ge, cssVar('--brass-2'), 16); }
         ctx.timeout(tick, stepT);
       };
       ctx.timeout(tick, 180);
@@ -551,27 +581,23 @@ IMPL.robot = {
     function done(res) {
       running = false; clearRun();
       if (res.won) return win();
-      SFX.bad();
+      SFX.bad(); if (MAXRUN && runs >= MAXRUN) { ctx.timeout(() => lose('Three runs, and one more bug to find.'), 900); return; }
       if (res.why === 'limit') say('Stopped after 400 moves. Your program may loop forever without reaching every gem.', 'bad');
       else if (res.why === 'depth') say('Too many nested P1 calls. Make sure P1 moves the robot before calling itself.', 'bad');
       else say(`The program ended with ${res.left} gem${res.left === 1 ? '' : 's'} left. Edit it and run again.`, 'bad');
+      if (runs >= 3 && !helped) helpB.hidden = false;
     }
     function win() {
       const used = prog.main.length + prog.p1.length;
-      const stars = used <= L.best ? 3 : used <= L.best + 2 ? 2 : 1;
-      const prev = S.robot.stars[n] || 0;
-      S.robot.stars[n] = Math.max(prev, stars);
-      if (n >= S.robot.unlocked && n < RC_LEVELS.length) S.robot.unlocked = n + 1;
-      const all = RC_LEVELS.every((_, i) => S.robot.stars[i + 1]);
+      const stars = helped ? 1 : used <= L.best ? 3 : used <= L.best + 2 ? 2 : 1;
       SFX.good();
       ctx.finish({
-        score: stars * 100 + (prev ? 0 : 50), stars, perf: stars / 3, noAdapt: true, badges: all ? ['robot'] : [],
-        title: `Level ${n} cleared`,
-        summary: [['Commands used', String(used)], ['Fewest possible', String(L.best)], ['Runs', String(runs)]],
-        lesson: L.take + (stars < 3 ? ` For 3 stars, solve it with ${L.best} commands.` : ''),
-        again: n < RC_LEVELS.length ? { label: `Level ${n + 1}`, opts: { level: n + 1 } } : { label: 'Replay level', opts: { level: n } }
+        score: stars * 100 + 50, stars, perf: stars / 3, badges: Journey.done('robot') >= 9 ? ['robot'] : [],
+        summary: [['Commands used', String(used)], ['Par', String(L.best)], ['Runs', String(runs)]],
+        lesson: L.take + (stars < 3 ? ` For 3 stars, solve it with ${L.best} commands or fewer.` : '')
       });
     }
+    function lose(why) { ctx.finish({ score: 0, stars: 0, perf: 0.2, title: 'Not this time', scoreText: '–', summary: [['Runs', String(runs)], ['Par', String(L.best)]], lesson: why + ' ' + L.take }); }
     const mkRow = (key, label, limit) => {
       const slots = h('div', { class: 'rc-slots' });
       const row = h('div', { class: 'rc-row', role: 'button', tabindex: '0', 'aria-label': `${label} program, ${limit} slots. Select to add commands here.`, onclick: () => { active = key; drawRows(); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); active = key; drawRows(); } } }, h('b', null, label), slots);
@@ -580,13 +606,14 @@ IMPL.robot = {
     };
     const pal = h('div', { class: 'rc-pal', role: 'group', 'aria-label': 'Commands' },
       ['F', 'L', 'R'].concat(L.p1 ? ['P'] : []).map(c => h('button', { type: 'button', onclick: () => add(c), 'aria-label': 'Add ' + RC_CMD[c].name }, RC_CMD[c].sym, h('small', null, RC_CMD[c].name))));
+    const helpB = h('button', { class: 'btn ghost', type: 'button', hidden: true, onclick: () => { if (running || ctx.done) return; helped = true; helpB.hidden = true; [prog.main, prog.p1] = L.sol.split('|').map(w => [...w]); resetBot(); drawRows(); say('Here’s one way. Press Run and follow along.'); } }, 'Show me how'); ctx.peek = () => ({ L, running });
     const speedB = h('button', { class: 'btn small', type: 'button', onclick: () => { fast = !fast; speedB.textContent = fast ? 'Speed: fast' : 'Speed: normal'; } }, 'Speed: normal');
     ctx.body.append(h('div', { class: 'stack' },
-      h('div', { class: 'rc-top' }, h('div', null, h('h3', null, `Level ${n}: ${L.name}`), h('p', { class: 'rc-concept' }, L.concept))),
+      h('div', { class: 'rc-top' }, h('div', null, h('h3', null, L.name), h('p', { class: 'rc-concept' }, L.concept))),
       stage,
       h('div', { class: 'rc-prog' }, mkRow('main', 'Main', L.main), L.p1 ? mkRow('p1', 'P1', L.p1) : null),
       pal, msg,
-      h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: run }, '▶ Run'), h('button', { class: 'btn', type: 'button', onclick: () => { if (!running) { resetBot(); say(''); } } }, 'Reset robot'), h('button', { class: 'btn ghost', type: 'button', onclick: () => { if (!running) { prog.main = []; prog.p1 = []; drawRows(); say(''); } } }, 'Clear'), speedB),
+      h('div', { class: 'row center' }, helpB, h('button', { class: 'btn primary', type: 'button', onclick: run }, h('span', { html: ICON.play, style: 'display:grid' }), 'Run'), h('button', { class: 'btn', type: 'button', onclick: () => { if (!running) { resetBot(); say(''); } } }, 'Reset robot'), h('button', { class: 'btn ghost', type: 'button', onclick: () => { if (!running) { prog.main = []; prog.p1 = []; drawRows(); say(''); } } }, 'Clear'), speedB),
       h('p', { class: 'prompt' }, 'Tip: tap a command in a row to remove it.', h('span', { class: 'kbd-only' }, ' Keyboard: ↑ ← → add moves, P adds P1, Backspace removes, Enter runs.'))));
     ctx.onKey(e => {
       if (e.key === 'ArrowUp') { add('F'); return true; }
@@ -597,7 +624,7 @@ IMPL.robot = {
       if (e.key === 'Enter') { run(); return true; }
       return false;
     });
-    ctx.hud('lvl', 'Level', `${n}/10`);
+    if (MAXRUN) ctx.hud('runs', 'Runs left', String(MAXRUN)); if (si === 3) ctx.countdown(130, () => { if (!ctx.done) lose('The clock beat you this time.'); });
     buildBoard(); resetBot(); drawRows();
     const onResize = () => { if (!running) { buildBoard(); resetBot(); } };
     window.addEventListener('resize', onResize);

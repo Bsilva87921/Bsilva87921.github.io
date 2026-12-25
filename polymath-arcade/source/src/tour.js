@@ -1,39 +1,23 @@
 /* =====================================================================
    Guided tour: a spotlight that glides between parts of the app and a
-   3D card that turns over for each step, led by a little guide cube.
+   glass card that explains each one.
    ===================================================================== */
 const Tour = (() => {
   let root = null, card = null, spot = null, steps = [], i = 0, raf = 0, lastKey = '', busy = false, returnFocus = null, onKeyRef = null;
   const isVis = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== 'hidden'; };
   const pick = sels => { for (const s of [].concat(sels || [])) { const el = $(s); if (isVis(el)) return el; } return null; };
-  const FACES = [[0, 0], [0, -90], [0, -180], [0, -270], [-90, -360], [90, -360], [0, -450], [0, -540], [-90, -720], [0, -720], [0, -810]];
-
   function defs() {
     const list = [
-      { id: 'welcome', center: true, art: 'carousel', title: 'Welcome to Polymath Arcade',
-        body: `${GAMES.length} quick games across ${DOMAIN_ORDER.length} subjects, from mental math to supply and demand. This short tour shows you around.`,
-        note: 'A Probable app by Bruno Silva', next: 'Start the tour', back: 'Not now' },
-      { id: 'card', sel: '.hero .pwrap', optional: true, title: 'Your player card',
-        body: 'Every round earns XP. Climb ten ranks, from Rookie to Polymath. Tap the card to flip it and see your lab record.' },
-      { id: 'stats', sel: '.hero-stats', title: 'Goal, streak and badges',
-        body: `Play 3 rounds a day to hit your daily goal, come back tomorrow to grow your streak, and unlock ${BADGES.length} badges on the way.` },
-      { id: 'daily', sel: '.holo', title: 'The Daily Challenge',
-        body: 'One question from every subject, the same set for everyone today. Your first finish each day earns double XP.' },
-      { id: 'legend', sel: '.legend', title: 'Filter by subject',
-        body: 'Jump straight to Math, Coding, Finance or any of the ten subjects.' },
-      { id: 'tile', sel: '#gameTable .tile', title: 'Every tile is a game', pad: 8,
-        body: 'Each one has its own living 3D emblem. Open a tile for the rules, your best score and the skills it trains. Stars and the level bar track your progress.' },
-      { id: 'tabs', sel: '.tabbar', title: 'Three places to go',
-        body: 'Games, today’s Daily Challenge, and your Profile with the skill radar, subject levels and badges.' },
-      { id: 'install', sel: '#installBtn', title: 'Install the app', optional: true,
-        body: 'Add Polymath Arcade to your home screen or desktop. It opens full screen and works offline.' },
-      { id: 'tools', sel: '.top-actions', title: 'Make it yours',
-        body: 'Your streak lives up here, along with sound on or off and the light and dark switch.' },
-      { id: 'done', center: true, art: 'finale', title: 'You’re all set',
-        body: 'Warm up with a round of Memory Matrix, or explore on your own. Every game adapts to you as you play. Replay this tour any time from the Tour button.',
-        next: 'Play Memory Matrix', back: 'Explore', finale: true }
+      { id: 'welcome', center: true, art: true, title: 'Welcome to Polymath Arcade', body: `${GAMES.length} games in ${DOMAIN_ORDER.length} subjects, and ${LEVELS} levels in every game. Here’s a quick look around.`, next: 'Show me', back: 'Skip' },
+      { id: 'daily', view: 'today', sel: '.hero-pane', title: 'Start with the daily', body: 'One question from every subject, the same set for everyone. Your first finish each day earns double XP.' },
+      { id: 'workout', view: 'today', sel: '#workoutCard', title: 'A workout picked for you', body: 'Four short games a day: a warm-up, your quietest subject, something you’re climbing and something new.' },
+      { id: 'review', view: 'today', sel: '#reviewCard', title: 'Misses come back to help you', body: 'Questions you get wrong return after 1, 3, 7, 14 and 30 days, until they stick.' },
+      { id: 'games', view: 'games', sel: ['#gameTable .tile'], title: 'Every picture is a game', body: 'Open one for the rules, its 50 levels and what research says about it. Search or filter by subject up top.', pad: 6 },
+      { id: 'you', view: 'you', sel: '#meCard', title: 'Your progress lives here', body: 'Skill profile, streaks, badges and settings. Sharing the phone? Add a player and everyone keeps their own.' },
+      { id: 'theme', sel: '.theme-btn', title: 'Light, warm or dark', body: 'Switch the look any time. The pictures change with it.' },
+      { id: 'done', view: 'today', center: true, title: 'You’re all set', body: 'Warm up with a round of Memory Matrix, or look around on your own. You’ll find this tour again under You.', next: 'Play', back: 'Look around', finale: true }
     ];
-    return list.filter(s => s.center || !s.optional || pick(s.sel));
+    return list;
   }
 
   function build() {
@@ -42,10 +26,7 @@ const Tour = (() => {
     spot = h('div', { class: 'tour-spot', 'aria-hidden': 'true' }, h('i', { class: 'tour-ring' }));
     card = h('div', { class: 'tour-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tourTitle' },
       h('div', { class: 'tc-in' },
-        h('div', { class: 'tc-head' },
-          h('span', { class: 'tc-guide', 'aria-hidden': 'true' }, h('span', { class: 'cube mini' }, ...['Pm', 'XP', 'Dc', 'Aa', 'Go', '✓'].map(t => h('i', null, t)))),
-          h('span', { class: 'tc-step' }),
-          h('button', { class: 'tc-skip', type: 'button', onclick: () => end() }, 'Skip tour')),
+        h('div', { class: 'tc-head' }, h('span', { class: 'tc-step' }), h('button', { class: 'tc-skip', type: 'button', onclick: () => end() }, 'Skip')),
         h('div', { class: 'tc-art', 'aria-hidden': 'true' }),
         h('h3', { id: 'tourTitle' }),
         h('p', { class: 'tc-body', 'aria-live': 'polite' }),
@@ -60,18 +41,10 @@ const Tour = (() => {
     requestAnimationFrame(() => root.classList.add('on'));
   }
 
-  function artFor(s) {
-    if (s.art === 'carousel') {
-      return h('div', { class: 'tc-carousel' }, h('div', { class: 'car-tilt' }, h('div', { class: 'car-ring' },
-        DOMAIN_ORDER.map((d, k) => h('span', { class: 'car-card', style: `--i:${k};--dc:var(--d-${d})` },
-          h('span', { class: 'cc-ico', html: sigilSVG(GAMES.find(g => g.domain === d).id) }), h('b', null, DOMAINS[d]))))));
-    }
-    if (s.art === 'finale') return h('div', { class: 'tc-finale' }, h('span', { class: 'cube big' }, ...['Pm', 'Ar', 'Ec', 'Rc', 'Ms', 'Lx'].map(t => h('i', null, t))));
-    return null;
-  }
+  const artFor = s => s.art ? Mark.el(84, { cls: 'tc-mark', spin: 0.6 }) : null;
 
   function fill(s, k) {
-    $('.tc-step', card).textContent = s.center && k === 0 ? 'Quick tour' : `Step ${k + 1} of ${steps.length}`;
+    $('.tc-step', card).textContent = s.center ? '' : `${k} of ${steps.length - 2}`;
     const art = $('.tc-art', card); art.innerHTML = ''; const a = artFor(s); if (a) art.append(a);
     art.hidden = !a;
     $('#tourTitle', card).textContent = s.title;
@@ -82,8 +55,6 @@ const Tour = (() => {
     nx.textContent = s.next || (k === steps.length - 1 ? 'Finish' : 'Next');
     $('.tc-skip', card).hidden = k === 0 || k === steps.length - 1;
     $('.tc-dots', card).innerHTML = steps.map((_, j) => `<i class="${j === k ? 'on' : j < k ? 'past' : ''}"></i>`).join('');
-    const [fx, fy] = FACES[k % FACES.length];
-    $('.tc-guide .cube', card).style.transform = `rotateX(${fx}deg) rotateY(${fy}deg)`;
     card.classList.toggle('wide', !!s.center);
   }
 
@@ -96,8 +67,9 @@ const Tour = (() => {
     if (busy) return;
     const s = steps[k]; if (!s) return;
     i = k; busy = true;
+    if (s.view && VIEW !== s.view) { VIEW = s.view; render(); window.scrollTo(0, 0); }
     const target = s.center ? null : pick(s.sel);
-    if (target && getComputedStyle(target).position !== 'fixed' && !target.closest('.topbar,.tabbar') && !inView(target)) {
+    if (target && getComputedStyle(target).position !== 'fixed' && !target.closest('.top,.tabbar') && !inView(target)) {
       target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
     }
     const swap = () => {
@@ -110,7 +82,7 @@ const Tour = (() => {
       lastKey = '';
       busy = false;
       const f = $('.tc-next', card); if (f) f.focus({ preventScroll: true });
-      if (s.finale && !reduceMotion()) setTimeout(() => { FX.burst(150); SFX.win(); }, 260);
+      if (s.finale && !reduceMotion()) setTimeout(() => { FX.burst(70); SFX.win(); }, 260);
     };
     if (root.dataset.started) {
       card.classList.add(dir > 0 ? 'out-l' : 'out-r');
@@ -154,7 +126,7 @@ const Tour = (() => {
     if (busy) return;
     SFX.click();
     const s = steps[i];
-    if (s && s.finale) { end(); openIntro('memory'); return; }
+    if (s && s.finale) { end(); openGame('memory', { lvl: Journey.next('memory') }); return; }
     if (i >= steps.length - 1) { end(); return; }
     show(i + 1, 1);
   }
@@ -187,12 +159,12 @@ const Tour = (() => {
     r.classList.remove('on');
     setTimeout(() => r.remove(), reduceMotion() ? 0 : 320);
     if (!S.tour) { S.tour = 1; persist(); }
-    try { (returnFocus && returnFocus.isConnected ? returnFocus : $('#tourBtn')).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    try { (returnFocus && returnFocus.isConnected ? returnFocus : $('#brandBtn')).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
   function start(opts = {}) {
     if (root || CUR) return;
     returnFocus = document.activeElement;
-    if (!$('#modal').hidden) closeModal();
+    if (modalOpen()) closeModal();
     const begin = () => {
       steps = defs(); i = 0;
       try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
@@ -202,7 +174,7 @@ const Tour = (() => {
       show(0, 1);
       place();
     };
-    if (VIEW !== 'home' || FILTER !== 'all') { FILTER = 'all'; VIEW = 'home'; render(); setTimeout(begin, 80); }
+    if (VIEW !== 'today' || FILTER !== 'all' || QUERY) { FILTER = 'all'; QUERY = ''; VIEW = 'today'; render(); setTimeout(begin, 80); }
     else begin();
   }
   return { start, end, get active() { return !!root; } };

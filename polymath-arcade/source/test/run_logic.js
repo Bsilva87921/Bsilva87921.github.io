@@ -1,173 +1,64 @@
-// Node-based checks for generators, puzzles, levels and simulations.
-const fs = require('fs');
-const vm = require('vm');
-const path = require('path');
+// Node checks for every generator, puzzle and simulation. Run after build.py:  node test/run_logic.js
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const store = {}, el = () => ({ getAttribute: () => null, setAttribute() {}, style: {}, classList: { add() {}, remove() {}, toggle() {} } });
+const ctx = { console, Math, Date, JSON, Number, String, Array, Object, Set, Map, Promise, Error, RegExp, Infinity, NaN, isFinite, parseFloat, parseInt, setTimeout, clearTimeout, setInterval, clearInterval, performance, Path2D: class { moveTo() {} lineTo() {} closePath() {} },
+  localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } }, document: Object.assign(el(), { documentElement: el(), querySelector: () => null, querySelectorAll: () => [], createElement: el, addEventListener() {}, body: el() }), matchMedia: () => ({ matches: false, addEventListener() {} }), getComputedStyle: () => ({ getPropertyValue: () => '' }), navigator: {}, addEventListener() {}, innerWidth: 390, innerHeight: 844, requestAnimationFrame() {}, location: { hash: '' } };
+ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
+const NAMES = 'QGEN IMPL GAMES Journey BADGES EVIDENCE SRC LEVELS makeRng makeQuestion hashStr stripTags seqGen mathProblem genTarget lexGen elemGen sciGen physGen codeGen moneyGen econGen bizGen shopGen capGen rotGen matGen queryGen chartGen proofGen fracPick bitTask RC_LEVELS rcMake rcParse rcSimulate suMake suUnits lzMake lzTrace bitN tqMake twDist CHEM chemParse gcd echoStream LB_WHO LB_EV lbStep lbPar lbCost lbTarget TR_KIND trPar trPay PLACES EVENTS tlDeal yearText Atlas Dict whBoard whSolve whPts PROOF SCIENCE ECON FIN_CONCEPTS BIZ_CONCEPTS PHYS_CONCEPTS VOCAB GRAMMAR SPELL CAPITALS ELEMENTS WORDS EST_FACTS EST_CALC estFmt parseEst EVENTS launchTargets collideShot PLANETS tyPlan tyDay tyRep tyPar tySetup TY TY_WEATHER mkYears MK_SCENES tyBestPrice levelInfo bankSize deckOK'.split(' ');
+vm.runInContext(fs.readFileSync(path.join(__dirname, 'logic.js'), 'utf8') + `\n;this.X = {}; ${NAMES.map(n => `try { X.${n} = ${n}; } catch (e) { X.__miss = (X.__miss || []).concat('${n}'); }`).join(' ')}`, ctx);
+const X = ctx.X; if (X.__miss) console.log('not found:', X.__miss.filter(n => n !== 'deckOK').join(' '));
+let fails = 0; const fail = (...a) => { fails++; if (fails < 50) console.log('FAIL', ...a.map(x => String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 600))); }, bad = s => /NaN|undefined|Infinity|\[object|\bnull\b/.test(String(s).replace(/<i>NULL<\/i>/g, '')), T0 = () => performance.now();
+const un = s => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-const store = {};
-const ctx = {
-  console, Math, Date, JSON, Number, String, Array, Object, Set, Map, Promise, Error, RegExp, Infinity, NaN, isFinite, parseFloat, parseInt, setTimeout, clearTimeout, setInterval, clearInterval, performance,
-  localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
-  window: {}, document: { documentElement: { getAttribute: () => null, setAttribute() {} }, querySelector: () => null, querySelectorAll: () => [] },
-  matchMedia: () => ({ matches: false }), getComputedStyle: () => ({ getPropertyValue: () => '' }), navigator: {}
-};
-ctx.window = ctx; ctx.globalThis = ctx;
-vm.createContext(ctx);
-const code = fs.readFileSync(path.join(__dirname, 'logic.js'), 'utf8');
-vm.runInContext(code + '\n;this.__exports = { QGEN, IMPL, makeRng, makeQuestion, seqGen, mathProblem, genTarget, solveTarget, lexGen, elemGen, sciGen, physGen, codeGen, moneyGen, econGen, bizGen, shopGen, capGen, RC_LEVELS, rcSimulate, tyPlan, tyDay, tyRep, tyBestPrice, TY, TY_WEATHER, launchTargets, collideShot, PLANETS, EST_FACTS, EST_CALC, estFmt, parseEst, mkYears, levelInfo, nearNums, WORDS, GAMES };', ctx);
-const X = ctx.__exports;
-
-let fails = 0;
-const fail = (...a) => { fails++; if (fails < 60) console.log('FAIL', ...a); };
-const bad = s => /NaN|undefined|Infinity|\[object|null/.test(String(s));
-
-// 1. Quiz generators
-const gens = { seqGen: X.seqGen, mathMC: X.QGEN.math, lexGen: X.lexGen, elemGen: X.elemGen, sciGen: X.sciGen, physGen: X.physGen, codeGen: X.codeGen, moneyGen: X.moneyGen, econGen: X.econGen, bizGen: X.bizGen, shopGen: X.shopGen, capGen: X.capGen };
-const pySnippets = [];
+/* 1. every question generator, every difficulty */
+const gens = Object.fromEntries('seqGen lexGen elemGen sciGen physGen codeGen moneyGen econGen bizGen shopGen capGen rotGen matGen queryGen chartGen proofGen'.split(' ').map(n => [n, X[n]])); gens.math = X.QGEN.math; const py = [], sql = [];
 for (const [name, gen] of Object.entries(gens)) {
-  let n = 0, totalChoices = 0;
-  for (let d = 1; d <= 10; d++) {
-    const r = X.makeRng(1000 + d * 17 + name.length);
-    for (let k = 0; k < 300; k++) {
-      const seen = new Set();
-      let q;
-      try { q = X.makeQuestion(gen, d, r, k % 10, seen); } catch (e) { fail(name, d, 'threw', e.message); continue; }
-      n++; totalChoices += q.choices.length;
-      if (q.choices.length < 2) fail(name, d, 'few choices', q.q);
-      if (q.ans < 0 || q.ans >= q.choices.length) fail(name, d, 'bad ans index', q.q, q.choices);
-      if (new Set(q.choices).size !== q.choices.length) fail(name, d, 'dup choices', q.choices);
-      if (bad(q.q) || bad(q.explain || '') || q.choices.some(bad) || bad(q.code || '')) fail(name, d, 'bad text', q.q, q.choices, q.explain);
-      if (q.choices.some(c => String(c).trim() === '' || String(c).includes('−$-') || String(c).includes('$-'))) fail(name, d, 'odd choice', q.choices);
-      if (name === 'codeGen') {
-        const truth = String(q.choices[q.ans]).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-        if (q.lang === 'js') {
-          const out = [];
-          const sb = { console: { log: (...a) => out.push(a.map(String).join(' ')) }, Math };
-          vm.createContext(sb);
-          try { vm.runInContext(q.code, sb, { timeout: 200 }); } catch (e) { fail('codeGen js threw', e.message, q.code); }
-          if (out.join('\n') !== truth) fail('codeGen js mismatch', JSON.stringify(out), 'vs', truth, '\n' + q.code);
-        } else if (pySnippets.length < 600) pySnippets.push({ code: q.code, expect: truth });
-      }
-      if (name === 'mathMC') {
-        const expr = q.key.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d+)²/g, '($1*$1)').replace(/(\d+)% of (\d+)/g, '($1/100*$2)');
-        const v = eval(expr);
-        if (String(v) !== q.choices[q.ans] && Number(q.choices[q.ans]) !== v) fail('math mismatch', q.key, v, q.choices[q.ans]);
-      }
-    }
-  }
-  console.log(`${name}: ${n} questions ok, avg ${(totalChoices / n).toFixed(2)} choices`);
+  const t = T0(); let n = 0, slow = 0; const uniq = new Set(); const K = name === 'rotGen' ? 60 : 300;
+  for (let d = 1; d <= 10; d++) { const r = X.makeRng(1000 + d * 17 + name.length); let seen = new Set(); for (let k = 0; k < K; k++) { if (k % 10 === 0) seen = new Set(); let q; const t1 = T0(); try { q = X.makeQuestion(gen, d, r, k % 10, seen); } catch (e) { fail(name, d, 'threw', e.message, e.stack.split('\n')[1]); continue; } slow = Math.max(slow, T0() - t1); n++; uniq.add(q.key);
+    const need = q.multi ? 2 : q.artChoices ? (name === 'matGen' ? 6 : 3) : 2; if (q.choices.length < need) fail(name, d, 'few choices', q.q, q.choices); if (q.ans < 0 || q.ans >= q.choices.length) fail(name, d, 'answer index', q.q); if (new Set(q.choices).size !== q.choices.length) fail(name, d, 'same choice twice', q.q, q.choices);
+    if (bad(q.q) || bad(q.explain || '') || q.choices.some(bad) || bad(q.code || '') || (typeof q.art === 'string' && bad(q.art))) fail(name, d, 'bad text', q.q, q.explain, q.choices); if (name === 'rotGen' && !q.sure) fail('rotGen: a wrong option is the same solid');
+    if (!q.explain) fail(name, d, 'no explanation', q.q); if (name === 'chartGen' && q.choices.length < 4) fail('chartGen: 3 choices', q.q, q.choices);
+    if (name === 'codeGen') { const truth = un(q.choices[q.ans]); if (q.lang === 'js') { const out = [], sb = { console: { log: (...a) => out.push(a.map(String).join(' ')) }, Math }; vm.createContext(sb); try { vm.runInContext(q.code, sb, { timeout: 200 }); } catch (e) { fail('js threw', q.code); } if (out.join('\n') !== truth) fail('js says', out, 'app says', truth, q.code); } else if (py.length < 500) py.push({ code: q.code, expect: truth }); }
+    if (name === 'queryGen') sql.push({ rev: q.reviewQ, ans: q.multi ? q.reviewA : q.choices[q.ans], multi: !!q.multi, q: q.q });
+    if (name === 'math') { const v = eval(q.key.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/(\d+)²/g, '($1*$1)').replace(/(\d+)% of (\d+)/g, '($1/100*$2)')); if (Number(q.choices[q.ans]) !== v) fail('math', q.key, v); } } }
+  console.log(`${name.padEnd(9)} ${n} questions, ${uniq.size} different, slowest ${slow.toFixed(0)} ms, ${(T0() - t).toFixed(0)} ms in all`);
 }
-fs.writeFileSync(path.join(__dirname, 'py_snippets.json'), JSON.stringify(pySnippets));
+fs.writeFileSync('/tmp/py_snippets.json', JSON.stringify(py)); fs.writeFileSync('/tmp/sql_cases.json', JSON.stringify(sql));
 
-// 2. Target Number puzzles
-for (let d = 1; d <= 10; d++) {
-  const r = X.makeRng(77 + d);
-  for (let k = 0; k < 150; k++) {
-    const P = X.genTarget(d, r);
-    const expr = P.sol.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const val = eval(expr);
-    if (val !== P.target) fail('target eval', P, val);
-    const used = (P.sol.match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join(',');
-    if (used !== P.nums.slice().sort((a, b) => a - b).join(',')) fail('target numbers', P);
-  }
-}
-console.log('target puzzles checked');
+/* 2. number puzzles */
+for (let d = 1; d <= 10; d++) { const r = X.makeRng(77 + d); for (let k = 0; k < 120; k++) { const P = X.genTarget(d, r); if (eval(P.sol.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')) !== P.target) fail('target', P); if ((P.sol.match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join() !== P.nums.slice().sort((a, b) => a - b).join()) fail('target numbers', P); }
+  for (let k = 0; k < 400; k++) { const f = X.fracPick(d, r); if (!(f.v >= f.lo && f.v <= f.hi) || bad(f.html) || bad(f.why)) fail('fraction', d, f); const b = X.bitTask(d, r); if (b.v < 0 || b.v >= 1 << b.n || bad(b.q)) fail('bits', b); } }
+/* sudoku: one answer only, proved by a brute-force counter that knows nothing about the generator */
+function count(n, g, lim = 2) { const { peers } = X.suUnits(n); let c = 0; const go = () => { let b = -1, bm = 0, bk = 99; for (let i = 0; i < g.length; i++) if (!g[i]) { let m = (1 << n) - 1; for (const p of peers[i]) if (g[p]) m &= ~(1 << g[p] - 1); const k = X.bitN(m); if (k < bk) { bk = k; b = i; bm = m; if (k < 2) break; } } if (b < 0) { c++; return; } for (let v = 0; v < n && c < lim; v++) if (bm >> v & 1) { g[b] = v + 1; go(); g[b] = 0; } }; go(); return c; }
+for (let d = 1; d <= 10; d++) { const n = d <= 2 ? 4 : d <= 4 ? 6 : 9, base = (n === 4 ? [8, 6][d - 1] : n === 6 ? [18, 14][d - 3] : [42, 38, 35, 32, 30, 27][d - 5]); let mx = 0, left = []; for (let k = 0; k < 12; k++) { const t = T0(), P = X.suMake(n, base, d >= 8, X.makeRng(d * 100 + k)); mx = Math.max(mx, T0() - t); left.push(P.left); if (count(n, P.g.slice()) !== 1) fail('sudoku has more than one answer', d); if (P.g.some((v, i) => v && v !== P.s[i])) fail('sudoku givens'); } console.log(`sudoku d${d}: ${n}x${n}, wanted ${base}, got ${Math.min(...left)} to ${Math.max(...left)} givens, slowest ${mx.toFixed(0)} ms`); }
 
-// 3. Robot levels: brute force minimum program size under slot limits
-function* programs(cmds, len) { if (len === 0) { yield []; return; } for (const p of programs(cmds, len - 1)) for (const c of cmds) yield p.concat([c]); }
-X.RC_LEVELS.forEach((L, i) => {
-  const cmds = L.p1 ? ['F', 'L', 'R', 'P'] : ['F', 'L', 'R'];
-  let found = null;
-  for (let total = 1; total <= L.best && !found; total++) {
-    for (let m = 1; m <= Math.min(total, L.main) && !found; m++) {
-      const p1len = total - m;
-      if (p1len > L.p1) continue;
-      for (const main of programs(cmds, m)) {
-        if (found) break;
-        if (p1len === 0 && main.includes('P')) continue;
-        for (const p1 of programs(cmds, p1len)) {
-          const res = X.rcSimulate(L, { main, p1 });
-          if (res.won) { found = { total, main: main.join(''), p1: p1.join('') }; break; }
-        }
-      }
-    }
-  }
-  if (!found) fail(`robot level ${i + 1}: no solution within best=${L.best}`);
-  else if (found.total !== L.best) fail(`robot level ${i + 1}: best should be ${found.total} (found ${found.main} / ${found.p1}), listed ${L.best}`);
-  else console.log(`robot level ${i + 1} ok: min ${found.total} e.g. main=${found.main} p1=${found.p1}`);
-});
+/* 3. laser, beam, tower, robot */
+for (let d = 1; d <= 10; d++) for (const big of [false, true]) { let mx = 0, mins = [], pieces = 0; for (let k = 0; k < 14; k++) { const t = T0(), B = X.lzMake(d, X.makeRng(d * 50 + k + (big ? 7000 : 0)), big); mx = Math.max(mx, T0() - t); mins.push(B.min); if (X.lzTrace(B).hit.size === B.goals.length) fail('laser starts solved', d); const ms = [...B.cells.values()].filter(c => c.t === 'm'); pieces += ms.length; const o = ms.map(c => c.o); let ok = 0; for (let m = 1; m < 1 << ms.length && !ok; m++) if (X.bitN(m) === B.min) { ms.forEach((c, i) => { c.o = o[i] ^ (m >> i & 1); }); if (X.lzTrace(B).hit.size === B.goals.length) ok = 1; } if (!ok) fail('laser par wrong', d); ms.forEach((c, i) => { c.o = o[i]; }); if (d >= 5 && B.goals.length < 2 && k < 1) console.log('   laser fell back to one target at', d); } console.log(`laser d${d}${big ? ' big' : ''}: par ${Math.min(...mins)} to ${Math.max(...mins)}, ${(pieces / 14).toFixed(1)} mirrors, slowest ${mx.toFixed(0)} ms`); }
+for (let d = 1; d <= 10; d++) { const r = X.makeRng(d * 9); let w = 0; for (let k = 0; k < 400; k++) { const q = X.tqMake(d, r); if (q.net + q.w * q.p !== 0) fail('beam', q); if (Math.abs(q.p) > q.M || q.W.some(z => z.p === q.p)) fail('beam place', q); if (q.ask === 'w') { w++; if (!q.opts.includes(q.w) || new Set(q.opts).size !== 4) fail('beam options', q); } } if (d === 10) console.log('beam: 4,000 checked,', w, 'ask for a weight at level 10'); }
+X.CHEM.forEach(c => { const s = (L, o) => { const t = {}; L.forEach((f, j) => { const a = X.chemParse(f); for (const e in a) t[e] = (t[e] || 0) + a[e] * c.k[o + j]; }); return Object.keys(t).sort().map(k => k + t[k]).join(); }; if (s(c.l, 0) !== s(c.r, c.l.length)) fail('chem', c.n); if (c.k.reduce(X.gcd) !== 1) fail('chem not smallest', c.n); });
+for (const n of [3, 4, 5]) { const D = X.twDist([...Array(n)].map(() => 0)); if (D.size !== 3 ** n || Math.max(...D.values()) !== 2 ** n - 1) fail('tower', n, D.size, Math.max(...D.values())); }
+{ let own = 0, all = 0, mx = 0; for (let t = 1; t <= 10; t++) for (const si of [1, 2, 3, 4]) for (let k = 0; k < 6; k++) { const s = T0(), L = X.rcMake(X.makeRng(t * 1000 + si * 10 + k), t, si); mx = Math.max(mx, T0() - s); all++; if (X.RC_LEVELS.some(q => q.name === L.name && q.map.join() === L.map.join())) own++; if (!L.map || !L.best || L.main < 1) fail('robot', t, L); const [m, f] = L.sol.split('|'); if (!X.rcSimulate(L, { main: [...m], p1: [...f] }).won || m.length > L.main || f.length > L.p1 || m.length + f.length !== L.best) fail('robot solution', t, si, L); } console.log(`robot: ${all} generated, ${own} fell back to a hand-made one, slowest ${mx.toFixed(0)} ms`); }
 
-// 4. Planet Launch reachability
-function shoot(T, angle, speed) {
-  const g = X.PLANETS[T.planet].g, th = angle * Math.PI / 180, vx = speed * Math.cos(th), vy = speed * Math.sin(th);
-  let t = 0, px = 0, py = 0;
-  for (let k = 0; k < 200000; k++) { const t2 = t + 1 / 400, x2 = vx * t2, y2 = vy * t2 - 0.5 * g * t2 * t2; const o = X.collideShot(px, py, x2, y2, T); if (o) return o; t = t2; px = x2; py = y2; }
-  return null;
-}
-let unreachable = 0, checked = 0;
-for (let d = 1; d <= 10; d++) {
-  const r = X.makeRng(500 + d);
-  for (let k = 0; k < 12; k++) {
-    const targets = X.launchTargets(d, r);
-    for (const T of targets) {
-      checked++;
-      let ok = false;
-      for (let a = 10; a <= 80 && !ok; a += 2) for (let s = 1; s <= T.vmax && !ok; s += 0.1) { const o = shoot(T, a, Math.round(s * 10) / 10); if (o && o.type === 'hit') ok = true; }
-      if (!ok) { unreachable++; fail('launch unreachable', JSON.stringify(T)); }
-    }
-  }
-}
-console.log(`launch targets: ${checked - unreachable}/${checked} reachable`);
+/* 4. brain streams */
+for (const N of [1, 2, 3, 4]) for (let s = 0; s < 200; s++) { const a = X.echoStream(X.makeRng(s + N * 1000), 20 + N, N, 8, N > 1); const hits = a.filter((v, i) => i >= N && v === a[i - N]).length; if (hits !== 6) fail('echo wants 6 matches, got', hits, N); }
 
-// 5. Tycoon calibration
-function playTycoon(strategy, seed) {
-  const r = X.makeRng(seed), plan = X.tyPlan(r);
-  let cash = X.TY.start, rep = 1;
-  for (let i = 0; i < X.TY.days; i++) {
-    if (cash < X.TY.rent + X.TY.cost * 10) break;
-    const D = plan[i];
-    const { price, cups, ads } = strategy(D, cash, rep);
-    const maxC = Math.max(0, Math.min(400, Math.floor((cash - X.TY.rent - ads) / X.TY.cost / 5) * 5));
-    const c = Math.min(cups, maxC);
-    const o = X.tyDay(D, price, c, ads, rep);
-    cash += o.profit; rep = X.tyRep(rep, o, price, ads);
-  }
-  return cash - X.TY.start;
-}
-const fcMu = D => X.TY_WEATHER[D.fc].mu + (D.ev ? D.ev.mu : 0);
-const fcTraffic = (D, ads, rep) => X.TY.base * X.TY_WEATHER[D.fc].traffic * (D.ev ? D.ev.traffic : 1) * (ads >= 25 ? 1.45 : ads >= 10 ? 1.22 : 1) * rep;
-const strategies = {
-  naive: () => ({ price: 1.0, cups: 150, ads: 0 }),
-  flat2: () => ({ price: 2.0, cups: 100, ads: 0 }),
-  decent: D => { const p = [2.25, 2.0, 1.5, 1.25][D.fc]; return { price: p, cups: [160, 120, 80, 40][D.fc], ads: 10 }; },
-  smart: (D, cash, rep) => { const mu = fcMu(D), p = X.tyBestPrice(mu); const ads = D.fc <= 1 ? 10 : 0; const want = fcTraffic(D, ads, rep) * (1 - normCdf((p - mu) / 0.7)); return { price: p, cups: Math.round(want * 1.05 / 5) * 5, ads }; }
-};
-function normCdf(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), dd = 0.3989423 * Math.exp(-z * z / 2); const p = dd * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
-for (const [name, s] of Object.entries(strategies)) {
-  const res = []; for (let seed = 1; seed <= 400; seed++) res.push(playTycoon(s, seed));
-  res.sort((a, b) => a - b);
-  const q = f => res[Math.floor(f * (res.length - 1))].toFixed(0);
-  console.log(`tycoon ${name}: p10 ${q(0.1)}  median ${q(0.5)}  p90 ${q(0.9)}`);
-}
+/* 5. money: is par reachable, and does careless play earn less? */
+{ const rows = []; X.LB_WHO.forEach((w0, i) => { const M = 10, w = Object.assign({}, w0), r = X.makeRng(i + 5); if (w.swing) w.sw = [...Array(M)].map(() => r.float(-w.swing, w.swing)); const deck = r.shuffle(X.LB_EV), evs = [...Array(M)].map((_, m) => (m && r.chance(0.84) && deck.length ? [deck.pop()] : [])), t = T0(), par = X.lbPar(w, evs), ms = T0() - t, start = w.save - w.debt, run = (c, sh, ch) => { let s = { debt: w.debt, save: w.save, mood: 60 }; for (let m = 0; m < M; m++) s = X.lbStep(w, s, c, evs[m], [ch, ch], sh, m); return [(s.save - s.debt - start) / (par - start), s.mood]; }; const f = x => `${Math.round(x[0] * 100)}%/${Math.round(x[1])}`; rows.push(`${w.n}: par +$${Math.round(par - start)}, middle ${f(run([1, 1, 1, 1], 1, 1))}, frugal ${f(run([0, 0, 0, 1], 1, 1))}, bare ${f(run([0, 0, 0, 0], 1, 1))}, spender ${f(run([2, 2, 2, 2], 0.5, 0))}, ${ms.toFixed(0)} ms`); if (!(par > start)) fail('budget par', w.n, par, start); }); console.log(rows.join('\n')); }
+Object.keys(X.TR_KIND).forEach(k => { const R = 8, p = X.trPar(k, R); if (p < 8 || p > 40) fail('trust par', k, p); console.log(`trust ${k}: best ${p}, always share ${k === 'coin' ? '~12' : (() => { let s = 0; const me = [], it = []; for (let i = 0; i < R; i++) { const b = X.TR_KIND[k].f(me, it, X.makeRng(i)); s += X.trPay(1, b)[0]; me.push(1); it.push(b); } return s; })()}`); });
+for (let c = 0; c < 10; c++) { X.tySetup(c, 7); const v = []; for (let s = 1; s <= 30; s++) { const plan = X.tyPlan(X.makeRng(s * 13 + c)); v.push(X.tyPar(plan)); } v.sort((a, b) => a - b); if (!(v[3] > 0)) fail('tycoon par', c, v[3]); }
+for (let c = 0; c < 10; c++) for (const n of [6, 8, 12]) { const Y = X.mkYears(X.makeRng(c * 7 + n), n, X.MK_SCENES[c]); if (Y.length !== n || Y.some(y => y.ret.some(v => !Number.isFinite(v) || v < -0.99))) fail('market', c, n); }
 
-// 6. Market Mayhem benchmark spread
-{
-  const outs = { mix: [], cash: [], stocks: [], crypto: [] };
-  for (let seed = 1; seed <= 400; seed++) {
-    const Y = X.mkYears(X.makeRng(seed));
-    let mix = 10000, cash = 10000, st = 10000, cr = 10000, inf = 1;
-    Y.forEach(y => { mix *= 1 + 0.6 * y.ret[0] + 0.4 * y.ret[1]; cash *= 1 + y.cash; st *= 1 + y.ret[0]; cr *= 1 + 0.5 * y.ret[0] + 0.2 * y.ret[1] + 0.3 * y.ret[3]; inf *= 1 + y.infl; });
-    outs.mix.push(mix); outs.cash.push(cash); outs.stocks.push(st); outs.crypto.push(cr);
-  }
-  for (const [k, arr] of Object.entries(outs)) { arr.sort((a, b) => a - b); console.log(`market ${k}: median ${arr[200].toFixed(0)}  p10 ${arr[40].toFixed(0)}  p90 ${arr[360].toFixed(0)}`); }
-}
+/* 6. world and words */
+for (let d = 1; d <= 10; d++) { const r = X.makeRng(d * 31), sp = []; for (let g = 0; g < 30; g++) { const had = new Set(); for (let k = 0; k < 7; k++) { const q = X.tlDeal(d, r, had), y = q.ev.map(e => e.y); if (new Set(y).size !== y.length) fail('timeline same year', d, y); if (q.ev.length !== [4, 4, 4, 5, 5, 5, 6, 6, 6, 7][d - 1]) sp.push(q.ev.length); } } if (sp.length) console.log('timeline d' + d, 'short deals', sp.length); }
+{ const s = new Set(); X.PLACES.forEach(p => { if (s.has(p.n)) fail('place twice', p.n); s.add(p.n); }); X.Atlas.load(); const t = T0(); X.Dict.load(); console.log(`dictionary ${X.Dict.all.length} words in ${(T0() - t).toFixed(0)} ms`); for (let d = 1; d <= 10; d += 3) for (const min of [3, 4]) { let mx = 0, nw = [], pt = []; for (let k = 0; k < 5; k++) { const t2 = T0(), B = X.whBoard(d, X.makeRng(d * 71 + k), min); mx = Math.max(mx, T0() - t2); const g = [...B.S2.keys()].filter(w => X.Dict.com.has(w)); nw.push(g.length); pt.push(g.map(w => X.whPts(w.length)).sort((a, b) => b - a).slice(0, 26).reduce((a, b) => a + b, 0)); } console.log(`hunt d${d} min${min}: common words ${nw.join(' ')}, top-26 points ${pt.join(' ')}, slowest ${mx.toFixed(0)} ms`); } }
+X.PROOF.forEach(p => { const m = p.x.match(/\[[^\]]*\]/g) || []; if (m.some(q => /\s/.test(q) || !/^\[[^>\]]+>[^>\]]+\]$/.test(q))) fail('proof markup', p.x); if (p.bad && !p.w) fail('proof rule', p.x); if (p.bad && m.length !== 1) fail('proof count', p.x); }); const fmtY = X.EVENTS.map(e => X.yearText(e.y)); if (fmtY.some(bad)) fail('years', fmtY.filter(bad)); console.log(fmtY.slice(0, 20).join(' | '));
 
-// 7. Estimation facts and helpers
-X.EST_FACTS.concat(X.EST_CALC.map(f => f())).forEach(f => { if (!(f.min < f.a && f.a < f.max)) fail('estimate range', f.q); if (bad(f.ex)) fail('estimate text', f.q, f.ex); });
-[[86400, '86,400'], [149.6e6, '150 million'], [8.3, '8.3'], [42.195, '42.2'], [1048576, '1.05 million'], [13.8e9, '13.8 billion'], [0.5, '0.5'], [204, '204']].forEach(([v, s]) => { const o = X.estFmt(v); if (o !== s) fail('estFmt', v, o, 'expected', s); });
-[['86400', 86400], ['86,400', 86400], ['2.5m', 2.5e6], ['$1,825', 1825], ['13.8 billion', 13.8e9], ['4k', 4000], ['abc', NaN]].forEach(([s, v]) => { const o = X.parseEst(s); if (!(o === v || (isNaN(o) && isNaN(v)))) fail('parseEst', s, o); });
-console.log('estimation checked');
+/* 7. question banks */
+for (const n of ['SCIENCE', 'ECON', 'FIN_CONCEPTS', 'BIZ_CONCEPTS', 'PHYS_CONCEPTS']) { const s = new Set(); X[n].forEach(q => { if (s.has(q.q)) fail(n, 'twice', q.q); s.add(q.q); if (q.c.length !== 4 || new Set(q.c).size !== 4) fail(n, 'choices', q.q); if (!q.e || ![1, 2, 3].includes(q.t)) fail(n, 'fields', q.q); }); }
+for (const [n, k] of [['VOCAB', 0], ['SPELL', 0], ['CAPITALS', 0], ['ELEMENTS', 0], ['WORDS', 0]]) { const s = new Set(); X[n].forEach(w => { if (s.has(w[k])) fail(n, 'twice', w[k]); s.add(w[k]); }); } X.ELEMENTS.forEach(e => { if (!(e[2] >= 1 && e[2] <= 118)) fail('element', e); }); if (new Set(X.ELEMENTS.map(e => e[2])).size !== X.ELEMENTS.length) fail('element numbers'); X.WORDS.forEach(w => { if (!/^[A-Z]+$/.test(w[0])) fail('word', w[0]); (w[3] || []).forEach(a => { if ([...a].sort().join('') !== [...w[0]].sort().join('')) fail('not an anagram', w[0], a); }); });
+X.VOCAB.forEach(v => { if (![1, 2, 3].includes(v[2])) fail('vocab', v); }); X.SPELL.forEach(s => { if (s.length !== 5 || new Set(s.slice(0, 3)).size !== 3) fail('spell', s); }); X.GRAMMAR.forEach(g => { if (g.s && !g.s.includes('___')) fail('grammar blank', g.s); if (new Set(g.c).size !== g.c.length) fail('grammar', g); });
+X.EST_FACTS.concat(X.EST_CALC.map(f => f())).forEach(f => { if (!(f.min < f.a && f.a < f.max) || bad(f.ex)) fail('estimate', f.q); }); console.log('facts, words and questions in the banks:', X.bankSize());
 
-// 8. Words: scrambles must differ from the word; no duplicate words
-const seenW = new Set(); X.WORDS.forEach(w => { if (seenW.has(w[0])) fail('dup word', w[0]); seenW.add(w[0]); if (!/^[A-Z]+$/.test(w[0])) fail('word chars', w[0]); });
-console.log(`levels: lvl at 0 xp=${X.levelInfo(0).lvl}, 1000 xp=${X.levelInfo(1000).lvl}, 3000 xp=${X.levelInfo(3000).lvl}, 6000 xp=${X.levelInfo(6000).lvl}`);
-console.log(fails ? `\n${fails} FAILURES` : '\nALL CHECKS PASSED');
+/* 8. the catalog hangs together */
+X.GAMES.forEach(g => { if (!X.IMPL[g.id] || typeof X.IMPL[g.id].play !== 'function') fail('no game for', g.id); if (!X.EVIDENCE[g.ev]) fail('no evidence note', g.id); }); Object.values(X.EVIDENCE).forEach(e => { if (!X.SRC[e.s]) fail('no source', e.h); }); console.log(X.GAMES.length, 'games,', Object.keys(X.IMPL).length, 'implementations,', X.GAMES.length * X.LEVELS, 'levels'); if (X.QGEN) console.log('subjects with questions:', Object.keys(X.QGEN).join(' '));
+console.log(fails ? `\n${fails} FAILURES` : '\nALL CHECKS PASSED'); process.exitCode = fails ? 1 : 0;

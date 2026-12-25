@@ -10,10 +10,10 @@ const signPct = (x, dec = 0) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.ab
 
 /* ---------- Market Mayhem ---------- */
 const ASSETS = [
-  { id: 's', name: 'Stocks', sub: 'Index fund · ~9% a year on average, big swings', mu: 0.09, sd: 0.16, col: 'var(--d-math)' },
-  { id: 'b', name: 'Bonds', sub: 'Government bonds · ~4% a year, smaller swings', mu: 0.04, sd: 0.06, col: 'var(--d-physics)' },
-  { id: 'c', name: 'Cash', sub: 'Savings account · pays this year’s rate, never drops', mu: 0, sd: 0, col: 'var(--d-world)' },
-  { id: 'k', name: 'Crypto', sub: 'Speculative · can double or crash in a year', mu: 0.10, sd: 0.6, col: 'var(--d-finance)' }
+  { id: 's', name: 'Stocks', sub: 'Index fund · ~9% a year on average, big swings', mu: 0.09, sd: 0.16, col: 'var(--accent)' },
+  { id: 'b', name: 'Bonds', sub: 'Government bonds · ~4% a year, smaller swings', mu: 0.04, sd: 0.06, col: 'color-mix(in srgb,var(--tone) 72%,var(--paper))' },
+  { id: 'c', name: 'Cash', sub: 'Savings account · pays this year’s rate, never drops', mu: 0, sd: 0, col: 'color-mix(in srgb,var(--tone) 38%,var(--paper))' },
+  { id: 'k', name: 'Crypto', sub: 'Speculative · can double or crash in a year', mu: 0.10, sd: 0.6, col: 'var(--brass-2)' }
 ];
 const NEWS = [
   { h: 'Calm year ahead: economists expect steady growth.', s: 0, b: 0, c: 0, k: 0, i: 0, why: 'Quiet years are common, and staying invested through them is how long-run returns build up.' },
@@ -30,14 +30,28 @@ const NEWS = [
   { h: 'Trade tensions rise between major economies.', s: -0.06, b: 0.02, c: 0, k: -0.05, i: 0.01, why: 'Tariffs and uncertainty raise costs and make companies cautious.' },
   { h: 'Productivity boom: new tools make workers faster.', s: 0.06, b: 0.01, c: 0, k: 0.05, i: -0.005, why: 'Higher productivity lets the economy grow without as much inflation.' }
 ];
-function mkYears(r) {
-  const order = r.shuffle(NEWS);
-  return order.slice(0, 10).map(n => {
-    const cash = clamp(0.03 + n.c, 0.002, 0.08);
+/* each chapter of the journey tells a different decade */
+const MK_SCENES = [
+  { n: 'A fair decade', d: 'Ordinary ups and downs.' },
+  { n: 'Costly trades', d: 'Changing your mix costs 3% instead of 1%.', fee: 0.03 },
+  { n: 'High inflation', d: 'Prices rise about 3 points faster than usual. Cash loses ground quickly.', infl: 0.03, cash: 0.012 },
+  { n: 'Low rates', d: 'Savings accounts pay next to nothing.', cash: -0.024, bond: -0.012 },
+  { n: 'A rough start', d: 'The first two years bring bad news.', bad: 2 },
+  { n: 'Living off it', d: 'You take out $600 a year to live on.', draw: 600 },
+  { n: 'Wild markets', d: 'Every swing is half as big again.', vol: 1.5 },
+  { n: 'Two storms', d: 'Bad news early, and again near the end.', bad: 2, late: 1 },
+  { n: 'Slow growth', d: 'Stocks earn less than their long-run average.', stock: -0.03, cash: -0.01 },
+  { n: 'The hard decade', d: 'High inflation, costly trades and $400 a year taken out.', infl: 0.02, fee: 0.02, draw: 400, vol: 1.2 }
+];
+function mkYears(r, n = 10, sc = {}) {
+  let order = r.shuffle(NEWS); const bad = order.filter(x => x.s < -0.04), rest = order.filter(x => x.s >= -0.04);
+  if (sc.bad) { const b = bad.slice(0, sc.bad), others = r.shuffle(rest.concat(bad.slice(sc.bad + (sc.late || 0)))); order = b.concat(others); if (sc.late) order.splice(Math.max(3, n - 2), 0, bad[sc.bad]); }
+  return order.slice(0, n).map(n => {
+    const cash = clamp(0.03 + n.c + (sc.cash || 0), 0.002, 0.08), v = sc.vol || 1;
     return {
       n, cash,
-      ret: [clamp(r.normal(0.09 + n.s, 0.16), -0.5, 0.8), clamp(r.normal(0.04 + n.b, 0.06), -0.25, 0.3), cash, clamp(r.normal(0.10 + n.k, 0.6), -0.85, 3)],
-      infl: clamp(0.025 + n.i + r.normal(0, 0.008), -0.01, 0.12)
+      ret: [clamp(r.normal(0.09 + (sc.stock || 0) + n.s * v, 0.16 * v), -0.55, 0.85), clamp(r.normal(0.04 + (sc.bond || 0) + n.b, 0.06 * v), -0.28, 0.3), cash, clamp(r.normal(0.10 + n.k, 0.6 * v), -0.88, 3)],
+      infl: clamp(0.025 + (sc.infl || 0) + n.i + r.normal(0, 0.008), -0.01, 0.14)
     };
   });
 }
@@ -64,7 +78,7 @@ function lineChart(series, opts = {}) {
 }
 IMPL.market = {
   play(ctx) {
-    const r = ctx.r, YEARS = mkYears(r), START = 10000, FEE = 0.01;
+    const r = ctx.r, si = ctx.L ? ctx.L.si : 1, SC = ctx.L ? MK_SCENES[ctx.L.chap] : r.pick(MK_SCENES), NY = [6, 8, 10, 7, 12][si], YEARS = mkYears(r, NY, SC), START = 10000, FEE = SC.fee || 0.01, DRAW = SC.draw || 0;
     let year = 0, value = START, shown = START, alloc = [5, 3, 2, 0], lastAlloc = alloc.slice(), fees = 0, phase = 'decide';
     const hist = [START], bench = { cash: [START], mix: [START], stocks: [START] }, real = [START];
     let inflIdx = 1, worst = 0, best = 0, cryptoSum = 0, cashSum = 0;
@@ -81,16 +95,16 @@ IMPL.market = {
       const chg = value / START - 1;
       head.innerHTML = '';
       const vb = h('b', null, money(shown));
-      head.append(h('div', { class: 'mk-val' }, h('small', null, `Portfolio · year ${Math.min(year + 1, 10)} of 10`), vb),
+      head.append(h('div', { class: 'mk-val' }, h('small', null, `${SC.n} · year ${Math.min(year + 1, NY)} of ${NY}`), vb),
         h('span', { class: 'mk-chg ' + (chg >= 0 ? 'up' : 'down') }, `${signPct(chg, 1)} since start`));
-      ctx.hud('year', 'Year', `${Math.min(year + 1, 10)}/10`);
-      ctx.hud('value', 'Value', fmtK(Math.round(value)));
+      ctx.hud('year', 'Year', `${Math.min(year + 1, NY)}/${NY}`);
+      ctx.hud('value', 'Value', '$' + fmtK(Math.round(value)));
       if (shown !== value) { const from = shown; countUp(vb, 1, f => money(from + (value - from) * f), 900); shown = value; }
     }
     function drawNews() {
       const Yr = YEARS[year];
       news.innerHTML = '';
-      news.append(h('small', null, `Headline · year ${year + 1}`), h('p', null, Yr.n.h));
+      news.append(...[h('small', null, `Headline, year ${year + 1}`), h('p', null, Yr.n.h), year === 0 ? h('small', { style: 'display:block;margin-top:6px' }, SC.d) : null].filter(Boolean));
       news.classList.remove('flash'); void news.offsetWidth; news.classList.add('flash');
     }
     function drawAlloc(locked, Yr) {
@@ -98,7 +112,7 @@ IMPL.market = {
       ASSETS.forEach((A, i) => {
         const bar = h('div', { class: 'chipbar', 'aria-hidden': 'true' });
         for (let k = 0; k < 10; k++) bar.append(h('i', { class: k < alloc[i] ? 'on' : '' }));
-        const sub = A.id === 'c' ? `Savings account · pays ${pct(YEARS[Math.min(year, 9)].cash, 1)} this year, never drops` : A.sub;
+        const sub = A.id === 'c' ? `Savings account · pays ${pct(YEARS[Math.min(year, NY - 1)].cash, 1)} this year, never drops` : A.sub;
         const right = locked && Yr ? h('span', { class: 'ret ' + (Yr.ret[i] >= 0 ? 'up' : 'down') }, signPct(Yr.ret[i], 1))
           : h('div', { class: 'ctl' },
             h('button', { class: 'nudge', type: 'button', 'aria-label': `Less ${A.name}`, onclick: () => setChip(i, -1) }, '−'),
@@ -141,15 +155,15 @@ IMPL.market = {
       fees += fee;
       const before = value - fee;
       const port = alloc.reduce((s, a, i) => s + a / 10 * Yr.ret[i], 0);
-      value = Math.max(0, before * (1 + port));
+      value = Math.max(0, before * (1 + port) - DRAW);
       const yrChg = value / (before + fee) - 1;
       worst = Math.min(worst, yrChg); best = Math.max(best, yrChg);
       cryptoSum += alloc[3]; cashSum += alloc[2];
       lastAlloc = alloc.slice();
       hist.push(value);
-      bench.cash.push(bench.cash[bench.cash.length - 1] * (1 + Yr.cash));
-      bench.mix.push(bench.mix[bench.mix.length - 1] * (1 + 0.6 * Yr.ret[0] + 0.4 * Yr.ret[1]));
-      bench.stocks.push(bench.stocks[bench.stocks.length - 1] * (1 + Yr.ret[0]));
+      const grow = (b, x) => b.push(Math.max(0, b[b.length - 1] * (1 + x) - DRAW)); grow(bench.cash, Yr.cash);
+      grow(bench.mix, 0.6 * Yr.ret[0] + 0.4 * Yr.ret[1]);
+      grow(bench.stocks, Yr.ret[0]);
       inflIdx *= 1 + Yr.infl;
       phase = 'result';
       SFX[yrChg >= 0 ? 'coin' : 'thud']();
@@ -158,30 +172,30 @@ IMPL.market = {
       note.textContent = `Your portfolio ${yrChg >= 0 ? 'gained' : 'lost'} ${signPct(yrChg, 1).replace(/^[+−]/, '')} this year${fee ? ` (after a ${money(fee)} fee)` : ''}. Inflation: ${pct(Yr.infl, 1)}.`;
       resultBox.innerHTML = '';
       resultBox.append(h('div', { class: 'coach' }, h('b', null, 'What happened'), Yr.n.why + ' Headlines shift the odds, but they never guarantee the outcome.'));
-      actBtn.textContent = year >= 9 ? 'See final results' : 'Next year';
+      actBtn.textContent = year >= NY - 1 ? 'See final results' : 'Next year';
       actBtn.disabled = false;
     }
     function nextYear() {
       year++;
-      if (year >= 10) return end();
+      if (year >= NY) return end();
       phase = 'decide'; resultBox.innerHTML = '';
       actBtn.textContent = 'Run the year';
       drawHead(); drawNews(); drawAlloc(false);
     }
     function end() {
-      const realV = value / inflIdx, mix = bench.mix[10], cashB = bench.cash[10], stocksB = bench.stocks[10];
-      const goals = [value > cashB, realV >= 12000, value >= mix];
+      const realV = value / inflIdx, mix = bench.mix[NY], cashB = bench.cash[NY], stocksB = bench.stocks[NY], safe = Math.round((bench.mix[NY] / inflIdx * 0.9) / 100) * 100;
+      const goals = [value > cashB, realV >= safe, value >= mix];
       const stars = goals.filter(Boolean).length;
       let lesson;
-      if (cryptoSum / 10 >= 3) lesson = `You kept about ${Math.round(cryptoSum)}% of your chips in crypto on average. Big speculative bets turn your result into a coin flip; small slices limit the damage.`;
-      else if (cashSum / 10 >= 5) lesson = `Cash felt safe, but after ${pct(inflIdx - 1)} of total inflation its buying power barely grew. Over long periods, low-risk can quietly mean low growth.`;
+      if (cryptoSum / NY >= 3) lesson = `You kept about ${Math.round(cryptoSum / NY * 10)}% of your money in crypto on average. Big speculative bets turn your result into a coin flip; small slices limit the damage.`;
+      else if (cashSum / NY >= 5) lesson = `Cash felt safe, but after ${pct(inflIdx - 1)} of total inflation its buying power barely grew. Over long periods, low-risk can quietly mean low growth.`;
       else if (fees > 250) lesson = `Changing your mix often cost ${money(fees)} in fees. Frequent trading is a hidden drag; steady, diversified portfolios avoid it.`;
       else lesson = 'A diversified mix you hold through good and bad years is hard to beat. Notice that the headlines often didn’t predict how the year turned out.';
       ctx.finish({
         score: Math.round(value), scoreLabel: 'Final portfolio', scoreText: money(value), stars, perf: stars / 3,
         badges: value >= mix ? ['investor'] : [],
         summary: [['After inflation', money(realV)], ['60/40 portfolio', money(mix)], ['All stocks', money(stocksB)], ['All cash', money(cashB)], ['Fees paid', money(fees)], ['Worst year', signPct(worst, 1)]],
-        lesson: lesson + ` Goals: ${goals[0] ? '✓' : '✗'} beat cash · ${goals[1] ? '✓' : '✗'} $12,000+ after inflation · ${goals[2] ? '✓' : '✗'} beat 60/40. This is a simplified simulation for learning, not investment advice.`
+        lesson: lesson + ` Stars: ${goals[0] ? 'you beat cash' : 'cash did better'}, ${goals[1] ? 'you kept' : 'you missed'} ${money(safe)} of buying power, and ${goals[2] ? 'you beat 60/40' : '60/40 came out ahead'}. This is a simplified simulation for learning, not investment advice.`
       });
     }
     drawHead(); drawNews(); drawAlloc(false); drawChart();
@@ -333,20 +347,34 @@ const TY_EVENTS = [
   { name: 'Road work blocks the sidewalk', note: 'Fewer people walking by.', traffic: 0.6, mu: 0 },
   { name: 'School is out for summer', note: 'Families everywhere, on a budget.', traffic: 1.3, mu: -0.1 }
 ];
-const TY = { cost: 0.45, rent: 8, base: 110, sd: 0.7, days: 7, start: 50, stars: [0.3, 0.55, 0.75], mogul: 0.82 };
+/* ten things to sell, one per chapter. Each has its own cost and its own good weather: mu is what people will pay, tr how many stop. */
+const TY_GOODS = [
+  { name: 'Lemonade', one: 'cup', many: 'cups', cost: 0.45, rent: 8, mu: [2.6, 2.2, 1.8, 1.4], tr: [1.35, 1.15, 0.85, 0.45] },
+  { name: 'Iced tea', one: 'cup', many: 'cups', cost: 0.55, rent: 9, mu: [2.7, 2.35, 1.95, 1.5], tr: [1.3, 1.15, 0.9, 0.5] },
+  { name: 'Popcorn', one: 'bag', many: 'bags', cost: 0.5, rent: 10, mu: [1.9, 2.2, 2.3, 2.1], tr: [0.95, 1.15, 1.05, 0.6] },
+  { name: 'Ice pops', one: 'pop', many: 'pops', cost: 0.7, rent: 10, mu: [3.0, 2.4, 1.7, 1.1], tr: [1.5, 1.2, 0.75, 0.35] },
+  { name: 'Hot cocoa', one: 'cup', many: 'cups', cost: 0.65, rent: 11, mu: [1.1, 1.6, 2.5, 3.0], tr: [0.6, 0.85, 1.15, 0.95] },
+  { name: 'Fruit cups', one: 'cup', many: 'cups', cost: 1.05, rent: 12, mu: [3.1, 2.8, 2.3, 1.8], tr: [1.25, 1.2, 0.85, 0.45] },
+  { name: 'Umbrellas', one: 'umbrella', many: 'umbrellas', cost: 1.25, rent: 11, mu: [2.5, 2.2, 3.0, 4.1], tr: [0.85, 0.8, 1.05, 1.2] },
+  { name: 'Tacos', one: 'taco', many: 'tacos', cost: 1.15, rent: 14, mu: [2.9, 3.0, 2.8, 2.4], tr: [1.05, 1.15, 1.0, 0.6] },
+  { name: 'Smoothies', one: 'cup', many: 'cups', cost: 1.3, rent: 15, mu: [3.6, 3.1, 2.4, 1.8], tr: [1.4, 1.2, 0.8, 0.4] },
+  { name: 'Coffee', one: 'cup', many: 'cups', cost: 0.8, rent: 16, mu: [2.0, 2.4, 2.9, 3.2], tr: [0.85, 1.0, 1.15, 0.9] }
+];
+const TY = { cost: 0.45, rent: 8, base: 110, sd: 0.7, days: 7, start: 50, stars: [0.3, 0.55, 0.75], mogul: 0.82, g: TY_GOODS[0] };
+function tySetup(chap, days) { const g = TY_GOODS[chap]; Object.assign(TY, { g, cost: g.cost, rent: g.rent, start: Math.round(g.cost * 60 + 26), days }); TY_WEATHER.forEach((w, i) => { w.mu = g.mu[i]; w.traffic = g.tr[i]; }); }
 function tyPlan(r) {
   const plan = [];
   let wi = r.int(0, 2);
   for (let i = 0; i < TY.days; i++) {
     if (i) wi = clamp(wi + r.pick([-1, 0, 0, 1]), 0, 3);
-    const actual = r.chance(0.75) ? wi : clamp(wi + r.pick([-1, 1]), 0, 3);
+    const actual = r.chance(TY.sure || 0.75) ? wi : clamp(wi + r.pick([-1, 1]), 0, 3);
     plan.push({ fc: wi, actual, ev: r.chance(0.3) ? r.pick(TY_EVENTS) : null, n1: r.normal(0, 0.06), n2: r.normal(0, 0.05) });
   }
   return plan;
 }
 function tyBestPrice(mu) {
   let best = { p: 0.5, v: -1 };
-  for (let p = 0.5; p <= 4.0001; p += 0.25) { const v = (p - TY.cost) * (1 - normCdf((p - mu) / TY.sd)); if (v > best.v) best = { p: Math.round(p * 100) / 100, v }; }
+  for (let p = 0.5; p <= 5.0001; p += 0.25) { const v = (p - TY.cost) * (1 - normCdf((p - mu) / TY.sd)); if (v > best.v) best = { p: Math.round(p * 100) / 100, v }; }
   return best.p;
 }
 function tyDay(day, price, cups, ads, rep) {
@@ -385,16 +413,17 @@ function tyRep(rep, o, price, ads) {
 }
 function tyCoach(o, price, cups) {
   const w = o.W.name.toLowerCase();
-  if (o.wanted && o.lost > 0.1 * o.wanted) return `You sold out${o.soldOutAt != null ? ` around ${tyClock(o.soldOutAt)}` : ''} and ${o.lost} customers left empty-handed. On a ${w} day, make more cups${price < o.bestP ? ' or raise your price' : ''}.`;
-  if (cups && o.unsold > 0.25 * cups) return `${o.unsold} cups were poured out: ${money(o.unsold * TY.cost, 2)} of wasted ingredients. Make fewer on ${w} days.`;
-  if (price < o.bestP - 0.4) return `Customers would have paid more. The sweet spot today was about ${money(o.bestP, 2)}: slightly fewer sales, but more profit per cup.`;
+  if (o.wanted && o.lost > 0.1 * o.wanted) return `You sold out${o.soldOutAt != null ? ` around ${tyClock(o.soldOutAt)}` : ''} and ${o.lost} customers left empty-handed. On a ${w} day, make more${price < o.bestP ? ' or raise your price' : ''}.`;
+  if (cups && o.unsold > 0.25 * cups) return `${o.unsold} ${TY.g.many} went to waste: ${money(o.unsold * TY.cost, 2)} of wasted ingredients. Make fewer on ${w} days.`;
+  if (price < o.bestP - 0.4) return `Customers would have paid more. The sweet spot today was about ${money(o.bestP, 2)}: slightly fewer sales, but more profit on each one.`;
   if (price > o.bestP + 0.4) return `Only ${pct(o.pBuy)} of passers-by bought. A price near ${money(o.bestP, 2)} would have sold far more.`;
   return `Nicely balanced: your price and stock were close to ideal for a ${w} day.`;
 }
 function tyClock(frac) { const mins = Math.round(9 * 60 + frac * 8 * 60); const hh = Math.floor(mins / 60), mm = mins % 60; return `${hh > 12 ? hh - 12 : hh}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`; }
 IMPL.tycoon = {
   play(ctx) {
-    const r = ctx.r, plan = tyPlan(r), par = Math.max(50, tyPar(plan));
+    const r = ctx.r, si = ctx.L ? ctx.L.si : 1; tySetup(ctx.L ? ctx.L.chap : 0, [5, 7, 7, 6, 9][si]); TY.sure = si === 2 ? 0.5 : 0.75; let plan = tyPlan(r), par = tyPar(plan); for (let t = 0; t < 15 && par < 140; t++) { plan = tyPlan(r); par = tyPar(plan); } par = Math.max(50, par);   /* skip weeks nobody could profit from */
+    const G = TY.g, SK = ctx.goal([30, 55, 75]).map(x => x / 100);
     let day = 0, cash = TY.start, rep = 1, price = 1.5, cups = 100, ads = 0, totalSold = 0, wasted = 0, lostTotal = 0, bestDay = -Infinity, phase = 'plan';
     const top = h('div', { class: 'ty-grid' });
     const fc = h('div', { class: 'news' });
@@ -406,7 +435,7 @@ IMPL.tycoon = {
       if (wi <= 1) street.append(h('div', { class: 'sun' }));
       if (wi >= 1) street.append(h('div', { class: 'cloud' }), h('div', { class: 'cloud c2' }));
       if (wi === 3) street.append(h('div', { class: 'rain' }));
-      street.append(h('div', { class: 'ground' }), h('div', { class: 'stand' }, 'LEMONADE'));
+      street.append(h('div', { class: 'ground' }), h('div', { class: 'stand' }, G.name));
     }
     const report = h('div', { class: 'stack' });
     const btn = h('button', { class: 'btn primary big', type: 'button', onclick: act }, 'Open the stand');
@@ -422,7 +451,7 @@ IMPL.tycoon = {
       const D = plan[day], W = TY_WEATHER[D.fc];
       fc.innerHTML = '';
       paintStreet(D.fc);
-      fc.append(...[h('small', null, `Forecast · day ${day + 1}`), h('p', null, `${W.name}, ${W.temp}`), D.ev ? h('p', { style: 'font-weight:400;font-size:15px;margin-top:6px' }, h('b', null, D.ev.name + '. '), D.ev.note) : null].filter(Boolean));
+      fc.append(...[h('small', null, `Forecast for day ${day + 1}`), h('p', null, `${W.name}, ${W.temp}`), D.ev ? h('p', { style: 'font-weight:400;font-size:15px;margin-top:6px' }, h('b', null, D.ev.name + '. '), D.ev.note) : null].filter(Boolean));
     }
     function slider(label, id, min, max, step, val, fmtv, onv, stepBtn) {
       const inp = h('input', { type: 'range', id, min: String(min), max: String(max), step: String(step), value: String(val) });
@@ -439,15 +468,15 @@ IMPL.tycoon = {
       const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Advertising' });
       [[0, 'No ads'], [10, 'Flyers $10'], [25, 'Social $25']].forEach(([v, l]) => seg.append(h('button', { type: 'button', 'aria-pressed': String(ads === v), onclick: () => { ads = v; cups = Math.min(cups, maxCups()); drawCtrls(); preview(); } }, l)));
       ctrls.append(h('div', { class: 'pl-ctrls' },
-        slider('Price per cup', 'tyPrice', 0.5, 4, 0.25, price, v => money(v, 2), v => { price = v; }, 0.25),
-        slider(`Cups to make (max ${maxCups()})`, 'tyCups', 0, Math.max(5, maxCups()), 5, cups, v => `${v} cups`, v => { cups = Math.min(v, maxCups()); }, 5)),
+        slider(`Price per ${G.one}`, 'tyPrice', 0.5, 5, 0.25, price, v => money(v, 2), v => { price = v; }, 0.25),
+        slider(`${G.many.charAt(0).toUpperCase() + G.many.slice(1)} to make (max ${maxCups()})`, 'tyCups', 0, Math.max(5, maxCups()), 5, cups, v => String(v), v => { cups = Math.min(v, maxCups()); }, 5)),
         h('div', { class: 'stack', style: 'gap:6px' }, h('b', { style: 'font-size:14px' }, 'Advertising'), seg));
       preview();
     }
     function preview() {
       const cost = cups * TY.cost + TY.rent + ads;
       const be = price > 0 ? Math.ceil(cost / price) : 0;
-      costLine.innerHTML = `Today’s costs: cups ${money(cups * TY.cost, 2)} + permit ${money(TY.rent, 2)} + ads ${money(ads, 2)} = <b>${money(cost, 2)}</b> · Break-even: <b>${be} cups</b> sold at ${money(price, 2)}` + (be > cups ? ' (more than you’re making!)' : '');
+      costLine.innerHTML = `Today’s costs: ${G.many} ${money(cups * TY.cost, 2)} + permit ${money(TY.rent, 2)} + ads ${money(ads, 2)} = <b>${money(cost, 2)}</b>. Break-even: <b>${be} sold</b> at ${money(price, 2)}` + (be > cups ? ' (more than you’re making!)' : '');
       btn.disabled = phase === 'plan' && cash < TY.rent + ads;
     }
     function act() { if (phase === 'plan') openDay(); else if (phase === 'report') nextDay(); }
@@ -492,11 +521,11 @@ IMPL.tycoon = {
       const surprise = D.fc !== D.actual ? `The forecast said ${TY_WEATHER[D.fc].name.toLowerCase()}, but it turned out ${o.W.name.toLowerCase()}. ` : '';
       report.innerHTML = '';
       report.append(h('div', { class: 'panel' },
-        h('p', { class: 'eyebrow' }, `Day ${day + 1} report · ${o.W.name}`),
-        h('p', { style: 'margin:6px 0 10px' }, `${surprise}${o.traffic} people walked by, ${o.wanted} wanted lemonade, and you sold ${o.sold}${o.soldOutAt != null ? `, selling out around ${tyClock(o.soldOutAt)}` : ''}.`),
+        h('p', { class: 'eyebrow' }, `Day ${day + 1}: ${o.W.name}`),
+        h('p', { style: 'margin:6px 0 10px' }, `${surprise}${o.traffic} people walked by, ${o.wanted} wanted ${G.name.toLowerCase()}, and you sold ${o.sold}${o.soldOutAt != null ? `, selling out around ${tyClock(o.soldOutAt)}` : ''}.`),
         h('table', { class: 'pl-table' }, h('tbody', null,
           h('tr', null, h('td', null, `Revenue (${o.sold} × ${money(price, 2)})`), h('td', null, money(o.revenue, 2))),
-          h('tr', null, h('td', null, `Cups made (${cups} × ${money(TY.cost, 2)})`), h('td', null, '−' + money(o.cupCost, 2))),
+          h('tr', null, h('td', null, `${G.many.charAt(0).toUpperCase() + G.many.slice(1)} made (${cups} × ${money(TY.cost, 2)})`), h('td', null, '−' + money(o.cupCost, 2))),
           h('tr', null, h('td', null, 'Permit'), h('td', null, '−' + money(TY.rent, 2))),
           h('tr', null, h('td', null, 'Advertising'), h('td', null, '−' + money(ads, 2))),
           h('tr', { class: 'total' }, h('td', null, 'Profit'), h('td', { class: o.profit >= 0 ? 'up' : 'down' }, money(o.profit, 2)))))),
@@ -512,13 +541,13 @@ IMPL.tycoon = {
       drawTop(); drawForecast(); drawCtrls();
     }
     function end(broke) {
-      const profit = cash - TY.start, ratio = profit / par, t = TY.stars;
+      const profit = cash - TY.start, ratio = profit / par, t = SK;
       const stars = (ratio >= t[0]) + (ratio >= t[1]) + (ratio >= t[2]);
       ctx.finish({
         score: Math.max(0, Math.round(profit)), scoreLabel: 'Total profit', scoreText: money(profit, 2), stars, perf: clamp(ratio, 0, 1),
         badges: ratio >= TY.mogul ? ['tycoon'] : [],
-        summary: [['Par this week', money(par)], ['You reached', pct(Math.max(0, ratio))], ['Cups sold', fmt(totalSold)], ['Cups wasted', fmt(wasted)], ['Turned away', fmt(lostTotal)], ['Stars at', '30% · 55% · 75% of par']],
-        lesson: (broke ? 'You ran low on cash before the week ended: cash flow keeps a business alive. ' : '') + 'Par is what a planner with a perfect forecast would have earned this week. Profit = (price − cost per cup) × cups sold − fixed costs, so the best price balances margin against volume, and the best stock level balances waste against lost sales.'
+        summary: [['Par this week', money(par)], ['You reached', pct(Math.max(0, ratio))], ['Sold', fmt(totalSold)], ['Wasted', fmt(wasted)], ['Turned away', fmt(lostTotal)], ['For 3 stars', Math.round(t[2] * 100) + '% of par']],
+        lesson: (broke ? 'You ran low on cash before the week ended: cash flow keeps a business alive. ' : '') + 'Par is what a planner with a perfect forecast would have earned this week. Profit = (price − cost each) × number sold − fixed costs, so the best price balances margin against volume, and the best stock level balances waste against lost sales.'
       });
     }
     drawTop(); drawForecast(); drawCtrls();

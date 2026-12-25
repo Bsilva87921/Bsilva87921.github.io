@@ -79,7 +79,7 @@ IMPL.scramble = {
       const word = W[0];
       let order; do { order = r.shuffle([...word]); } while (order.join('') === word);
       letters = order.map((ch, i) => ({ ch, id: i, used: false }));
-      picked = []; hintN = 0; hintsThis = 0; busy = false;
+      picked = []; hintN = 0; hintsThis = 0; busy = false; slots.style.setProperty('--n', word.length); pool.style.setProperty('--k', word.length > 7 ? Math.ceil(word.length / 2) : word.length);
       clue.innerHTML = `<small>Clue · ${word.length} letters</small><p>${esc(W[1])}</p>`;
       say(''); draw();
     }
@@ -140,7 +140,8 @@ IMPL.scramble = {
       missed.push({ q: esc(W[1]), a: W[0], why: '' });
       say(`The word was <span class="ws-reveal">${W[0]}</span>`);
       ctx.hud('combo', 'Combo', '×1', '');
-      ctx.timeout(next, 1700);
+      if (ctx.lives) ctx.hud('lives', 'Skips left', String(Math.max(0, ctx.lives - skipped - 1)));
+      ctx.timeout(ctx.lives && skipped >= ctx.lives ? end : next, 1700);
     }
     function shuffle() {
       if (busy) return;
@@ -150,8 +151,8 @@ IMPL.scramble = {
     }
     function end() {
       ctx.finish({
-        score, stars: (solved >= 2) + (solved >= 5) + (solved >= 8), perf: Math.min(1, solved / 8), maxCombo: best, review: missed,
-        summary: [['Words solved', String(solved)], ['Skipped', String(skipped)], ['Best streak', String(best)], ['Goal for 3★', '8 words']],
+        score, stars: ctx.goal([2, 5, 8]).filter(t => solved >= t).length, perf: Math.min(1, solved / 8), maxCombo: best, review: missed,
+        summary: [['Words solved', String(solved)], ['Skipped', String(skipped)], ['Best streak', String(best)], ['For 3 stars', ctx.goal([2, 5, 8])[2] + ' words']],
         lesson: 'Look for common chunks first: endings like -ION, -ITY and -ENT, and pairs like TH, CH and QU. Placing them shrinks the puzzle fast.'
       });
     }

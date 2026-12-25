@@ -32,13 +32,71 @@ const EST_FACTS = [
   { q: 'How old is Earth?', a: 4.54e9, unit: 'years', min: 1e6, max: 1e13, ex: 'About 4.54 billion years.' },
   { q: 'How long is a marathon?', a: 42.195, unit: 'km', min: 1, max: 1000, ex: '42.195 km, or 26.2 miles.' },
   { q: 'How much does one liter of water weigh?', a: 1000, unit: 'grams', min: 10, max: 1e6, ex: '1,000 grams, or 1 kg. The kilogram was originally defined this way.' },
-  { q: 'How far away is the nearest star after the Sun (Proxima Centauri)?', a: 4.24, unit: 'light-years', min: 0.1, max: 1000, ex: 'About 4.24 light-years, or roughly 40 trillion km.' }
+  { q: 'How far away is the nearest star after the Sun (Proxima Centauri)?', a: 4.24, unit: 'light-years', min: 0.1, max: 1000, ex: 'About 4.24 light-years, or roughly 40 trillion km.' },
+  { t: 1, q: 'How many teeth does an adult have, wisdom teeth included?', a: 32, unit: 'teeth', min: 4, max: 1000, ex: '32: eight incisors, four canines, eight premolars and twelve molars.' },
+  { t: 1, q: 'How many chromosomes are in most human cells?', a: 46, unit: 'chromosomes', min: 2, max: 1000, ex: '46, in 23 pairs: one from each parent.' },
+  { t: 1, q: 'How many seconds are in one week?', a: 604800, unit: 'seconds', min: 1000, max: 1e8, ex: '60 × 60 × 24 × 7 = 604,800.' },
+  { t: 1, q: 'What do the numbers from 1 to 100 add up to?', a: 5050, unit: '', min: 100, max: 1e6, ex: 'Pair them: 1 + 100, 2 + 99 and so on. That’s 50 pairs of 101, or 5,050.' },
+  { t: 1, q: 'How many dots are on a pair of dice altogether?', a: 42, unit: 'dots', min: 4, max: 1000, ex: 'One die has 1 + 2 + 3 + 4 + 5 + 6 = 21, so two have 42.' },
+  { t: 1, q: 'How many teaspoons are in one cup?', a: 48, unit: 'teaspoons', min: 4, max: 1000, ex: '3 teaspoons to a tablespoon and 16 tablespoons to a cup: 48.' },
+  { t: 1, q: 'How many different four-digit PIN codes are there?', a: 10000, unit: 'codes', min: 100, max: 1e6, ex: '0000 to 9999: 10 × 10 × 10 × 10 = 10,000.' },
+  { t: 1, q: 'About how long ago did the big dinosaurs die out?', a: 66e6, unit: 'years', min: 1e5, max: 1e10, ex: 'About 66 million years ago, after an asteroid struck near today’s Mexico.' },
+  { t: 1, q: 'What percent of Earth’s surface is covered by water?', a: 71, unit: 'percent', min: 5, max: 100, ex: 'About 71%, and almost all of it is salty.' },
+  { t: 1, q: 'About how many people live on Earth?', a: 8.2e9, unit: 'people', min: 1e7, max: 1e12, ex: 'A little over 8 billion. The count passed 8 billion in late 2022.' },
+  { t: 1, q: 'How many grams of sugar are in a 12-ounce can of cola?', a: 39, unit: 'grams', min: 2, max: 1000, ex: 'About 39 grams, close to ten teaspoons.' },
+  { t: 1, q: 'About how many steps does it take to walk a mile?', a: 2000, unit: 'steps', min: 100, max: 1e5, ex: 'Around 2,000 for an average stride of a bit over two and a half feet.' },
+  { t: 1, q: 'How tall is the Burj Khalifa in Dubai?', a: 828, unit: 'meters', min: 50, max: 1e4, ex: '828 meters, more than two and a half Eiffel Towers.' },
+  { t: 1, q: 'About how fast can a cheetah run flat out?', a: 100, unit: 'km per hour', min: 10, max: 1000, ex: 'Around 100 km/h, but only for a few hundred meters.' },
+  { t: 1, q: 'At sea level, at what temperature does water boil in Fahrenheit?', a: 212, unit: '°F', min: 40, max: 2000, ex: '212 °F, which is 100 °C.' },
+  { t: 2, q: 'How wide is the Sun?', a: 1.39e6, unit: 'km', min: 1e4, max: 1e8, ex: 'About 1.39 million km across: 109 Earths side by side.' },
+  { t: 2, q: 'About how long is the Nile?', a: 6650, unit: 'km', min: 100, max: 1e5, ex: 'About 6,650 km. Eleven countries share its basin.' },
+  { t: 2, q: 'About how many islands does Indonesia have?', a: 17000, unit: 'islands', min: 100, max: 1e6, ex: 'Around 17,000, and only about 6,000 of them are lived on.' },
+  { t: 2, q: 'About how many languages are spoken in the world today?', a: 7000, unit: 'languages', min: 100, max: 1e5, ex: 'Around 7,000, and roughly four in ten are endangered.' },
+  { t: 2, q: 'How high above Earth does the International Space Station fly?', a: 400, unit: 'km', min: 10, max: 1e5, ex: 'About 400 km up. If you could drive straight up, it would take about four hours.' },
+  { t: 2, q: 'How long does the International Space Station take to circle Earth once?', a: 92, unit: 'minutes', min: 5, max: 5000, ex: 'About 92 minutes, so the crew sees around 16 sunrises a day.' },
+  { t: 2, q: 'How many days does Mars take to go around the Sun?', a: 687, unit: 'Earth days', min: 30, max: 1e5, ex: '687 days, nearly two of our years.' },
+  { t: 2, q: 'How hot is the surface of the Sun?', a: 5500, unit: '°C', min: 200, max: 1e7, ex: 'About 5,500 °C. The core is far hotter: around 15 million °C.' },
+  { t: 2, q: 'About how old is the Great Pyramid of Giza?', a: 4600, unit: 'years', min: 200, max: 1e5, ex: 'About 4,600 years. Cleopatra lived closer in time to the Moon landing than to its building.' },
+  { t: 2, q: 'How many acres are in a square mile?', a: 640, unit: 'acres', min: 10, max: 1e5, ex: '640 acres.' },
+  { t: 2, q: 'How many square feet are in an acre?', a: 43560, unit: 'square feet', min: 1000, max: 1e6, ex: '43,560: a bit smaller than an American football field.' },
+  { t: 2, q: 'How many pixels are on a 1920 × 1080 screen?', a: 2073600, unit: 'pixels', min: 1e4, max: 1e8, ex: '1,920 × 1,080 = 2,073,600, or about 2 megapixels.' },
+  { t: 2, q: '20 people all shake hands with each other once. How many handshakes is that?', a: 190, unit: 'handshakes', min: 10, max: 1e4, ex: 'Each of 20 people shakes 19 hands, and each handshake is counted twice: 20 × 19 ÷ 2 = 190.' },
+  { t: 2, q: 'In how many orders can you line up 6 books on a shelf?', a: 720, unit: 'orders', min: 10, max: 1e5, ex: '6 × 5 × 4 × 3 × 2 × 1 = 720.' },
+  { t: 2, q: 'About how many weeks are in an 80-year life?', a: 4174, unit: 'weeks', min: 100, max: 1e6, ex: '80 × 52.18 ≈ 4,170.' },
+  { t: 2, q: 'How far is it from New York to London by air?', a: 5570, unit: 'km', min: 200, max: 1e5, ex: 'About 5,570 km, or 3,460 miles.' },
+  { t: 2, q: 'How long is the main span of the Golden Gate Bridge?', a: 1280, unit: 'meters', min: 50, max: 1e5, ex: '1,280 meters between the towers, the longest in the world when it opened in 1937.' },
+  { t: 2, q: 'How far did the Wright brothers’ first flight go in 1903?', a: 120, unit: 'feet', min: 5, max: 1e5, ex: '120 feet in 12 seconds: shorter than the wingspan of many airliners.' },
+  { t: 2, q: 'How deep is the ocean on average?', a: 3700, unit: 'meters', min: 50, max: 1e5, ex: 'About 3,700 meters, a bit over 12,000 feet.' },
+  { t: 2, q: 'How much does $1 million in $100 bills weigh?', a: 10, unit: 'kg', min: 0.1, max: 1e4, ex: 'It’s 10,000 bills at about 1 gram each: 10 kg, or 22 pounds.' },
+  { t: 2, q: 'How many counties (and equivalents) are in the United States?', a: 3143, unit: 'counties', min: 100, max: 1e5, ex: 'A little over 3,140.' },
+  { t: 2, q: 'How far is it from New York to Los Angeles by air?', a: 3940, unit: 'km', min: 200, max: 1e5, ex: 'About 3,940 km, or 2,450 miles.' },
+  { t: 3, q: 'How fast does Earth travel around the Sun?', a: 29.8, unit: 'km per second', min: 0.5, max: 1e4, ex: 'About 30 km every second, or more than 107,000 km/h.' },
+  { t: 3, q: 'How long is the Great Wall of China, counting every section from every dynasty?', a: 21196, unit: 'km', min: 500, max: 1e6, ex: '21,196 km, by an official survey published in 2012.' },
+  { t: 3, q: 'How far does light travel in one year?', a: 9.46e12, unit: 'km', min: 1e9, max: 1e15, ex: 'About 9.46 trillion km: 300,000 km/s × 31.5 million seconds.' },
+  { t: 3, q: 'How many days does Venus take to spin around once?', a: 243, unit: 'Earth days', min: 1, max: 1e5, ex: '243 days, longer than its year of 225 days.' },
+  { t: 3, q: 'How many years does Neptune take to go around the Sun?', a: 165, unit: 'years', min: 5, max: 1e4, ex: 'About 165. It has finished just one lap since it was discovered in 1846.' },
+  { t: 3, q: 'If you could fold a 0.1 mm sheet of paper 42 times, how thick would it be?', a: 439805, unit: 'km', min: 1, max: 1e9, ex: '0.1 mm × 2⁴² ≈ 440,000 km: past the Moon. That’s what doubling does.' },
+  { t: 3, q: 'How many colors can a normal 24-bit screen show?', a: 16777216, unit: 'colors', min: 1000, max: 1e10, ex: '256 reds × 256 greens × 256 blues ≈ 16.8 million.' },
+  { t: 3, q: 'How many passwords can you make from 8 lowercase letters?', a: 208827064576, unit: 'passwords', min: 1e5, max: 1e15, ex: '26⁸ ≈ 209 billion. It sounds like plenty, but computers can try billions a second.' },
+  { t: 3, q: 'How tall is Angel Falls in Venezuela, the highest waterfall?', a: 979, unit: 'meters', min: 20, max: 1e5, ex: '979 meters: about three Eiffel Towers.' },
+  { t: 3, q: 'How many heartbeats are in an 80-year life at 70 beats a minute?', a: 2.94e9, unit: 'beats', min: 1e6, max: 1e13, ex: '70 × 525,600 minutes × 80 years ≈ 2.9 billion.' },
+  { t: 3, q: 'About how many species of birds are there?', a: 11000, unit: 'species', min: 100, max: 1e6, ex: 'Around 11,000. Mammals have about 6,500.' },
+  { t: 3, q: 'About how many hours did Apollo 11 take to reach the Moon’s orbit?', a: 76, unit: 'hours', min: 1, max: 1e4, ex: 'About 76 hours, a little over three days.' },
+  { t: 3, q: 'About how many words are in the King James Bible?', a: 783000, unit: 'words', min: 1e4, max: 1e8, ex: 'About 783,000. A typical novel has around 90,000.' },
+  { t: 3, q: 'What percent of all the water on Earth is fresh?', a: 2.5, unit: 'percent', min: 0.05, max: 100, ex: 'About 2.5%, and most of that is locked in ice.' }
 ];
 const EST_CALC = [
   () => { const v = 1.07 ** 30; return { q: 'If $1 grows by 7% every year, what is it worth after 30 years?', a: v, unit: '', money: true, min: 1, max: 1000, ex: `1.07³⁰ ≈ ${money(v, 2)}. By the Rule of 72, money doubles about every 10 years at 7%: three doublings is $8, so a bit under that.` }; },
   () => { const i = 0.07 / 12, v = 100 * ((1 + i) ** 480 - 1) / i; return { q: 'You invest $100 every month for 40 years and earn 7% a year. About how much do you end up with?', a: v, unit: '', money: true, min: 1000, max: 1e8, ex: `About ${money(v)}. You put in only $48,000; compound growth earned the rest.` }; },
   () => { const P = 30000, i = 0.07 / 12, pay = P * i / (1 - (1 + i) ** -60), tot = pay * 60 - P; return { q: 'How much interest do you pay in total on a $30,000 car loan at 7% APR over 5 years?', a: tot, unit: '', money: true, min: 100, max: 1e6, ex: `Monthly payments of ${money(pay, 2)} × 60 = ${money(pay * 60)}, so about ${money(tot)} is interest.` }; },
   () => ({ q: 'A $5 coffee every day for a year costs how much?', a: 1825, unit: '', money: true, min: 10, max: 1e6, ex: '$5 × 365 = $1,825.' }),
+  () => { const v = 30000 * 0.85 ** 5; return { q: 'A $30,000 car loses 15% of its value every year. What is it worth after 5 years?', a: v, unit: '', money: true, min: 500, max: 1e6, ex: `30,000 × 0.85⁵ ≈ ${money(v)}. More than half is gone.` }; },
+  () => { const P = 300000, i = 0.065 / 12, pay = P * i / (1 - (1 + i) ** -360), tot = pay * 360 - P; return { q: 'You borrow $300,000 for a home at 6.5% over 30 years. How much interest do you pay in all?', a: tot, unit: '', money: true, min: 5000, max: 1e8, ex: `The payment is ${money(pay)} a month. Over 360 months that’s ${money(pay * 360)}, so ${money(tot)} is interest: more than the home loan itself.` }; },
+  () => ({ q: 'You earn $18 an hour, 40 hours a week, all year. What is your pay before tax?', a: 37440, unit: '', money: true, min: 1000, max: 1e7, ex: '18 × 40 × 52 = $37,440. Quick trick: double the hourly rate and add three zeros, about $36,000.' }),
+  () => { const v = 100 * 1.03 ** 20; return { q: 'If prices rise 3% a year, what will a $100 basket of groceries cost in 20 years?', a: v, unit: '', money: true, min: 10, max: 1e5, ex: `100 × 1.03²⁰ ≈ ${money(v)}.` }; },
+  () => ({ q: 'At 4% a year, about how many years does money take to double?', a: 17.7, unit: 'years', min: 1, max: 1000, ex: 'Rule of 72: 72 ÷ 4 = 18. The exact answer is 17.7.' }),
+  () => ({ q: 'A $15 a month subscription costs how much over 10 years?', a: 1800, unit: '', money: true, min: 50, max: 1e6, ex: '15 × 12 × 10 = $1,800.' }),
+  () => { const i = 0.05 / 52, v = 50 * ((1 + i) ** 520 - 1) / i; return { q: 'You save $50 a week for 10 years and earn 5% a year. How much do you have?', a: v, unit: '', money: true, min: 500, max: 1e7, ex: `About ${money(v)}. You put in $26,000 and growth added the rest.` }; },
   () => { const v = 1000 * 1.05 ** 10; return { q: '$1,000 earns 5% a year, compounded yearly. What is it worth after 10 years?', a: v, unit: '', money: true, min: 100, max: 1e6, ex: `1,000 × 1.05¹⁰ ≈ ${money(v)}.` }; }
 ];
 function sig3(v) { if (v === 0) return 0; const p = Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - 2); return Math.round(v / p) * p; }
@@ -66,10 +124,10 @@ function parseEst(str) {
 let EST_RECENT = [];
 IMPL.estimate = {
   play(ctx) {
-    const r = ctx.r, N = 8;
-    const facts = r.shuffle(EST_FACTS.filter(f => !EST_RECENT.includes(f.q)));
+    const r = ctx.r, si = ctx.L ? ctx.L.si : 1, N = 8 + [-1, 0, 0, 0, 1][si], top = maxTier(ctx.diff), W = 0.86 + ctx.diff * 0.05 + (si === 2 ? 0.4 : 0), T = ctx.goal([30, 50, 70]).map(p => Math.round(p * N));
+    const rank = f => ((f.t || 1) === top ? 0 : (f.t || 1) < top ? 1 : 9) + r.next() * 1.6, facts = EST_FACTS.filter(f => (f.t || 1) <= top && (ctx.lvl || !EST_RECENT.includes(f.q))).map(f => [rank(f), f]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const qs = r.shuffle(r.sample(EST_CALC, 2).map(f => f()).concat(facts.slice(0, N - 2)));
-    EST_RECENT = qs.map(q => q.q).slice(0, 12);
+    EST_RECENT = qs.map(q => q.q).concat(EST_RECENT).slice(0, 24);
     let i = 0, total = 0, bulls = 0, cur = null, guess = 0, locked = false;
     const results = [];
     const prog = h('div', { class: 'q-prog', 'aria-hidden': 'true' });
@@ -79,7 +137,7 @@ IMPL.estimate = {
     const range = h('input', { type: 'range', id: 'esRange', min: '0', max: '1000', step: '1', 'aria-label': 'Your estimate (logarithmic scale)' });
     const scale = h('div', { class: 'es-scale' }, range);
     const ticks = h('div', { class: 'es-ticks', 'aria-hidden': 'true' });
-    const txt = h('input', { type: 'text', id: 'esText', inputmode: 'decimal', placeholder: 'or type a number, like 86400 or 2.5m', autocomplete: 'off', 'aria-label': 'Type your estimate' });
+    const txt = h('input', { type: 'text', id: 'esText', inputmode: 'decimal', placeholder: 'or type, like 2.5m', autocomplete: 'off', 'aria-label': 'Type your estimate' });
     const lockB = h('button', { class: 'btn primary', type: 'button', onclick: lock }, 'Lock in guess');
     const out = h('div', { class: 'es-result', 'aria-live': 'polite' });
     const nextB = h('button', { class: 'btn primary big', type: 'button', onclick: next, hidden: true }, 'Next question');
@@ -107,7 +165,7 @@ IMPL.estimate = {
       locked = true; range.disabled = true; txt.disabled = true; lockB.disabled = true;
       const ratio = Math.max(guess / cur.a, cur.a / guess);
       const tiers = [[1.1, 100, 'Bullseye!'], [1.25, 80, 'Very close'], [1.5, 60, 'Close'], [2, 40, 'Same ballpark'], [4, 20, 'Getting warm'], [10, 10, 'Within 10×'], [Infinity, 0, 'Way off']];
-      const [, pts, label] = tiers.find(t => ratio <= t[0]);
+      const [, pts, label] = tiers.find(t => Math.pow(ratio, W) <= t[0]);
       total += pts; if (pts === 100) bulls++;
       results.push(pts);
       pts >= 60 ? SFX.good() : pts > 0 ? SFX.pop() : SFX.bad();
@@ -122,15 +180,19 @@ IMPL.estimate = {
     function next() {
       if (!locked) return;
       i++;
-      if (i >= N) return ctx.finish({
-        score: total, stars: (total >= 240) + (total >= 400) + (total >= 560), perf: total / 800, badges: bulls >= 3 ? ['estimator'] : [],
-        summary: [['Bullseyes', String(bulls)], ['Average', fmt(total / N) + ' pts'], ['Goal for 3★', '560 pts']],
+      if (i >= N) return finish();
+      load();
+    }
+    function finish() {
+      if (ctx.done) return; ctx.finish({
+        score: total, stars: T.filter(t => total >= t).length, perf: total / (N * 100), badges: bulls >= 3 ? ['estimator'] : [],
+        summary: [['Bullseyes', String(bulls)], ['Average', fmt(total / N) + ' pts'], ['For 3 stars', T[2] + ' pts']],
         lesson: 'Good estimators break problems into pieces they know (60 × 60 × 24) and think in powers of ten. Being within 2× of the answer is already a strong estimate.'
       });
-      load();
     }
     ctx.onKey(e => { if (e.key === 'Enter') { if (!locked) lock(); else next(); return true; } return false; });
     ctx.hud('score', 'Score', '0');
+    if (si === 3) ctx.countdown(150, finish);
     load();
   }
 };

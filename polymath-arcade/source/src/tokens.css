@@ -1,0 +1,75 @@
+/* =====================================================================
+   Polymath Arcade 3: "one studio". Everything is set in one calm family:
+   navy and steel, bone and stone, a little brass. Green and brick red mean
+   right and wrong and nothing else. Subjects differ by picture, not color.
+   ===================================================================== */
+:root{
+  --bg:#f3f1ec; --bg-2:#e9e6df; --paper:#fcfbf8; --paper-2:#f5f3ee; --raise:#ffffff;
+  --ink:#1a2230; --ink-2:#4d5564; --ink-3:#6d747f; --ink-4:#9aa0a8;
+  --line:rgba(26,34,48,.095); --line-2:rgba(26,34,48,.18);
+  --accent:#1f3354; --accent-2:#2c4570; --accent-ink:#ffffff; --accent-soft:rgba(31,51,84,.07); --accent-line:rgba(31,51,84,.3);
+  --tone:#3a527a; --brass:#8a6526; --brass-2:#c4964a; --brass-soft:rgba(196,150,74,.16); --glow:#ffc98a;
+  --good:#35704f; --good-soft:rgba(53,112,79,.12); --bad:#9f4539; --bad-soft:rgba(159,69,57,.1); --warn:#8a6526;
+  --pane:rgba(252,251,248,.74); --glass:rgba(252,251,248,.66); --edge:rgba(255,255,255,.8); --bar:rgba(252,251,248,.965); --tab:rgba(252,251,248,.88); --scrim:rgba(26,30,38,.34);
+  --sh1:0 1px 2px rgba(26,34,48,.04),0 6px 16px -10px rgba(26,34,48,.16);
+  --sh2:0 1px 2px rgba(26,34,48,.05),0 16px 38px -18px rgba(26,34,48,.3);
+  --sh3:0 2px 6px rgba(26,34,48,.06),0 34px 80px -28px rgba(26,34,48,.45);
+  --code-bg:#1b2433; --code-ink:#e4e7ec;
+  --ink-red:#b23c33; --ink-blue:#2f5ba6; --ink-green:#39784a; --ink-yellow:#b98718; --ink-purple:#74508f; --ink-orange:#c9692b;
+  --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --blur:saturate(160%) blur(22px); --sheet-blur:saturate(160%) blur(30px);
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.2,1.2,.32,1);
+  --font-display:"PA Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:"PA Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"PA Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pic-day:1; --pic-dim:1;
+  color-scheme:light;
+  /* names the games were written with */
+  --surface:var(--paper); --surface-2:var(--paper-2); --glass-2:var(--paper); --glass-brd:var(--line); --glass-hi:var(--raise);
+  --grad-cta:var(--accent); --shadow:var(--sh1); --shadow-lg:var(--sh3); --sheet:var(--paper); --accent-3:var(--tone);
+  --d-brain:var(--tone); --d-math:var(--tone); --d-physics:var(--tone); --d-world:var(--tone); --d-coding:var(--tone); --d-science:var(--tone);
+  --d-finance:var(--tone); --d-econ:var(--tone); --d-business:var(--tone); --d-english:var(--tone); --d-mix:var(--tone); --dc:var(--tone);
+}
+:root[data-theme="warm"]{
+  --bg:#efe6d5; --bg-2:#e5dac5; --paper:#f9f2e5; --paper-2:#f3eada; --raise:#fdf8ee;
+  --ink:#302619; --ink-2:#5e503c; --ink-3:#7d6d56; --ink-4:#a79779;
+  --line:rgba(70,50,24,.12); --line-2:rgba(70,50,24,.22);
+  --accent:#2c3a56; --accent-2:#3a4b6d; --accent-soft:rgba(44,58,86,.075); --accent-line:rgba(44,58,86,.3); --tone:#46597c;
+  --brass:#83591b; --brass-2:#bd8b3c; --brass-soft:rgba(189,139,60,.2);
+  --pane:rgba(249,242,229,.76); --glass:rgba(249,242,229,.68); --edge:rgba(255,250,238,.8); --bar:rgba(249,242,229,.968); --tab:rgba(249,242,229,.88); --scrim:rgba(48,38,25,.34);
+  --sh1:0 1px 2px rgba(70,50,24,.05),0 6px 16px -10px rgba(70,50,24,.2);
+  --sh2:0 1px 2px rgba(70,50,24,.06),0 16px 38px -18px rgba(70,50,24,.34);
+  --sh3:0 2px 6px rgba(70,50,24,.07),0 34px 80px -28px rgba(70,50,24,.5);
+}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --bg-2:#0b1017; --paper:#18202b; --paper-2:#1d2633; --raise:#232d3b;
+  --ink:#eceae4; --ink-2:#b3bac5; --ink-3:#8a93a0; --ink-4:#646d7a;
+  --line:rgba(222,226,234,.1); --line-2:rgba(222,226,234,.19);
+  --accent:#e8e0cf; --accent-2:#f4eee1; --accent-ink:#161c27; --accent-soft:rgba(232,224,207,.08); --accent-line:rgba(232,224,207,.34);
+  --tone:#9fb3d0; --brass:#d9b071; --brass-2:#d9b071; --brass-soft:rgba(217,176,113,.16); --glow:#ffc98a;
+  --good:#86bd9d; --good-soft:rgba(134,189,157,.14); --bad:#e09a8d; --bad-soft:rgba(224,154,141,.13); --warn:#d9b071;
+  --pane:rgba(20,27,38,.66); --glass:rgba(20,27,38,.6); --edge:rgba(255,255,255,.1); --bar:rgba(24,32,43,.965); --tab:rgba(24,32,43,.86); --scrim:rgba(4,7,11,.6);
+  --sh1:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+  --sh2:0 1px 2px rgba(0,0,0,.35),0 18px 44px -18px rgba(0,0,0,.75);
+  --sh3:0 2px 6px rgba(0,0,0,.4),0 40px 90px -28px rgba(0,0,0,.9);
+  --code-bg:#0b1119;
+  --ink-red:#e2746a; --ink-blue:#7fa4e6; --ink-green:#7cb98c; --ink-yellow:#dfb655; --ink-purple:#b797d4; --ink-orange:#e69a66;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:#0f141c; --bg-2:#0b1017; --paper:#18202b; --paper-2:#1d2633; --raise:#232d3b;
+    --ink:#eceae4; --ink-2:#b3bac5; --ink-3:#8a93a0; --ink-4:#646d7a;
+    --line:rgba(222,226,234,.1); --line-2:rgba(222,226,234,.19);
+    --accent:#e8e0cf; --accent-2:#f4eee1; --accent-ink:#161c27; --accent-soft:rgba(232,224,207,.08); --accent-line:rgba(232,224,207,.34);
+    --tone:#9fb3d0; --brass:#d9b071; --brass-2:#d9b071; --brass-soft:rgba(217,176,113,.16); --glow:#ffc98a;
+    --good:#86bd9d; --good-soft:rgba(134,189,157,.14); --bad:#e09a8d; --bad-soft:rgba(224,154,141,.13); --warn:#d9b071;
+    --pane:rgba(20,27,38,.66); --glass:rgba(20,27,38,.6); --edge:rgba(255,255,255,.1); --bar:rgba(24,32,43,.965); --tab:rgba(24,32,43,.86); --scrim:rgba(4,7,11,.6);
+    --sh1:0 1px 2px rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+    --sh2:0 1px 2px rgba(0,0,0,.35),0 18px 44px -18px rgba(0,0,0,.75);
+    --sh3:0 2px 6px rgba(0,0,0,.4),0 40px 90px -28px rgba(0,0,0,.9);
+    --code-bg:#0b1119;
+    --ink-red:#e2746a; --ink-blue:#7fa4e6; --ink-green:#7cb98c; --ink-yellow:#dfb655; --ink-purple:#b797d4; --ink-orange:#e69a66;
+    color-scheme:dark;
+  }
+}

@@ -5,15 +5,15 @@
 /* ---------- Memory Matrix ---------- */
 IMPL.memory = {
   play(ctx) {
-    const r = ctx.r, MAXT = 12;
-    let n = 3 + Math.floor((ctx.diff - 1) / 2), lives = 3, trial = 0, wins = 0, score = 0, maxN = 0, phase = 'wait';
+    const r = ctx.r, MAXT = 12, T = ctx.goal([3, 6, 9]), PACE = ctx.stage && ctx.L.si === 3 ? 0.7 : 1;
+    let n = Math.max(3, 3 + Math.floor((ctx.diff - 1) / 2) + (ctx.stage ? [-1, 0, 0, 0, 1][ctx.L.si] : 0)), lives = 3, trial = 0, wins = 0, score = 0, maxN = 0, phase = 'wait';
     let targets = new Set(), found = new Set(), cells = [];
     const status = h('p', { class: 'prompt', 'aria-live': 'polite' }, 'Get ready…');
     const grid = h('div', { class: 'mm-grid locked' });
     ctx.body.append(h('div', { class: 'stack' }, status, h('div', { class: 'mm-stage' }, grid)));
     const hudAll = () => {
       ctx.hud('score', 'Score', fmt(score));
-      ctx.hud('lives', 'Lives', '♥'.repeat(lives) + '♡'.repeat(3 - lives));
+      ctx.hud('lives', 'Lives', String(lives));
       ctx.hud('round', 'Round', `${Math.max(1, Math.min(trial, MAXT))}/${MAXT}`);
     };
     function startTrial() {
@@ -30,7 +30,7 @@ IMPL.memory = {
         targets.forEach(i => cells[i].classList.remove('lit'));
         phase = 'input'; grid.classList.remove('locked');
         status.innerHTML = `Your turn: tap the <b>${n}</b> tiles`;
-      }, 450 + 900 + n * 170);
+      }, 450 + (900 + n * 170) * PACE * (S.relaxed ? 1.6 : 1));
     }
     function tap(i) {
       if (phase !== 'input' || found.has(i) || ctx.done) return;
@@ -52,7 +52,7 @@ IMPL.memory = {
       hudAll();
     }
     function end() {
-      const stars = wins >= 9 ? 3 : wins >= 6 ? 2 : wins >= 3 ? 1 : 0;
+      const stars = T.filter(t => wins >= t).length;
       ctx.finish({
         score, stars, perf: wins / MAXT, badges: maxN >= 10 ? ['memory'] : [],
         summary: [['Perfect rounds', `${wins}/${trial}`], ['Biggest pattern', maxN ? `${maxN} tiles` : '–'], ['Lives left', String(lives)]],
@@ -99,14 +99,15 @@ IMPL.clash = {
       $$('.cc-card', cards).forEach(c => c.classList.add(ok ? 'ok' : 'no'));
       ctx.hud('score', 'Score', fmt(score));
       ctx.hud('combo', 'Combo', '×' + mult(), mult() > 1 ? 'hot' : '');
-      ctx.timeout(next, ok ? 150 : 600);
+      if (ctx.lives) ctx.hud('lives', 'Misses left', String(Math.max(0, ctx.lives - wrong - 1)));
+      ctx.timeout(ctx.lives && wrong >= ctx.lives ? end : next, ok ? 150 : 600);
     }
     function end() {
-      const net = correct - wrong, t = [8, 18, 28];
+      const net = correct - wrong, t = ctx.goal([8, 18, 28]);
       ctx.finish({
         score, stars: (net >= t[0]) + (net >= t[1]) + (net >= t[2]), correct, answered: correct + wrong, maxCombo: best,
-        summary: [['Correct', `${correct}/${correct + wrong}`], ['Accuracy', correct + wrong ? pct(correct / (correct + wrong)) : '–'], ['Best streak', String(best)], ['Goal for 3★', '28 net']],
-        lesson: 'This is the Stroop effect: reading is so automatic that the word fights the color. Practicing it trains your mental brake, the skill of ignoring distractions and staying on task.'
+        summary: [['Correct', `${correct}/${correct + wrong}`], ['Accuracy', correct + wrong ? pct(correct / (correct + wrong)) : '–'], ['Best streak', String(best)], ['For 3 stars', t[2] + ' net']],
+        lesson: 'This is the Stroop effect, first described in 1935: reading is so automatic that the word fights the color. A useful trick is to blur your eyes a little, so you see the color before the word.'
       });
     }
     ctx.onKey(e => {
@@ -269,16 +270,17 @@ IMPL.sprint = {
         wrong++; streak = 0; SFX.bad(); buzz();
         if (missed.length < 6) missed.push({ q: cur.text + ' = ?', a: String(cur.ans), why: cur.explain });
         ansEl.textContent = `${input} → ${cur.ans}`; ansEl.className = 'ms-ans no shake'; lock = true;
-        ctx.timeout(next, 900);
+        ctx.timeout(ctx.lives && wrong >= ctx.lives ? end : next, 900);
       }
+      if (ctx.lives) ctx.hud('lives', 'Misses left', String(Math.max(0, ctx.lives - wrong - 1)));
       ctx.hud('score', 'Score', fmt(score));
       ctx.hud('combo', 'Combo', '×' + mult(), mult() > 1 ? 'hot' : '');
     }
     function end() {
-      const net = correct - wrong, t = [6, 12, 18];
+      const net = correct - wrong, t = ctx.goal([6, 12, 18]);
       ctx.finish({
         score, stars: (net >= t[0]) + (net >= t[1]) + (net >= t[2]), correct, answered: correct + wrong, maxCombo: best, review: missed,
-        summary: [['Correct', `${correct}/${correct + wrong}`], ['Accuracy', correct + wrong ? pct(correct / (correct + wrong)) : '–'], ['Best streak', String(best)], ['Goal for 3★', '18 net']],
+        summary: [['Correct', `${correct}/${correct + wrong}`], ['Accuracy', correct + wrong ? pct(correct / (correct + wrong)) : '–'], ['Best streak', String(best)], ['For 3 stars', t[2] + ' net']],
         lesson: 'Speed comes from shortcuts: split numbers (23 × 14 = 23 × 10 + 23 × 4), find 10% first for percentages, and multiply before adding.'
       });
     }
@@ -394,7 +396,7 @@ IMPL.target = {
       tiles = next; sel = tiles.indexOf(nt); op = null; SFX.pop();
       say(`${a} ${o} ${b} = ${v}`);
       draw(nt.id);
-      burstFrom($('.tn-tile.new', tilesEl), cssVar('--d-math'), 12);
+      burstFrom($('.tn-tile.new', tilesEl), cssVar('--brass-2'), 12);
       if (tiles.length === 1) {
         if (v === P.target) win();
         else { say(`That makes ${v}, not ${P.target}. Undo or reset.`, 'bad'); SFX.bad(); }
@@ -416,12 +418,12 @@ IMPL.target = {
       if (busy) return;
       busy = true; skipped++;
       say(`One answer: ${P.sol} = ${P.target}`, 'good');
-      ctx.timeout(newPuzzle, 2600);
+      ctx.timeout(ctx.lives && skipped >= ctx.lives ? end : newPuzzle, 2600);
     }
     function end() {
       ctx.finish({
-        score, stars: (solved >= 1) + (solved >= 3) + (solved >= 5), perf: Math.min(1, solved / 5), badges: solved >= 5 ? ['make24'] : [],
-        summary: [['Solved', String(solved)], ['Skipped', String(skipped)], ['Goal for 3★', '5 solves']],
+        score, stars: ctx.goal([1, 3, 5]).filter(t => solved >= t).length, perf: Math.min(1, solved / 5), badges: solved >= 5 ? ['make24'] : [],
+        summary: [['Solved', String(solved)], ['Skipped', String(skipped)], ['For 3 stars', ctx.goal([1, 3, 5])[2] + ' solved']],
         lesson: 'Work backwards from the target. 24 is 3 × 8, 4 × 6, 2 × 12 or 12 + 12, so look for numbers that can build those pieces.'
       });
     }

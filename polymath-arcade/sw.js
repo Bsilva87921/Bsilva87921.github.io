@@ -1,70 +1,27 @@
 /* Polymath Arcade service worker: opens instantly, plays offline, updates quietly.
-   The build stamps VERSION with a hash of the page, so every release gets a fresh cache. */
-const VERSION = 'e0023a75d5';
-const CORE = 'pa-core-' + VERSION;
-const RUNTIME = 'pa-runtime-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CORE).then(cache => cache.addAll(SHELL)));
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('pa-core-') && k !== CORE).map(k => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-
-  // Page loads: serve the cached app shell first, so it opens offline and instantly.
-  if (req.mode === 'navigate') {
-    event.respondWith((async () => {
-      const cache = await caches.open(CORE);
-      const hit = await cache.match('./index.html') || await cache.match('./');
-      if (hit) return hit;
-      try { return await fetch(req); }
-      catch (err) { return new Response('<h1>Offline</h1><p>Open Polymath Arcade once while online to install it.</p>', { status: 503, headers: { 'Content-Type': 'text/html' } }); }
-    })());
-    return;
+   The build stamps VERSION with a hash of the page and pictures, so every release gets a fresh cache. */
+const VERSION = '4caf96c1c6', CORE = 'pa-core-' + VERSION, PICS = 'pa-pics-' + VERSION, RUNTIME = 'pa-runtime-v2';
+const SHELL = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+const SMALL = ["./pics/bits-ds.webp", "./pics/bits-ns.webp", "./pics/bits-z.webp", "./pics/breakeven-ds.webp", "./pics/breakeven-ns.webp", "./pics/breakeven-z.webp", "./pics/budget-ds.webp", "./pics/budget-ns.webp", "./pics/budget-z.webp", "./pics/charts-ds.webp", "./pics/charts-ns.webp", "./pics/charts-z.webp", "./pics/clash-ds.webp", "./pics/clash-ns.webp", "./pics/clash-z.webp", "./pics/echo-ds.webp", "./pics/echo-ns.webp", "./pics/echo-z.webp", "./pics/econ-ds.webp", "./pics/econ-ns.webp", "./pics/econ-z.webp", "./pics/elements-ds.webp", "./pics/elements-ns.webp", "./pics/elements-z.webp", "./pics/estimate-ds.webp", "./pics/estimate-ns.webp", "./pics/estimate-z.webp", "./pics/formula-ds.webp", "./pics/formula-ns.webp", "./pics/formula-z.webp", "./pics/fraction-ds.webp", "./pics/fraction-ns.webp", "./pics/fraction-z.webp", "./pics/glance-ds.webp", "./pics/glance-ns.webp", "./pics/glance-z.webp", "./pics/globe-ds.webp", "./pics/globe-ns.webp", "./pics/globe-z.webp", "./pics/hero_p-d.webp", "./pics/hero_p-n.webp", "./pics/hero_p-z.webp", "./pics/hero_w-z.webp", "./pics/hunt-ds.webp", "./pics/hunt-ns.webp", "./pics/hunt-z.webp", "./pics/laser-ds.webp", "./pics/laser-ns.webp", "./pics/laser-z.webp", "./pics/launch-ds.webp", "./pics/launch-ns.webp", "./pics/launch-z.webp", "./pics/lexicon-ds.webp", "./pics/lexicon-ns.webp", "./pics/lexicon-z.webp", "./pics/market-ds.webp", "./pics/market-ns.webp", "./pics/market-z.webp", "./pics/matrix-ds.webp", "./pics/matrix-ns.webp", "./pics/matrix-z.webp", "./pics/memory-ds.webp", "./pics/memory-ns.webp", "./pics/memory-z.webp", "./pics/money-ds.webp", "./pics/money-ns.webp", "./pics/money-z.webp", "./pics/orbs-ds.webp", "./pics/orbs-ns.webp", "./pics/orbs-z.webp", "./pics/pattern-ds.webp", "./pics/pattern-ns.webp", "./pics/pattern-z.webp", "./pics/pin-ds.webp", "./pics/pin-ns.webp", "./pics/pin-z.webp", "./pics/proof-ds.webp", "./pics/proof-ns.webp", "./pics/proof-z.webp", "./pics/query-ds.webp", "./pics/query-ns.webp", "./pics/query-z.webp", "./pics/reaction-ds.webp", "./pics/reaction-ns.webp", "./pics/reaction-z.webp", "./pics/robot-ds.webp", "./pics/robot-ns.webp", "./pics/robot-z.webp", "./pics/rotate-ds.webp", "./pics/rotate-ns.webp", "./pics/rotate-z.webp", "./pics/science-ds.webp", "./pics/science-ns.webp", "./pics/science-z.webp", "./pics/scramble-ds.webp", "./pics/scramble-ns.webp", "./pics/scramble-z.webp", "./pics/shopper-ds.webp", "./pics/shopper-ns.webp", "./pics/shopper-z.webp", "./pics/sprint-ds.webp", "./pics/sprint-ns.webp", "./pics/sprint-z.webp", "./pics/sudoku-ds.webp", "./pics/sudoku-ns.webp", "./pics/sudoku-z.webp", "./pics/switch-ds.webp", "./pics/switch-ns.webp", "./pics/switch-z.webp", "./pics/target-ds.webp", "./pics/target-ns.webp", "./pics/target-z.webp", "./pics/timeline-ds.webp", "./pics/timeline-ns.webp", "./pics/timeline-z.webp", "./pics/torque-ds.webp", "./pics/torque-ns.webp", "./pics/torque-z.webp", "./pics/tower-ds.webp", "./pics/tower-ns.webp", "./pics/tower-z.webp", "./pics/tracer-ds.webp", "./pics/tracer-ns.webp", "./pics/tracer-z.webp", "./pics/trust-ds.webp", "./pics/trust-ns.webp", "./pics/trust-z.webp", "./pics/tycoon-ds.webp", "./pics/tycoon-ns.webp", "./pics/tycoon-z.webp"], BIG = ["./pics/bits-d.webp", "./pics/bits-n.webp", "./pics/breakeven-d.webp", "./pics/breakeven-n.webp", "./pics/budget-d.webp", "./pics/budget-n.webp", "./pics/charts-d.webp", "./pics/charts-n.webp", "./pics/clash-d.webp", "./pics/clash-n.webp", "./pics/echo-d.webp", "./pics/echo-n.webp", "./pics/econ-d.webp", "./pics/econ-n.webp", "./pics/elements-d.webp", "./pics/elements-n.webp", "./pics/estimate-d.webp", "./pics/estimate-n.webp", "./pics/formula-d.webp", "./pics/formula-n.webp", "./pics/fraction-d.webp", "./pics/fraction-n.webp", "./pics/glance-d.webp", "./pics/glance-n.webp", "./pics/globe-d.webp", "./pics/globe-n.webp", "./pics/hero_w-d.webp", "./pics/hero_w-n.webp", "./pics/hunt-d.webp", "./pics/hunt-n.webp", "./pics/laser-d.webp", "./pics/laser-n.webp", "./pics/launch-d.webp", "./pics/launch-n.webp", "./pics/lexicon-d.webp", "./pics/lexicon-n.webp", "./pics/market-d.webp", "./pics/market-n.webp", "./pics/matrix-d.webp", "./pics/matrix-n.webp", "./pics/memory-d.webp", "./pics/memory-n.webp", "./pics/money-d.webp", "./pics/money-n.webp", "./pics/orbs-d.webp", "./pics/orbs-n.webp", "./pics/pattern-d.webp", "./pics/pattern-n.webp", "./pics/pin-d.webp", "./pics/pin-n.webp", "./pics/proof-d.webp", "./pics/proof-n.webp", "./pics/query-d.webp", "./pics/query-n.webp", "./pics/reaction-d.webp", "./pics/reaction-n.webp", "./pics/robot-d.webp", "./pics/robot-n.webp", "./pics/rotate-d.webp", "./pics/rotate-n.webp", "./pics/science-d.webp", "./pics/science-n.webp", "./pics/scramble-d.webp", "./pics/scramble-n.webp", "./pics/shopper-d.webp", "./pics/shopper-n.webp", "./pics/sprint-d.webp", "./pics/sprint-n.webp", "./pics/sudoku-d.webp", "./pics/sudoku-n.webp", "./pics/switch-d.webp", "./pics/switch-n.webp", "./pics/target-d.webp", "./pics/target-n.webp", "./pics/timeline-d.webp", "./pics/timeline-n.webp", "./pics/torque-d.webp", "./pics/torque-n.webp", "./pics/tower-d.webp", "./pics/tower-n.webp", "./pics/tracer-d.webp", "./pics/tracer-n.webp", "./pics/trust-d.webp", "./pics/trust-n.webp", "./pics/tycoon-d.webp", "./pics/tycoon-n.webp"];
+/* pictures arrive a few at a time and never block the install; a missing one just isn't there offline */
+async function fill(list) { const c = await caches.open(PICS), q = list.slice(); await Promise.all([...Array(4)].map(async () => { while (q.length) { const u = q.shift(); try { if (!(await c.match(u))) { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(u, r); } } catch (e) { /* offline */ } } })); }
+/* The page and icons come straight from the server, never from the browser's own ten-minute copy. And the page must carry this worker's
+   version: if the server is still handing out the old one, the install stops here and the browser tries again on a later visit. */
+async function shell() {
+  const c = await caches.open(CORE), get = async u => { const r = await fetch(u, { cache: 'reload' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r; };
+  const page = await get('./index.html'); if (!(await page.clone().text()).includes('name="pa-build" content="' + VERSION + '"')) throw new Error('the page is from another version');
+  await c.put('./', page.clone()); await c.put('./index.html', page); await Promise.all(SHELL.map(async u => c.put(u, await get(u))));
+}
+self.addEventListener('install', e => { e.waitUntil(shell().then(() => fill(SMALL))); });
+self.addEventListener('activate', e => { e.waitUntil((async () => { const keep = [CORE, PICS, RUNTIME]; await Promise.all((await caches.keys()).filter(k => k.startsWith('pa-') && !keep.includes(k)).map(k => caches.delete(k))); await self.clients.claim(); })()); });
+self.addEventListener('message', e => { if (!e.data) return; if (e.data.type === 'SKIP_WAITING') self.skipWaiting(); if (e.data.type === 'FILL') e.waitUntil(fill(SMALL.concat(BIG))); });
+self.addEventListener('fetch', e => {
+  const req = e.request; if (req.method !== 'GET') return; const url = new URL(req.url); if (url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate') {   // the cached app first, so it opens offline and at once
+    e.respondWith((async () => { const c = await caches.open(CORE), hit = await c.match('./index.html') || await c.match('./'); if (hit) return hit; try { return await fetch(req); } catch (err) { return new Response('<h1>Offline</h1><p>Open Polymath Arcade once while online to install it.</p>', { status: 503, headers: { 'Content-Type': 'text/html' } }); } })()); return;
   }
-
-  // Shared site files outside the app (the Ask AI assistant and its settings): network first, so updates
-  // arrive right away, with the saved copy as the offline fallback.
-  if (url.origin === self.location.origin && !url.href.startsWith(self.registration.scope)) {
-    event.respondWith(fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => caches.match(req).then(hit => hit || Response.error())));
-    return;
+  if (!url.href.startsWith(self.registration.scope)) {   // shared site files (the Ask AI helper): network first, saved copy as the fallback
+    e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then(c => c.put(req, copy)); } return res; }).catch(() => caches.match(req).then(hit => hit || Response.error()))); return;
   }
-
-  // Same-origin files (icons, manifest): cache first, then network.
-  if (url.origin === self.location.origin) {
-    event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(RUNTIME).then(c => c.put(req, copy)); }
-      return res;
-    })));
-    return;
-  }
-
-  // The code font from Google Fonts: serve the saved copy, refresh it in the background.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith((async () => {
-      const cache = await caches.open(RUNTIME);
-      const hit = await cache.match(req);
-      const net = fetch(req).then(res => { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; }).catch(() => hit);
-      return hit || net;
-    })());
-  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(url.pathname.includes('/pics/') ? PICS : RUNTIME).then(c => c.put(req, copy)); } return res; })));
 });
