@@ -13,6 +13,7 @@
 Probable Atlas shows how the world is doing, in twelve modules that share one design, one guide and one set of rules: live public data, forecasts that show their own track record, and sources on every page.
 
 - Economics, Finance, Commodities, Weather, Agriculture, Hunger, Wealth, Technology, Conflict, Politics, Health, and World Pulse, one reading of risk drawn from all the others.
+- The data hub: every metric in the app, about 880, each with a chart, its statistics, what it moves with and a forecast tested against the past, plus a page for 201 countries.
 - An insights reel: what stands out today, one card per insight, full screen, with save, share and read aloud.
 - Mercator, the guide: ask a question in plain words and get an answer with the numbers behind it. Powered by Claude when the service is on, and by a built-in analyst when it is not.
 - One country, every module: turn a 3D globe, tap a country and see where it stands from growth to life expectancy, or compare two.

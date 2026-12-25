@@ -14,22 +14,23 @@ PX3D = os.path.join(R, '..', '..', 'assets', 'probable-3d', 'source', 'src', 'px
 ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/npm-tools/node_modules/.bin/esbuild', shutil.which('esbuild') or '') if p and os.path.exists(p)), None)
 LIVE = 'https://bsilva87921.github.io/probable-atlas/'
 
-CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'home.css']
+CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css']
 JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-reel.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
+HUB = ['hub-core.js', 'mod-hub.js', 'mod-hub-2.js', 'mod-hub-3.js']   # hub-core.js is also what the data job runs
 # what each page says about itself to search engines and link previews
 DESC = {
     'econ': 'Live economics for 214 economies: growth, inflation, jobs and debt, with tested forecasts, a what-if lab and an AI guide.', 'fin': 'Live markets since 1990: stocks, bonds, rates and crypto, with tested forecasts, a portfolio lab and an AI guide.',
     'comm': 'Prices for 60 raw materials, supply risk for 37 minerals, energy and water by country, and a lab for supply shocks.', 'wx': 'Forecasts for any city, warming, carbon dioxide, sea ice and storms, and a lab for the path of emissions.', 'ag': 'Harvests, stocks and prices for ten crops, weather in 16 farm regions, and a lab for a failed harvest.',
     'hunger': 'Who goes hungry, where it is rising, an early-warning map you can adjust, and what works.', 'wealth': 'Who owns what, poverty in 172 economies, and where your own income falls in the world.', 'tech': 'AI models, patents, research and how fast technology spreads, with forecasts you can check.', 'conflict': 'Wars, displacement, forecasts of violence and where humanitarian money falls short.',
-    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
+    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
 FOOT = {
     'econ': 'Data: World Bank, IMF World Economic Outlook, FRED (Federal Reserve Bank of St. Louis). Analytical and educational, not investment or policy advice.', 'fin': 'Data: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Robert Shiller (Yale), Kenneth French (Dartmouth). Educational analytics, not investment advice.',
     'comm': 'Data: World Bank, USGS, EIA, Yahoo Finance, Our World in Data. Educational, not investment advice.', 'wx': 'Data: NOAA, NASA, Open-Meteo, Our World in Data, EM-DAT. For safety decisions, follow your national weather service.', 'ag': 'Data: USDA, FAO, World Bank, Open-Meteo. Educational, not trading advice.', 'hunger': 'Data: FAO, World Bank, UNICEF, WHO, IPC, Our World in Data. If you need food in the United States, call 211.',
     'wealth': 'Data: World Bank, Federal Reserve, US Census Bureau, World Inequality Database. Educational, not financial advice.', 'tech': 'Data: Epoch AI, World Bank, OECD, GitHub, Our World in Data. Educational, not investment advice.', 'conflict': 'Data: Uppsala Conflict Data Program, UNHCR, IDMC, VIEWS, SIPRI, UN OCHA. Analytical and educational.', 'pol': 'Data: V-Dem, Voteview, World Bank, International IDEA, US Government. Every party is measured the same way.',
-    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
+    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'hub': 'Data: more than 80 public sources, named beside each metric. Educational, not investment, medical or policy advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
 
 
 def mods():
@@ -52,7 +53,7 @@ def bundle():
     if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify('\n'.join(read(f) for f in HOME), 'js')
     for m in mods():
         p = os.path.join(SRC, f"mod-{m['k']}.js")
-        if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify(read(p), 'js')
+        if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify('\n'.join(read(f) for f in HUB) if m['k'] == 'hub' else read(p), 'js')
     ver = {}
     for n, t in files.items():
         ver[n] = hashlib.sha1(t.encode()).hexdigest()[:8]
@@ -100,10 +101,10 @@ HOSTED = r"""<script>
 window.ATLAS_HOSTED = true; window.ATLAS_ROOT = ''; window.ATLAS_DATA_BASE = 'data/'; window.ATLAS_PICS_URL = 'pics/'; window.PROBABLE_MEDIA_FORMATS = ['webp']; window.PROBABLE_3D_URL = 'probable-3d.js';
 (() => {
   const P = /*PAGES*/, FIRST = '/*FIRST*/', ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
-  const take = u => { const m = /^#?([a-z]+)(?:--(tab|ask)-([A-Za-z0-9]+))?$/.exec(u || ''); return m && P[m[1]] ? m : null; };
+  const take = u => { const m = /^#?([a-z]+)(?:--(tab|ask|at)-([A-Za-z0-9]+))?$/.exec(u || ''); return m && P[m[1]] ? m : null; };
   const m = take(ss.get('atlas-next')) || take(location.hash), last = ss.get('atlas-mod'), k = m ? m[1] : P[last] ? last : FIRST, p = P[k]; ss.set('atlas-next', null); ss.set('atlas-mod', k);
-  if (m && m[2] === 'ask') window.ATLAS_ASK = new TextDecoder().decode(new Uint8Array(m[3].match(/../g).map(h => parseInt(h, 16))));
-  if (m) history.replaceState(null, '', m[2] === 'tab' ? '#' + m[3] : location.pathname + location.search);
+  const words = s => new TextDecoder().decode(new Uint8Array(s.match(/../g).map(h => parseInt(h, 16)))); if (m && m[2] === 'ask') window.ATLAS_ASK = words(m[3]);
+  if (m) history.replaceState(null, '', m[2] === 'tab' ? '#' + m[3] : m[2] === 'at' ? '#' + encodeURIComponent(words(m[3])) : location.pathname + location.search);
   window.ATLAS_GO = u => { const q = take(u); if (!q) return; if (q[1] === k && !q[2]) { scrollTo({ top: 0, behavior: 'smooth' }); return; } ss.set('atlas-next', u); if (ss.get('atlas-next') !== u) try { history.replaceState(null, '', u); } catch (e) { /* storage and address both blocked */ } location.reload(); };
   addEventListener('hashchange', e => { if (take(location.hash)) { e.stopImmediatePropagation(); ATLAS_GO(location.hash); } });
   const r = document.documentElement; r.dataset.mod = k; ['--t1', '--t2', '--ad', '--al'].forEach((n, i) => r.style.setProperty(n, p.c[i]));

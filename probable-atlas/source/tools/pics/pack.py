@@ -4,7 +4,7 @@ guide's portrait. Usage: pack.py <renders dir> [fallback dir]  ->  ../../../pics
 import base64, io, json, os, sys
 from PIL import Image, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, '..', '..', '..', 'pics'); JS = os.path.join(H, '..', '..', 'src', 'kit-pics.js')
-NAMES = 'econ fin comm wx ag hunger wealth tech conflict pol health pulse home mercator'.split()
+NAMES = 'econ fin comm wx ag hunger wealth tech conflict pol health pulse home hub mercator'.split()
 dirs = sys.argv[1:]; os.makedirs(OUT, exist_ok=True); blur, tot, missing = {}, 0, []
 def find(k, s):
     for d in dirs:

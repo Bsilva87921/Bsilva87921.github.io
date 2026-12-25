@@ -213,8 +213,10 @@ main{padding-block:20px 60px}
 .tile[role=button]{cursor:pointer}
 @media (hover:hover){.tile[role=button]:hover,.card.link:hover{transform:translateY(-3px)}}
 @media (max-width:760px){.card{padding:17px 16px 17px;border-radius:22px}.card h3{font-size:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:13px 14px}.tile .val{font-size:24px}.tile.hero{grid-column:1/-1}.sec-h{margin:30px 0 12px}}
+.kx-s-badge{font:600 13px/1 var(--f-sans);font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:8px}.kx-s-badge:not(.up):not(.down){background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .badge{border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);font:600 12.5px/1 var(--f-sans);padding:6px 10px;color:var(--ink-2)}.badge i{border-radius:50%}
 .chip{border:1px solid var(--hair);background:var(--card-2);padding:8px 14px;font-size:14px;font-weight:500;line-height:1.2;color:var(--ink-2)}.chip:hover{border-color:var(--accent)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}.btn>svg{flex:none;width:17px;height:17px}
 .btn{border:1px solid var(--hair);background:var(--card-2);border-radius:999px;padding:9px 16px;font:600 14px/1.2 var(--f-sans);color:var(--ink)}.btn.pri{background:var(--accent);border-color:transparent}
 .seg{border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:3px;gap:2px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button,.seg.sm button{border:0;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500;line-height:1.2;color:var(--ink-2);white-space:nowrap}.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 2px 8px -3px rgba(0,0,0,.4)}

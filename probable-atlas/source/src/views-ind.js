@@ -59,7 +59,7 @@ const VI = (() => {
     if (/CPI|PCE/.test(sp.id) && sp.tr === 'yoy') hl.push({ y: 2, label: '2% goal', color: 'var(--s3)' });
     const chart = C.line({ series: [{ name: sp.lab, pts, color: 'var(--s1)', width: 2 }], shade: E.recessions(), shadeName: 'US recession (NBER)', h: 280, x0: x0 || undefined, x1, hlines: hl, yFmt: v => fmtU(sp, v), tipX: x => pts.length > 400 && range === '2' ? K.MON[Math.floor((x % 1) * 12)] + ' ' + Math.floor(x) : (sp.tr === 'q' ? 'Q' + (Math.floor((x % 1) * 4) + 1) + ' ' + Math.floor(x) : sp.tr === 'a' ? String(Math.floor(x)) : K.MON[Math.round((x % 1) * 12) % 12] + ' ' + Math.floor(x + 1e-6)), aria: sp.lab + ' chart' });
     const ranges = [['2', '2y'], ['5', '5y'], ['10', '10y'], ['30', '30y'], ['max', 'Max']];
-    const pick = V.sel('usseries', Object.values(SPEC).map(s => [s.id, s.grp + ', ' + s.lab]), sp.id, 'Series');
+    const pick = V.sel('usseries', Object.values(SPEC).map(s => [s.id, s.grp + ', ' + s.lab]), sp.id, 'Series') + SUITE.hubLink('econ.' + sp.id, 'Every statistic', 'btn sm');
     return V.card(sp.lab, `${esc(E.usLab(sp.id))}, FRED series <span class="mono">${sp.id}</span>, latest ${esc(tr.date)}: <b>${fmtU(sp, tr.v)}</b>. Shaded bands are NBER-dated recessions.`, chart, pick + V.seg('usrange', ranges, range));
   }
   function usTable(st) {
@@ -104,7 +104,7 @@ const VI = (() => {
     const series = [{ name: E.name(iso), pts: mine, color: 'var(--s1)', width: 2.4, projFrom: srcKey === 'imf' ? E.VYEAR - 0.5 : undefined }, { name: `${E.BYISO[iso].inc} median`, pts: med, color: 'var(--s2)', width: 1.6, dash: '5 4' }];
     if (srcKey === 'imf') { const w = E.imfS(code, 'WEOWORLD', 1980, E.CY + 6); if (w.length) series.push({ name: 'World', pts: w, color: 'var(--s3)', width: 1.6 }); }
     const chart = C.line({ series, h: 280, projFrom: srcKey === 'imf' ? E.VYEAR - 0.5 : undefined, projLabel: 'IMF projection', xTicks: undefined, tipX: x => String(Math.round(x)), aria: lab });
-    return V.card(lab, `${E.name(iso)} against the median of its income group${srcKey === 'imf' ? ' and the world; dashed years are IMF projections' : ''}.`, chart, V.sel('cseries', EXPL, st.cSeries, 'Indicator to chart'));
+    return V.card(lab, `${E.name(iso)} against the median of its income group${srcKey === 'imf' ? ' and the world; dashed years are IMF projections' : ''}.`, chart, V.sel('cseries', EXPL, st.cSeries, 'Indicator to chart') + SUITE.hubLink('econ.' + code, 'Every statistic', 'btn sm'));
   }
   function countryTable(iso) {
     const peers = E.peers(iso).map(c => c.iso);

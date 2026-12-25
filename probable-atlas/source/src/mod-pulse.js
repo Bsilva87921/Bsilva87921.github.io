@@ -52,6 +52,8 @@ ATL.define('pulse', (() => {
   const next = (D, k, H = 3) => { const R = risks(D), a = k === 'all' ? R.pulse : R.P[k], v = a.filter(ok); return ATL.MODEL.pull(v, H, { win: 60, min: 72, w: 0.6 }); };
 
   return {
+    /* the reading and its twelve parts as series, for the data hub */
+    hub(D) { const R = risks(D), P_ = a => a.map((v, i) => [(T0 + i) / 12, v]).filter(p => ok(p[1])); return [{ id: 'pulse', n: 'World Pulse', u: '0–100', f: 'M', g: 'World Pulse', pts: P_(R.pulse) }].concat(RK.map(r => ({ id: 'risk.' + r[0], n: `World Pulse: ${r[1].toLowerCase()} risk`, u: '0–100', f: 'M', g: 'World Pulse', pts: P_(R.P[r[0]]) }))); },
     state: Object.assign({ t: 9999, sj: 'nrg', sz: 30, hz: 6 }, DEFW), first: 'wgi', firstS: 'gscpi', good: { tanom: -1, wgi: 1 }, srcs: ['fred', 'nyfed', 'gpr', 'fao', 'ipc'], newsUrl: 'news-suite.json',
     prep(D) { this.state.t = risks(D).now; },
     find(D) { const R = risks(D); return `The World Pulse reads ${Math.round(R.pulse[R.now])}, higher than in ${num(R.rank * 100, 0)}% of months since 1990`; },

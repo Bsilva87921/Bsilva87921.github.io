@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '../../../..')); WORK = os.environ.get('ATLAS_CHECK', '/tmp/atlas-check')
 SHOTS = WORK + '/shots/'; os.makedirs(SHOTS, exist_ok=True); PORT = int(os.environ.get('PORT', '8780'))
 MAP = [('/probable-atlas/data/', WORK + '/data/'), ('/live-sports-lab/data/', WORK + '/sports/')]
-P = {'home': 'app/', 'econ': '', 'fin': 'finance/', 'comm': 'commodities/', 'wx': 'weather/', 'ag': 'agriculture/', 'hunger': 'hunger/', 'wealth': 'wealth/', 'tech': 'tech/', 'conflict': 'conflict/', 'pol': 'politics/', 'health': 'health/', 'pulse': 'pulse/'}
+P = {'home': 'app/', 'econ': '', 'fin': 'finance/', 'comm': 'commodities/', 'wx': 'weather/', 'ag': 'agriculture/', 'hunger': 'hunger/', 'wealth': 'wealth/', 'tech': 'tech/', 'conflict': 'conflict/', 'pol': 'politics/', 'health': 'health/', 'pulse': 'pulse/', 'hub': 'hub/'}
 class H(http.server.SimpleHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(self, *a): pass

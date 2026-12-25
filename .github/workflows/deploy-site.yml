@@ -43,6 +43,24 @@ jobs:
       # readings and insights, written here from the data just assembled.
       - name: Write the Atlas insights file
         run: node probable-atlas/pipeline/modules/insights.cjs probable-atlas/data || echo "::warning::The insights step failed; the home screen will show what it can"
+      # The data hub: every measure in the twelve modules with its statistics, its links to the others and a tested forecast.
+      # It takes about half a minute, and the news deploys every half hour while the data changes twice a day, so the result
+      # is kept until the data or the code that writes it changes.
+      - name: Find what the data hub is made from
+        id: hub
+        run: |
+          D=probable-atlas/data
+          echo "key=hub-$(date -u +%Y%m%d)-$(cat $D/countries.json $D/m-*.json $D/world.json $D/us.json $D/markets.json $D/markets-long.json probable-atlas/pipeline/modules/hub*.* probable-atlas/pipeline/modules/node-page.cjs probable-atlas/kit/atlas.js probable-atlas/kit/econ.js probable-atlas/kit/fin.js probable-atlas/kit/mod-*.js | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
+      - name: Take the finished hub files
+        id: hubfiles
+        uses: actions/cache@v4
+        with:
+          path: probable-atlas/data/hub*.json
+          key: ${{ steps.hub.outputs.key }}
+          restore-keys: hub-
+      - name: Write the data hub's files
+        if: steps.hubfiles.outputs.cache-hit != 'true'
+        run: node probable-atlas/pipeline/modules/hub.cjs probable-atlas/data || echo "::warning::The data hub step failed; the last finished files stay in place"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

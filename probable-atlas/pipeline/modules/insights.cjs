@@ -2,25 +2,12 @@
 /* Builds insights.json: the headline finding, four readings and the insight cards of every module. The home screen, World Pulse
    and answers that cross modules read this one small file instead of loading twelve data sets.
    Usage: node insights.cjs <folder with countries.json, m-*.json and, if present, world.json, us.json and markets.json> [output file] */
-const fs = require('fs'), path = require('path'), vm = require('vm');
-const DIR = process.argv[2] || 'out', OUT = process.argv[3] || path.join(DIR, 'insights.json'), SRC = path.join(__dirname, '../../source/src');
-/* the page's own code runs here without a page: anything it asks of the browser gets a silent stand-in */
-const stub = () => new Proxy(function () { }, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? function* () { } : k === 'length' ? 0 : k === 'then' ? undefined : stub(), set: () => true, apply: () => stub(), construct: () => stub(), has: () => true });
-const store = { getItem: () => null, setItem() { }, removeItem() { } };
-const log = s => process.stdout.write(s + '\n');
-const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
+const fs = require('fs'), path = require('path'), { page, load: loader, why, log, SRC } = require('./node-page.cjs');
+const DIR = process.argv[2] || 'out', OUT = process.argv[3] || path.join(DIR, 'insights.json'), load = loader(DIR);
 /* The country table behind the home globe, the country card and the daily five: [module, panel, decimals] */
 const COLS = [['comm', 'water', 0], ['comm', 'e_lce', 0], ['wx', 'tanom', 2], ['wx', 'empc', 1], ['ag', 'cyield', 1], ['ag', 'foodimp', 0], ['hunger', 'pou', 1], ['hunger', 'stunt', 1], ['wealth', 'pov3', 1], ['wealth', 'gini', 1], ['tech', 'net', 0], ['tech', 'rd', 2], ['conflict', 'deaths', 0], ['conflict', 'mil', 1], ['pol', 'edi', 2], ['pol', 'wip', 0], ['health', 'le', 1], ['health', 'u5', 1], ['pulse', 'wgi', 2]];
 const ECOLS = [['g', 'g', 1], ['inf', 'inf', 1], ['gdppc', 'gdppc', 0], ['unemp', 'unemp', 1], ['debt', 'debt', 0]];
 const INDEX = { USA: '^GSPC', CAN: '^GSPTSE', BRA: '^BVSP', MEX: '^MXX', GBR: '^FTSE', DEU: '^GDAXI', FRA: '^FCHI', JPN: '^N225', HKG: '^HSI', CHN: '000001.SS', KOR: '^KS11', IND: '^NSEI', AUS: '^AXJO' };
-/* one context per page, because every page names its own parts the same way */
-function page(files) {
-  const g = { console: { log() { }, warn: (...a) => log('   ' + a.join(' ').slice(0, 200)), error: (...a) => log('   ' + a.map(x => (x && x.message) || x).join(' ').slice(0, 200)) }, document: stub(), localStorage: store, sessionStorage: store, navigator: { userAgent: 'node', language: 'en-US' }, location: { hash: '', search: '', pathname: '/probable-atlas/', href: 'https://bsilva87921.github.io/probable-atlas/', origin: 'https://bsilva87921.github.io' }, matchMedia: () => ({ matches: false, addEventListener() { }, addListener() { } }), innerWidth: 1200, innerHeight: 900, devicePixelRatio: 1, addEventListener() { }, removeEventListener() { }, dispatchEvent() { }, requestAnimationFrame: () => 0, cancelAnimationFrame() { }, setTimeout: () => 0, clearTimeout() { }, setInterval: () => 0, clearInterval() { }, CustomEvent: function () { }, IntersectionObserver: function () { return stub(); }, ResizeObserver: function () { return stub(); }, MutationObserver: function () { return stub(); }, URL, URLSearchParams, Intl, performance: { now: () => 0 }, CSS: { escape: s => s }, getComputedStyle: () => stub(), fetch: () => Promise.reject(new Error('no network')) };
-  g.window = g; g.self = g; vm.createContext(g); const run = f => vm.runInContext(read(f), g, { filename: f });
-  ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-suite.js', 'atlas-engine.js'].concat(files).forEach(run); return { g, run, js: c => vm.runInContext(c, g) };
-}
-const load = f => { const p = path.join(DIR, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; };
-const why = e => (e.stack || String(e)).split('\n').slice(0, 3).join(' | ').slice(0, 400);
 const out = { at: new Date().toISOString().slice(0, 16) + 'Z', mods: {} }, CT = load('countries.json');
 const say = k => log(`${k}: ${out.mods[k].reads.length} readings, ${out.mods[k].items.length} insights. ${out.mods[k].find.slice(0, 110)}`);
 (async () => {

@@ -437,6 +437,63 @@ def sc_home(s):
             mesh("n1", [(0, 0.25, 0), (0.035, 0, 0), (-0.035, 0, 0)], [(0, 2, 1)], mat("nr", "#a8322c", 0.35, coat=0.6), (0, 0, 0.135), (0, 0, 32)); mesh("n2", [(0, -0.25, 0), (-0.035, 0, 0), (0.035, 0, 0)], [(0, 2, 1)], mat("nw", "#26343c", 0.35, coat=0.6), (0, 0, 0.135), (0, 0, 32))
     shot(s, 9.6, 3.9, (0.2, 0.35, 0.85), 58, 4.4, (0.3, -0.2, 0.8), sx=-0.13, tk=1.3, tsy=-0.10)
 
+@scene
+def sc_hub(s):
+    """a reference library's card cabinet: every drawer holds a set of numbers, and one stands open with its glass data plates"""
+    stage(s, "#3b5230", env=0.34, depth=4.4, key=1.3, warm=(1.0, 0.9, 0.74)); wash("#0c1710", (-5, 0, 5), (-4.6, 6, 2.2), 900); wash("#cfe07c", (4.0, 1.0, 4.4), (2.4, 6, 2.4), 760, spot=72)
+    br, wd, dk = brass(), wood("cab", "#3a1f0d", "#8c5a2b", 1.5, coat=0.55), wood("cabd", "#2a1509", "#6b4220", 1.8, coat=0.4); iv = mat("card", "#f2ead6", 0.7); ink = mat("cink2", "#2b2a24", 0.6); green = mat("shade", (0.05, 0.42, 0.20), 0.08, trans=0.55, ior=1.5, coat=1.0)
+    W, H, Dp, nx, nz = 3.3, 1.72, 1.15, 5, 4; dw, dh = (W - 0.16) / nx, (H - 0.16) / nz; rnd = random.Random(7)
+    def front(x, y, z):
+        box((dw - 0.035, 0.05, dh - 0.035), (x, y, z), wd, 0.012); fw, fh, t = 0.30, 0.125, 0.012; zc = z + 0.055
+        for a, b, c, d in ((fw, t, 0, fh / 2), (fw, t, 0, -fh / 2), (t, fh, -fw / 2, 0), (t, fh, fw / 2, 0)): box((a + t, 0.018, b), (x + c, y - 0.032, zc + d), br, 0.004)
+        box((fw - 0.01, 0.006, fh - 0.01), (x, y - 0.029, zc), iv, 0); [box((rnd.uniform(0.08, 0.19), 0.003, 0.009), (x - 0.02, y - 0.034, zc + 0.022 - k * 0.026), ink, 0) for k in range(3)]
+        ball(0.038, (x, y - 0.075, z - 0.105), br, 32); cyl(0.014, 0.06, (x, y - 0.045, z - 0.105), br, (90, 0, 0), bevel=0, seg=24)
+    with group((0.42, 0.9, 0.16), (0, 0, -19)):
+        box((W + 0.1, Dp + 0.06, 0.14), (0, 0, 0.0), dk, 0.03); box((W, 0.06, H), (0, Dp / 2 - 0.03, H / 2 + 0.06), dk, 0.01)
+        for x in (-W / 2 + 0.03, W / 2 - 0.03): box((0.07, Dp, H), (x, 0, H / 2 + 0.06), dk, 0.015)
+        for i in range(nz + 1): box((W - 0.06, Dp - 0.05, 0.028), (0, 0, 0.13 + i * dh), dk, 0.004)
+        for i in range(nx + 1): box((0.028, Dp - 0.05, H - 0.1), (-W / 2 + 0.08 + i * dw, 0, H / 2 + 0.06), dk, 0.004)
+        box((W + 0.18, Dp + 0.14, 0.09), (0, 0, H + 0.12), wd, 0.03)
+        for x in (-W / 2 + 0.2, W / 2 - 0.2):
+            for y in (-Dp / 2 + 0.16, Dp / 2 - 0.16): lathe([(0, -0.16), (0.05, -0.16), (0.08, -0.1), (0.07, -0.05), (0, -0.05)], br, (x, y, 0.0))
+        op = {(1, 2): 1.0, (3, 3): 0.14, (3, 1): 0.30}
+        for i in range(nx):
+            for j in range(nz):
+                x, z, o = -W / 2 + 0.08 + (i + 0.5) * dw, 0.13 + (j + 0.5) * dh, op.get((i, j), 0); y = -Dp / 2 - o; front(x, y, z)
+                if o:
+                    for sx in (-1, 1): box((0.02, o + 0.1, dh * 0.62), (x + sx * (dw / 2 - 0.045), y + o / 2, z - 0.06), wd, 0.004)
+                    box((dw - 0.09, o + 0.1, 0.02), (x, y + o / 2, z - dh / 2 + 0.05), wd, 0.002)
+                    if o < 0.5: [box((dw - 0.13, 0.008, dh * 0.6 + 0.05 * (k % 4 == 0)), (x, y + 0.05 + k * 0.022, z - 0.03), iv, 0) for k in range(int(o / 0.024))]
+        # the open drawer: five glass plates, each engraved with a different kind of chart
+        x0, z0 = -W / 2 + 0.08 + 1.5 * dw, 0.13 + 2.5 * dh; pw, ph = dw - 0.11, 0.74; pane = glass("pane", (0.86, 1.0, 0.86), 0.01, 1.45)
+        for k in range(5):
+            y = -Dp / 2 - 0.90 + k * 0.205; up = z0 - dh / 2 + 0.07 + ph / 2 + 0.13 * k; col = ("#d9f58c", "#ffd27a", "#8ff0c4", "#d9f58c", "#ffb58a", "#a9e8ff", "#d9f58c")[k]; g = glow("pl%d" % k, col, 3.6 if k == 0 else 2.6)
+            with group((x0, y, up), (-6, 0, 0)):
+                box((pw, 0.018, ph), (0, 0, 0), pane, 0.006); L, B = -pw / 2 + 0.05, -ph / 2 + 0.30; ww, hh = pw - 0.1, ph - 0.37
+                if k in (0, 3): tube([(L + ww * q / 9, -0.014, B + hh * v) for q, v in enumerate((0.18, 0.3, 0.22, 0.42, 0.36, 0.58, 0.5, 0.74, 0.68, 0.95))], 0.0085, g, smooth=True); [box((ww, 0.002, 0.003), (0, -0.012, B + hh * q), g, 0) for q in (0, 0.5)]
+                elif k in (1, 5): [box((ww / 9, 0.004, hh * v), (L + ww * (q + 0.5) / 7, -0.012, B + hh * v / 2), g, 0) for q, v in enumerate((0.35, 0.55, 0.45, 0.72, 0.62, 0.86, 1.0))]
+                elif k in (2, 6): [ball(0.013, (L + ww * a, -0.012, B + hh * b), g, 12) for a, b in ((0.08, 0.12), (0.2, 0.34), (0.3, 0.2), (0.42, 0.5), (0.5, 0.38), (0.62, 0.66), (0.72, 0.55), (0.82, 0.84), (0.94, 0.78))]
+                else: [tube([(L + ww * (0.5 + r * math.cos(a / 24 * 2 * math.pi) * 0.5), -0.013, B + hh * (0.5 + r * math.sin(a / 24 * 2 * math.pi) * 0.5)) for a in range(24)], 0.005, g, cyclic=True) for r in (1.0, 0.66, 0.33)]
+        # a banker's lamp on top, lit
+        with group((0.95, 0.05, H + 0.165), (0, 0, 20)):
+            lathe([(0, 0), (0.26, 0), (0.27, 0.025), (0.22, 0.05), (0.07, 0.08), (0.035, 0.14), (0, 0.14)], br, smooth_iter=1); cyl(0.024, 0.62, (0, 0, 0.42), br); ball(0.045, (0, 0, 0.75), br, 32)
+            for sx in (-1, 1): tube([(sx * 0.03, 0, 0.72), (sx * 0.2, 0, 0.74), (sx * 0.36, 0, 0.66), (sx * 0.38, 0, 0.56)], 0.013, br)
+            n, V, Fc = 40, [], []
+            for i in range(n + 1):
+                a = math.pi * i / n
+                for x in (-0.46, 0.46): V.append((x, -0.17 * math.cos(a), 0.50 + 0.17 * math.sin(a)))
+            for i in range(n): Fc.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+            o = mesh("shade", V, Fc, green); m_ = o.modifiers.new("t", "SOLIDIFY"); m_.thickness = 0.014
+            for x in (-0.46, 0.46): torus(0.17, 0.010, (x, 0, 0.50), br, (0, 90, 0), seg2=10)
+            cyl(0.03, 0.62, (0, 0, 0.545), glow("bulb", "#ffe2a6", 16), (0, 90, 0), bevel=0)
+        light("AREA", (0.95, -0.02, H + 0.60), 16, (1.0, 0.83, 0.55), (0.95, -0.1, H), 0.4)
+        # beside the lamp: a brass magnifier over a short stack of plates
+        with group((-0.75, -0.1, H + 0.165), (0, 0, -12)):
+            for k in range(4): box((0.78, 0.52, 0.02), (0.01 * (k % 2), 0.012 * k, 0.014 + k * 0.026), pane, 0.006, (0, 0, 3 * (k - 1)))
+            with group((0.10, -0.05, 0.16), (0, 9, 30)): torus(0.235, 0.022, (0, 0, 0), br); ball(0.225, (0, 0, 0), glass("lens", (1, 1, 1), 0.0, 1.35), 48, (1, 1, 0.12)); cyl(0.03, 0.42, (0.47, 0, 0), dk, (0, 90, 0)); cyl(0.034, 0.06, (0.27, 0, 0), br, (0, 90, 0))
+    light("AREA", (-2.6, -4.2, 3.4), 90, (0.86, 1.0, 0.84), (-0.4, -0.4, 1.3), 1.6)
+    shot(s, 10.0, 2.9, (0.2, 0.2, 1.36), 60, 4.6, (-0.2, -0.6, 1.4), sx=-0.17, tk=1.12, tsy=-0.17)
+
 def sc_icon(s):
     """the app icon: a globe with gold continents inside a brass meridian ring, alone on deep teal (kept out of the picture set)"""
     stage(s, "#0f4650", env=0.36, depth=5.0, key=1.15, warm=(1.0, 0.92, 0.8)); wash("#0a2a3c", (-4, 0, 5), (-3.5, 6, 2.4), 900, 2.0); wash("#38b7a6", (3.6, 1, 4.2), (2.6, 6, 2.6), 620, 2.0, 70)

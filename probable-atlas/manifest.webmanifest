@@ -62,6 +62,16 @@
       ]
     },
     {
+      "name": "Data hub",
+      "url": "/probable-atlas/hub/",
+      "icons": [
+        {
+          "src": "icons/atlas-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "World Pulse",
       "url": "/probable-atlas/pulse/",
       "icons": [

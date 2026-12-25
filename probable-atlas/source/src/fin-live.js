@@ -27,7 +27,7 @@ const FV = (() => {
     const ma = []; if (s.log) { for (let i = Math.max(i0, s.s + 199); i <= s.e; i += Math.max(1, Math.floor((s.e - i0) / 400))) ma.push([F.X[i], F.sma(id, 200, i)]); }
     const chart = C.line({ series: [{ name: F.short(id), pts, color: 'var(--s1)', width: 1.8 }].concat(ma.length ? [{ name: '200-day average', pts: ma, color: 'var(--s4)', width: 1.4, dash: '5 3' }] : []), h: 230, logY: s.log && s.cls !== 'vol', yFmt: v => F.fmtLevel(id, v), tipX: F.xLab, aria: F.label(id) + ' over five years' });
     const yrs = []; const y1 = +F.CAL[F.N - 1].slice(0, 4);
-    if (s.log) for (let y = Math.max(+F.CAL[s.s].slice(0, 4) + 1, y1 - 11); y <= y1; y++) { const a = F.idx(`${y - 1}-12-31`), b = y === y1 ? s.e : F.idx(`${y}-12-31`); if (a >= s.s) yrs.push({ label: y === y1 ? `${y} YTD` : String(y), y: (s.v[b] / s.v[a] - 1) * 100, color: s.v[b] >= s.v[a] ? 'var(--s1)' : 'var(--s2)' }); }
+    if (s.log) for (let y = Math.max(+F.CAL[s.s].slice(0, 4) + 1, y1 - 11); y <= y1; y++) { const a = F.idx(`${y - 1}-12-31`), b = y === y1 ? s.e : F.idx(`${y}-12-31`); if (a >= s.s) yrs.push({ label: String(y), y: (s.v[b] / s.v[a] - 1) * 100, color: s.v[b] >= s.v[a] ? 'var(--s1)' : 'var(--s2)' }); }
     const tiles = [
       U.tile({ lab: 'Last', val: esc(F.money(id, q.last)), sub: `${K.isoLab(q.date)} ${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' pp')}` }),
       U.tile({ lab: 'Year to date', val: esc(chgTxt(id, F.ytd(id))) }),
@@ -40,9 +40,9 @@ const FV = (() => {
     K.drawer.open(`<div class="dh"><div><h2 id="drTitle">${esc(F.short(id))}</h2><div class="meta">${esc(F.CLS[s.cls] || 'Market')}${F.tick(id) ? ', ' + esc(F.tick(id)) : ''}. ${esc(s.name)}${s.cur && s.cur !== 'USD' ? ', prices in ' + esc(s.cur) : ''}, data since ${esc(K.isoLab(F.CAL[s.s]))}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
       <div class="db"><div class="tiles t3">${tiles}</div>
       ${U.card('Last five years', s.log ? 'Log scale, with the 200-day moving average.' : 'Daily values.', chart)}
-      ${yrs.length ? U.card('Calendar-year returns', 'Total return including dividends for funds; price change for indexes.', C.bars({ items: yrs, h: 180, yFmt: v => num(v, 0) + '%', valueLabels: yrs.length <= 8, tip: d => `<b>${esc(d.label)}</b>${K.tipRow(d.color, 'Return', esc(P(d.y)))}` })) : ''}
+      ${yrs.length ? U.card('Calendar-year returns', `Total return including dividends for funds; price change for indexes. ${new Date(F.CAL[F.N - 1]).getUTCFullYear()} is the year so far.`, C.bars({ items: yrs, h: 180, yFmt: v => num(v, 0) + '%', valueLabels: yrs.length <= 8, tip: d => `<b>${esc(d.label)}</b>${K.tipRow(d.color, 'Return', esc(P(d.y)))}` })) : ''}
       ${kv ? U.card('Risk and return', '', kv) : ''}
-      <div class="pill-row"><button type="button" class="btn pri" data-goto="markets" data-focus="${esc(id)}">Chart it in Markets</button><button type="button" class="btn" data-ask="${esc('How is ' + F.short(id) + ' doing, and what are the risks?')}">${esc(GUIDE.ask)}</button><button type="button" class="btn" data-close>Close</button></div></div>`);
+      <div class="pill-row"><button type="button" class="btn pri" data-goto="markets" data-focus="${esc(id)}">Chart it in Markets</button>${SUITE.hubLink('fin.' + id)}<button type="button" class="btn" data-ask="${esc('How is ' + F.short(id) + ' doing, and what are the risks?')}">${esc(GUIDE.ask)}</button><button type="button" class="btn" data-close>Close</button></div></div>`);
     C.mount(document.getElementById('drawer'));
     if (typeof FINX !== 'undefined') { try { FINX.onAsset(id); } catch (e) { console.error(e); } }
   }

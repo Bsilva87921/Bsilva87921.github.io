@@ -30,7 +30,7 @@ const K = (() => {
   function ord(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
   /* names inside a sentence: "the United States", "undernourished share", but "GDP", "Gini" and "CO₂" stay as they are */
   const the = n => /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Comoros|Seychelles|Solomon |Marshall |Central African|Dominican |Czech Republic|Cayman |Faroe |Channel |Virgin |British Virgin|US Virgin|European Union|Palestinian|Gulf|Isle of)/.test(n) ? 'the ' + n : n;
-  const low = n => /^[A-Z][a-z]/.test(n) && !/^(Gini|World|Asia|Africa|Europe|Internet|Brent|Mauna|Arctic|Antarctic|El Ni|Treasury)/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
+  const low = n => /^[A-Z][a-z]/.test(n) && !/^[A-Z][a-z]+ [A-Z][a-z]/.test(n) && !/^(Gini|World|Asia|Africa|Europe|Internet|Brent|Mauna|Arctic|Antarctic|El Ni|Treasury)/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
   const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const cls = v => !ok(v) ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 

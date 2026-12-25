@@ -36,6 +36,7 @@ const MEDIA = (() => {
 
   /* 24px line icons */
   const I = {
+    hub: '<rect x="3.5" y="3.5" width="17" height="17" rx="2.4"/><path d="M3.5 9.2h17M3.5 14.9h17"/><path d="M10 6.4h4M10 12h4M10 17.7h4"/>',
     econ: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>',
     fin: '<path d="M4 20.5h16"/><rect x="5" y="13" width="3" height="5" rx="1"/><rect x="10.5" y="9" width="3" height="9" rx="1"/><rect x="16" y="5" width="3" height="13" rx="1"/>',
     comm: '<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M10 4l2 5 2-5M8.5 9 12 20l3.5-11"/>',
