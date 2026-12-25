@@ -52,3 +52,15 @@ Each module has the same eight tabs: Now, News, Explore, Models, What-if lab, Wh
 | Schedule | `.github/workflows/atlas-data.yml`, `atlas-modules.yml`, `news.yml`; data sits on single-commit branches and `deploy-site.yml` publishes it |
 
 No frameworks beyond three.js. Every model runs in the browser on published data. Educational: not investment, medical or policy advice.
+
+## Check a change
+
+The tools in `source/tools/check` need Python with `playwright` and Node.
+
+```
+source/tools/check/data.sh                  # newest published data, assembled the way the deploy does it
+python3 source/build_suite.py               # rebuild kit/, the thirteen pages and sw.js
+python3 source/tools/check/smoke.py ml      # every tab of every page on a phone in light (dd = desktop dark)
+python3 source/tools/check/qa.py all        # asks Mercator every question the pages suggest and flags odd answers
+python3 source/tools/check/qa.py wx "Is climate change real?"
+```
