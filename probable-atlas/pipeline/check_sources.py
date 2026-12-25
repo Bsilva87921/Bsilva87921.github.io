@@ -129,6 +129,68 @@ CANDIDATES = [
     ('r-hill', 'The Texas Tribune', ['https://feeds.texastribune.org/feeds/main/', 'https://www.texastribune.org/feeds/main/'], ['https://www.texastribune.org/republishing-guidelines/']),
     ('r-capital', 'CalMatters', ['https://calmatters.org/feed/'], ['https://calmatters.org/republish/', 'https://calmatters.org/about/policies/republishing/']),
     ('r-markup', 'The Markup', ['https://themarkup.org/feeds/rss.xml'], ['https://themarkup.org/republish']),
+    # third round: headline feeds of large, established outlets, and feeds in the older RSS 1.0 form
+    ('h-wsj', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/RSSMarketsMain', 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml'], []),
+    ('h-wsj-biz', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness', 'https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml'], []),
+    ('h-wsj-econ', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/socialeconomyfeed', 'https://feeds.content.dowjones.io/public/rss/RSSEconomy'], []),
+    ('h-wsj-world', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/RSSWorldNews', 'https://feeds.a.dj.com/rss/RSSWorldNews.xml'], []),
+    ('h-wsj-tech', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/RSSWSJD', 'https://feeds.a.dj.com/rss/RSSWSJD.xml'], []),
+    ('h-wsj-pol', 'The Wall Street Journal', ['https://feeds.content.dowjones.io/public/rss/socialpoliticsfeed'], []),
+    ('h-nyt-econ', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml'], ['https://www.nytimes.com/rss', 'https://help.nytimes.com/hc/en-us/articles/115014893428-Terms-of-service']),
+    ('h-nyt-biz', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Business.xml'], []),
+    ('h-nyt-world', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/World.xml'], []),
+    ('h-nyt-pol', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml'], []),
+    ('h-nyt-health', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Health.xml'], []),
+    ('h-nyt-climate', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml'], []),
+    ('h-nyt-tech', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml'], []),
+    ('h-nyt-sci', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/Science.xml'], []),
+    ('h-nyt-energy', 'The New York Times', ['https://rss.nytimes.com/services/xml/rss/nyt/EnergyEnvironment.xml'], []),
+    ('h-bbg-mkt', 'Bloomberg', ['https://feeds.bloomberg.com/markets/news.rss'], []),
+    ('h-bbg-econ', 'Bloomberg', ['https://feeds.bloomberg.com/economics/news.rss'], []),
+    ('h-bbg-pol', 'Bloomberg', ['https://feeds.bloomberg.com/politics/news.rss'], []),
+    ('h-bbg-tech', 'Bloomberg', ['https://feeds.bloomberg.com/technology/news.rss'], []),
+    ('h-bbg-crypto', 'Bloomberg', ['https://feeds.bloomberg.com/crypto/news.rss'], []),
+    ('h-bbg-green', 'Bloomberg', ['https://feeds.bloomberg.com/green/news.rss'], []),
+    ('h-econ-fin', 'The Economist', ['https://www.economist.com/finance-and-economics/rss.xml'], []),
+    ('h-econ-biz', 'The Economist', ['https://www.economist.com/business/rss.xml'], []),
+    ('h-econ-intl', 'The Economist', ['https://www.economist.com/international/rss.xml'], []),
+    ('h-wapo-biz', 'The Washington Post', ['https://feeds.washingtonpost.com/rss/business'], []),
+    ('h-wapo-world', 'The Washington Post', ['https://feeds.washingtonpost.com/rss/world'], []),
+    ('h-wapo-pol', 'The Washington Post', ['https://feeds.washingtonpost.com/rss/politics'], []),
+    ('h-ft-comm', 'Financial Times', ['https://www.ft.com/commodities?format=rss'], []),
+    ('h-ft-world', 'Financial Times', ['https://www.ft.com/world?format=rss'], []),
+    ('h-npr-econ', 'NPR', ['https://feeds.npr.org/1017/rss.xml', 'https://feeds.npr.org/1006/rss.xml'], []),
+    ('h-npr-clim', 'NPR', ['https://feeds.npr.org/1167/rss.xml', 'https://feeds.npr.org/1025/rss.xml'], []),
+    ('h-pbs-pol', 'PBS News', ['https://www.pbs.org/newshour/feeds/rss/politics'], []),
+    ('h-pbs-econ', 'PBS News', ['https://www.pbs.org/newshour/feeds/rss/economy'], []),
+    ('h-pbs-health', 'PBS News', ['https://www.pbs.org/newshour/feeds/rss/health'], []),
+    ('h-f24', 'France 24', ['https://www.france24.com/en/rss'], []),
+    ('h-abc-pol', 'ABC News', ['https://abcnews.go.com/abcnews/politicsheadlines'], []),
+    ('h-we-pol', 'Washington Examiner', ['https://www.washingtonexaminer.com/section/news/feed', 'https://www.washingtonexaminer.com/category/news/feed', 'https://www.washingtonexaminer.com/feed'], []),
+    ('h-dispatch', 'National Review', ['https://www.nationalreview.com/news/feed/'], []),
+    ('h-sciam', 'Scientific American', ['http://rss.sciam.com/ScientificAmerican-Global', 'https://www.scientificamerican.com/platform/syndication/rss/'], []),
+    ('h-science', 'Science', ['https://www.science.org/rss/news_current.xml'], []),
+    ('h-natclim', 'Nature', ['https://www.nature.com/nclimate.rss'], []),
+    ('h-eo', 'NASA Earth Observatory', ['https://science.nasa.gov/feed/?science_org=19791%2C11&content_types=content-types-image-article', 'https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss', 'https://science.nasa.gov/earth/feed/'], []),
+    ('h-nwsnews', 'NOAA', ['https://www.noaa.gov/media-releases/rss.xml', 'https://www.noaa.gov/feed/media-release', 'https://www.nesdis.noaa.gov/rss.xml', 'https://research.noaa.gov/feed/'], []),
+    ('h-ap', 'Associated Press', ['https://apnews.com/index.rss', 'https://apnews.com/business.rss', 'https://apnews.com/hub/business.rss'], []),
+    ('h-reuters', 'Reuters', ['https://www.reuters.com/arc/outboundfeeds/rss/?outputType=xml', 'https://www.reuters.com/arc/outboundfeeds/news-sitemap/?outputType=xml'], []),
+    ('h-rba', 'Reserve Bank of Australia', ['https://www.rba.gov.au/rss/rss-cb-media-releases.xml'], []),
+    ('h-rba-sp', 'Reserve Bank of Australia', ['https://www.rba.gov.au/rss/rss-cb-speeches.xml'], []),
+    ('h-boc', 'Bank of Canada', ['https://www.bankofcanada.ca/content_type/press-releases/feed/'], []),
+    ('h-boc-sp', 'Bank of Canada', ['https://www.bankofcanada.ca/content_type/speeches/feed/'], []),
+    ('h-statcan', 'Statistics Canada', ['https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom'], []),
+    ('h-scidev', 'SciDev.Net', ['https://www.scidev.net/global/feed/'], []),
+    ('h-stl', 'St. Louis Fed', ['https://www.stlouisfed.org/rss/page%20resources/publications/blog-entries'], ['https://www.stlouisfed.org/about-us/legal-information']),
+    ('h-mit', 'MIT News', ['https://news.mit.edu/rss/feed'], ['https://news.mit.edu/terms-of-use']),
+    ('h-convuk', 'The Conversation', [C + 'uk/business/articles.atom'], []),
+    ('h-convau', 'The Conversation', [C + 'au/business/articles.atom'], []),
+    ('h-convca', 'The Conversation', [C + 'ca/business/articles.atom'], []),
+    ('h-convukpol', 'The Conversation', [C + 'uk/politics/articles.atom'], []),
+    ('h-convukenv', 'The Conversation', [C + 'uk/environment/articles.atom'], []),
+    ('h-convafrica', 'The Conversation', [C + 'africa/articles.atom'], []),
+    ('h-convglob', 'The Conversation', [C + 'global/articles.atom'], []),
+    ('h-ferc', 'Federal Reserve Bank of San Francisco', ['https://www.frbsf.org/feed/'], ['https://www.frbsf.org/terms/', 'https://www.frbsf.org/about-us/website-policies/']),
 ]
 JSON_APIS = [
     ('EC press corner', 'https://ec.europa.eu/commission/presscorner/api/documents?reference=STATEMENT/26/2927&language=en'),
@@ -148,6 +210,16 @@ def text(raw):
     return html.unescape(re.sub(r'<[^>]+>', ' ', s))
 
 
+def whole(url):
+    """A rules page's text as it stands, for reading every condition."""
+    try:
+        t = re.sub(r'[ \t]+', ' ', text(N.get(url, 20).decode('utf-8', 'replace'))); t = re.sub(r'\s*\n\s*', '\n', t)
+        i = min([m.start() for m in re.finditer(r'(?i)republish|reprint|syndicat|permission free of charge', t)] or [0])
+        return f'\n== text {url}\n' + t[max(0, i - 700):i + 5200]
+    except Exception as e:
+        return f'\n== text {url}: {type(e).__name__} {str(e)[:80]}'
+
+
 def rules(url):
     try:
         raw = N.get(url, 20).decode('utf-8', 'replace')
@@ -163,7 +235,7 @@ def rules(url):
 
 def feed(url):
     raw = N.get(url, 25)
-    root = ET.fromstring(N.tidy_xml(raw)); rows = []
+    root = N.feed_root(raw); rows = []
     for it in list(root.iter('item')) or root.findall('atom:entry', N.NS):
         if it.tag == 'item':
             u = (it.findtext('link') or it.findtext('guid') or '').strip(); body = it.findtext('content:encoded', namespaces=N.NS) or it.findtext('description') or ''
@@ -172,7 +244,7 @@ def feed(url):
             u = next((l.get('href') for l in it.findall('atom:link', N.NS) if l.get('rel', 'alternate') == 'alternate' and l.get('href')), '')
             body = it.findtext('atom:content', namespaces=N.NS) or it.findtext('atom:summary', namespaces=N.NS) or ''
             by = ', '.join(x.text or '' for x in it.findall('atom:author/atom:name', N.NS)); d = N.when(it.findtext('atom:published', namespaces=N.NS) or it.findtext('atom:updated', namespaces=N.NS))
-        t = (it.findtext('title') or it.findtext('atom:title', namespaces=N.NS) or '').strip()
+        e = it.find('title') if it.find('title') is not None else it.find('atom:title', N.NS); t = re.sub(r'\s+', ' ', ''.join(e.itertext())).strip() if e is not None else ''
         rows.append((t, u, body, by.strip(), d))
     return raw, rows
 
@@ -216,6 +288,12 @@ if __name__ == '__main__':
     only = set(sys.argv[1:])
     if 'apis' in only:
         for a in JSON_APIS: print(api(a), flush=True)
-    if 'round2' in only: only |= {c[0] for c in CANDIDATES if c[0].startswith('r-')}
+    for a in sorted(only):   # text:<id> prints that publisher's rules in full
+        if a.startswith('text:'):
+            for c in CANDIDATES:
+                if c[0] == a[5:]:
+                    for u in c[3]: print(whole(u), flush=True)
+    for x in ('r', 'h'):
+        if 'round-' + x in only: only |= {c[0] for c in CANDIDATES if c[0].startswith(x + '-')}
     with ThreadPoolExecutor(8) as ex:
         for r in ex.map(one, [c for c in CANDIDATES if not only or c[0] in only]): print(r, flush=True)

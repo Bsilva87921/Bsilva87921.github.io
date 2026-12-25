@@ -293,14 +293,20 @@ def tidy_xml(raw):
     s = raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else raw
     s = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', s).lstrip('\ufeff \t\r\n')
     s = re.sub(r'&(?!(?:amp|lt|gt|quot|apos);)([A-Za-z][A-Za-z0-9]*);', lambda m: html.unescape(m[0]) if html.unescape(m[0]) != m[0] else '&amp;' + m[1] + ';', s)
+    s = re.sub(r'&(?!#?[A-Za-z0-9]+;)', '&amp;', s)   # a bare "and" sign
     return re.sub(r'^<\?xml[^>]*\?>', '', s).encode('utf-8')
 
 
-def parse_feed(raw):
+def feed_root(raw):
+    raw = re.sub(rb'\sxmlns=["\']http://purl\.org/rss/1\.0/["\']', b'', raw)   # RSS 1.0 puts every tag in a namespace
     try:
-        root = ET.fromstring(raw)
+        return ET.fromstring(raw)
     except ET.ParseError:
-        root = ET.fromstring(tidy_xml(raw))
+        return ET.fromstring(tidy_xml(raw))
+
+
+def parse_feed(raw):
+    root = feed_root(raw)
     out = []
     if root.tag.endswith('rss') or root.find('channel') is not None:
         for it in root.iter('item'):
