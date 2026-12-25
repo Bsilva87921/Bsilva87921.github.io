@@ -104,7 +104,7 @@ window.ATLAS_HOSTED = true; window.ATLAS_ROOT = ''; window.ATLAS_DATA_BASE = 'da
   const m = take(ss.get('atlas-next')) || take(location.hash), last = ss.get('atlas-mod'), k = m ? m[1] : P[last] ? last : FIRST, p = P[k]; ss.set('atlas-next', null); ss.set('atlas-mod', k);
   if (m && m[2] === 'ask') window.ATLAS_ASK = new TextDecoder().decode(new Uint8Array(m[3].match(/../g).map(h => parseInt(h, 16))));
   if (m) history.replaceState(null, '', m[2] === 'tab' ? '#' + m[3] : location.pathname + location.search);
-  window.ATLAS_GO = u => { const q = take(u); if (!q) return; if (q[1] === k && !q[2]) { scrollTo({ top: 0, behavior: 'smooth' }); return; } ss.set('atlas-next', u); location.reload(); };
+  window.ATLAS_GO = u => { const q = take(u); if (!q) return; if (q[1] === k && !q[2]) { scrollTo({ top: 0, behavior: 'smooth' }); return; } ss.set('atlas-next', u); if (ss.get('atlas-next') !== u) try { history.replaceState(null, '', u); } catch (e) { /* storage and address both blocked */ } location.reload(); };
   addEventListener('hashchange', e => { if (take(location.hash)) { e.stopImmediatePropagation(); ATLAS_GO(location.hash); } });
   const r = document.documentElement; r.dataset.mod = k; ['--t1', '--t2', '--ad', '--al'].forEach((n, i) => r.style.setProperty(n, p.c[i]));
   document.write(p.h + '<script src="kit/atlas.js"><\/script><script src="kit/' + p.r + '"><\/script>' + p.s);
