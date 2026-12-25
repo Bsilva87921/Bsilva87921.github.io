@@ -115,3 +115,5 @@ dl{grid-template-columns:auto 1fr;gap:3px 18px;margin:0 0 16px}.pc{display:grid}
 @media(min-width:901px){html:not(.touch) #keys:not([hidden]){display:flex}html:not(.touch) .keyed #kit{display:none}}
 @media(pointer:coarse){.pc2{display:none}}
 @media not all and (pointer:coarse){#placen{bottom:auto;top:14%}}
+/* a hint makes room for a message */
+#say{text-wrap:balance}#coach{transition:opacity .3s,transform .3s,top .3s}#say.on~#coach[data-at=top]{top:calc(19% + var(--say,80px))}@media(max-width:640px){#say.on~#coach[data-at=top]{top:calc(25% + var(--say,80px))}}
