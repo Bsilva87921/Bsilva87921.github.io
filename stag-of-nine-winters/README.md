@@ -22,9 +22,11 @@ Spring has been stolen. Travel a snowbound open world of autumn forests, a hidde
 | Walk, run, jump | WASD, Shift, Space | Left thumb, push further, arrow |
 | Look | Mouse | Right thumb |
 | Strike, heavy blow | Click, hold click or Q | Sword, keep holding |
+| Draw or put away, change weapon | X, Z | Small sword, keep holding |
 | Block, roll | Right mouse or C, F | Shield, curved arrow |
 | Bow | Hold R | Hold, slide, let go |
 | Use, drink, whistle for your mount | E, H, G | On-screen buttons |
+| Eat what is at hand | V | The food beside the flask |
 | In the air | W dives, S climbs, A and D turn, E lands | Left thumb, Land |
 | Satchel, map, menu | I, M, Esc | Top right |
 
