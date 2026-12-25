@@ -1,10 +1,14 @@
-# Probable news: headlines for the Atlas (economics and markets) and the Sports Lab from public feeds, every half
-# hour. Saved on the single-commit "news-data" branch, then the site is redeployed with them.
+# Probable news: headlines for the Atlas and the Sports Lab from public feeds. Asked for twice an hour, but GitHub skips most of
+# those runs, so every other data refresh brings the news along too. Saved on the single-commit "news-data" branch, then the site
+# is redeployed with them.
 name: Probable news
 
 on:
   schedule:
     - cron: "4,34 * * * *"           # twice an hour (GitHub drops some scheduled runs)
+  workflow_run:                      # the other refreshes bring the news along
+    workflows: ["Probable Atlas data refresh", "Sports Lab track record", "Probable Atlas module data"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches: ["main"]
