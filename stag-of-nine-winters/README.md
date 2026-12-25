@@ -1,5 +1,3 @@
-Everybody who opens the game has a game of their own: tales are saved in each player's browser, there are no accounts, and nothing is sent anywhere. Several people can share a device, too. **Players** on the title page gives each of them a name, a hero, a tale and settings.
-
 # The Stag of Nine Winters
 
 An original third-person fantasy adventure that runs in the browser, on a computer or a phone. A game by Bruno Silva.
@@ -14,7 +12,8 @@ Spring has been stolen. Travel a snowbound open world of autumn forests, a hidde
 - **Meet the neighbours:** elves, dwarves, goblins, trolls, warlocks, a tree giant, lantern spiders and a wyrm who makes pots.
 - **Find and trade:** swords, axes, spears, bows, shields, cloaks, rings and hats, worn where you can see them.
 
-- No sign-in, no ads, no tracking. The game saves in your own browser. Settings has a tale code for moving a save to another device.
+- No sign-in, no ads, no tracking. Everybody who opens the game has a game of their own, saved in their own browser. Settings has a tale code for moving a save to another device.
+- Several people can share a device: **Players** on the title page gives each of them a name, a hero, a tale and settings.
 - The first visit loads roughly 40 to 55 MB. After that it opens from the device and also plays offline.
 - On a phone it can be added to the home screen and played on the whole screen. On an iPhone: Share, Add to Home Screen, with Open as Web App on. That copy keeps its own save and updates itself.
 - Graphics adjust to the device and can be changed in Settings.
