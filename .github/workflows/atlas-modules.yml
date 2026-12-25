@@ -1,0 +1,72 @@
+# Probable Atlas: refresh the data behind modules 3 to 12 (commodities, weather, farming, hunger, wealth, technology, conflict,
+# politics, health and World Pulse) and redeploy. Everything comes from public sources that need no key.
+# Data lives on the single-commit "modules-data" branch (replaced each run) so main's history stays small.
+name: Probable Atlas module data
+
+on:
+  schedule:
+    - cron: "41 10 * * *"   # morning
+    - cron: "11 21 * * *"   # evening
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Modules to refresh (space separated; blank for all)"
+        required: false
+  push:
+    branches: ["main"]
+    paths: ["probable-atlas/pipeline/modules/**", ".github/workflows/atlas-modules.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    concurrency:
+      group: "modules-data"
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install --quiet yfinance xlrd openpyxl
+      - name: Load previous data (kept if a source fails)
+        run: |
+          mkdir -p prev out
+          if git fetch --depth=1 origin modules-data; then git archive FETCH_HEAD | tar -x -C prev; fi
+          ls -la prev
+      - name: Fetch the modules
+        env:
+          OUT_DIR: out
+          PREV_DIR: prev
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: timeout 38m python probable-atlas/pipeline/modules/run.py $ONLY
+      - name: Save to the modules-data branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          ls -la
+          test -f countries.json || exit 1
+          git init -q -b modules-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Atlas module data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" modules-data
+  deploy:
+    needs: refresh
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-site.yml

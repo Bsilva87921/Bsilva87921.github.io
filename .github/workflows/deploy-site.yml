@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir -p probable-atlas/data live-sports-lab/data news-tmp
           if git fetch --depth=1 origin atlas-data; then git archive FETCH_HEAD | tar -x -C probable-atlas/data; fi
+          if git fetch --depth=1 origin modules-data; then git archive FETCH_HEAD | tar -x -C probable-atlas/data || true; fi
           if git fetch --depth=1 origin sports-data; then git archive FETCH_HEAD track.json | tar -x -C live-sports-lab/data || true; fi
           if git fetch --depth=1 origin news-data; then git archive FETCH_HEAD | tar -x -C news-tmp || true; fi
           cp news-tmp/news-atlas.json probable-atlas/data/news.json 2>/dev/null || true
