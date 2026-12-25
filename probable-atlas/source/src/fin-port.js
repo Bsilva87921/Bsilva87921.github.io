@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: portfolio lab engine (assumptions, frontier, risk parity, Monte Carlo, stress tests, factor shocks, backtest). */
+/* Probable Atlas, Finance: portfolio lab engine (assumptions, frontier, risk parity, Monte Carlo, stress tests, factor shocks, backtest). */
 const FP = (() => {
   const { ok } = K;
   const LAB = [

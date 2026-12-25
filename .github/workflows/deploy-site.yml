@@ -38,6 +38,10 @@ jobs:
           cp news-tmp/news-m-*.json news-tmp/news-suite.json probable-atlas/data/ 2>/dev/null || true
           rm -rf news-tmp
           ls -la probable-atlas/data live-sports-lab/data
+      # The home screen, World Pulse and answers that cross modules read one small file with every module's headline,
+      # readings and insights, written here from the data just assembled.
+      - name: Write the Atlas insights file
+        run: node probable-atlas/pipeline/modules/insights.cjs probable-atlas/data || echo "::warning::The insights step failed; the home screen will show what it can"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

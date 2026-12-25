@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: shared view helpers, the asset drawer and the Live now tab. */
+/* Probable Atlas, Finance: shared view helpers, the asset drawer and the Live now tab. */
 const FV = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const RANGES = [['1M', '1M'], ['3M', '3M'], ['6M', '6M'], ['YTD', 'YTD'], ['1Y', '1Y'], ['3Y', '3Y'], ['5Y', '5Y'], ['10Y', '10Y'], ['MAX', 'Max']];
@@ -17,7 +17,7 @@ const FV = (() => {
   const cell = (v, scale, d = 1, tip, unit) => `<div class="c"${ok(v) ? ` style="${heatBg(v, scale)}"` : ''}${tip ? ` data-tip="${esc(tip)}"` : ''}>${ok(v) ? (unit === 'pp' ? sgn(v, 2, '') : sgn(v, d, '')) : '–'}</div>`;
   const asLink = (id, label) => `<a href="#" data-asset="${esc(id)}">${esc(label || F.short(id))}</a>`;
   const sparkFor = (id, days = 63, o = {}) => { const s = F.ser(id), a = Math.max(s.s, s.e - days), v = []; for (let i = a; i <= s.e; i++) v.push(s.v[i]); const up = v[v.length - 1] >= v[0]; return C.spark(v, Object.assign({ w: 110, h: 26, color: s.log ? (up ? 'var(--s1)' : 'var(--s2)') : 'var(--s7)' }, o)); };
-  const asOf = () => { const i = F.info(); return `Prices through ${K.isoLab(F.CAL[F.N - 1])}${i.fetched ? ' · refreshed ' + esc(K.ago(i.fetched)) : ''}`; };
+  const asOf = () => { const i = F.info(); return `Prices through ${K.isoLab(F.CAL[F.N - 1])}${i.fetched ? ', refreshed ' + esc(K.ago(i.fetched)) : ''}`; };
 
   /* ---------------- asset drawer ---------------- */
   function openAsset(id) {
@@ -37,12 +37,12 @@ const FV = (() => {
       s.log && ts ? U.tile({ lab: 'Trend', val: ts.up ? 'Up' : 'Down', sub: `${sgn(ts.above, 1, '%')} vs 200-day average` }) : U.tile({ lab: '10 years ago', val: esc(F.fmtLevel(id, F.at(id, rangeStart('10Y', id)))) })
     ].join('');
     const kv = s.log ? `<dl class="kv">${[['3-year return (a year)', P(F.annRet(id, 3))], ['5-year return (a year)', P(F.annRet(id, 5))], ['10-year return (a year)', P(F.annRet(id, 10))], ['Worst drawdown since ' + F.CAL[s.s].slice(0, 4), pct(mdd.mdd, 1) + ` (${mdd.peak.slice(0, 4)}–${mdd.trough.slice(0, 4)})`], ['12-month momentum (skip 1)', ts && ok(ts.mom) ? P(ts.mom) : '–']].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '';
-    K.drawer.open(`<div class="dh"><div><div class="kicker" style="color:var(--band-accent)">${esc(F.CLS[s.cls] || 'Market')}${F.tick(id) ? ' · ' + esc(F.tick(id)) : ''}</div><h2 id="drTitle">${esc(F.short(id))}</h2><div class="meta">${esc(s.name)}${s.cur && s.cur !== 'USD' ? ' · prices in ' + esc(s.cur) : ''} · data since ${esc(K.isoLab(F.CAL[s.s]))}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    K.drawer.open(`<div class="dh"><div><h2 id="drTitle">${esc(F.short(id))}</h2><div class="meta">${esc(F.CLS[s.cls] || 'Market')}${F.tick(id) ? ', ' + esc(F.tick(id)) : ''}. ${esc(s.name)}${s.cur && s.cur !== 'USD' ? ', prices in ' + esc(s.cur) : ''}, data since ${esc(K.isoLab(F.CAL[s.s]))}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
       <div class="db"><div class="tiles t3">${tiles}</div>
       ${U.card('Last five years', s.log ? 'Log scale, with the 200-day moving average.' : 'Daily values.', chart)}
       ${yrs.length ? U.card('Calendar-year returns', 'Total return including dividends for funds; price change for indexes.', C.bars({ items: yrs, h: 180, yFmt: v => num(v, 0) + '%', valueLabels: yrs.length <= 8, tip: d => `<b>${esc(d.label)}</b>${K.tipRow(d.color, 'Return', esc(P(d.y)))}` })) : ''}
       ${kv ? U.card('Risk and return', '', kv) : ''}
-      <div class="pill-row"><button type="button" class="btn pri" data-goto="markets" data-focus="${esc(id)}">Chart it in Markets</button><button type="button" class="btn" data-ask="${esc('How is ' + F.short(id) + ' doing, and what are the risks?')}">Ask AI about ${esc(F.short(id))}</button><button type="button" class="btn" data-close>Close</button></div></div>`);
+      <div class="pill-row"><button type="button" class="btn pri" data-goto="markets" data-focus="${esc(id)}">Chart it in Markets</button><button type="button" class="btn" data-ask="${esc('How is ' + F.short(id) + ' doing, and what are the risks?')}">${esc(GUIDE.ask)}</button><button type="button" class="btn" data-close>Close</button></div></div>`);
     C.mount(document.getElementById('drawer'));
     if (typeof FINX !== 'undefined') { try { FINX.onAsset(id); } catch (e) { console.error(e); } }
   }
@@ -77,7 +77,7 @@ const FV = (() => {
   }
   function worldBoard() {
     const ids = ['^GSPC', '^GSPTSE', '^BVSP', '^MXX', '^FTSE', '^GDAXI', '^FCHI', '^STOXX50E', '^N225', '^HSI', '000001.SS', '^KS11', '^NSEI', '^AXJO'].filter(F.has);
-    return `<div class="board">${ids.map(id => { const q = F.quote(id), y = F.ytd(id); return `<div class="brow" data-asset="${id}" role="button" tabindex="0"><span class="nm">${esc(F.short(id))}<small>${esc(F.ser(id).cur)} · ${esc(K.isoLab(q.date).replace(/, \d{4}$/, ''))}</small></span><span class="lv">${esc(F.fmtLevel(id, q.last))}</span>${U.upDown(q.pct, 1)}<span class="yt ${K.cls(y)}">${esc(P(y))} <small>YTD</small></span>${sparkFor(id, 252, { w: 84, h: 22 })}</div>`; }).join('')}</div>${U.src('Local-currency price indexes (no dividends). Markets close at different times, so a day can include news that landed after the US close.')}`;
+    return `<div class="board">${ids.map(id => { const q = F.quote(id), y = F.ytd(id); return `<div class="brow" data-asset="${id}" role="button" tabindex="0"><span class="nm">${esc(F.short(id))}<small>${esc(F.ser(id).cur)}, ${esc(K.isoLab(q.date).replace(/, \d{4}$/, ''))}</small></span><span class="lv">${esc(F.fmtLevel(id, q.last))}</span>${U.upDown(q.pct, 1)}<span class="yt ${K.cls(y)}">${esc(P(y))} <small>YTD</small></span>${sparkFor(id, 252, { w: 84, h: 22 })}</div>`; }).join('')}</div>${U.src('Local-currency price indexes (no dividends). Markets close at different times, so a day can include news that landed after the US close.')}`;
   }
   const MAT = [['DGS1MO', 1 / 12], ['DGS3MO', 0.25], ['DGS6MO', 0.5], ['DGS1', 1], ['DGS2', 2], ['DGS3', 3], ['DGS5', 5], ['DGS7', 7], ['DGS10', 10], ['DGS20', 20], ['DGS30', 30]];
   const MLAB = ['1M', '3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '20Y', '30Y'];
@@ -107,8 +107,8 @@ const FV = (() => {
   }
   function live(st) {
     const sp = F.quote('^GSPC'), ytd = F.ytd('^GSPC'), dd = F.drawdown('^GSPC');
-    const hero = U.tile({ hero: true, asset: '^GSPC', lab: 'S&P 500', val: num(sp.last, 0), sub: `${U.upDown(sp.pct, 2)} today · ${U.upDown(ytd, 1)} this year · ${dd.dd > -0.5 ? 'at a record' : num(-dd.dd, 1) + '% below record'}`, spark: sparkFor('^GSPC', 126, { w: 260, h: 34 }) });
-    const tiles = HERO.map(id => { const q = F.quote(id), s = F.ser(id); return U.tile({ asset: id, lab: F.short(id), val: esc(s.log ? F.fmtLevel(id, q.last) : num(q.last, 2) + '%'), sub: `${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' pp')} <span class="muted">1D</span> · ${s.log ? U.upDown(F.chg(id, 21), 1) : U.upDown(F.chg(id, 21), 2, ' pp')} <span class="muted">1M</span>`, spark: sparkFor(id, 63) }); }).join('');
+    const hero = U.tile({ hero: true, asset: '^GSPC', lab: 'S&P 500', val: num(sp.last, 0), sub: `${U.upDown(sp.pct, 2)} today, ${U.upDown(ytd, 1)} this year, ${dd.dd > -0.5 ? 'at a record' : num(-dd.dd, 1) + '% below record'}`, spark: sparkFor('^GSPC', 126, { w: 260, h: 34 }) });
+    const tiles = HERO.map(id => { const q = F.quote(id), s = F.ser(id); return U.tile({ asset: id, lab: F.short(id), val: esc(s.log ? F.fmtLevel(id, q.last) : num(q.last, 2) + '%'), sub: `${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' pp')} <span class="muted">1D</span>, ${s.log ? U.upDown(F.chg(id, 21), 1) : U.upDown(F.chg(id, 21), 2, ' pp')} <span class="muted">1M</span>`, spark: sparkFor(id, 63) }); }).join('');
     const narr = FM.narrative();
     const per = st.sectPer || 'm1';
     const c3 = F.lastVal('DGS10') - F.lastVal('DGS3MO'), c2 = F.lastVal('DGS10') - F.lastVal('DGS2');

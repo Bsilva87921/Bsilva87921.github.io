@@ -50,8 +50,8 @@ def one(k, f, prev):
         if not rows: raise err or ValueError('empty feed')
         out, g = [], GATE.get((k, fid))
         for t, u, desc, d, im in rows[:36]:
-            t = N.clean(t, 200)
-            if not t or not u.startswith('http') or re.search(r'\b(crossword|horoscope|wordle|quiz|podcast|best deals|gift guide|sponsored)\b', t, re.I): continue
+            t = re.sub(r'^STAT\+:\s*', '', N.clean(t, 200))
+            if not t or not u.startswith('http') or N.soft(t): continue
             x = N.clean(desc)
             if x.lower().startswith(t.lower()[:40]): x = N.clean(x[len(t):]) if len(x) > len(t) + 20 else ''
             if g and not g.search(t + ' ' + x): continue
@@ -76,22 +76,37 @@ def mod(k):
     return k, {'asOf': N.NOW.isoformat(timespec='seconds'), 'sources': src, 'items': keep[:130]}
 
 
+def pick(k, items, seen, n=7):
+    """The home mix: recent, on topic, with a picture where there is one, no story twice and at most three from one publisher."""
+    out, per = [], {}
+    rx = RX.get(k)
+    def key(t): return re.sub(r'[^a-z0-9]+', '', t.lower())[:60]
+    def on(x): return not rx or any(r.search(x['t'] + ' ' + (x.get('x') or '')) for r in rx.values())
+    for want in (lambda x: x.get('img') and on(x), on, lambda x: True):
+        for x in items[:60]:
+            if len(out) >= n: return out
+            q = key(x['t'])
+            if q in seen or x['u'] in seen or N.soft(x['t']) or per.get(x['s'], 0) >= 3 or not want(x): continue
+            seen.update((q, x['u'])); per[x['s']] = per.get(x['s'], 0) + 1; out.append(x)
+    return out
+
+
 def main():
     os.makedirs(N.OUT, exist_ok=True)
     with ThreadPoolExecutor(5) as ex: res = dict(ex.map(mod, FEEDS))
-    suite = []
+    suite, seen = [], set()
     for k, j in res.items():
         if not j['items']: j = N.previous(f'news-m-{k}.json')
         if j.get('items'):
             json.dump(j, open(os.path.join(N.OUT, f'news-m-{k}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-            top = [x for x in j['items'] if x.get('img')][:5] or j['items'][:4]
-            suite += [dict(x, mod=k) for x in top]
+            suite += [dict(x, mod=k) for x in pick(k, j['items'], seen)]
         print(f"{k}: {len(j.get('items', []))} stories from {sum(1 for x in j.get('sources', []) if x.get('ok'))}/{len(j.get('sources', []))} feeds")
     base = os.path.join(N.OUT, 'news-atlas.json')
     if os.path.exists(base):
         a = json.load(open(base, encoding='utf-8'))
-        for x in [y for y in a['items'] if y.get('img')][:10]:
-            suite.append(dict({q: x.get(q) for q in ('id', 't', 'u', 's', 'src', 'k', 'd', 'x', 'img', 'tp')}, mod='fin' if {'markets', 'stocks', 'bonds', 'earnings', 'crypto'} & set(x.get('tp') or []) else 'econ'))
+        MK = {'markets', 'stocks', 'bonds', 'earnings', 'crypto', 'commodities', 'currency'}
+        for k, test in (('fin', lambda x: MK & set(x.get('tp') or [])), ('econ', lambda x: not MK & set(x.get('tp') or []) and x.get('tp'))):
+            suite += [dict({q: x.get(q) for q in ('id', 't', 'u', 's', 'src', 'k', 'd', 'x', 'img', 'tp')}, mod=k) for x in pick(k, [y for y in a['items'] if test(y)], seen)]
     # news-pulse: the newest of everything, for World Pulse
     suite.sort(key=lambda x: x.get('d') or '', reverse=True)
     json.dump({'asOf': N.NOW.isoformat(timespec='seconds'), 'sources': [], 'items': suite}, open(os.path.join(N.OUT, 'news-suite.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

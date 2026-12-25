@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: History tab and How it works. */
+/* Probable Atlas, Finance: History tab and How it works. */
 const VHF = (() => {
   const { esc, ok, num, pct, sgn } = K;
   function spxCard() {
@@ -26,7 +26,7 @@ const VHF = (() => {
     let h = `<div class="pq" style="grid-template-columns:repeat(${q.years.length},minmax(58px,1fr))">${q.years.map(y => `<div class="h">${y === q.ytdYear ? y + ' YTD' : y}</div>`).join('')}`;
     for (let r = 0; r < nA; r++) h += cols.map((col, j) => { const d = col[r]; if (!d) return '<div class="qc empty"></div>'; return `<div class="qc" data-qk="${esc(d.id)}" style="${FV.heatBg(d.v, 30)}" data-tip="${esc(`<b>${F.label(d.id)}, ${q.years[j]}</b>${K.tipRow(null, 'Return', FV.P(d.v, 1))}${K.tipRow(null, 'Rank', (r + 1) + ' of ' + col.length)}`)}"><span>${esc(F.tick(d.id) || F.short(d.id))}</span><b>${esc(sgn(d.v, 0, ''))}</b></div>`; }).join('');
     h += '</div>';
-    return U.card('Asset-class returns by year, best to worst', 'Total returns of the main funds each calendar year. Hover a cell to trace that asset across years: last year\'s winner is rarely next year\'s, which is the case for owning several.', `<div class="pq-wrap">${h}</div>` + U.src('SPY US stocks · IWM small caps · EFA developed ex-US · EEM emerging · AGG US bonds · TLT long Treasuries · TIP TIPS · HYG high yield · GLD gold · VNQ REITs · DBC commodities · BIL T-bills · BTC bitcoin (from 2015).'));
+    return U.card('Asset-class returns by year, best to worst', 'Total returns of the main funds each calendar year. Hover a cell to trace that asset across years: last year\'s winner is rarely next year\'s, which is the case for owning several.', `<div class="pq-wrap">${h}</div>` + U.src('SPY US stocks, IWM small caps, EFA developed ex-US, EEM emerging, AGG US bonds, TLT long Treasuries, TIP TIPS, HYG high yield, GLD gold, VNQ REITs, DBC commodities, BIL T-bills, BTC bitcoin (from 2015).'));
   }
   function monthCard(st) {
     const mg = FM.monthGrid(); if (!mg) return '';

@@ -313,6 +313,17 @@ def topics_of(text, base):
     return tp
 
 
+# headlines that are not news about the subject: advice columns, letters, cartoons, galleries, puzzles, holiday filler
+SOFT = re.compile(r"\b(moneyist|cartoons?|in pictures|slideshow|photos? of the (day|week)|image of the day|quiz|crossword|horoscope|wordle|recipes?|secret santa|norad|santa|gift guide|best deals|sponsored|podcast|newsletter|inside science|top 10 stories)\b|\| letters?$|^apod\b|hurricane season (runs|begins|starts|officially)|no tropical cyclones", re.I)
+ADVICE = re.compile(r"^[\u2018\u201c'\"]?(i|i[\u2019']m|i[\u2019']ve|my|we|we[\u2019']re|our)\s.*\?$", re.I)   # first person and a question: an advice column
+FOREIGN = re.compile(r'\b(dans|aux|pour|avec|rapport de|situation humanitaire|janvier|f[e\u00e9]vrier|d[e\u00e9]cembre|informe|para|una|por|uma|n[a\u00e3]o|und|nicht)\b', re.I)
+
+
+def soft(t):
+    """True for a headline to leave out: filler, too short to say anything, or not in English."""
+    return bool(SOFT.search(t) or ADVICE.search(t)) or len(t.split()) < 4 or len(FOREIGN.findall(t)) >= 1
+
+
 def iid(u, t):
     return hashlib.sha1((u or t).encode('utf-8')).hexdigest()[:12]
 
@@ -360,6 +371,8 @@ def atlas():
                 if not t or not u.startswith('http'):
                     continue
                 t = re.sub(r'\s+\d{6,}$', '', t)   # a feed sometimes appends its article number to the headline
+                if soft(clean(t, 200)):
+                    continue
                 if im and NO_HOTLINK.search(im):    # hosts that refuse pictures shown on other sites
                     im = None
                 x = clean(desc)

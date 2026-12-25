@@ -1,5 +1,5 @@
-/* Probable Atlas · Finance extras: the News tab, followed markets with alerts, search everything, the daily
-   briefing stories, share cards, pull to refresh, keyboard shortcuts and numbers that count up.
+/* Probable Atlas, Finance extras: the News tab, followed markets with alerts, search everything, the daily
+   insights reel, share cards, pull to refresh, keyboard shortcuts and numbers that count up.
    Built on the shared Probable kit (kit-favs, kit-search, kit-story, kit-share, kit-news, kit-ux). */
 const FINX = (() => {
   const { esc } = K;
@@ -10,9 +10,9 @@ const FINX = (() => {
   const mk = id => 'mkt:' + id;
 
   /* ---------- kit setup ---------- */
-  ALERT.init({ app: 'Probable Atlas · Finance', key: 'atlas-fin', icon: '../icons/atlas-192.png' });
-  FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your markets on Live now, and you get an alert when it makes a big move or a 52-week high or low.' });
-  SHARE.brand({ name: 'Probable Atlas · Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#F2B33D', bg: ['#0a1215', '#123038'], ink: '#eef4f4', muted: '#9fb3b6', up: '#43d17a', down: '#ff7b72', fd: '"IBM Plex Serif",Georgia,serif', fb: '"IBM Plex Sans",system-ui,sans-serif', fm: '"IBM Plex Mono",ui-monospace,monospace' });
+  ALERT.init({ app: 'Probable Atlas', key: 'atlas-fin', icon: '../icons/atlas-192.png' });
+  FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your markets, and you get an alert when it makes a big move or a 52-week high or low.' });
+  SHARE.brand({ name: 'Probable Atlas Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#f4bd5a', bg: ['#0a1228', '#1f3a70'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Newsreader",Georgia,serif', fb: '"Instrument Sans",system-ui,sans-serif', fm: '"Instrument Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   function move(id) {   // today's move: % for prices, basis points for rates
@@ -25,20 +25,11 @@ const FINX = (() => {
   function sparkData(id, n) { const s = F.ser(id); if (!s) return null; const d = []; for (let i = Math.max(s.s, s.e - (n || 130)); i <= s.e; i++) if (ok(s.v[i])) d.push(s.v[i]); return d.length > 2 ? d : null; }
   function allIds() { return F.GROUPS.flatMap(([g]) => F.assets(g)).filter(id => F.ser(id)); }
   const GLAB = Object.fromEntries(F.GROUPS);
-  function goCard(tab, title) {
-    return () => {
-      APP.go({ tab });
-      setTimeout(() => {
-        const h = [...document.querySelectorAll('#main h2, #main h3')].find(x => x.textContent.trim().toLowerCase().startsWith(title.toLowerCase())); if (!h) return;
-        const off = (document.querySelector('.bar') || { offsetHeight: 0 }).offsetHeight + (document.getElementById('insBar') || { offsetHeight: 0 }).offsetHeight + 12;
-        scrollTo({ top: h.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' });
-      }, 90);
-    };
-  }
+  const goCard = (tab, title) => () => { APP.go({ tab }); setTimeout(() => { const h = [...document.querySelectorAll('#main h2, #main h3')].find(q => q.textContent.trim().toLowerCase().startsWith(title.toLowerCase())); if (h) (h.closest('.card') || h).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); };
   const tabLabel = k => (TABS.find(t => t[0] === k) || [k, k])[1];
   function marketCard(id) {
     const s = F.ser(id), q = F.quote(id), m = move(id), ytd = s.log ? F.ytd(id) : F.chg(id, 252);
-    return { kicker: `${F.CLS[s.cls] || 'Market'}${F.tick(id) ? ' · ' + F.tick(id) : ''} · ${K.isoLab(q.date)}`, title: F.short(id), value: m ? m.txt : level(id), tone: m ? (m.tone === 'flat' ? 'info' : m.tone) : 'info', sub: `${level(id)} · ${s.log ? (ok(ytd) ? sg(ytd, 1, '%') + ' this year' : '') : (ok(ytd) ? sg(ytd * 100, 0, ' bp') + ' in a year' : '')}`, chart: sparkData(id, 252) ? { type: 'spark', data: sparkData(id, 252), color: m && m.tone === 'down' ? '#ff7b72' : '#43d17a' } : null, url: 'https://bsilva87921.github.io/probable-atlas/finance/' };
+    return { mod: 'fin', kicker: `${F.CLS[s.cls] || 'Market'}${F.tick(id) ? ', ' + F.tick(id) : ''}, ${K.isoLab(q.date)}`, title: F.short(id), value: m ? m.txt : level(id), tone: m ? (m.tone === 'flat' ? 'info' : m.tone) : 'info', sub: `${level(id)}, ${s.log ? (ok(ytd) ? sg(ytd, 1, '%') + ' this year' : '') : (ok(ytd) ? sg(ytd * 100, 0, ' bp') + ' in a year' : '')}`, chart: sparkData(id, 252) ? { type: 'spark', data: sparkData(id, 252), color: m && m.tone === 'down' ? '#ff7b72' : '#43d17a' } : null, url: 'https://bsilva87921.github.io/probable-atlas/finance/' };
   }
 
   /* ---------- news ---------- */
@@ -55,7 +46,7 @@ const FINX = (() => {
     empty: 'Headlines are on their way: the news job refreshes about every half hour.',
     topics: () => {
       const T = [];
-      const mine = myIds(); if (mine.length) T.push({ id: 'mine', label: '★ My markets', always: true, test: it => mine.some(id => about(it, id)) });
+      const mine = myIds(); if (mine.length) T.push({ id: 'mine', label: 'My markets', always: true, test: it => mine.some(id => about(it, id)) });
       return T.concat([
         { id: 'markets', label: 'Markets', test: it => has(it, 'markets', 'stocks') },
         { id: 'fed', label: 'Fed & rates', test: it => has(it, 'fed', 'bonds', 'policy') },
@@ -89,14 +80,14 @@ const FINX = (() => {
   /* ---------- Live now additions: your markets, latest headlines ---------- */
   function yourMarkets() {
     const ids = myIds();
-    if (!ids.length) return `<p class="fx-hint"><span aria-hidden="true">★</span> Tip: open any market and tap the star to follow it. Followed markets show here, lead the search and trigger alerts on big moves.</p>`;
-    return `${U.sec('Your markets', 'Markets you follow · tap one for its chart, or its star to unfollow.')}<div class="tiles fx-mine">${ids.slice(0, 12).map(id => { const m = move(id); return U.tile({ asset: id, lab: F.short(id), val: esc(level(id)), sub: m ? U.upDown(m.v, m.txt.includes('bp') ? 0 : 2, m.txt.includes('bp') ? ' bp' : '%') + ' today' : '', spark: FV.sparkFor ? FV.sparkFor(id) : '' }); }).join('')}</div>`;
+    if (!ids.length) return `<p class="fx-hint">Open any market and tap the star to follow it. Followed markets show here, lead the search and trigger alerts on big moves.</p>`;
+    return `${U.sec('Your markets', 'Markets you follow, tap one for its chart, or its star to unfollow.')}<div class="tiles fx-mine">${ids.slice(0, 12).map(id => { const m = move(id); return U.tile({ asset: id, lab: F.short(id), val: esc(level(id)), sub: m ? U.upDown(m.v, m.txt.includes('bp') ? 0 : 2, m.txt.includes('bp') ? ' bp' : '%') + ' today' : '', spark: FV.sparkFor ? FV.sparkFor(id) : '' }); }).join('')}</div>`;
   }
   function headlines(host) {
     NEWS.load().then(() => {
       if (!host.isConnected) return;
       const list = NEWS.listHTML(() => true, 5, { empty: 'Headlines are on their way.' });
-      host.innerHTML = U.card('Latest headlines', `From the News tab${NEWS.asOf ? ' · updated ' + esc(NEWS.ago(NEWS.asOf)) : ''}.`, list + `<div class="pill-row" style="margin-top:8px"><button type="button" class="btn" data-goto="news">All market news →</button></div>`);
+      host.innerHTML = U.card('In the news', `From the News tab${NEWS.asOf ? ', updated ' + esc(NEWS.ago(NEWS.asOf)) : ''}.`, list + `<div class="pill-row" style="margin-top:8px"><button type="button" class="btn" data-goto="news">All headlines</button></div>`);
     });
   }
   let lastTab = null;
@@ -106,7 +97,7 @@ const FINX = (() => {
       const read = main.querySelector('.read');
       const mine = document.createElement('div'); mine.className = 'fx-mine-wrap'; mine.innerHTML = yourMarkets();
       const news = document.createElement('div'); news.className = 'fx-news-mini';
-      if (read) { read.after(mine); mine.after(news); } else { main.prepend(news); main.prepend(mine); }
+      if (read) read.after(mine); else main.prepend(mine); main.appendChild(news); FX.place(main, st);
       C.mount(mine); headlines(news);
     }
     // numbers count up when a tab first opens (not on every small re-render)
@@ -122,44 +113,24 @@ const FINX = (() => {
     ['live', 'Signals'], ['live', 'Cross-asset scoreboard'], ['live', 'US sectors'], ['live', 'World markets'], ['live', 'Treasury yield curve'], ['live', 'Biggest movers today'], ['how', 'Methods'], ['how', 'Validation at a glance'], ['how', 'Limits and glossary']];
   function marketRow(id, extra) {
     const s = F.ser(id), m = move(id), fav = FAV.has(mk(id));
-    return Object.assign({ id: 'mkt:' + id, kind: 'Market', title: F.label(id), sub: `${GLAB[s.grp] || F.CLS[s.cls] || 'Market'} · ${level(id)}${fav ? ' · ★ following' : ''}`, kw: `${F.tick(id)} ${s.name} ${F.CLS[s.cls] || ''}`, icon: fav ? '★' : s.log ? '◆' : '%', badge: m ? m.txt : '', badgeTone: m ? m.tone : '', boost: fav ? 12 : 0, go: () => FV.openAsset(id) }, extra || {});
+    return Object.assign({ id: 'mkt:' + id, kind: 'Market', title: F.label(id), sub: `${GLAB[s.grp] || F.CLS[s.cls] || 'Market'}, ${level(id)}${fav ? ', following' : ''}`, kw: `${F.tick(id)} ${s.name} ${F.CLS[s.cls] || ''}`, icon: fav ? '★' : s.log ? '◆' : '%', badge: m ? m.txt : '', badgeTone: m ? m.tone : '', boost: fav ? 12 : 0, go: () => FV.openAsset(id) }, extra || {});
   }
   function index() {
     const out = allIds().map(id => marketRow(id));
     for (const [k, l] of TABS) out.push({ id: 'tab:' + k, kind: 'Section', title: l, sub: 'Open the ' + l.toLowerCase() + ' tab', icon: '▤', go: () => APP.go({ tab: k }) });
     for (const [k, t] of CARDS) out.push({ id: 'card:' + t, kind: 'Chart', title: t, sub: 'In ' + tabLabel(k), icon: '▥', go: goCard(k, t) });
-    NEWS.items.slice(0, 40).forEach(it => out.push({ id: 'news:' + it.u, kind: 'News', title: it.t, sub: `${it.s} · ${NEWS.ago(it.d)}`, icon: '✉', go: () => NEWS.open(it) }));
-    out.push({ id: 'act:brief', kind: 'Action', title: "Open today's market briefing", sub: 'The day in markets in under a minute', kw: 'story stories', icon: '◉', go: () => STORY.open() });
+    NEWS.items.slice(0, 40).forEach(it => out.push({ id: 'news:' + it.u, kind: 'News', title: it.t, sub: `${it.s}, ${NEWS.ago(it.d)}`, icon: '✉', go: () => NEWS.open(it) }));
+    out.push({ id: 'act:reel', kind: 'Action', title: 'Play the insights reel', sub: 'What stands out in markets today', kw: 'story stories briefing', icon: '▶', go: () => REEL.open() });
     out.push({ id: 'act:alerts', kind: 'Action', title: ALERT.status() === 'on' ? 'Alerts are on' : 'Turn on alerts', sub: 'Big moves and 52-week highs or lows in the markets you follow', kw: 'notifications notify', icon: '🔔', go: () => ALERT.enable() });
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
-    out.push({ id: 'act:econ', kind: 'Action', title: 'Open Atlas Economics', sub: 'The world economy: growth, inflation, jobs and forecasts', kw: 'gdp countries', icon: '↗', go: () => { location.href = SNAP ? 'https://bsilva87921.github.io/probable-atlas/' : '../'; } });
+    SUITE.MODS.forEach(m => { if (m.k !== 'fin') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
     return out;
   }
   function suggest() {
     const mine = myIds().slice(0, 4).map(id => marketRow(id, { group: 'Your markets' }));
     const movers = allIds().filter(id => F.ser(id).log && F.ser(id).cls !== 'vol').map(id => ({ id, m: move(id) })).filter(x => x.m).sort((a, b) => Math.abs(b.m.v) - Math.abs(a.m.v)).slice(0, 3).map(x => marketRow(x.id, { group: 'Moving most today' }));
-    return mine.concat(movers).concat([{ id: 'act:brief', kind: 'Action', group: 'Try', title: "Open today's market briefing", icon: '◉', go: () => STORY.open() }, { id: 'tab:news', kind: 'Section', group: 'Try', title: 'Market news', icon: '✉', go: () => APP.go({ tab: 'news' }) }]);
-  }
-
-  /* ---------- the daily briefing ---------- */
-  const TONE = t => t === 'up' ? 'up' : t === 'down' ? 'down' : t === 'warn' ? 'warn' : 'info';
-  const BG = { up: ['#0d2b22', '#0a1215'], down: ['#33141a', '#0a1215'], warn: ['#33270a', '#0a1215'], info: ['#102a33', '#0a1215'] };
-  function slides() {
-    const out = [];
-    myIds().slice(0, 2).forEach(id => { const c = marketCard(id); out.push(Object.assign(c, { kicker: '★ Your market · ' + K.isoLab(F.quote(id).date), cta: { label: 'Open the chart', go: () => FV.openAsset(id) }, ask: `How is ${F.short(id)} doing, and what are the risks?`, bg: ['#2a2108', '#0a1215'] })); });
-    for (const it of INS.items || []) {
-      if (out.length >= 7) break;
-      const st = it.story || {}, tone = TONE(it.tone), data = st.spark ? sparkData(st.spark, 130) : null;
-      out.push({ kicker: st.kicker || it.tag, title: st.title || it.text, value: st.value != null ? st.value : it.val, tone, sub: st.sub || '', chart: data ? { type: 'spark', data, color: tone === 'down' ? '#ff7b72' : tone === 'warn' ? '#F2B33D' : '#43d17a', label: F.short(st.spark) + ', last six months' } : null, cta: it.go ? { label: 'See it', go: it.go } : null, ask: it.ask, bg: BG[tone] });
-    }
-    const top = NEWS.items[0];
-    if (top) out.push({ kicker: 'In the news · ' + top.s, title: top.t, sub: NEWS.ago(top.d), cta: { label: 'Read the story', go: () => NEWS.open(top) }, ask: `What does this mean for markets: "${top.t}"?`, bg: ['#1b1036', '#0a1215'] });
-    return out.slice(0, 8);
-  }
-  function shareInsight(it) {
-    const st = it.story || {}, data = st.spark ? sparkData(st.spark, 130) : null, tone = TONE(it.tone);
-    SHARE.share({ kicker: st.kicker || it.tag, title: st.title || it.text, value: st.value != null ? st.value : it.val, tone, sub: st.sub || '', chart: data ? { type: 'spark', data, color: tone === 'down' ? '#ff7b72' : '#43d17a' } : null }, { file: 'probable-atlas-' + (it.id || 'insight') });
+    return mine.concat(movers).concat([{ id: 'act:reel', kind: 'Action', group: 'Try', title: 'Play the insights reel', icon: '▶', go: () => REEL.open() }, { id: 'tab:news', kind: 'Section', group: 'Try', title: 'Market news', icon: '✉', go: () => APP.go({ tab: 'news' }) }]);
   }
 
   /* ---------- alerts for followed markets ---------- */
@@ -168,11 +139,11 @@ const FINX = (() => {
     let n = 0;
     for (const id of myIds()) {
       const m = move(id), q = F.quote(id), s = F.ser(id); if (!m || !q) continue;
-      if (m.big) { n++; ALERT.notify({ id: `fin:${id}:${q.date}:move`, title: `${F.short(id)} ${m.txt} on ${K.isoLab(q.date)}`, body: `Last ${level(id)} · a big move for this market`, tone: m.tone === 'down' ? 'down' : 'up', go: () => FV.openAsset(id) }); }
+      if (m.big) { n++; ALERT.notify({ id: `fin:${id}:${q.date}:move`, title: `${F.short(id)} ${m.txt} on ${K.isoLab(q.date)}`, body: `Last ${level(id)}, a big move for this market`, tone: m.tone === 'down' ? 'down' : 'up', go: () => FV.openAsset(id) }); }
       if (s.log && F.hi52) {
         const h = F.hi52(id), last = s.v[s.e];
-        if (h && ok(h.hi) && last >= h.hi) ALERT.notify({ id: `fin:${id}:${q.date}:hi`, title: `${F.short(id)} at a 52-week high`, body: `Last ${level(id)} · ${m.txt} on the day`, tone: 'up', go: () => FV.openAsset(id) });
-        else if (h && ok(h.lo) && last <= h.lo) ALERT.notify({ id: `fin:${id}:${q.date}:lo`, title: `${F.short(id)} at a 52-week low`, body: `Last ${level(id)} · ${m.txt} on the day`, tone: 'down', go: () => FV.openAsset(id) });
+        if (h && ok(h.hi) && last >= h.hi) ALERT.notify({ id: `fin:${id}:${q.date}:hi`, title: `${F.short(id)} at a 52-week high`, body: `Last ${level(id)}, ${m.txt} on the day`, tone: 'up', go: () => FV.openAsset(id) });
+        else if (h && ok(h.lo) && last <= h.lo) ALERT.notify({ id: `fin:${id}:${q.date}:lo`, title: `${F.short(id)} at a 52-week low`, body: `Last ${level(id)}, ${m.txt} on the day`, tone: 'down', go: () => FV.openAsset(id) });
       }
     }
     BADGE.set(n);
@@ -180,14 +151,10 @@ const FINX = (() => {
 
   /* ---------- start ---------- */
   function init(st) {
-    // search sits next to the market picker; the briefing ring leads the Insights bar
-    const scope = document.querySelector('.bar .scope');
-    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, rates, charts, news…', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'News', 'Action'], ask, host: scope, before: scope && scope.querySelector('.askbtn') });
-    const insIn = document.querySelector('#insBar .ins-in');
-    STORY.mount({ key: 'atlas-fin', title: "Today's market briefing", mark: 'A', label: 'Today', slides, ask, host: insIn, prepend: true, bg: ['#102a33', '#0a1215'], sub: SNAP ? 'saved snapshot' : '' });
-    UX.key('b', "Open today's market briefing", () => STORY.open());
+    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, rates, charts, modules', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
-    UX.key('a', 'Ask AI', () => ask(''));
+    UX.key('a', GUIDE.ask, () => ask(''));
     UX.key('t', 'Switch light or dark theme', () => { const b = document.getElementById('themeBtn'); if (b) b.click(); });
     TABS.forEach(([k, l], i) => { if (i < 9) UX.key(String(i + 1), 'Open ' + l, () => APP.go({ tab: k })); });
     UX.ptr({ onRefresh: () => new Promise(r => { location.reload(); setTimeout(r, 4000); }) });
@@ -197,5 +164,5 @@ const FINX = (() => {
     // deep link from the app home or a shared card: ?asset=GC%3DF opens that market
     try { const a = new URLSearchParams(location.search).get('asset'); if (a && F.has(a)) setTimeout(() => FV.openAsset(a), 350); } catch (e) { /* ignore */ }
   }
-  return { init, after, onAsset, shareInsight, slides, index, watch };
+  return { init, after, onAsset, index, watch };
 })();

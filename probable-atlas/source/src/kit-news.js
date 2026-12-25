@@ -228,7 +228,7 @@ const NEWS = (() => {
       open(it, list);
     }, true);
   }
-  function init(o) { O = o || {}; wire(); return { load, render }; }
+  function init(o) { O = o || {}; if (O.page) shown = O.page; wire(); return { load, render }; }
   return { init, load, render, listHTML, ago, open, close, related, get items() { return items; }, get asOf() { return asOf; }, refresh: refreshLive, repaint: paint };
 })();
 

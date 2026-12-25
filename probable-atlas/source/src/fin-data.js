@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: data layer (daily market panel since 1990, S&P 500 since 1928, Shiller since 1871, French factors since 1926). */
+/* Probable Atlas, Finance: data layer (daily market panel since 1990, S&P 500 since 1928, Shiller since 1871, French factors since 1926). */
 const F = (() => {
   const { ok } = K;
   let P = null, L = null, ST = null;

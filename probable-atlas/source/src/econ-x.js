@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics extras: the News tab, followed countries with alerts, search everything, the daily
+/* Probable Atlas, Economics extras: the News tab, followed countries with alerts, search everything, the daily
    briefing stories, share cards, pull to refresh, keyboard shortcuts and numbers that count up.
    Built on the shared Probable kit (kit-favs, kit-search, kit-story, kit-share, kit-news, kit-ux). */
 const EX = (() => {
@@ -12,9 +12,9 @@ const EX = (() => {
   const vshort = () => String(E.VINT || '').replace(/World Economic Outlook\s*\(([A-Za-z]+)\s+(\d{4})\)/, (m, mo, y) => 'IMF outlook, ' + mo.slice(0, 3) + ' ' + y);
 
   /* ---------- kit setup ---------- */
-  ALERT.init({ app: 'Probable Atlas · Economics', key: 'atlas-econ', icon: 'icons/atlas-192.png' });
-  FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your countries on Live now, its headlines get a filter of their own, and you get alerts when it is in the news or its forecast changes.' });
-  SHARE.brand({ name: 'Probable Atlas · Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#5FD3C8', bg: ['#0a1215', '#0f2e33'], ink: '#eef4f4', muted: '#9fb3b6', up: '#5ea0f0', down: '#ff8a65', fd: '"IBM Plex Serif",Georgia,serif', fb: '"IBM Plex Sans",system-ui,sans-serif', fm: '"IBM Plex Mono",ui-monospace,monospace' });
+  ALERT.init({ app: 'Probable Atlas', key: 'atlas-econ', icon: 'icons/atlas-192.png' });
+  FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your countries, its headlines get a filter of their own, and you get alerts when it is in the news or its forecast changes.' });
+  SHARE.brand({ name: 'Probable Atlas Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#56d3c3', bg: ['#07262c', '#17696a'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Newsreader",Georgia,serif', fb: '"Instrument Sans",system-ui,sans-serif', fm: '"Instrument Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   const g = iso => E.imf('NGDP_RPCH', iso, E.CY), inf = iso => E.imf('PCPIPCH', iso, E.CY);
@@ -25,19 +25,10 @@ const EX = (() => {
   }
   function countryCard(iso) {
     const c = E.BYISO[iso] || { name: E.name(iso), region: '' }, gv = g(iso);
-    return { kicker: `${c.region ? c.region + ' · ' : ''}${vshort()}`, title: c.name, value: ok(gv) ? sg(gv, 1, '%') : '–', tone: ok(gv) && gv < 0 ? 'down' : 'up', sub: `Real GDP growth in ${E.CY} · inflation ${pc(inf(iso))} · unemployment ${pc(unemp(iso))}`, chart: growthBars(iso), url: 'https://bsilva87921.github.io/probable-atlas/#' + iso };
+    return { mod: 'econ', kicker: `${c.region ? c.region + ', ' : ''}${vshort()}`, title: c.name, value: ok(gv) ? sg(gv, 1, '%') : '–', tone: ok(gv) && gv < 0 ? 'down' : 'up', sub: `Real GDP growth in ${E.CY}, inflation ${pc(inf(iso))}, unemployment ${pc(unemp(iso))}`, chart: growthBars(iso), url: 'https://bsilva87921.github.io/probable-atlas/#' + iso };
   }
   const tabLabel = k => (TABS.find(t => t[0] === k) || [k, k])[1];
-  function goCard(patch, title) {
-    return () => {
-      APP.go(patch);
-      setTimeout(() => {
-        const h = [...document.querySelectorAll('#main h2, #main h3')].find(x => x.textContent.trim().toLowerCase().startsWith(title.toLowerCase())); if (!h) return;
-        const off = (document.querySelector('.bar') || { offsetHeight: 0 }).offsetHeight + (document.getElementById('insBar') || { offsetHeight: 0 }).offsetHeight + 12;
-        scrollTo({ top: h.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' });
-      }, 90);
-    };
-  }
+  const goCard = (patch, title) => () => { APP.go(patch); setTimeout(() => { const h = [...document.querySelectorAll('#main h2, #main h3')].find(q => q.textContent.trim().toLowerCase().startsWith(title.toLowerCase())); if (h) (h.closest('.card') || h).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); };
 
   /* ---------- news ---------- */
   const NEWS_URL = (window.ATLAS_DATA_BASE || 'data/') + 'news.json';
@@ -54,7 +45,7 @@ const EX = (() => {
     topics: () => {
       const T = [], sc = STATE.scope;
       if (sc && sc !== 'WLD' && E.BYISO[sc]) T.push({ id: 'scope', label: E.name(sc), always: true, test: it => about(it, sc) });
-      const mine = myIsos(); if (mine.length) T.push({ id: 'mine', label: '★ My countries', always: true, test: it => mine.some(iso => about(it, iso)) });
+      const mine = myIsos(); if (mine.length) T.push({ id: 'mine', label: 'My countries', always: true, test: it => mine.some(iso => about(it, iso)) });
       return T.concat([
         { id: 'growth', label: 'Growth & GDP', test: it => has(it, 'growth') },
         { id: 'inflation', label: 'Inflation', test: it => has(it, 'inflation') },
@@ -88,8 +79,8 @@ const EX = (() => {
   /* ---------- Live now additions: your countries, latest headlines ---------- */
   function yourCountries() {
     const L = myIsos();
-    if (!L.length) return `<p class="fx-hint"><span aria-hidden="true">★</span> Tip: open any country (click it on the map, the globe or a table) and tap the star to follow it. Followed countries show here, lead the search and get their own news filter and alerts.</p>`;
-    return `${U.sec('Your countries', `Countries you follow · IMF forecasts for ${E.CY} · tap one for its profile.`)}<div class="tiles fx-mine">${L.slice(0, 12).map(iso => `<div class="tile" data-country="${esc(iso)}" role="button" tabindex="0"><span class="lab">${esc(E.name(iso))}</span><span class="val">${esc(ok(g(iso)) ? sg(g(iso), 1, '%') : '–')}</span><span class="sub">growth · inflation ${esc(pc(inf(iso)))} · jobless ${esc(pc(unemp(iso)))}</span></div>`).join('')}</div>`;
+    if (!L.length) return `<p class="fx-hint">Open any country on the globe, the map or a table and tap the star to follow it. Followed countries show here, lead the search and get their own news and alerts.</p>`;
+    return `${U.sec('Your countries', `Countries you follow, IMF forecasts for ${E.CY}, tap one for its profile.`)}<div class="tiles fx-mine">${L.slice(0, 12).map(iso => `<div class="tile" data-country="${esc(iso)}" role="button" tabindex="0"><span class="lab">${esc(E.name(iso))}</span><span class="val">${esc(ok(g(iso)) ? sg(g(iso), 1, '%') : '–')}</span><span class="sub">growth, inflation ${esc(pc(inf(iso)))}, jobless ${esc(pc(unemp(iso)))}</span></div>`).join('')}</div>`;
   }
   function headlines(host, st) {
     NEWS.load().then(() => {
@@ -98,7 +89,7 @@ const EX = (() => {
       let list = sc ? NEWS.listHTML(it => about(it, sc), 5) : '';
       const note = list ? `Headlines about ${esc(E.name(sc))}` : 'From the News tab';
       if (!list) list = NEWS.listHTML(() => true, 5, { empty: 'Headlines are on their way.' });
-      host.innerHTML = U.card('Latest headlines', `${note}${NEWS.asOf ? ' · updated ' + esc(NEWS.ago(NEWS.asOf)) : ''}.`, list + `<div class="pill-row" style="margin-top:8px"><button type="button" class="btn" data-goto="news">All economy news →</button></div>`);
+      host.innerHTML = U.card('In the news', `${note}${NEWS.asOf ? ', updated ' + esc(NEWS.ago(NEWS.asOf)) : ''}.`, list + `<div class="pill-row" style="margin-top:8px"><button type="button" class="btn" data-goto="news">All headlines</button></div>`);
     });
   }
   let lastKey = null;
@@ -108,7 +99,7 @@ const EX = (() => {
       const first = main.querySelector('.tiles');
       const mine = document.createElement('div'); mine.className = 'fx-mine-wrap'; mine.innerHTML = yourCountries();
       const news = document.createElement('div'); news.className = 'fx-news-mini';
-      if (first) { first.after(mine); mine.after(news); } else { main.prepend(news); main.prepend(mine); }
+      if (first) first.after(mine); else main.prepend(mine); main.appendChild(news); FX.place(main, st);
       headlines(news, st);
     }
     const key = st.tab + '|' + st.scope;
@@ -124,48 +115,28 @@ const EX = (() => {
     [{ tab: 'indicators', scope: 'WLD' }, 'Every economy, every indicator'], [{ tab: 'indicators', scope: 'USA' }, 'United States indicators'], [{ tab: 'whatif', scope: 'USA' }, 'US macro scenario'], [{ tab: 'whatif', scope: 'WLD' }, 'Growth levers'], [{ tab: 'recs', scope: 'WLD' }, 'Where improvement pays most']];
   function countryRow(c, extra) {
     const gv = g(c.iso), fav = FAV.has(ck(c.iso));
-    return Object.assign({ id: 'cty:' + c.iso, kind: 'Country', title: c.name, sub: `${c.region}${ok(inf(c.iso)) ? ' · inflation ' + pc(inf(c.iso)) : ''}${fav ? ' · ★ following' : ''}`, kw: c.iso + ' ' + (ALIAS[c.iso] || '').replace(/\\b|[\\()?|]+/g, ' ') + ' ' + (c.cap || ''), icon: fav ? '★' : '◍', badge: ok(gv) ? sg(gv, 1, '%') : '', badgeTone: ok(gv) ? (gv < 0 ? 'down' : 'up') : '', boost: (fav ? 12 : 0) + (c.top40 ? 3 : 0), go: () => APP.openCountry(c.iso) }, extra || {});
+    return Object.assign({ id: 'cty:' + c.iso, kind: 'Country', title: c.name, sub: `${c.region}${ok(inf(c.iso)) ? ', inflation ' + pc(inf(c.iso)) : ''}${fav ? ', following' : ''}`, kw: c.iso + ' ' + (ALIAS[c.iso] || '').replace(/\\b|[\\()?|]+/g, ' ') + ' ' + (c.cap || ''), icon: fav ? '★' : '◍', badge: ok(gv) ? sg(gv, 1, '%') : '', badgeTone: ok(gv) ? (gv < 0 ? 'down' : 'up') : '', boost: (fav ? 12 : 0) + (c.top40 ? 3 : 0), go: () => APP.openCountry(c.iso) }, extra || {});
   }
   function index() {
     const out = E.COUNTRIES.map(c => countryRow(c));
     out.push({ id: 'scope:WLD', kind: 'Section', title: 'The world economy', sub: 'Switch every tab to the world view', kw: 'global world', icon: '◎', go: () => APP.go({ scope: 'WLD' }) });
     out.push({ id: 'scope:USA', kind: 'Section', title: 'The US economy', sub: 'Switch every tab to the United States', kw: 'usa united states america', icon: '◎', go: () => APP.go({ scope: 'USA' }) });
     for (const [k, l] of TABS) out.push({ id: 'tab:' + k, kind: 'Section', title: l, sub: 'Open the ' + l.toLowerCase() + ' tab', icon: '▤', go: () => APP.go({ tab: k }) });
-    for (const ind of E.IND || []) out.push({ id: 'ind:' + ind.id, kind: 'Indicator', title: ind.lab, sub: `${ind.grp} · ${ind.src || ''} · every economy`, icon: '▥', go: () => APP.go({ tab: 'indicators', scope: 'WLD', indGrp: ind.grp }) });
-    if (typeof VI !== 'undefined' && VI.SPEC) for (const sp of Object.values(VI.SPEC)) out.push({ id: 'us:' + sp.id, kind: 'US data', title: sp.lab, sub: `${sp.grp} · United States · FRED`, kw: sp.id, icon: '◷', go: () => APP.go({ scope: 'USA', tab: 'indicators', usSeries: sp.id }) });
-    for (const [p, t] of CARDS) out.push({ id: 'card:' + t, kind: 'Chart', title: t, sub: `In ${tabLabel(p.tab)} · ${p.scope === 'USA' ? 'United States' : 'World'}`, icon: '▥', go: goCard(p, t) });
-    NEWS.items.slice(0, 40).forEach(it => out.push({ id: 'news:' + it.u, kind: 'News', title: it.t, sub: `${it.s} · ${NEWS.ago(it.d)}`, icon: '✉', go: () => NEWS.open(it) }));
-    out.push({ id: 'act:brief', kind: 'Action', title: "Open today's economy briefing", sub: 'The world economy in under a minute', kw: 'story stories', icon: '◉', go: () => STORY.open() });
+    for (const ind of E.IND || []) out.push({ id: 'ind:' + ind.id, kind: 'Indicator', title: ind.lab, sub: `${ind.grp}, ${ind.src || ''}, every economy`, icon: '▥', go: () => APP.go({ tab: 'indicators', scope: 'WLD', indGrp: ind.grp }) });
+    if (typeof VI !== 'undefined' && VI.SPEC) for (const sp of Object.values(VI.SPEC)) out.push({ id: 'us:' + sp.id, kind: 'US data', title: sp.lab, sub: `${sp.grp}, United States, FRED`, kw: sp.id, icon: '◷', go: () => APP.go({ scope: 'USA', tab: 'indicators', usSeries: sp.id }) });
+    for (const [p, t] of CARDS) out.push({ id: 'card:' + t, kind: 'Chart', title: t, sub: `In ${tabLabel(p.tab)}, ${p.scope === 'USA' ? 'United States' : 'World'}`, icon: '▥', go: goCard(p, t) });
+    NEWS.items.slice(0, 40).forEach(it => out.push({ id: 'news:' + it.u, kind: 'News', title: it.t, sub: `${it.s}, ${NEWS.ago(it.d)}`, icon: '✉', go: () => NEWS.open(it) }));
+    out.push({ id: 'act:reel', kind: 'Action', title: 'Play the insights reel', sub: 'What stands out in the data today', kw: 'story stories briefing', icon: '▶', go: () => REEL.open() });
     out.push({ id: 'act:alerts', kind: 'Action', title: ALERT.status() === 'on' ? 'Alerts are on' : 'Turn on alerts', sub: 'News and forecast changes for the countries you follow', kw: 'notifications notify', icon: '🔔', go: () => ALERT.enable() });
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
-    out.push({ id: 'act:fin', kind: 'Action', title: 'Open Atlas Finance', sub: 'Stocks, bonds, rates, commodities and crypto', kw: 'markets stocks', icon: '↗', go: () => { location.href = SNAP ? 'https://bsilva87921.github.io/probable-atlas/finance/' : 'finance/'; } });
+    SUITE.MODS.forEach(m => { if (m.k !== 'econ') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
     return out;
   }
   function suggest() {
     const mine = myIsos().slice(0, 4).map(iso => countryRow(E.BYISO[iso], { group: 'Your countries' }));
     const big = ['USA', 'CHN', 'DEU', 'JPN', 'IND'].filter(iso => E.BYISO[iso] && !myIsos().includes(iso)).slice(0, 3).map(iso => countryRow(E.BYISO[iso], { group: 'Largest economies' }));
-    return mine.concat(big).concat([{ id: 'act:brief', kind: 'Action', group: 'Try', title: "Open today's economy briefing", icon: '◉', go: () => STORY.open() }, { id: 'tab:news', kind: 'Section', group: 'Try', title: 'Economy news', icon: '✉', go: () => APP.go({ tab: 'news' }) }]);
-  }
-
-  /* ---------- the daily briefing ---------- */
-  const TONE = t => t === 'up' ? 'up' : t === 'down' ? 'down' : t === 'warn' ? 'warn' : 'info';
-  const BG = { up: ['#0c2a33', '#0a1215'], down: ['#33191a', '#0a1215'], warn: ['#33270a', '#0a1215'], info: ['#0f2a2f', '#0a1215'] };
-  function slides() {
-    const out = [];
-    myIsos().slice(0, 2).forEach(iso => { const c = countryCard(iso); out.push(Object.assign(c, { kicker: '★ Your country · ' + vshort(), cta: { label: 'Open the profile', go: () => APP.openCountry(iso) }, ask: `How is the ${E.name(iso)} economy doing?`, bg: ['#2a2108', '#0a1215'] })); });
-    for (const it of INS.items || []) {
-      if (out.length >= 7) break;
-      const st = it.story || {}, tone = TONE(it.tone);
-      out.push({ kicker: st.kicker || it.tag, title: st.title || it.text, value: st.value != null ? st.value : it.val, tone, sub: st.sub || '', chart: st.bars ? growthBars(st.bars) : null, cta: it.go ? { label: 'See it', go: it.go } : null, ask: it.ask, bg: BG[tone] });
-    }
-    const top = NEWS.items[0];
-    if (top) out.push({ kicker: 'In the news · ' + top.s, title: top.t, sub: NEWS.ago(top.d), cta: { label: 'Read the story', go: () => NEWS.open(top) }, ask: `What does this mean for the economy: "${top.t}"?`, bg: ['#1b1036', '#0a1215'] });
-    return out.slice(0, 8);
-  }
-  function shareInsight(it) {
-    const st = it.story || {}, tone = TONE(it.tone);
-    SHARE.share({ kicker: st.kicker || it.tag, title: st.title || it.text, value: st.value != null ? st.value : it.val, tone, sub: st.sub || '', chart: st.bars ? growthBars(st.bars) : null }, { file: 'probable-atlas-' + (it.id || 'insight') });
+    return mine.concat(big).concat([{ id: 'act:reel', kind: 'Action', group: 'Try', title: 'Play the insights reel', icon: '▶', go: () => REEL.open() }, { id: 'tab:news', kind: 'Section', group: 'Try', title: 'Economy news', icon: '✉', go: () => APP.go({ tab: 'news' }) }]);
   }
 
   /* ---------- alerts for followed countries: forecast changes and fresh headlines ---------- */
@@ -176,7 +147,7 @@ const EX = (() => {
     let seen = {}; try { seen = JSON.parse(localStorage.getItem(FK) || '{}'); } catch (e) { seen = {}; }
     for (const iso of L) {
       const v = g(iso), was = seen[iso];
-      if (was && ok(v) && ok(was.v) && was.vint !== E.VINT && Math.abs(v - was.v) >= 0.1) ALERT.notify({ id: `econ:${iso}:${E.VINT}`, title: `New IMF forecast for ${E.name(iso)}`, body: `Growth in ${E.CY}: ${pc(was.v)} → ${pc(v)} (${E.VINT})`, tone: v >= was.v ? 'up' : 'down', go: () => APP.openCountry(iso) });
+      if (was && ok(v) && ok(was.v) && was.vint !== E.VINT && Math.abs(v - was.v) >= 0.1) ALERT.notify({ id: `econ:${iso}:${E.VINT}`, title: `New IMF forecast for ${E.name(iso)}`, body: `Growth in ${E.CY}: ${pc(was.v)} to ${pc(v)} (${E.VINT})`, tone: v >= was.v ? 'up' : 'down', go: () => APP.openCountry(iso) });
       if (ok(v)) seen[iso] = { v, vint: E.VINT };
     }
     try { localStorage.setItem(FK, JSON.stringify(seen)); } catch (e) { /* storage unavailable */ }
@@ -193,13 +164,10 @@ const EX = (() => {
 
   /* ---------- start ---------- */
   function init(st) {
-    const scope = document.querySelector('.bar .scope');
-    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, indicators, charts, news…', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'News', 'Action'], ask, host: scope, before: scope && scope.querySelector('.askbtn') });
-    const insIn = document.querySelector('#insBar .ins-in');
-    STORY.mount({ key: 'atlas-econ', title: "Today's economy briefing", mark: 'A', label: 'Today', slides, ask, host: insIn, prepend: true, bg: ['#0f2a2f', '#0a1215'], sub: SNAP ? 'saved snapshot' : '' });
-    UX.key('b', "Open today's economy briefing", () => STORY.open());
+    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, indicators, charts, modules', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
-    UX.key('a', 'Ask AI', () => ask(''));
+    UX.key('a', GUIDE.ask, () => ask(''));
     UX.key('t', 'Switch light or dark theme', () => { const b = document.getElementById('themeBtn'); if (b) b.click(); });
     UX.key('w', 'World view', () => APP.go({ scope: 'WLD' }));
     UX.key('u', 'United States view', () => APP.go({ scope: 'USA' }));
@@ -209,5 +177,5 @@ const EX = (() => {
     NEWS.load().then(() => { if (st.tab === 'news') NEWS.repaint(); });
     watch();
   }
-  return { init, after, onCountry, shareInsight, slides, index, watch };
+  return { init, after, onCountry, index, watch, vshort };
 })();

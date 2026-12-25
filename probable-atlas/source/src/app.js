@@ -1,34 +1,23 @@
-/* Probable Atlas · Economics: app shell (routing, scope, module nav, country drawer, events). */
-const TABS = [['live', 'Live now'], ['news', 'News'], ['indicators', 'Indicators'], ['models', 'Models & forecasts'], ['whatif', 'What-if lab'], ['recs', 'Recommendations'], ['history', 'History'], ['how', 'How it works']];
-const FIN_URL = window.ATLAS_DATA ? 'https://bsilva87921.github.io/probable-atlas/finance/' : 'finance/';
-const MODULES = [['econ', 'Economics', true], ['fin', 'Finance & markets', false, FIN_URL], ['comm', 'Commodities & scarcity'], ['wx', 'Weather & climate'], ['ag', 'Agriculture & food'], ['hunger', 'Hunger'], ['wealth', 'Wealth & inequality'], ['tech', 'Tech & innovation'], ['conflict', 'Conflict & security'], ['pol', 'Politics & governance'], ['health', 'Health & medicine'], ['pulse', 'World Pulse']];
+/* Probable Atlas, Economics: app shell (routing, scope, module nav, country drawer, events). */
+const TABS = [['live', 'Now'], ['news', 'News'], ['indicators', 'Explore'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-econ-v1', { scope: 'WLD', tab: 'live', mapInd: 'g', indGrp: 'Growth & size', indFilter: 'top40', usSeries: 'UNRATE', usRange: '10', cSeries: 'imf:NGDP_RPCH', recModel: 'classic', wiIso: 'CHN' }, ['tab', 'scope', 'mapInd', 'indGrp', 'indFilter', 'usRange', 'recModel', 'usSeries', 'cSeries', 'wiIso']);
 
 const APP = (() => {
   const { $, $$, esc, ok, num, pct, sgn } = K;
   function header() {
-    const ic = k => window.MEDIA ? MEDIA.icon(k) : '';
-    $('#modnav').innerHTML = MODULES.map(([k, lab, on, href]) => on ? `<button type="button" aria-current="true">${ic(k)}${esc(lab)}</button>` : href ? `<a class="modlink" href="${esc(href)}"${window.ATLAS_DATA ? ' target="_blank" rel="noopener"' : ''}>${ic(k)}${esc(lab)}</a>` : `<button type="button" disabled title="Coming next in the Atlas build plan">${ic(k)}${esc(lab)} <span class="soon">soon</span></button>`).join('');
-    // a photograph behind the masthead (blurred placeholder first, darkened for contrast)
-    if (window.MEDIA && $('#mastPhoto')) $('#mastPhoto').innerHTML = MEDIA.photo('earth-night-americas', { alt: '', eager: true, sizes: '100vw', pos: '38% 50%' });
-    // faint world map behind the masthead
-    const g = $('#grat'); g.setAttribute('viewBox', `0 0 ${MAP.w} ${MAP.h}`);
-    g.innerHTML = `<path d="${MAP.outline}" style="fill:none;stroke:#5FD3C8;stroke-width:1"/>` + Object.values(MAP.p).map(d => `<path d="${d}" style="fill:#5FD3C8;opacity:.35"/>`).join('');
     $('#tabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${STATE.tab === k}" aria-controls="main">${esc(l)}</button>`).join('');
     const opts = E.COUNTRIES.filter(c => c.gdp).map(c => [c.iso, c.name]).sort((a, b) => a[1].localeCompare(b[1]));
-    $('#countrySel').innerHTML = `<option value="">Any country…</option>` + opts.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('');
-    const st = E.ST || {}, fetched = st.fetched_at || E.W.fetched_at;
-    const usLast = E.us('DGS10') ? E.us('DGS10').last : '';
-    const snap = !!window.ATLAS_DATA;
-    $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved snapshot' : 'Data refreshed'} ${esc(K.isoLab((fetched || '').slice(0, 10)))}${snap ? '' : ' (' + esc(K.ago(fetched)) + ')'}</span><span>${esc(E.VINT)}</span><span>FRED through ${esc(K.isoLab(usLast))}</span>`;
-    $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes twice a day at bsilva87921.github.io/probable-atlas/' : 'Refreshed automatically by a scheduled GitHub Actions job.';
+    $('#countrySel').innerHTML = `<option value="">Any country</option>` + opts.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('');
+    const st = E.ST || {}, fetched = st.fetched_at || E.W.fetched_at, snap = !!window.ATLAS_DATA;
+    $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved copy from ' + esc(K.isoLab((fetched || '').slice(0, 10))) : 'Refreshed ' + esc(K.ago(fetched))}. ${esc(EX.vshort())}</span>`;
+    $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes twice a day at bsilva87921.github.io/probable-atlas/' : 'Refreshed automatically twice a day.';
   }
   function syncScopeUI() {
     $$('#scopeSeg [data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scope === STATE.scope)));
     $('#countrySel').value = STATE.scope !== 'WLD' && STATE.scope !== 'USA' ? STATE.scope : '';
     $$('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === STATE.tab)));
     const lab = STATE.scope === 'WLD' ? 'World' : E.name(STATE.scope);
-    document.title = `Probable Atlas · Economics · ${lab}`;
+    document.title = `Probable Atlas Economics${STATE.scope === 'WLD' ? '' : ': ' + lab}`; SUITE.syncTab(STATE.tab);
   }
   function render(keepScroll) {
     const main = $('#main');
@@ -41,7 +30,7 @@ const APP = (() => {
     main.innerHTML = html;
     C.mount(main); C.gc(); T.gc();
     if (typeof EX !== 'undefined') { try { EX.after(main, STATE, keepScroll); } catch (e) { console.error(e); } }
-    if (!keepScroll) { const bar = $('.bar'); const top = bar.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo({ top, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' }); }
+    if (!keepScroll) SUITE.toTop();
     STATE.save();
     if (typeof CH !== 'undefined') CH.context(STATE);
   }
@@ -62,7 +51,7 @@ const APP = (() => {
       V.tile({ lab: 'GDP per person', val: E.fmtInd(ind('gdppc'), v('gdppc')) }),
       V.tile({ lab: `Contraction risk ${E.CY + 1}`, val: rk && ok(rk.pN) ? pct(rk.pN * 100, 0) : '–' })
     ].join('');
-    K.drawer.open(`<div class="dh"><div><div class="kicker" style="color:var(--band-accent)">Country profile</div><h2 id="drTitle">${esc(c.name)}</h2><div class="meta">${esc(c.region)} · ${esc(c.inc)} · #${c.rank || '–'} by GDP${c.cap ? ' · capital ' + esc(c.cap) : ''}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    K.drawer.open(`<div class="dh"><div><h2 id="drTitle">${esc(c.name)}</h2><div class="meta">${esc(c.region)}, ${esc(c.inc)}, #${c.rank || '–'} by GDP${c.cap ? ', capital ' + esc(c.cap) : ''}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
       <div class="db"><div class="tiles">${tiles}</div>
       ${chart ? V.card('Growth since 2000 and outlook', 'IMF data; the band is 80% of simulated paths.', chart) : ''}
       ${V.card(`Versus ${c.inc.toLowerCase()} peers`, 'Percentile among peers; right is always stronger.', V.peerBars(iso))}
@@ -118,12 +107,13 @@ const APP = (() => {
     const up = h.toUpperCase(); if (up === 'WLD' || up === 'WORLD') STATE.scope = 'WLD'; else if (E.BYISO[up]) STATE.scope = up;
   }
   async function start() {
-    U.theme(); C.init(); T.init(); bind();
-    try { await E.load(); } catch (e) { $('#main').innerHTML = `<div class="card empty">Could not load the data (${esc(e.message)}). Please refresh in a minute.</div>`; return; }
+    SUITE.mount('econ', { tabs: TABS, onTab: t => go({ tab: t }) }); U.theme(); C.init(); T.init(); bind();
+    REEL.mount('#agReel', { title: 'Insights', lede: 'What stands out in the data today.' });
+    try { await E.load(); } catch (e) { console.error(e); $('#main').innerHTML = `<div class="card empty">The data did not load. Check your connection, then <button type="button" class="lk" onclick="location.reload()">try again</button>.</div>`; $('#fresh').textContent = 'Data did not load'; $('#agReads').hidden = true; return; }
     E.buildCatalog(); header(); hashRoute();
-    if (typeof CH !== 'undefined') CH.init(ECHAT.adapter(), STATE);
-    if (typeof FX !== 'undefined') { try { FX.init(STATE); } catch (e) { console.error(e); } }
-    if (typeof EX !== 'undefined') { try { EX.init(STATE); } catch (e) { console.error(e); } }
+    CH.init(GUIDEA.wrap('econ', ECHAT.adapter(), { can: 'any of 190 economies, the US recession and inflation models, forecasts and what-if scenarios', own: q => !!ECHAT.indicatorOf(q), foot: 'Answers come from World Bank, IMF and Federal Reserve data and the models on this page.' }), STATE);
+    try { FX.init(STATE); } catch (e) { console.error(e); }
+    try { EX.init(STATE); } catch (e) { console.error(e); }
     render(true);
   }
   return { start, render, openCountry, go };

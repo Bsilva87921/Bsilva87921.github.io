@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: "History" tab + "How it works" tab. */
+/* Probable Atlas, Economics: "History" tab + "How it works" tab. */
 const VH = (() => {
   const { esc, ok, num, pct, sgn } = K;
 

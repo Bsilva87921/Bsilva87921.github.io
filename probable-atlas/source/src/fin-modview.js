@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: Models & forecasts tab. Each model shows its current reading, how it works and its out-of-sample record. */
+/* Probable Atlas, Finance: Models & forecasts tab. Each model shows its current reading, how it works and its out-of-sample record. */
 const VMO = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const yrX = x => { const y = Math.floor(x), m = Math.floor((x - y) * 12); return K.MON[Math.min(11, m)] + ' ' + String(y).slice(2); };
@@ -102,7 +102,7 @@ const VMO = (() => {
   }
 
   function view(st) {
-    return `${U.sec('Models & forecasts', 'Seven models, each with its reading today and its out-of-sample record. Jump to: ' + [['m-regime', 'Regimes'], ['m-vol', 'Volatility & VaR'], ['m-risk', 'Correction risk'], ['m-cape', 'Expected returns'], ['m-trend', 'Trend'], ['m-appetite', 'Risk appetite'], ['m-rotation', 'Sectors']].map(([a, l]) => `<a href="#${a}" data-anchor="${a}">${l}</a>`).join(' · '))}
+    return `${U.sec('Models & forecasts', 'Seven models, each with its reading today and its out-of-sample record. Jump to: ' + [['m-regime', 'Regimes'], ['m-vol', 'Volatility & VaR'], ['m-risk', 'Correction risk'], ['m-cape', 'Expected returns'], ['m-trend', 'Trend'], ['m-appetite', 'Risk appetite'], ['m-rotation', 'Sectors']].map(([a, l]) => `<a href="#${a}" data-anchor="${a}">${l}</a>`).join(', '))}
       <div id="m-regime">${regimeCard()}</div>
       <div id="m-vol" style="margin-top:14px">${volCard()}</div>
       <div id="m-risk" style="margin-top:14px">${riskCard()}</div>

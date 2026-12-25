@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: predictive models, backtests and simulators. Everything runs in the browser on the loaded data. */
+/* Probable Atlas, Economics: predictive models, backtests and simulators. Everything runs in the browser on the loaded data. */
 const M = (() => {
   const { ok } = K;
   const cache = {};

@@ -54,7 +54,7 @@ ATL.define('pulse', (() => {
   return {
     state: Object.assign({ t: 9999, sj: 'nrg', sz: 30, hz: 6 }, DEFW), first: 'wgi', firstS: 'gscpi', good: { tanom: -1, wgi: 1 }, srcs: ['fred', 'nyfed', 'gpr', 'fao', 'ipc'], newsUrl: 'news-suite.json',
     prep(D) { this.state.t = risks(D).now; },
-    find(D) { const R = risks(D), t = R.top; return `The World Pulse reads ${Math.round(R.pulse[R.now])} of 100, more strained than ${num(R.rank * 100, 0)}% of months since 1990. ${RN[t[0][0]][1]} is under the most pressure`; },
+    find(D) { const R = risks(D); return `The World Pulse reads ${Math.round(R.pulse[R.now])}, higher than in ${num(R.rank * 100, 0)}% of months since 1990`; },
     reads(D, h) { const R = risks(D), H_ = hot(D), t = R.top[0], m = R.move[0], tt = k => R.P[k].filter(ok).slice(-60); return [{ lab: 'World Pulse', val: Math.round(R.pulse[R.now]), d: `${Math.round(R.pulse[R.now - 12])} a year before`, tone: R.pulse[R.now] > R.pulse[R.now - 12] ? 'down' : 'up', spark: R.pulse.slice(-120), act: 'to:puRing' }, { lab: 'Highest risk now', val: RN[t[0]][1], d: `${Math.round(t[1])} of 100`, tone: 'down', spark: tt(t[0]), act: 'spoke:' + t[0] }, { lab: 'Rising fastest', val: RN[m[0]][1], d: `${h.sg(m[1], 0, ' points')} in three months`, tone: 'warn', spark: tt(m[0]), act: 'spoke:' + m[0] }, { lab: 'Countries with three or more risks at once', val: H_.length, d: H_.slice(0, 3).map(r => D.name(r.i)).join(', '), tone: 'down', act: 'to:puMap' }]; },
     insights(D, h) {
       const R = risks(D), t = R.top, H_ = hot(D), m = R.move, lo = t[t.length - 1], pk = R.pulse.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1])[0], A = after(D, 'nrg', 30, 6), inf = A.out.find(x => x.k === 'inf'), f = next(D, 'all');

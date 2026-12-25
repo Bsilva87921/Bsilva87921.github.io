@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: shared view helpers + "Live now" tab. */
+/* Probable Atlas, Economics: shared view helpers + "Live now" tab. */
 const V = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const sec = (t, p, right = '') => `<div class="sec-h"><div><h2>${esc(t)}</h2>${p ? `<p>${p}</p>` : ''}</div>${right}</div>`;
@@ -46,7 +46,7 @@ const V = (() => {
       const pctCh = id === 'SP500' || id === 'DCOILWTICO' || id === 'DTWEXBGS';
       const recent = r.slice(-days).map(x => x[1]);
       const val = unit === '$' ? '$' + num(last[1], d) : num(last[1], d) + (unit === '%' ? '%' : '');
-      return tile({ lab: lab, val, unit: unit === 'pp' ? 'pp' : '', sub: `${upDown(ch, pctCh ? 1 : 2, pctCh ? '%' : '')} over a month · ${K.dLab(last[0])}`, spark: C.spark(recent, { w: 160, h: 30, color: 'var(--s1)', zero: id === 'T10Y3M' }) });
+      return tile({ lab: lab, val, unit: unit === 'pp' ? 'pp' : '', sub: `${good ? deltaBad(ch, pctCh ? 1 : 2, pctCh ? '%' : '', good) : `<span>${sgn(ch, pctCh ? 1 : 2, pctCh ? '%' : '')}</span>`} over a month, ${K.dLab(last[0])}`, spark: C.spark(recent, { w: 160, h: 30, color: 'var(--s1)', zero: id === 'T10Y3M' }) });
     }).join('')}</div>`;
   }
 
@@ -81,7 +81,7 @@ const V = (() => {
     return `<div class="feed">${feedItems().slice(0, n).map(it => {
       const size = ok(it.z) ? (Math.abs(it.z) >= 2 ? 'Big move' : Math.abs(it.z) >= 1 ? 'Notable' : 'Typical') : '';
       const dir = !ok(it.chg) || it.good === 0 ? 'flat' : (it.chg > 0) === (it.good > 0) ? 'up' : 'down';
-      return `<div class="it" data-series="${it.id}" role="button" tabindex="0" style="cursor:pointer"><div><div class="nm">${esc(it.lab)}</div><div class="dt">${esc(it.date)}${size ? ' · ' + size + ' (' + sgn(it.z, 1) + ' sd)' : ''}</div></div><div><div class="vv">${fmtFeed(it, it.v)}</div><div class="ch"><span class="delta ${dir}">${it.id === 'PAYEMS' ? '' : sgn(it.chg, it.d)}${it.id === 'PAYEMS' ? 'prior ' + fmtFeed(it, it.prev) : ' vs prior'}</span></div></div></div>`;
+      return `<div class="it" data-series="${it.id}" role="button" tabindex="0" style="cursor:pointer"><div><div class="nm">${esc(it.lab)}</div><div class="dt">${esc(it.date)}${size ? ', ' + size + ' (' + sgn(it.z, 1) + ' sd)' : ''}</div></div><div><div class="vv">${fmtFeed(it, it.v)}</div><div class="ch"><span class="delta ${dir}">${it.id === 'PAYEMS' ? '' : sgn(it.chg, it.d)}${it.id === 'PAYEMS' ? 'prior ' + fmtFeed(it, it.prev) : ' vs prior'}</span></div></div></div>`;
     }).join('')}</div>`;
   }
 
@@ -111,7 +111,7 @@ const V = (() => {
     const hi = big.filter(c => { const v = E.imf('PCPIPCH', c.iso, E.CY); return ok(v) && v >= 20; });
     if (hi.length) a.push({ lvl: 'serious', title: `${hi.length} economies have inflation of 20% or more`, why: hi.sort((x, y) => E.imf('PCPIPCH', y.iso, E.CY) - E.imf('PCPIPCH', x.iso, E.CY)).slice(0, 6).map(c => `${clink(c.iso)} ${pct(E.imf('PCPIPCH', c.iso, E.CY), 0)}`).join(', ') });
     const debt = big.filter(c => { const d = E.imf('GGXWDG_NGDP', c.iso, E.CY), d5 = E.imf('GGXWDG_NGDP', c.iso, E.CY + 5); return ok(d) && ok(d5) && d >= 90 && d5 - d >= 5; });
-    if (debt.length) a.push({ lvl: 'warn', title: `${debt.length} economies have debt above 90% of GDP and still rising`, why: debt.sort((x, y) => (E.imf('GGXWDG_NGDP', y.iso, E.CY + 5) - E.imf('GGXWDG_NGDP', y.iso, E.CY)) - (E.imf('GGXWDG_NGDP', x.iso, E.CY + 5) - E.imf('GGXWDG_NGDP', x.iso, E.CY))).slice(0, 6).map(c => `${clink(c.iso)} ${pct(E.imf('GGXWDG_NGDP', c.iso, E.CY), 0)} → ${pct(E.imf('GGXWDG_NGDP', c.iso, E.CY + 5), 0)}`).join(', ') });
+    if (debt.length) a.push({ lvl: 'warn', title: `${debt.length} economies have debt above 90% of GDP and still rising`, why: debt.sort((x, y) => (E.imf('GGXWDG_NGDP', y.iso, E.CY + 5) - E.imf('GGXWDG_NGDP', y.iso, E.CY)) - (E.imf('GGXWDG_NGDP', x.iso, E.CY + 5) - E.imf('GGXWDG_NGDP', x.iso, E.CY))).slice(0, 6).map(c => `${clink(c.iso)} ${pct(E.imf('GGXWDG_NGDP', c.iso, E.CY), 0)} to ${pct(E.imf('GGXWDG_NGDP', c.iso, E.CY + 5), 0)}`).join(', ') });
     const ext = big.filter(c => { const ca = E.imf('BCA_NGDPD', c.iso, E.CY), r = E.wbLatest('FI.RES.TOTL.MO', c.iso).v; return ok(ca) && ca <= -4 && ok(r) && r < 3; });
     if (ext.length) a.push({ lvl: 'warn', title: `${ext.length} economies combine a large current-account deficit with thin reserves`, why: ext.slice(0, 6).map(c => `${clink(c.iso)} (deficit ${pct(-E.imf('BCA_NGDPD', c.iso, E.CY), 1)}, reserves ${num(E.wbLatest('FI.RES.TOTL.MO', c.iso).v, 1)} mo)`).join(', ') });
     const an = M.anomalies().filter(x => (E.indById('pop').get(x.iso) || 0) >= 5 && Math.abs(x.z) >= 2.5).slice(0, 4);
@@ -141,16 +141,16 @@ const V = (() => {
     return sec('The world economy right now', `Headline numbers from the ${esc(E.VINT)} and daily US market data. Every figure links to its source in How it works.`) +
       `<div class="tiles t6">
         ${tile({ hero: true, lab: `World real GDP growth, ${E.CY}`, val: pct(wg, 1), sub: `${upDown(wg - wg0, 1, ' pp')} vs ${E.CY - 1} (${pct(wg0, 1)}). IMF projects ${pct(E.imf('NGDP_RPCH', 'WEOWORLD', E.CY + 1), 1)} in ${E.CY + 1}.`, spark: C.spark(wS, { w: 220, h: 34, color: 'var(--band-accent)', zero: true }) })}
-        ${tile({ lab: 'Advanced economies', val: pct(ae, 1), sub: `${E.CY} growth · ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'ADVEC', E.CY + 1), 1)}` })}
-        ${tile({ lab: 'Emerging & developing', val: pct(em, 1), sub: `${E.CY} growth · ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'OEMDC', E.CY + 1), 1)}` })}
-        ${tile({ lab: `World inflation, ${E.CY}`, val: pct(wi, 1), sub: `${upDown(wi - E.imf('PCPIPCH', 'WEOWORLD', E.CY - 1), 1, ' pp')} vs ${E.CY - 1}` })}
+        ${tile({ lab: 'Advanced economies', val: pct(ae, 1), sub: `${E.CY} growth, ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'ADVEC', E.CY + 1), 1)}` })}
+        ${tile({ lab: 'Emerging & developing', val: pct(em, 1), sub: `${E.CY} growth, ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'OEMDC', E.CY + 1), 1)}` })}
+        ${tile({ lab: `World inflation, ${E.CY}`, val: pct(wi, 1), sub: `${deltaBad(wi - E.imf('PCPIPCH', 'WEOWORLD', E.CY - 1), 1, ' pp', -1)} vs ${E.CY - 1}` })}
         ${tile({ lab: `Economies shrinking in ${E.CY}`, val: String(shrink), unit: `of ${withData}`, sub: `${pct(shrink / withData * 100, 0)} of economies with an IMF forecast` })}
-        ${tile({ lab: 'US recession odds, next 12 months', val: rec ? pct(rec.pNow * 100, 0) : '–', sub: 'Yield-curve probit model · <a href="#" data-goto="models">see the model</a>' })}
-        ${tile({ lab: `US GDP nowcast, ${now ? K.qLab(now.qNow) : ''}`, val: now ? pct(now.est, 1) : '–', sub: now ? `annualized · 80% range ${num(now.lo, 1)} to ${num(now.hi, 1)} · Atlanta Fed GDPNow ${pct(now.gdpnow, 1)}` : '' })}
+        ${tile({ lab: 'US recession odds, next 12 months', val: rec ? pct(rec.pNow * 100, 0) : '–', sub: 'Yield-curve probit model, <a href="#" data-goto="models">see the model</a>' })}
+        ${tile({ lab: `US GDP nowcast, ${now ? K.qLab(now.qNow) : ''}`, val: now ? pct(now.est, 1) : '–', sub: now ? `annualized, 80% range ${num(now.lo, 1)} to ${num(now.hi, 1)}, Atlanta Fed GDPNow ${pct(now.gdpnow, 1)}` : '' })}
         ${tile({ lab: `World government debt, ${E.CY}`, val: pct(E.imf('GGXWDG_NGDP', 'WEOWORLD', E.CY), 0), unit: 'of GDP', sub: `IMF path: ${pct(E.imf('GGXWDG_NGDP', 'WEOWORLD', E.CY + 5), 0)} by ${E.CY + 5}` })}
-        ${tile({ lab: `Median economy, ${E.CY}`, val: pct(S.median(Object.values(E.column('g'))), 1), sub: `growth · median inflation ${pct(S.median(Object.values(E.column('inf'))), 1)}` })}
+        ${tile({ lab: `Median economy, ${E.CY}`, val: pct(S.median(Object.values(E.column('g'))), 1), sub: `growth, median inflation ${pct(S.median(Object.values(E.column('inf'))), 1)}` })}
         ${tile({ lab: `Double-digit inflation, ${E.CY}`, val: String(Object.values(E.column('inf')).filter(v => v >= 10).length), unit: 'economies', sub: `${String(Object.values(E.column('inf')).filter(v => v < 0).length)} have falling prices` })}
-        ${(() => { const r = E.raw('DCOILWTICO'); const a = r && r[r.length - 1]; return tile({ lab: 'Oil price (WTI)', val: a ? '$' + num(a[1], 2) : '–', sub: a ? `per barrel · ${K.dLab(a[0])}` : '' }); })()}
+        ${(() => { const r = E.raw('DCOILWTICO'); const a = r && r[r.length - 1]; return tile({ lab: 'Oil price (WTI)', val: a ? '$' + num(a[1], 2) : '–', sub: a ? `per barrel, ${K.dLab(a[0])}` : '' }); })()}
       </div>` +
       `<div class="grid g-8-4" style="margin-top:14px"><div class="grid" style="align-content:start">${worldMap(st.mapInd, null)}${card(`Fastest and slowest of the 40 largest economies, ${E.CY}`, 'IMF real GDP growth forecasts. Click a bar for the profile.', leaders())}</div>${card('Alerts', 'Rules applied to the latest data. Each alert has an icon and a label, not just a color.', alerts(worldAlerts()))}</div>` +
       sec('Markets and US data', 'Daily market readings and the latest US releases from FRED.') +
@@ -170,10 +170,10 @@ const V = (() => {
     return sec('United States: the latest read', 'The national deep dive runs on 52 FRED series refreshed twice a day, plus in-browser models.') +
       `<div class="tiles t6">
         ${tile({ hero: true, lab: `GDP nowcast, ${now ? K.qLab(now.qNow) : ''} (annualized)`, val: now ? pct(now.est, 1) : '–', sub: now ? `80% range ${num(now.lo, 1)} to ${num(now.hi, 1)}%. Atlanta Fed GDPNow: ${pct(now.gdpnow, 1)}. Last quarter (${K.qLab(now.qLast)}): ${pct(now.lastActual, 1)}.` : '' })}
-        <div class="tile"><span class="lab">Recession odds, next 12 months</span><div class="gauge">${C.gauge(cm ? cm.pNow : 0)}</div><span class="sub">Yield-curve model · with financial conditions: ${rec.models.extended ? pct(rec.models.extended.pNow * 100, 0) : '–'}</span></div>
+        <div class="tile"><span class="lab">Recession odds, next 12 months</span><div class="gauge">${C.gauge(cm ? cm.pNow : 0)}</div><span class="sub">Yield-curve model, with financial conditions: ${rec.models.extended ? pct(rec.models.extended.pNow * 100, 0) : '–'}</span></div>
         ${tile({ lab: `Unemployment, ${K.mLab(ut)}`, val: pct(E.mAt(un, ut), 1), sub: `${deltaBad(E.mAt(un, ut) - E.mAt(un, ut - 12), 1, ' pp', -1)} over a year`, spark: C.spark(un.v.slice(-36), { w: 150, h: 26 }) })}
         ${tile({ lab: `Payroll jobs added, ${K.mLab(pt)}`, val: num(E.mAt(pay, pt), 0), unit: 'K', sub: `3-month average ${num(S.mean([0, 1, 2].map(k => E.mAt(pay, pt - k))), 0)}K`, spark: C.spark(pay.v.slice(-36), { w: 150, h: 26, zero: true }) })}
-        ${tile({ lab: `CPI inflation, ${K.mLab(ct)}`, val: pct(E.mAt(cpi, ct), 1), sub: `Core PCE ${pct(core, 1)} · model: ${pct(inf.path[12] ? inf.path[12][1] : null, 1)} in 12 months`, spark: C.spark(cpi.v.slice(-36), { w: 150, h: 26 }) })}
+        ${tile({ lab: `CPI inflation, ${K.mLab(ct)}`, val: pct(E.mAt(cpi, ct), 1), sub: `Core PCE ${pct(core, 1)}, model: ${pct(inf.path[12] ? inf.path[12][1] : null, 1)} in 12 months`, spark: C.spark(cpi.v.slice(-36), { w: 150, h: 26 }) })}
         ${tile({ lab: 'Fed funds rate', val: pct(lastRaw(ffr) && lastRaw(ffr)[1], 2), sub: `as of ${lastRaw(ffr) ? K.dLab(lastRaw(ffr)[0]) : ''}` })}
         ${tile({ lab: '10-year Treasury yield', val: pct(lastRaw(y10) && lastRaw(y10)[1], 2), sub: `Curve (10y − 3m): ${sgn(lastRaw(sp) && lastRaw(sp)[1], 2)} pp` })}
         ${(() => { const j = E.mSeries('JTSJOL'), t = E.mLast(j); const v = E.mAt(j, t); return tile({ lab: `Job openings, ${K.mLab(t)}`, val: num(v / 1000, 2), unit: 'million', sub: `${upDown((v - E.mAt(j, t - 12)) / 1000, 2, 'M')} over a year` }); })()}
@@ -194,9 +194,9 @@ const V = (() => {
     const c = E.BYISO[iso], ind = id => E.indById(id);
     const v = id => ind(id).get(iso), rk = M.growth().risk(iso);
     const gS = E.imfS('NGDP_RPCH', iso, 2000, E.CY + 5).map(p => p[1]);
-    return sec(`${E.name(iso)} right now`, `${esc(c.region)} · ${esc(c.inc)} · #${c.rank || '–'} economy by GDP. Figures are IMF ${E.CY} forecasts unless marked.`) +
+    return sec(`${E.name(iso)} right now`, `${esc(c.region)}, ${esc(c.inc)}, #${c.rank || '–'} economy by GDP. Figures are IMF ${E.CY} forecasts unless marked.`) +
       `<div class="tiles t6">
-        ${tile({ hero: true, lab: `Real GDP growth, ${E.CY}`, val: E.fmtInd(ind('g'), v('g')), sub: `${E.CY + 1}: ${E.fmtInd(ind('g1'), v('g1'))} · 10-year average ${E.fmtInd(ind('g10'), v('g10'))}`, spark: C.spark(gS, { w: 220, h: 34, color: 'var(--band-accent)', zero: true }) })}
+        ${tile({ hero: true, lab: `Real GDP growth, ${E.CY}`, val: E.fmtInd(ind('g'), v('g')), sub: `${E.CY + 1}: ${E.fmtInd(ind('g1'), v('g1'))}, 10-year average ${E.fmtInd(ind('g10'), v('g10'))}`, spark: C.spark(gS, { w: 220, h: 34, color: 'var(--band-accent)', zero: true }) })}
         ${tile({ lab: `Inflation, ${E.CY}`, val: E.fmtInd(ind('inf'), v('inf')), sub: `${E.CY - 1}: ${pct(E.imf('PCPIPCH', iso, E.CY - 1), 1)}` })}
         ${tile({ lab: 'Unemployment', val: E.fmtInd(ind('unemp'), v('unemp')), sub: `Youth: ${E.fmtInd(ind('youth'), v('youth'))}` })}
         ${tile({ lab: 'Government debt', val: E.fmtInd(ind('debt'), v('debt')), unit: 'of GDP', sub: `Budget balance ${E.fmtInd(ind('bal'), v('bal'))}` })}

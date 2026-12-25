@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: recommendation engine + "Recommendations" tab. */
+/* Probable Atlas, Economics: recommendation engine + "Recommendations" tab. */
 const VR = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const LEVER_TXT = {

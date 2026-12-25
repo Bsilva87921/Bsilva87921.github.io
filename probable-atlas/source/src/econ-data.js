@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: data layer (World Bank, IMF WEO, FRED). */
+/* Probable Atlas, Economics: data layer (World Bank, IMF WEO, FRED). */
 const E = (() => {
   const { ok } = K;
   let W = null, U = null, ST = null;

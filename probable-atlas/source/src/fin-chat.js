@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: the Ask AI adapter. A built-in analyst (intent matching over live data and models) plus
+/* Probable Atlas, Finance: the Ask AI adapter. A built-in analyst (intent matching over live data and models) plus
    the tool set Claude uses when it is available. */
 const FCHAT = (() => {
   const { esc, ok, num, pct, sgn } = K, N = CH.NLU;
@@ -83,7 +83,7 @@ const FCHAT = (() => {
   }
 
   /* ---------------- building blocks for answers ---------------- */
-  const link = (label, tab, anchor, extra = '') => `<a href="#" data-goto="${tab}"${anchor ? ` data-anchor="${anchor}"` : ''}${extra}>${esc(label)} →</a>`;
+  const link = (label, tab, anchor, extra = '') => `<a href="#" data-goto="${tab}"${anchor ? ` data-anchor="${anchor}"` : ''}${extra}>${esc(label)}</a>`;
   const tiles = list => `<div class="tiles">${list.map(t => U.tile(t)).join('')}</div>`;
   const mini = (ids, range = '1Y', h = 170) => {
     const i1 = F.N - 1, ser = ids.slice(0, 4).map((id, k) => { const s = F.ser(id), i0 = FV.rangeStart(range, ids.length > 1 ? null : id), a = Math.max(i0, s.s), b = s.v[a]; return { name: F.short(id), color: C.PAL[k], pts: ids.length > 1 && s.log ? F.pts(id, a, i1, 300, v => v / b * 100) : F.pts(id, a, i1, 300) }; });
@@ -99,7 +99,7 @@ const FCHAT = (() => {
   const I = [];
   const intent = (id, words, fn, opts = {}) => I.push(Object.assign({ id, words, fn }, opts));
 
-  intent('help', [/\b(hi|hello|hey)\b/, 'what can you do', 'help', 'how do i use', 'what do you know'], () => ({ md: `I'm the built-in analyst for **Probable Atlas · Finance**. I answer from this page's live data (${F.N.toLocaleString()} trading days, 95 series) and its models. Try:\n- **Markets**: "How is gold doing?", "Compare Nasdaq vs S&P 500", "Best performers this year"\n- **Forecasts**: "Is a correction likely?", "What regime are we in?", "Expected stock returns next decade"\n- **Your situation**: "Stress-test 70/30", "I'm 35 with $50k, saving $500 a month: can I reach $1M by 65?", "What if rates rise 1%?"\n- **Concepts**: "What is value-at-risk?", "Why does the yield curve matter?"`, follow: suggestions(ST).slice(0, 4) }));
+  intent('help', [/\b(hi|hello|hey)\b/, 'what can you do', 'help', 'how do i use', 'what do you know'], () => ({ md: `I'm the built-in analyst for **Probable Atlas, Finance**. I answer from this page's live data (${F.N.toLocaleString()} trading days, 95 series) and its models. Try:\n- **Markets**: "How is gold doing?", "Compare Nasdaq vs S&P 500", "Best performers this year"\n- **Forecasts**: "Is a correction likely?", "What regime are we in?", "Expected stock returns next decade"\n- **Your situation**: "Stress-test 70/30", "I'm 35 with $50k, saving $500 a month: can I reach $1M by 65?", "What if rates rise 1%?"\n- **Concepts**: "What is value-at-risk?", "Why does the yield curve matter?"`, follow: suggestions(ST).slice(0, 4) }));
 
   intent('overview', ['market today', 'markets today', 'how are markets', 'how is the market', "how's the market", 'what happened', 'summary', 'summarize', 'brief me', 'update', "today's read", 'overview', 'whats going on', "what's going on", 'market doing'].map(w => w === 'what happened' ? /what happened(?! in| during)/ : w), () => {
     const al = FM.alerts().slice(0, 3);
@@ -155,8 +155,10 @@ const FCHAT = (() => {
   intent('portfolio', ['portfolio', 'allocation', /\b\d{1,3}\s?\/\s?\d{1,3}\b/, 'my mix', 'how risky', 'stress test', 'stress-test', 'how would .* do'], (q) => {
     const pp = parsePortfolio(q) || { w: { US: 60, BND: 40 }, label: '60/40 stocks/bonds' }, w = wFrac(pp.w), e = erNow(), s = FP.stats(w, e), st = FP.stress(w), bt = FP.backtest(w);
     const worst = st.filter(r => ok(r.port)).sort((a, b) => a.port - b.port).slice(0, 3);
+    const yr = +((q.match(/\b(19[89]\d|20[0-2]\d)\b/) || [])[0] || (/covid/i.test(q) ? 2020 : /financial crisis/i.test(q) ? 2008 : 0)), ep = yr && st.find(r => ok(r.port) && +r.d0.slice(0, 4) <= yr && +r.d1.slice(0, 4) >= yr);
+    const then = ep ? `In the ${ep.name} (${K.isoLab(ep.d0)} to ${K.isoLab(ep.d1)}) this mix would have moved **${P(ep.port, 0)}**, against ${P(ep.sp, 0)} for the S&P 500.\n\n` : '';
     const top = FP.LAB.map((a, i) => ({ a, rc: s.rc[i] })).filter(x => x.rc > 0.01).sort((x, y) => y.rc - x.rc).slice(0, 2);
-    return { md: `**${pp.label}** (${mixTxt(w)}), with ${lab().mode === 'history' ? 'past-performance' : 'forward-looking'} assumptions:\n- Expected return **${sgn(s.er, 1, '%')}** a year, volatility **${num(s.vol, 1)}%**\n- A 1-in-20 bad year: **${sgn(s.p5, 0, '%')}**; a good year ${sgn(s.p95, 0, '%')}\n- Risk comes mostly from ${top.map(x => `${x.a.short} (${pct(x.rc * 100, 0)})`).join(' and ')}\n\n**Worst past episodes:** ${worst.map(r => `${r.name} ${P(r.port, 0)} (S&P 500 ${P(r.sp, 0)})`).join('; ')}.\n\n**Backtest ${bt.from} to ${bt.to}:** ${pct(bt.p.cagr, 1)} a year, worst drawdown ${pct(bt.p.mdd, 0)} (S&P 500: ${pct(bt.spy.cagr, 1)}, ${pct(bt.spy.mdd, 0)}).`, extra: `<div class="pill-row"><button type="button" class="btn pri sm" data-labload="${esc(JSON.stringify(pp.w))}">Open this mix in the What-if lab</button></div>`, follow: ['What if rates rise 1%?', 'What if stocks fall 30%?', 'Will this reach $1M in 25 years with $500 a month?'] };
+    return { md: `${then}**${pp.label}** (${mixTxt(w)}), with ${lab().mode === 'history' ? 'past-performance' : 'forward-looking'} assumptions:\n- Expected return **${sgn(s.er, 1, '%')}** a year, volatility **${num(s.vol, 1)}%**\n- A 1-in-20 bad year: **${sgn(s.p5, 0, '%')}**; a good year ${sgn(s.p95, 0, '%')}\n- Risk comes mostly from ${top.map(x => `${x.a.short} (${pct(x.rc * 100, 0)})`).join(' and ')}\n\n**Worst past episodes:** ${worst.map(r => `${r.name} ${P(r.port, 0)} (S&P 500 ${P(r.sp, 0)})`).join('; ')}.\n\n**Backtest ${bt.from} to ${bt.to}:** ${pct(bt.p.cagr, 1)} a year, worst drawdown ${pct(bt.p.mdd, 0)} (S&P 500: ${pct(bt.spy.cagr, 1)}, ${pct(bt.spy.mdd, 0)}).`, extra: `<div class="pill-row"><button type="button" class="btn pri sm" data-labload="${esc(JSON.stringify(pp.w))}">Open this mix in the What-if lab</button></div>`, follow: ['What if rates rise 1%?', 'What if stocks fall 30%?', 'Will this reach $1M in 25 years with $500 a month?'] };
   });
 
   intent('plan', ['retire', 'retirement', 'goal', 'reach $', 'reach', 'will i have', 'enough money', 'save', 'saving', 'millionaire', 'million by', 'per month', 'a month', 'withdraw', 'nest egg', 'compound'], (q) => {
@@ -270,7 +272,7 @@ const FCHAT = (() => {
     return { md: `**Data:** Yahoo Finance (61 funds, indexes, futures and crypto, daily since 1990; S&P 500 since 1928), FRED (34 rate, credit, FX and commodity series), Robert Shiller (since 1871) and Kenneth French (since 1926). Last refresh ${K.isoLab((ms.fetched_at || '').slice(0, 10))}; runs automatically several times each weekday.\n\n**Out-of-sample track records:**\n- Volatility/VaR: 99% VaR breached ${num(bt.rate1, 2)}% of days vs 1% target (passes Kupiec and Christoffersen tests). Strong.\n- Regimes: separate next-month volatility (${pct(rg.fwd[0].vol, 0)} calm vs ${pct(rg.fwd[2].vol, 0)} stress) but not returns. Useful for risk.\n- CAPE: R² ${num(cp.r2oos, 2)} for 10-year returns vs the running average. Useful for long horizons.\n- Correction risk: AUC ${num(ev.auc, 2)}, Brier skill ${sgn(ev.bss * 100, 1, '%')}. Modest.\n\nEvery forecast is scored on data it did not see when it was made.`, extra: link('Open How it works', 'how'), follow: ['Is a correction likely?', 'What is a Brier skill score?'] };
   });
 
-  intent('econ', ['gdp', 'unemployment', 'jobs report', 'economy', 'recession probability', 'payrolls', 'world economy'], () => ({ md: `Macro questions like growth, jobs and recession odds live in the **Economics** module, which has its own Ask AI with recession models and country data. From the markets side: the yield curve (10y minus 3m) is ${FV.pp(F.lastVal('DGS10') - F.lastVal('DGS3MO'))}, credit spreads are ${num(F.lastVal('BAA10Y'), 2)} pp, and the correction model reads ${pct(FM.risk('dd10').now.p * 100, 0)} for a 10% fall within six months.`, extra: `<a href="${esc(ECON_URL)}"${window.ATLAS_FIN_DATA ? ' target="_blank" rel="noopener"' : ''}>Open the Economics module →</a>`, follow: ['What does the yield curve say?', 'Is a correction likely?'] }));
+  intent('econ', ['gdp', 'unemployment', 'jobs report', 'economy', 'recession probability', 'payrolls', 'world economy'], () => ({ md: `Macro questions like growth, jobs and recession odds live in the **Economics** module, which has recession models and country data. From the markets side: the yield curve (10y minus 3m) is ${FV.pp(F.lastVal('DGS10') - F.lastVal('DGS3MO'))}, credit spreads are ${num(F.lastVal('BAA10Y'), 2)} pp, and the correction model reads ${pct(FM.risk('dd10').now.p * 100, 0)} for a 10% fall within six months.`, extra: `<a href="${esc(ECON_URL)}"${window.ATLAS_FIN_DATA ? ' target="_blank" rel="noopener"' : ''}>Open the Economics module</a>`, follow: ['What does the yield curve say?', 'Is a correction likely?'] }));
 
   intent('asset', [], (q) => { const ids = findAssets(q); if (!ids.length) return null; return assetAnswer(ids[0]); }, { fallback: true });
 
@@ -279,7 +281,7 @@ const FCHAT = (() => {
     if (!s.log) return { md: `**${F.label(id)}** is **${F.fmtLevel(id, q.last)}** (${K.isoLab(q.date)}): ${FV.pp(F.chg(id, 21))} over a month, ${FV.pp(F.chg(id, 252))} over a year. Five years ago it was ${F.fmtLevel(id, F.at(id, FV.rangeStart('5Y', id)))}.`, extra: mini([id], '5Y'), follow: ['What does the yield curve say?', 'What happens to bonds if rates rise 1%?'] };
     const dd = F.drawdown(id), t = FM.trendStatus(id), v = F.vol(id), sp = id === '^GSPC' || id === 'SPY';
     const notes = id === 'BTC-USD' || id === 'ETH-USD' ? `\n\nCrypto is ${num(v / F.vol('SPY'), 0)}× as volatile as US stocks; since data start it has had ${FM.episodes(id, 0.5).length} declines of more than 50%.` : s.cls === 'vol' ? '\n\nVIX levels: about 12-15 calm, 20-25 elevated, 30+ stressed.' : '';
-    return { md: `**${F.label(id)}**: ${F.money(id, q.last)} on ${K.isoLab(q.date)} (${P(q.pct, 2)} that day).\n- Month ${P(F.chg(id, 21))} · YTD ${P(F.ytd(id))} · 1 year ${P(F.chg(id, 252))}${ok(F.annRet(id, 5)) ? ` · 5 years ${P(F.annRet(id, 5))} a year` : ''}\n- ${pct(dd.dd, 1)} from its ${K.isoLab(dd.highDate)} high; volatility ${pct(v, 0)} a year\n- Trend: ${t && t.up ? 'above' : 'below'} its 200-day average (${sgn(t ? t.above : null, 1, '%')})${!sp && F.has('SPY') ? `; 1-year correlation with US stocks ${num((FM.scorecard().find(r => r.id === id) || {}).corr, 2)}` : ''}${notes}`, extra: mini([id], '1Y') + `<a href="#" data-asset="${esc(id)}">Full profile →</a>`, follow: [`Is ${F.short(id)} overvalued?`.replace('Is S&P 500', 'Are US stocks'), `Compare ${F.short(id)} vs gold`, 'Is a correction likely?'] };
+    return { md: `**${F.label(id)}**: ${F.money(id, q.last)} on ${K.isoLab(q.date)} (${P(q.pct, 2)} that day).\n- Month ${P(F.chg(id, 21))}, YTD ${P(F.ytd(id))}, 1 year ${P(F.chg(id, 252))}${ok(F.annRet(id, 5)) ? `, 5 years ${P(F.annRet(id, 5))} a year` : ''}\n- ${pct(dd.dd, 1)} from its ${K.isoLab(dd.highDate)} high; volatility ${pct(v, 0)} a year\n- Trend: ${t && t.up ? 'above' : 'below'} its 200-day average (${sgn(t ? t.above : null, 1, '%')})${!sp && F.has('SPY') ? `; 1-year correlation with US stocks ${num((FM.scorecard().find(r => r.id === id) || {}).corr, 2)}` : ''}${notes}`, extra: mini([id], '1Y') + `<a href="#" data-asset="${esc(id)}">Full profile</a>`, follow: [`Is ${F.short(id)} overvalued?`.replace('Is S&P 500', 'Are US stocks'), `Compare ${F.short(id)} vs gold`, 'Is a correction likely?'] };
   }
 
   /* ---------------- routing ---------------- */
@@ -290,7 +292,7 @@ const FCHAT = (() => {
     // scenario and plan language wins when numbers describe a situation
     const pri = [];
     if (/^ (what is|what's|what are|what does|explain|define|meaning of)\b/.test(n) && GLOSS.some(([keys]) => keys.some(k => n.includes(k)))) pri.push('explain');
-    if (/\b(19[2-9]\d|20[01]\d|202[0-5])\b/.test(n) && /happen|crash|crisis|bear|fall|fell|drop|during|in (19|20)\d\d/.test(n)) pri.push('history');
+    if (!parsePortfolio(q) && /\b(19[2-9]\d|20[01]\d|202[0-5])\b/.test(n) && /happen|crash|crisis|bear|fall|fell|drop|during|in (19|20)\d\d/.test(n)) pri.push('history');
     if (parseShock(q) && /what if|if |scenario|shock|happens|stagflation|recession|soft landing/.test(n)) pri.push('scenario');
     if (/(retire|goal|reach|will i have|million|per month|a month|withdraw|save)/.test(n) && (N.money(n).length || N.years(n))) pri.push('plan');
     if (parsePortfolio(q) && !pri.length && !/what is|explain/.test(n)) pri.push('portfolio');
@@ -324,7 +326,7 @@ const FCHAT = (() => {
     ];
     return lines.join('\n');
   }
-  const system = st => `You are Ask AI, the analyst built into "Probable Atlas · Finance", an educational markets dashboard made by Bruno Silva. You answer questions about the data, analytics, forecasts and recommendations on this page, and you run scenarios for the user's situation with the tools provided.
+  const system = st => `You are Ask AI, the analyst built into "Probable Atlas, Finance", an educational markets dashboard made by Bruno Silva. You answer questions about the data, analytics, forecasts and recommendations on this page, and you run scenarios for the user's situation with the tools provided.
 
 Rules:
 - Get numbers from the tools or the context below; never invent figures. Cite dates for market levels.
@@ -376,7 +378,7 @@ ${contextPack(st)}`;
   }
   function chart(inp) {
     const kind = String(inp.kind || ''), ids = (inp.ids || []).map(resolve).filter(Boolean), range = inp.range || (kind === 'compare' ? '3Y' : '1Y');
-    if ((kind === 'price' || kind === 'compare') && ids.length) return `<div class="kicker">${esc(ids.map(F.short).join(' vs '))} · ${esc(range)}</div>` + mini(ids, range, 190);
+    if ((kind === 'price' || kind === 'compare') && ids.length) return `<div class="kicker">${esc(ids.map(F.short).join(' vs '))}, ${esc(range)}</div>` + mini(ids, range, 190);
     if (kind === 'yield_curve') return FV.curveChart([['Latest', F.N - 1], ['1 year ago', F.N - 253]], 190);
     if (kind === 'regime') { const rg = FM.regime(), t0 = rg.xi.findIndex(i => i >= FV.rangeStart('3Y')), lo = [], mid = [], hi = []; for (let t = t0; t < rg.n; t++) { const p = rg.filtAt(t), x = F.X[rg.xi[t]]; lo.push([x, p[0]]); mid.push([x, p[0] + p[1]]); hi.push([x, 1]); } return '<div class="kicker">Regime probabilities, 3 years</div>' + C.line({ series: [], bands: [{ lo: lo.map(p => [p[0], 0]), hi: lo, color: rg.colors[0], op: 0.75, name: 'Calm' }, { lo, hi: mid, color: rg.colors[1], op: 0.75, name: 'Choppy' }, { lo: mid, hi, color: rg.colors[2], op: 0.75, name: 'Stress' }], h: 150, y0: 0, y1: 1, yFmt: v => num(v * 100, 0) + '%', tipX: F.xLab }); }
     if (kind === 'volatility') { const vm = FM.volModel(), i0 = FV.rangeStart('3Y'); return '<div class="kicker">GARCH volatility forecast vs VIX</div>' + C.line({ series: [{ name: 'GARCH', pts: F.seriesPts(vm.condVol, i0, F.N - 1), color: 'var(--s1)' }, { name: 'VIX', pts: F.pts('^VIX', i0, F.N - 1), color: 'var(--s4)', width: 1.4 }], h: 180, yFmt: v => num(v, 0) + '%', tipX: F.xLab }); }

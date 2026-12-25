@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: Markets tab (explorer, distribution, scorecard, rates & credit, correlations). */
+/* Probable Atlas, Finance: Markets tab (explorer, distribution, scorecard, rates & credit, correlations). */
 const VMK = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const COLS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s7)'];

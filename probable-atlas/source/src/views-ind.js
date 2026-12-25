@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: "Indicators" tab. */
+/* Probable Atlas, Economics: "Indicators" tab. */
 const VI = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const GROUPS = ['Growth & size', 'Prices & jobs', 'Public finance', 'External', 'Structure & capability'];
@@ -14,9 +14,9 @@ const VI = (() => {
     const inds = E.IND.filter(i => i.grp === st.indGrp);
     const rows = filtered(st.indFilter).map(c => { const r = { _country: c.iso, _name: c.name, _search: c.name + ' ' + c.iso, name: c.name, rank: c.rank }; for (const i of inds) r[i.id] = E.column(i.id)[c.iso]; return r; });
     const cols = [{ k: 'name', lab: 'Economy', html: r => `<span class="flag">${r._country}</span>${esc(r.name)}` }, { k: 'rank', lab: 'GDP rank', num: false, fmt: v => ok(v) ? '#' + v : '–', title: `Rank by GDP in US dollars, ${E.CY}` }]
-      .concat(inds.map(i => ({ k: i.id, lab: i.short, title: `${i.lab} · ${i.src}`, num: true, good: i.good, mid: i.div, fmt: v => E.fmtInd(i, v) })));
+      .concat(inds.map(i => ({ k: i.id, lab: i.short, title: `${i.lab}, ${i.src}`, num: true, good: i.good, mid: i.div, fmt: v => E.fmtInd(i, v) })));
     const ctl = V.sel('indgrp', GROUPS.map(g => [g, g]), st.indGrp, 'Indicator group') + V.sel('indfilter', filterOpts(), st.indFilter, 'Which economies');
-    return V.sec('Every economy, every indicator', `${E.COUNTRIES.length} economies · IMF ${esc(E.VINT)} and World Bank data. Pick a group of indicators, filter the economies, and switch between Table, Chart and Heat map. Click a row for the full profile.`) +
+    return V.sec('Every economy, every indicator', `${E.COUNTRIES.length} economies, IMF ${esc(E.VINT)} and World Bank data. Pick a group of indicators, filter the economies, and switch between Table, Chart and Heat map. Click a row for the full profile.`) +
       T.html({ cols, rows, sort: { k: 'rank', dir: 1 }, extraCtl: ctl, placeholder: 'Find an economy…', limit: 50 });
   }
 
@@ -59,8 +59,8 @@ const VI = (() => {
     if (/CPI|PCE/.test(sp.id) && sp.tr === 'yoy') hl.push({ y: 2, label: '2% goal', color: 'var(--s3)' });
     const chart = C.line({ series: [{ name: sp.lab, pts, color: 'var(--s1)', width: 2 }], shade: E.recessions(), shadeName: 'US recession (NBER)', h: 280, x0: x0 || undefined, x1, hlines: hl, yFmt: v => fmtU(sp, v), tipX: x => pts.length > 400 && range === '2' ? K.MON[Math.floor((x % 1) * 12)] + ' ' + Math.floor(x) : (sp.tr === 'q' ? 'Q' + (Math.floor((x % 1) * 4) + 1) + ' ' + Math.floor(x) : sp.tr === 'a' ? String(Math.floor(x)) : K.MON[Math.round((x % 1) * 12) % 12] + ' ' + Math.floor(x + 1e-6)), aria: sp.lab + ' chart' });
     const ranges = [['2', '2y'], ['5', '5y'], ['10', '10y'], ['30', '30y'], ['max', 'Max']];
-    const pick = V.sel('usseries', Object.values(SPEC).map(s => [s.id, s.grp + ' · ' + s.lab]), sp.id, 'Series');
-    return V.card(sp.lab, `${esc(E.usLab(sp.id))} · FRED series <span class="mono">${sp.id}</span> · latest ${esc(tr.date)}: <b>${fmtU(sp, tr.v)}</b>. Shaded bands are NBER-dated recessions.`, chart, pick + V.seg('usrange', ranges, range));
+    const pick = V.sel('usseries', Object.values(SPEC).map(s => [s.id, s.grp + ', ' + s.lab]), sp.id, 'Series');
+    return V.card(sp.lab, `${esc(E.usLab(sp.id))}, FRED series <span class="mono">${sp.id}</span>, latest ${esc(tr.date)}: <b>${fmtU(sp, tr.v)}</b>. Shaded bands are NBER-dated recessions.`, chart, pick + V.seg('usrange', ranges, range));
   }
   function usTable(st) {
     const rows = [];

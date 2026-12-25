@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: "What-if lab" tab (US macro scenario, growth levers, debt dynamics). */
+/* Probable Atlas, Economics: "What-if lab" tab (US macro scenario, growth levers, debt dynamics). */
 const VW = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const W = { us: null, usBase: null, lev: null, debt: null };
@@ -77,7 +77,7 @@ const VW = (() => {
       if (!L.lever || !ok(s.cur[j])) return '';
       const ui = LV_UI[L.k], v = ui.fromM(s.vals[j], s.iso), cur = ui.fromM(s.cur[j], s.iso), t = s.tg[j], tv = t && ok(t.tgt) ? ui.fromM(t.tgt, s.iso) : null;
       const sig = L.p < 0.10 && Math.sign(L.b) === L.dir;
-      return slider('lev', L.k, ui.lab, +v.toFixed(2), Math.min(ui.min, Math.floor(cur)), Math.max(ui.max, Math.ceil(cur)), ui.step, ui.fmt, `Today ${ui.fmt(cur)} · ${t && t.ahead ? 'already in the best quartile of peers' : 'peer target ' + (tv != null ? ui.fmt(tv) : '–')} · ${sig ? `significant (p ${L.p < 0.001 ? '<0.001' : num(L.p, 3)})` : `not significant (p ${num(L.p, 2)}), so treat as zero`}`);
+      return slider('lev', L.k, ui.lab, +v.toFixed(2), Math.min(ui.min, Math.floor(cur)), Math.max(ui.max, Math.ceil(cur)), ui.step, ui.fmt, `Today ${ui.fmt(cur)}, ${t && t.ahead ? 'already in the best quartile of peers' : 'peer target ' + (tv != null ? ui.fmt(tv) : '–')}, ${sig ? `significant (p ${L.p < 0.001 ? '<0.001' : num(L.p, 3)})` : `not significant (p ${num(L.p, 2)}), so treat as zero`}`);
     }).join('')}</div>`;
   }
   function levOutputs() {
@@ -89,7 +89,7 @@ const VW = (() => {
     const se = Math.sqrt(Math.max(vv, 0)), lo = dg - 1.645 * se, hi = dg + 1.645 * se;
     const items = lv.coef.map((L, j) => L.lever && ok(s.cur[j]) ? { name: LV_UI[L.k].lab, v: lv.fit.b[j + 1] * dx[j + 1], color: lv.fit.b[j + 1] * dx[j + 1] >= 0 ? 'var(--s1)' : 'var(--s2)' } : null).filter(Boolean);
     const inc10 = (Math.pow(1 + dg / 100, 10) - 1) * 100;
-    return `<div class="grid"><div class="out two">${V.tile({ hero: true, lab: 'Change in growth per person, per year', val: sgn(dg, 2), unit: 'pp', sub: `90% interval ${sgn(lo, 2)} to ${sgn(hi, 2)} pp` })}${V.tile({ lab: 'Income per person after 10 years', val: sgn(inc10, 1), unit: '%', sub: 'Versus the current path' })}${V.tile({ lab: 'Evidence base', val: String(lv.n), unit: 'obs.', sub: `${lv.countries} economies × 3 decades · R² ${num(lv.fit.r2, 2)}` })}</div>${V.card('Contribution by lever', 'Percentage points of yearly growth per person over a decade.', C.hbars(items, { fmt: v => sgn(v, 2) + ' pp' }))}</div>`;
+    return `<div class="grid"><div class="out two">${V.tile({ hero: true, lab: 'Change in growth per person, per year', val: sgn(dg, 2), unit: 'pp', sub: `90% interval ${sgn(lo, 2)} to ${sgn(hi, 2)} pp` })}${V.tile({ lab: 'Income per person after 10 years', val: sgn(inc10, 1), unit: '%', sub: 'Versus the current path' })}${V.tile({ lab: 'Evidence base', val: String(lv.n), unit: 'obs.', sub: `${lv.countries} economies × 3 decades, R² ${num(lv.fit.r2, 2)}` })}</div>${V.card('Contribution by lever', 'Percentage points of yearly growth per person over a decade.', C.hbars(items, { fmt: v => sgn(v, 2) + ' pp' }))}</div>`;
   }
   function levLab(iso) {
     if (!W.lev || W.lev.iso !== iso) W.lev = levState(iso);

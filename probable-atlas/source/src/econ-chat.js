@@ -1,4 +1,4 @@
-/* Probable Atlas · Economics: the Ask AI adapter (built-in analyst over World Bank, IMF and FRED data and the module's models,
+/* Probable Atlas, Economics: the Ask AI adapter (built-in analyst over World Bank, IMF and FRED data and the module's models,
    plus the tool set Claude uses when it is available). */
 const ECHAT = (() => {
   const { esc, ok, num, pct, sgn } = K, N = CH.NLU;
@@ -20,7 +20,7 @@ const ECHAT = (() => {
   const nameOf = iso => iso === 'WLD' ? 'the world' : E.name(iso);
   const val = (id, iso) => { const ind = E.indById(id); return ind ? ind.get(iso) : null; };
   const fmt = (id, v) => E.fmtInd(E.indById(id), v);
-  const link = (label, tab, scope) => `<a href="#" data-goto="${tab}"${scope ? ` data-scopeto-tab="${esc(scope)}"` : ''}>${esc(label)} →</a>`;
+  const link = (label, tab, scope) => `<a href="#" data-goto="${tab}"${scope ? ` data-scopeto-tab="${esc(scope)}"` : ''}>${esc(label)}</a>`;
   const clink = iso => iso === 'WLD' ? 'World' : `<a href="#" data-country="${esc(iso)}">${esc(E.name(iso))}</a>`;
   const rankOf = (id, iso) => { const col = E.column(id), ind = E.indById(id), arr = Object.entries(col).sort((a, b) => (b[1] - a[1]) * (ind.good === -1 ? -1 : 1)); const k = arr.findIndex(([i]) => i === iso); return k >= 0 ? { r: k + 1, n: arr.length } : null; };
   const world = id => { const W = { g: ['NGDP_RPCH', E.CY], g1: ['NGDP_RPCH', E.CY + 1], inf: ['PCPIPCH', E.CY] }[id]; return W ? E.imf(W[0], 'WEOWORLD', W[1]) : null; };
@@ -47,7 +47,7 @@ const ECHAT = (() => {
   /* ---------------- intents ---------------- */
   const I = [];
   const intent = (id, words, fn) => I.push({ id, words, fn });
-  intent('help', [/\b(hi|hello|hey)\b/, 'what can you do', 'help', 'how do i use'], () => ({ md: `I'm the built-in analyst for **Probable Atlas · Economics**: World Bank, IMF and Federal Reserve data for ${E.COUNTRIES.length}+ economies, plus the module's forecasting models. Try:\n- "How is Brazil's economy doing?" or "Compare Germany and France"\n- "Which countries have the highest inflation?"\n- "Will the US go into recession?" or "What's the inflation outlook?"\n- "What if the Fed cuts rates by 1%?" or "What if oil hits $120?"\n- "What should Argentina do?" or "What is the Sahm rule?"`, follow: suggestions(ST).slice(0, 4) }));
+  intent('help', [/\b(hi|hello|hey)\b/, 'what can you do', 'help', 'how do i use'], () => ({ md: `I'm the built-in analyst for **Probable Atlas, Economics**: World Bank, IMF and Federal Reserve data for ${E.COUNTRIES.length}+ economies, plus the module's forecasting models. Try:\n- "How is Brazil's economy doing?" or "Compare Germany and France"\n- "Which countries have the highest inflation?"\n- "Will the US go into recession?" or "What's the inflation outlook?"\n- "What if the Fed cuts rates by 1%?" or "What if oil hits $120?"\n- "What should Argentina do?" or "What is the Sahm rule?"`, follow: suggestions(ST).slice(0, 4) }));
 
   intent('recession', ['recession', 'contraction', 'downturn', 'hard landing', 'soft landing'], (q) => {
     const c = countries(q).filter(x => x !== 'WLD'), iso = c[0];
@@ -82,17 +82,17 @@ const ECHAT = (() => {
   intent('compare', [' vs ', ' versus ', 'compare', ' and '], (q) => {
     const c = countries(q).filter(x => x !== 'WLD'); if (c.length < 2) return null;
     const ids = ['g', 'g1', 'inf', 'unemp', 'debt', 'bal', 'gdppc', 'ca'];
-    return { md: `| Indicator | ${c.slice(0, 3).map(E.name).join(' | ')} |\n|---|${c.slice(0, 3).map(() => '---').join('|')}|\n${ids.map(id => `| ${E.indById(id).short} | ${c.slice(0, 3).map(iso => fmt(id, val(id, iso))).join(' | ')} |`).join('\n')}\n\nSources: IMF ${E.VINT}; World Bank.`, extra: c.slice(0, 3).map(clink).join(' · '), follow: [`What should ${E.name(c[0])} do?`, `How fast will ${E.name(c[1])} grow next year?`] };
+    return { md: `| Indicator | ${c.slice(0, 3).map(E.name).join(' | ')} |\n|---|${c.slice(0, 3).map(() => '---').join('|')}|\n${ids.map(id => `| ${E.indById(id).short} | ${c.slice(0, 3).map(iso => fmt(id, val(id, iso))).join(' | ')} |`).join('\n')}\n\nSources: IMF ${E.VINT}; World Bank.`, extra: c.slice(0, 3).map(clink).join(', '), follow: [`What should ${E.name(c[0])} do?`, `How fast will ${E.name(c[1])} grow next year?`] };
   });
 
   intent('indicator', [/growth|inflation|unemployment|debt|deficit|budget|current account|per capita|gdp|trade|reserves|poverty|inequality|population|corruption|investment|manufacturing/], (q) => {
     const id = indicatorOf(q); const c = countries(q); if (!id) return null;
     const iso = c[0] || (ST && ST.scope) || 'WLD';
-    if (iso === 'WLD') { const w = world(id); if (w == null) return null; return { md: `**World** · ${E.indById(id).lab}: **${fmt(id, w)}** (IMF, ${E.VINT}). Advanced economies: ${fmt(id, E.imf(id === 'inf' ? 'PCPIPCH' : 'NGDP_RPCH', 'ADVEC', id === 'g1' ? E.CY + 1 : E.CY))}; emerging and developing: ${fmt(id, E.imf(id === 'inf' ? 'PCPIPCH' : 'NGDP_RPCH', 'OEMDC', id === 'g1' ? E.CY + 1 : E.CY))}.`, extra: link('Open the world map', 'live'), follow: ['Which economies are growing fastest?', 'Which countries have the highest inflation?'] }; }
+    if (iso === 'WLD') { const w = world(id); if (w == null) return null; return { md: `**World**, ${E.indById(id).lab}: **${fmt(id, w)}** (IMF, ${E.VINT}). Advanced economies: ${fmt(id, E.imf(id === 'inf' ? 'PCPIPCH' : 'NGDP_RPCH', 'ADVEC', id === 'g1' ? E.CY + 1 : E.CY))}; emerging and developing: ${fmt(id, E.imf(id === 'inf' ? 'PCPIPCH' : 'NGDP_RPCH', 'OEMDC', id === 'g1' ? E.CY + 1 : E.CY))}.`, extra: link('Open the world map', 'live'), follow: ['Which economies are growing fastest?', 'Which countries have the highest inflation?'] }; }
     const ind = E.indById(id), v = val(id, iso), rk = rankOf(id, iso), peers = E.peers(iso).map(p => val(id, p.iso)).filter(ok), med = S.median(peers);
     const series = id === 'g' || id === 'g1' ? E.imfS('NGDP_RPCH', iso, 2000, E.CY + 5) : id === 'inf' ? E.imfS('PCPIPCH', iso, 2000, E.CY + 5) : id === 'debt' ? E.imfS('GGXWDG_NGDP', iso, 2000, E.CY + 5) : id === 'unemp' ? E.imfS('LUR', iso, 2000, E.CY + 5) : [];
     const ch = series.length > 4 ? C.line({ series: [{ name: E.name(iso), pts: series, color: 'var(--s1)', projFrom: E.VYEAR - 0.5 }], h: 160, projFrom: E.VYEAR - 0.5, projLabel: 'IMF projection', yFmt: x => num(x, 0) + (ind.unit === '%' ? '%' : ''), tipX: x => String(Math.round(x)) }) : '';
-    return { md: `**${E.name(iso)}** · ${ind.lab}: **${fmt(id, v)}**.${rk ? ` Ranked ${K.ord(rk.r)} of ${rk.n} economies${ind.good ? ` (1st = ${ind.good > 0 ? 'highest' : 'lowest'})` : ''}.` : ''}${ok(med) ? ` Median among ${E.BYISO[iso].inc.toLowerCase()} peers: ${fmt(id, med)}.` : ''}\n\nSource: ${ind.src}.`, extra: ch + clink(iso), follow: [`How is ${E.name(iso)}'s economy doing overall?`, `What should ${E.name(iso)} do?`] };
+    return { md: `**${E.name(iso)}**, ${ind.lab}: **${fmt(id, v)}**.${rk ? ` Ranked ${K.ord(rk.r)} of ${rk.n} economies${ind.good ? ` (1st = ${ind.good > 0 ? 'highest' : 'lowest'})` : ''}.` : ''}${ok(med) ? ` Median among ${E.BYISO[iso].inc.toLowerCase()} peers: ${fmt(id, med)}.` : ''}\n\nSource: ${ind.src}.`, extra: ch + clink(iso), follow: [`How is ${E.name(iso)}'s economy doing overall?`, `What should ${E.name(iso)} do?`] };
   });
 
   intent('country', ['economy', 'how is', "how's", 'doing', 'outlook', 'overview', 'profile', 'tell me about'], (q) => {
@@ -135,7 +135,7 @@ const ECHAT = (() => {
     return { md: `**Data:** World Bank WDI and governance indicators, IMF World Economic Outlook (${E.VINT}), and ${Object.keys(E.U.series).length} FRED series for the US. Last refresh ${K.isoLab((st.fetched_at || '').slice(0, 10))}.\n\n**Out-of-sample records:**\n- Recession (yield curve): AUC ${num(rec.models.classic.score.auc, 2)} since 1985\n- Growth (AR toward 20-year median): RMSE ${num(g.score.rmse, 2)} pp vs ${num(g.score.naive, 2)} for "same as last year"\n${inf ? `- Inflation, 12 months: RMSE ${num(inf.score.rmse, 2)} vs ${num(inf.score.rw, 2)} for no change\n` : ''}${nc ? `- GDP nowcast: RMSE ${num(nc.score.rmse, 2)} pp vs ${num(nc.score.naive, 2)} naive` : ''}`, extra: link('Open How it works', 'how'), follow: ['Will the US go into recession?'] };
   });
 
-  intent('markets', ['stock', 'stocks', 'market', 's&p', 'bitcoin', 'portfolio', 'invest', 'bonds', 'gold'], () => ({ md: 'Markets, portfolios and investment questions live in the **Finance & markets** module, which has its own Ask AI with valuation, volatility, correction-risk and portfolio models.', extra: `<a href="finance/">Open Finance & markets →</a>`, follow: ['Will the US go into recession?', 'What is the inflation outlook?'] }));
+  intent('markets', ['stock', 'stocks', 'market', 's&p', 'bitcoin', 'portfolio', 'invest', 'bonds', 'gold'], () => ({ md: 'Markets, portfolios and investment questions live in the **Finance & markets** module, which has valuation, volatility, correction-risk and portfolio models.', extra: `<a href="finance/">Open Finance & markets</a>`, follow: ['Will the US go into recession?', 'What is the inflation outlook?'] }));
 
   function worldOverview() {
     const g = world('g'), g1 = world('g1'), inf = world('inf'), top = Object.entries(E.column('g')).sort((a, b) => b[1] - a[1]).slice(0, 3), al = (V.worldAlerts ? V.worldAlerts() : []).slice(0, 3);
@@ -176,7 +176,7 @@ const ECHAT = (() => {
     const rec = M.recession(), inf = M.inflation(), nc = M.nowcast(), ty = M.taylor();
     return [`Data: IMF ${E.VINT}; FRED refreshed ${((E.ST || {}).fetched_at || '').slice(0, 16)} UTC. Current year ${E.CY}.`, `World growth ${num(world('g'), 1)}% (${E.CY}), ${num(world('g1'), 1)}% (${E.CY + 1}); world inflation ${num(world('inf'), 1)}%.`, `US: recession probability 12m ${Math.round(rec.models.classic.pNow * 100)}% (curve) / ${Math.round(rec.models.extended.pNow * 100)}% (extended); CPI ${inf ? num(inf.now, 1) : '–'}%, core ${inf ? num(inf.core, 1) : '–'}%; nowcast ${nc ? num(nc.est, 1) : '–'}%; fed funds ${num(lastRaw('DFF'), 2)}%, Taylor ${ty ? num(ty.classic, 1) : '–'}%; 10y ${num(lastRaw('DGS10'), 2)}%, unemployment ${num((mLastVal('UNRATE') || {}).v, 1)}%.`, `User scope: ${st && st.scope ? nameOf(st.scope) : 'World'}; tab: ${st && st.tab}.`].join('\n');
   }
-  const system = st => `You are Ask AI, the analyst built into "Probable Atlas · Economics", an educational dashboard by Bruno Silva covering 190+ economies (World Bank, IMF, FRED) with tested forecasting models. Answer questions about the data, models, forecasts and recommendations, and run US what-if scenarios with the tools.
+  const system = st => `You are Ask AI, the analyst built into "Probable Atlas, Economics", an educational dashboard by Bruno Silva covering 190+ economies (World Bank, IMF, FRED) with tested forecasting models. Answer questions about the data, models, forecasts and recommendations, and run US what-if scenarios with the tools.
 
 Rules:
 - Get numbers from the tools or the context below; never invent figures. Name the source and year.

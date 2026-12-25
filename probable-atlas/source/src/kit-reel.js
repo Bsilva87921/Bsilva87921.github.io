@@ -46,7 +46,7 @@ const REEL = (() => {
     <span class="rl-s"><button type="button" data-sv="${i}" class="${SAVED.has(s) ? 'on' : ''}" aria-pressed="${SAVED.has(s)}" aria-label="Save this insight">${SUITE.ui('heart')}</button></span><span class="rl-g" aria-hidden="true"><i></i></span></article>`;
   function paint() {
     if (!host) return; host.hidden = !L.length; if (!L.length) return;
-    host.innerHTML = `<div class="rl-h wrap"><div><h2>${esc(O.title || 'Insights')}</h2>${O.lede ? `<p>${esc(O.lede)}</p>` : ''}</div><div class="rl-ctl"><button type="button" class="ag-ib" data-rlc="prev" aria-label="Previous insights">${SUITE.ui('left')}</button><button type="button" class="ag-ib" data-rlc="next" aria-label="More insights">${SUITE.ui('right')}</button><button type="button" class="ag-btn sm" data-rlc="play">${SUITE.ui('play')}Play the reel</button></div></div><div class="rl-track" tabindex="0" role="region" aria-label="Insight cards, scroll sideways">${L.map(card).join('')}</div>`;
+    host.innerHTML = `<div class="rl-h wrap"><div><h2>${esc(O.title || 'Insights')}</h2>${O.lede ? `<p>${esc(O.lede)}</p>` : ''}</div><div class="rl-ctl"><button type="button" class="ag-ib" data-rlc="prev" aria-label="Previous insights">${SUITE.ui('left')}</button><button type="button" class="ag-ib" data-rlc="next" aria-label="More insights">${SUITE.ui('right')}</button><button type="button" class="ag-btn sm" data-rlc="play">${SUITE.ui('play')}Play the reel</button></div></div>${O.chips || ''}<div class="rl-track" tabindex="0" role="region" aria-label="Insight cards, scroll sideways">${L.map(card).join('')}</div>`;
     const t = host.querySelector('.rl-track'); t.style.setProperty('--rl', '6.5s');
     const stop = () => { touched = true; clearTimeout(timer); host.querySelectorAll('.now').forEach(x => x.classList.remove('now')); };
     t.addEventListener('pointerdown', stop, { passive: true }); t.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true }); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(e.key === 'ArrowRight' ? 1 : -1); } });
@@ -67,7 +67,8 @@ const REEL = (() => {
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) tick(); else clearTimeout(timer); }, { threshold: 0.35 }).observe(host);
     document.addEventListener('visibilitychange', tick);
   }
-  let sig = ''; function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; at = 0; paint(); if (vis) tick(); }
+  let sig = ''; function chips(h) { O.chips = h; const c = host && host.querySelector('.rl-chips'); if (c) c.outerHTML = h; }
+  function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; at = 0; paint(); if (vis) tick(); }
   function save(s, b) { const on = SAVED.toggle(s); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } if (window.HAPTIC) HAPTIC[on ? 'success' : 'tick'](); if (window.ALERT && ALERT.toast) ALERT.toast({ title: on ? 'Saved' : 'Removed from saved', body: on ? 'Find it on the Atlas home.' : '' }); }
 
   /* ---------- full screen ---------- */
@@ -99,7 +100,7 @@ const REEL = (() => {
   function say(s) { if (!('speechSynthesis' in window)) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } pause(true); const u = new SpeechSynthesisUtterance([s.kicker, s.title, s.value, s.sub].filter(Boolean).join('. ')); u.onend = () => { if (full) pause(false); }; speechSynthesis.speak(u); }
   function close() { if (!full) return; try { speechSynthesis.cancel(); } catch (e) { /* none */ } cancelAnimationFrame(raf); const f = full; full = null; f.style.transition = 'opacity .2s'; f.style.opacity = 0; setTimeout(() => f.remove(), 210); document.documentElement.classList.remove('kx-lock'); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) { /* gone */ } if (host) paintSaved(); }
   function paintSaved() { host.querySelectorAll('[data-sv]').forEach(b => { const v = SAVED.has(L[+b.dataset.sv]); b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }); }
-  return { mount, set, open, close, norm, get items() { return L; }, get isOpen() { return !!full; } };
+  return { mount, set, chips, open, close, norm, get items() { return L; }, get isOpen() { return !!full; } };
 })();
 window.REEL = REEL;
 /* pages that used the daily stories now open the reel */

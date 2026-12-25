@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: What-if lab (portfolio builder, frontier, Monte Carlo plan, stress tests, shock scenarios, backtest). */
+/* Probable Atlas, Finance: What-if lab (portfolio builder, frontier, Monte Carlo plan, stress tests, shock scenarios, backtest). */
 const VL = (() => {
   const { esc, ok, num, pct, sgn } = K;
   const DEF = { w: { US: 40, INTL: 15, EM: 5, BND: 30, TIPS: 5, GOLD: 5 }, mode: 'forward', er: {}, mc: { start: 50000, monthly: 500, years: 25, goal: 750000, real: true }, sh: { eq: -20, rates: 0.5, credit: 1, usd: 3, oil: -10, infl: 0 }, scen: '' };
@@ -18,7 +18,7 @@ const VL = (() => {
       <div class="ctrl" style="margin-top:8px"><label><span>Return assumptions</span></label>${U.seg('labmode', [['forward', 'Forward-looking'], ['history', 'Past performance']], L.mode, 'Return assumptions')}<div class="hint">${L.mode === 'forward' ? 'Built from today\'s yields and valuations. Edit any line below.' : 'Average past returns of each fund. Recent winners look better than they should.'}</div></div>
       <details class="assume"${L.open ? ' open' : ''}><summary>Assumptions behind the numbers</summary>${assumeTable()}</details>`;
   }
-  const totLine = t => `<span>Total <b class="${Math.abs(t - 100) < 0.5 ? '' : 'warnc'}">${num(t, 0)}%</b>${Math.abs(t - 100) >= 0.5 ? ' · analysis scales it to 100%' : ''}</span><span class="pill-row"><button type="button" class="btn sm" data-labscale>Scale to 100%</button><button type="button" class="btn sm" data-labclear>Clear</button></span>`;
+  const totLine = t => `<span>Total <b class="${Math.abs(t - 100) < 0.5 ? '' : 'warnc'}">${num(t, 0)}%</b>${Math.abs(t - 100) >= 0.5 ? ', analysis scales it to 100%' : ''}</span><span class="pill-row"><button type="button" class="btn sm" data-labscale>Scale to 100%</button><button type="button" class="btn sm" data-labclear>Clear</button></span>`;
   function assumeTable() {
     const A = FP.assumptions(L.mode), rm = FP.riskModel(), e = ers();
     return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Asset</th><th>Return a year</th><th>Volatility</th><th>Basis</th></tr></thead><tbody>${FP.LAB.map((a, i) => `<tr><td class="name">${esc(a.short)}</td><td>${L.mode === 'forward' ? `<input class="ernum" type="number" step="0.1" value="${num(e[i], 1).replace(K.MINUS, '-')}" data-er="${a.id}" aria-label="Expected return for ${esc(a.short)}">%` : esc(num(e[i], 1) + '%')}</td><td>${num(rm.vol[i] * 100, 1)}%</td><td class="wrap">${esc(A[i].src)}</td></tr>`).join('')}</tbody></table></div>${U.src(`Volatility and correlations: monthly returns ${esc(rm.from)} to ${esc(rm.to)} (Bitcoin from 2014), shrunk 20% toward the average correlation for stability. Returns are compound, before fees and taxes.`)}${L.mode === 'forward' && Object.keys(L.er).length ? '<button type="button" class="btn sm" data-erreset style="margin-top:6px">Reset to model values</button>' : ''}`;
@@ -59,7 +59,7 @@ const VL = (() => {
     const sc = Math.max(10, ...rows.map(r => Math.abs(r.sp)), ...rows.map(r => Math.abs(r.port || 0)));
     const bar = (v, col) => ok(v) ? `<span class="sbar"><b style="width:${Math.abs(v) / sc * 100}%;background:${col}"></b></span>` : '<span class="sbar"></span>';
     return U.card('Stress test: past sell-offs', 'How this mix would have done from the S&P 500 peak to its trough in each episode, held without rebalancing. Before a fund existed, a rebuilt proxy stands in where one is available.',
-      `<div class="stress">${rows.map(r => `<div class="st"><div class="nm"><b>${esc(r.name)}</b><small>${esc(K.isoLab(r.d0))} to ${esc(K.isoLab(r.d1))}${r.proxy.length ? ' · proxy for ' + esc(r.proxy.join(', ')) : ''}</small></div><div class="bars2"><div><span class="lb">You</span>${bar(r.port, 'var(--s2)')}<span class="v">${r.port == null ? `<span class="muted" title="${esc('No data for ' + r.miss.join(', '))}">n/a</span>` : esc(FV.P(r.port, 1))}</span></div><div><span class="lb">S&amp;P 500</span>${bar(r.sp, 'var(--line-2)')}<span class="v">${esc(FV.P(r.sp, 1))}</span></div></div></div>`).join('')}</div>`);
+      `<div class="stress">${rows.map(r => `<div class="st"><div class="nm"><b>${esc(r.name)}</b><small>${esc(K.isoLab(r.d0))} to ${esc(K.isoLab(r.d1))}${r.proxy.length ? ', proxy for ' + esc(r.proxy.join(', ')) : ''}</small></div><div class="bars2"><div><span class="lb">You</span>${bar(r.port, 'var(--s2)')}<span class="v">${r.port == null ? `<span class="muted" title="${esc('No data for ' + r.miss.join(', '))}">n/a</span>` : esc(FV.P(r.port, 1))}</span></div><div><span class="lb">S&amp;P 500</span>${bar(r.sp, 'var(--line-2)')}<span class="v">${esc(FV.P(r.sp, 1))}</span></div></div></div>`).join('')}</div>`);
   }
   function shockPanel(w) {
     const r = FP.shock(w, L.sh);

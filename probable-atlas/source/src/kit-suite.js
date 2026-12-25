@@ -20,7 +20,7 @@ const SUITE = (() => {
     { k: 'health', slug: 'health/', name: 'Health', full: 'Healthcare and medicine', a: ['#ff9dba', '#a42d58'], t: ['#8a4460', '#2b1120'], blurb: 'Longer lives, outbreaks, drugs and trials', q: 'Which country gets the most health for its money?', f: [[66, 44, 1.5], [78, 18, 2.0], [54, 78, 2.0], [64, 56, 2.3]] },
     { k: 'pulse', slug: 'pulse/', name: 'World Pulse', full: 'World Pulse', a: ['#a5dcff', '#1f5f8f'], t: ['#1d3477', '#05080f'], blurb: 'One risk reading across all twelve modules', q: 'What is the biggest risk right now?', f: [[62, 48, 1.3], [54, 34, 1.9], [74, 66, 2.0], [30, 52, 1.8]] }
   ];
-  const EXTRA = { home: { k: 'home', slug: 'app/', name: 'Home', full: 'Probable Atlas', a: ['#eec27c', '#0b6f69'], t: ['#17606a', '#081e2a'], blurb: '', f: [[60, 60, 1.4]] }, mercator: { k: 'mercator', name: GUIDE.name, a: ['#eec27c', '#0b6f69'], t: ['#14595f', '#07202e'], f: [[62, 44, 1.5]] } };
+  const EXTRA = { home: { k: 'home', slug: 'app/', name: 'Home', full: 'Probable Atlas', a: ['#eec27c', '#0b6f69'], t: ['#17606a', '#081e2a'], blurb: 'The world in twelve modules', q: 'What matters most right now?', f: [[60, 60, 1.4]] }, mercator: { k: 'mercator', name: GUIDE.name, a: ['#eec27c', '#0b6f69'], t: ['#14595f', '#07202e'], f: [[62, 44, 1.5]] } };
   const get = k => MODS.find(m => m.k === k) || EXTRA[k] || EXTRA.home;
   const LIVE = 'https://bsilva87921.github.io/probable-atlas/';
   const SNAP = !!(window.ATLAS_DATA || window.ATLAS_FIN_DATA || window.ATLAS_MOD_DATA);
@@ -134,8 +134,12 @@ const SUITE = (() => {
       const dk = e.target.closest('.ag-dock [data-dock]'); if (dk) { const a = dk.dataset.dock; if (window.HAPTIC) HAPTIC.tick(); if (a === 'more') more(); else if (a === 'modules') switcher(); else if (a === 'search') { if (window.SRCH) SRCH.open(''); } else if (O.onTab) { O.onTab(a); toTop(); } return; }
       const mt = e.target.closest('[data-mt]'); if (mt) { const pc = mt.querySelector('.ag-img'); if (pc) { document.querySelectorAll('.ag-pic').forEach(x => { x.style.viewTransitionName = 'none'; }); pc.style.viewTransitionName = 'mod-pic'; } }
     });
+    document.addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); }); const mn = document.getElementById('main');
+    if (mn && window.MutationObserver) { let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; mn.querySelectorAll('input[type=range]').forEach(fill); }); }).observe(mn, { childList: true, subtree: true }); }
     shine(); scrolling(); opening(k);
   }
+  /* the colored part of a slider follows its thumb */
+  const fill = r => r.style.setProperty('--p', ((r.value - (r.min || 0)) / ((r.max || 100) - (r.min || 0)) * 100).toFixed(1) + '%');
   function toTop() { const b = document.querySelector('.bar') || document.getElementById('main'); if (!b) return; const y = b.getBoundingClientRect().top + scrollY - (document.getElementById('agTop') || { offsetHeight: 0 }).offsetHeight - 14; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); else if (innerWidth <= 760 && scrollY < y - 60) scrollTo({ top: y, behavior: 'smooth' }); }
   return { MODS, get, url, go, ext, pic, blur, vars, icon, ui, mark, face, sheet, closeSheet, switcher, more, mount, tile, readings, find, syncTab, toTop, headerHTML, heroHTML, dockHTML, get cur() { return cur; }, SNAP, LIVE };
 })();

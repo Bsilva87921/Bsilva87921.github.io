@@ -1,34 +1,21 @@
-/* Probable Atlas · Finance: app shell (tabs, module nav, asset drawer, events, theme, chat hookup). */
-const TABS = [['live', 'Live now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Models & forecasts'], ['whatif', 'What-if lab'], ['recs', 'Recommendations'], ['history', 'History'], ['how', 'How it works']];
-const ECON_URL = window.ATLAS_FIN_DATA ? 'https://bsilva87921.github.io/probable-atlas/' : '../';
-const MODULES = [['econ', 'Economics', false, ECON_URL], ['fin', 'Finance & markets', true], ['comm', 'Commodities & scarcity'], ['wx', 'Weather & climate'], ['ag', 'Agriculture & food'], ['hunger', 'Hunger'], ['wealth', 'Wealth & inequality'], ['tech', 'Tech & innovation'], ['conflict', 'Conflict & security'], ['pol', 'Politics & governance'], ['health', 'Health & medicine'], ['pulse', 'World Pulse']];
+/* Probable Atlas, Finance: app shell (tabs, module nav, asset drawer, events, theme, chat hookup). */
+const TABS = [['live', 'Now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-fin-v1', { tab: 'live', focus: '^GSPC', cmp: [], range: '5Y', mview: 'price', logY: true, sectPer: 'm1', cwin: '156', cback: 0, rHorizon: 'long', rRisk: 'med', hFrom: '1980', mAll: '0', lab: null }, ['tab', 'focus', 'cmp', 'range', 'mview', 'logY', 'sectPer', 'cwin', 'rHorizon', 'rRisk', 'hFrom', 'lab']);
 
 const HAS_CH = () => typeof CH !== 'undefined';
 const APP = (() => {
   const { $, $$, esc } = K;
-  function mastArt() { // the S&P 500 since 1928 on a log scale, drawn faintly behind the title
-    const L = F.spxLong(), n = L.v.length, step = Math.max(1, Math.floor(n / 700)), lo = Math.log(Math.min(...L.v)), hi = Math.log(Math.max(...L.v));
-    let d = ''; for (let i = 0; i < n; i += step) d += (d ? 'L' : 'M') + (i / (n - 1) * 1000).toFixed(1) + ' ' + (300 - (Math.log(L.v[i]) - lo) / (hi - lo) * 260 - 20).toFixed(1);
-    const g = $('#grat'); g.setAttribute('viewBox', '0 0 1000 300');
-    g.innerHTML = `<path d="${d}L1000 300L0 300Z" style="fill:var(--band-accent);opacity:.18"/><path d="${d}" style="fill:none;stroke:var(--band-accent);stroke-width:1.6;vector-effect:non-scaling-stroke"/>`;
-  }
   function header() {
-    const ic = k => window.MEDIA ? MEDIA.icon(k) : '';
-    $('#modnav').innerHTML = MODULES.map(([k, lab, on, href]) => on ? `<button type="button" aria-current="true">${ic(k)}${esc(lab)}</button>` : href ? `<a class="modlink" href="${esc(href)}"${window.ATLAS_FIN_DATA ? ' target="_blank" rel="noopener"' : ''}>${ic(k)}${esc(lab)}</a>` : `<button type="button" disabled title="Coming next in the Atlas build plan">${ic(k)}${esc(lab)} <span class="soon">soon</span></button>`).join('');
-    // a photograph behind the masthead (blurred placeholder first, darkened for contrast)
-    if (window.MEDIA && $('#mastPhoto')) $('#mastPhoto').innerHTML = MEDIA.photo('nyc-dusk', { alt: '', eager: true, sizes: '100vw', pos: '50% 58%' });
-    mastArt();
     $('#tabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${STATE.tab === k}" aria-controls="main">${esc(l)}</button>`).join('');
-    $('#assetSel').innerHTML = `<option value="">Any market or rate…</option>` + VMK.assetOptions().map(o => `<optgroup label="${esc(o.group)}">${o.items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
+    $('#assetSel').innerHTML = `<option value="">Any market or rate</option>` + VMK.assetOptions().map(o => `<optgroup label="${esc(o.group)}">${o.items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
     const i = F.info(), snap = !!window.ATLAS_FIN_DATA;
-    $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved snapshot' : 'Data refreshed'} ${esc(K.isoLab((i.fetched || '').slice(0, 10)))}${snap ? '' : ' (' + esc(K.ago(i.fetched)) + ')'}</span><span>Prices through ${esc(K.isoLab(F.CAL[F.N - 1]))}</span>`;
-    $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes during US trading hours at bsilva87921.github.io/probable-atlas/finance/' : 'Refreshed automatically by a scheduled GitHub Actions job.';
+    $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved copy from ' + esc(K.isoLab((i.fetched || '').slice(0, 10))) : 'Refreshed ' + esc(K.ago(i.fetched))}. Prices through ${esc(K.isoLab(F.CAL[F.N - 1]))}</span>`;
+    $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes during US trading hours at bsilva87921.github.io/probable-atlas/finance/' : 'Refreshed automatically during US trading hours.';
   }
   function render(keepScroll) {
     const main = $('#main');
     $$('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === STATE.tab)));
-    document.title = `Probable Atlas · Finance · ${TABS.find(t => t[0] === STATE.tab)[1]}`;
+    document.title = `Probable Atlas Finance${STATE.tab === 'live' ? '' : ': ' + TABS.find(t => t[0] === STATE.tab)[1]}`; SUITE.syncTab(STATE.tab);
     let html = '';
     try {
       html = STATE.tab === 'live' ? FV.live(STATE) : STATE.tab === 'news' ? '<div id="newsHost"></div>' : STATE.tab === 'markets' ? VMK.view(STATE) : STATE.tab === 'models' ? VMO.view(STATE) : STATE.tab === 'whatif' ? VL.view(STATE) : STATE.tab === 'recs' ? VRF.view(STATE) : STATE.tab === 'history' ? VHF.view(STATE) : VHF.how();
@@ -36,7 +23,7 @@ const APP = (() => {
     main.innerHTML = html;
     C.mount(main); C.gc(); T.gc();
     if (typeof FINX !== 'undefined') { try { FINX.after(main, STATE, keepScroll); } catch (e) { console.error(e); } }
-    if (!keepScroll) { const bar = $('.bar'); const top = bar.getBoundingClientRect().top + scrollY; if (scrollY > top) scrollTo({ top, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' }); }
+    if (!keepScroll) SUITE.toTop();
     STATE.save();
     if (HAS_CH()) CH.context(STATE);
   }
@@ -46,7 +33,7 @@ const APP = (() => {
     // cross-fade between tabs where view transitions exist (skipped for reduced motion)
     if (tabChange && document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.startViewTransition(() => render(keepScroll)); else render(keepScroll);
   }
-  function scrollToId(id) { const el = document.getElementById(id); if (!el) return; const bar = $('.bar').offsetHeight; scrollTo({ top: el.getBoundingClientRect().top + scrollY - bar - 10, behavior: 'smooth' }); }
+  function scrollToId(id) { const el = document.getElementById(id); if (el) (el.closest('.card') || el).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   let playT = null;
   function curve() { const host = document.getElementById('curveHost'); if (!host) return; const card = host.closest('.card'); const tmp = document.createElement('div'); tmp.innerHTML = VMK.curveMachine(STATE); card.replaceWith(tmp.firstElementChild); C.mount($('#main')); C.gc(); }
   function stopPlay() { if (playT) { clearInterval(playT); playT = null; STATE.cplay = false; } }
@@ -92,12 +79,13 @@ const APP = (() => {
   }
   function hashRoute() { const h = (location.hash || '').replace('#', '').trim().toLowerCase(); const tab = TABS.find(t => t[0] === h); if (tab) STATE.tab = tab[0]; }
   async function start() {
-    U.theme(); C.init(); T.init(); bind();
-    try { await F.load(); } catch (e) { $('#main').innerHTML = `<div class="card empty">Could not load the market data (${esc(e.message)}). Please refresh in a minute.</div>`; return; }
+    SUITE.mount('fin', { tabs: TABS, onTab: t => { stopPlay(); go({ tab: t }); } }); U.theme(); C.init(); T.init(); bind();
+    REEL.mount('#agReel', { title: 'Insights', lede: 'What stands out in markets today.' });
+    try { await F.load(); } catch (e) { console.error(e); $('#main').innerHTML = `<div class="card empty">The market data did not load. Check your connection, then <button type="button" class="lk" onclick="location.reload()">try again</button>.</div>`; $('#fresh').textContent = 'Data did not load'; $('#agReads').hidden = true; return; }
     header(); hashRoute();
-    if (HAS_CH()) CH.init(FCHAT.adapter(), STATE);
-    if (typeof FX !== 'undefined') { try { FX.init(STATE); } catch (e) { console.error(e); } }
-    if (typeof FINX !== 'undefined') { try { FINX.init(STATE); } catch (e) { console.error(e); } }
+    CH.init(GUIDEA.wrap('fin', FCHAT.adapter(), { can: 'any market or rate, the regime and correction models, stress tests and portfolio mixes', own: q => FCHAT.owns ? FCHAT.owns(q) : false, foot: 'Answers come from the prices and models on this page. Educational, not investment advice.' }), STATE);
+    try { FX.init(STATE); } catch (e) { console.error(e); }
+    try { FINX.init(STATE); } catch (e) { console.error(e); }
     setTimeout(() => render(true), 0);
   }
   return { start, render, go };

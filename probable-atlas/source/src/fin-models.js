@@ -1,4 +1,4 @@
-/* Probable Atlas · Finance: predictive and risk models. Every model reports how it would have done out of sample. */
+/* Probable Atlas, Finance: predictive and risk models. Every model reports how it would have done out of sample. */
 const FM = (() => {
   const { ok } = K;
   const memo = fn => { let v = null, done = false; return () => { if (!done) { v = fn(); done = true; } return v; }; };
@@ -537,7 +537,7 @@ const FM = (() => {
     s.push(`The S&P 500 ${dir}${Math.abs(day) > 0.05 ? ' ' + K.num(Math.abs(day), 1) + '%' : ''} on ${K.isoLab(q.date)} to ${K.num(q.last, 0)}, ${dd.dd > -0.5 ? 'at a record high' : K.num(-dd.dd, 1) + '% below its ' + K.isoLab(dd.highDate) + ' record'} and ${F.ytd('^GSPC') >= 0 ? 'up' : 'down'} ${K.num(Math.abs(F.ytd('^GSPC')), 1)}% this year.`);
     s.push(`Volatility is ${v >= 30 ? 'high' : v >= 22 ? 'elevated' : v >= 15 ? 'normal' : 'low'} (VIX ${K.num(v, 1)}); the GARCH model expects about ${K.num(vm.sdDay, 1)}% daily swings, and the regime model reads ${rg.names[rg.state].toLowerCase()} (${K.num(rg.now[rg.state] * 100, 0)}% probability).`);
     if (d10.now) s.push(`The correction model puts the chance of a 10% fall within six months at ${K.num(d10.now.p * 100, 0)}%, against a ${K.num(d10.baseRate * 100, 0)}% base rate; its track record is modest and the reading mostly reflects ${d10.contrib[0] && d10.contrib[0].k === 'cape' ? 'high valuations' : 'current market stress'}.`);
-    if (ok(ap.now)) s.push(`Risk appetite is ${ap.label.toLowerCase()} at ${K.num(ap.now, 0)}/100.`);
+    if (ok(ap.now)) s.push(`The risk appetite gauge reads ${K.num(ap.now, 0)} of 100, which it calls ${ap.label.toLowerCase()}.`);
     if (cp) s.push(`Valuations are ${cp.pctile > 90 ? 'very high' : cp.pctile > 70 ? 'high' : cp.pctile > 30 ? 'middling' : 'low'} (CAPE ${K.num(cp.last.cape, 1)}, ${K.ord(Math.round(cp.pctile))} percentile since 1881), which historically pointed to ${K.num(cp.fc, 1)}% a year real returns over the next decade.`);
     return s;
   }
