@@ -11,7 +11,7 @@ CITIES = [  # name, country, lat, lon
     ("Bangkok", "THA", 13.76, 100.5), ("Hanoi", "VNM", 21.03, 105.85), ("Singapore", "SGP", 1.35, 103.82), ("Jakarta", "IDN", -6.21, 106.85), ("Manila", "PHL", 14.6, 120.98), ("Hong Kong", "HKG", 22.32, 114.17), ("Shanghai", "CHN", 31.23, 121.47), ("Beijing", "CHN", 39.9, 116.41), ("Chengdu", "CHN", 30.57, 104.07), ("Ulaanbaatar", "MNG", 47.89, 106.91), ("Seoul", "KOR", 37.57, 126.98), ("Tokyo", "JPN", 35.68, 139.69), ("Sapporo", "JPN", 43.06, 141.35),
     ("Sydney", "AUS", -33.87, 151.21), ("Melbourne", "AUS", -37.81, 144.96), ("Perth", "AUS", -31.95, 115.86), ("Darwin", "AUS", -12.46, 130.84), ("Auckland", "NZL", -36.85, 174.76), ("Suva", "FJI", -18.14, 178.44), ("Nuuk", "GRL", 64.18, -51.69), ("Longyearbyen", "SJM", 78.22, 15.65), ("McMurdo Station", "ATA", -77.85, 166.67),
 ]
-GHCN = [("USW00094728", "New York (Central Park)"), ("USW00012815", "Orlando"), ("USW00012839", "Miami"), ("USW00023183", "Phoenix"), ("USW00094846", "Chicago (O'Hare)"), ("USW00023174", "Los Angeles (LAX)"), ("USW00012960", "Houston"), ("UKM00003772", "London (Heathrow)"), ("JA000047662", "Tokyo"), ("IN022021900", "Delhi"), ("ASN00066214", "Sydney"), ("SP000003195", "Madrid")]
+GHCN = [("USW00094728", "New York (Central Park)"), ("USW00012815", "Orlando"), ("USW00012839", "Miami"), ("USW00023183", "Phoenix"), ("USW00094846", "Chicago (O'Hare)"), ("USW00023174", "Los Angeles (LAX)"), ("USW00012918", "Houston (Hobby)"), ("UKE00105915", "Oxford"), ("UK000056225", "Oxford"), ("JA000047662", "Tokyo"), ("IN022023000", "Delhi"), ("SW000002485", "Stockholm"), ("GME00111445", "Berlin"), ("GM000003319", "Berlin (Dahlem)"), ("ASN00066062", "Sydney"), ("ASN00086071", "Melbourne"), ("SP000003195", "Madrid")]
 
 
 def gistemp(m):
@@ -115,24 +115,23 @@ def ice(m):
 
 
 def sealevel(m):
-    last = None
-    for u in ("https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_90.csv", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_66.csv", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_90.csv"):
+    best = None
+    for u in ("https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_90.csv", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_66.csv", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_90.csv", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_66.csv"):
         try:
             g = {}
             for r in csv.reader(io.StringIO(text(u, tries=2))):
                 y = f(r[0]) if r else None
                 if y and y > 1990:
                     v = next((f(x) for x in r[1:] if f(x) is not None), None)
-                    if v is not None:
-                        k = ym(int(y), min(12, int((y % 1) * 12) + 1)); g.setdefault(k, []).append(v)
-            if len(g) > 100:
-                m.series("sea", "Global mean sea level, satellite altimeters", "mm", "M", "star", {k: sum(v) / len(v) for k, v in g.items()}, 1)
-                last = max(g)
-                m.src("star", "NOAA Laboratory for Satellite Altimetry", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/", last)
-                return last
+                    if v is not None: g.setdefault(ym(int(y), min(12, int((y % 1) * 12) + 1)), []).append(v)
+            log("  sea", u[-24:], len(g), max(g) if g else "")
+            if len(g) > 100 and (best is None or max(g) > max(best)): best = g
         except Exception as e:  # noqa
             log("  sea", u[-40:], str(e)[:120])
-    raise RuntimeError("no sea level")
+    if not best: raise RuntimeError("no sea level")
+    m.series("sea", "Global mean sea level, satellite altimeters", "mm", "M", "star", {k: sum(v) / len(v) for k, v in best.items()}, 1)
+    m.src("star", "NOAA Laboratory for Satellite Altimetry", "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/", max(best))
+    return max(best)
 
 
 def cities(m):
@@ -237,7 +236,7 @@ def run():
     m.block("skill", lambda: skill(m), ["x:skill"])
     m.block("extremes", lambda: extremes(m), ["x:stations", "src:ghcn"])
     m.block("emissions", lambda: emissions(m), ["c:em", "c:empc", "c:emcum", "c:emcons", "c:ch4c", "c:tcg", "s:emw", "s:eml", "src:gcp"])
-    for slug, cid, nm, u, y0 in (("annual-temperature-anomalies", "tanom", "Temperature vs 1991–2020 average", "°C", 1940), ("average-monthly-surface-temperature", None, "", "", 0), ("number-of-natural-disaster-events", None, "", "", 0), ("deaths-from-natural-disasters", None, "", "", 0), ("decadal-deaths-disasters-type", None, "", "", 0), ("economic-damage-from-natural-disasters", None, "", "", 0), ("global-precipitation-anomaly", None, "", "", 0)):
+    for slug, cid, nm, u, y0 in (("annual-temperature-anomalies", "tanom", "Temperature vs 1991–2020 average", "°C", 1940), ("number-of-natural-disaster-events", None, "", "", 0), ("deaths-from-natural-disasters", None, "", "", 0), ("decadal-deaths-disasters-type", None, "", "", 0), ("economic-damage-from-natural-disasters", None, "", "", 0), ("global-precipitation-anomaly", None, "", "", 0)):
         def b(slug=slug, cid=cid, nm=nm, u=u, y0=y0):
             d, info = owid(slug)
             c = list(d)[0]

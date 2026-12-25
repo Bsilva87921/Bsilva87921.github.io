@@ -62,18 +62,15 @@ def calendar(m):
     m.o["x"]["elections"] = out; m.src("wiki", "Wikipedia, national electoral calendars", f"https://en.wikipedia.org/wiki/{YEAR + 1}_national_electoral_calendar", TODAY, "CC BY-SA 4.0"); return f"{len(out)}: {out[-6:]}"
 
 
-def approval(m):
-    for u in ("https://api.votehub.com/polls?poll_type=approval", "https://api.votehub.com/polls?poll_type=approval&subject=Trump"):
-        try:
-            j = jget(u, tries=2, timeout=60); l = j if isinstance(j, list) else j.get("polls") or j.get("data") or []; log("  votehub", len(l), str(l[0])[:500] if l else str(j)[:200]); g = {}
-            for p in l:
-                a = {str(x.get("choice", "")).lower(): f(x.get("pct")) for x in p.get("answers", [])}; d = str(p.get("end_date") or "")[:10]
-                if "approve" in a and "disapprove" in a and d and "trump" in str(p.get("subject", "")).lower(): g.setdefault(d[:7], []).append((a["approve"], a["disapprove"]))
-            if len(g) >= 6:
-                m.series("appr", "US president, approve (average of polls)", "%", "M", "votehub", {k: sum(x[0] for x in v) / len(v) for k, v in g.items()}, 1, extra={"g": "US polling"}); m.series("disappr", "US president, disapprove (average of polls)", "%", "M", "votehub", {k: sum(x[1] for x in v) / len(v) for k, v in g.items()}, 1, extra={"g": "US polling"}); m.src("votehub", "VoteHub polling API", "https://votehub.com/polls/", max(g), "CC BY 4.0"); return f"{len(g)} months to {max(g)}"
-        except Exception as e:  # noqa
-            log("  votehub", str(e)[:140])
-    raise RuntimeError("no approval polls")
+def regime(m):
+    """Regimes of the World, which the chart gives in words: 0 closed autocracy, 1 electoral autocracy, 2 electoral democracy, 3 liberal democracy."""
+    W = {"closed autocracy": 0, "electoral autocracy": 1, "electoral democracy": 2, "liberal democracy": 3}
+    rs = list(csv.reader(io.StringIO(text("https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true", timeout=120)))); h = [x.lower() for x in rs[0]]; log("  regime", rs[0], rs[1]); D = {}
+    j = next(i for i in range(len(h)) if i not in (h.index("entity"), h.index("code"), h.index("year")) and any(str(r[i]).strip().lower() in W or str(r[i]).strip() in ("0", "1", "2", "3") for r in rs[1:400]))
+    for r in rs[1:]:
+        v = W.get(str(r[j]).strip().lower()); v = v if v is not None else f(r[j])
+        if len(r[h.index("code")]) == 3 and v is not None and int(r[h.index("year")]) >= 1945: D.setdefault(r[h.index("code")], {})[r[h.index("year")]] = v
+    m.panel("row", "Political regime", "0–3", "o_row", D, y0=1945, nd=0); m.src("o_row", "V-Dem (2026) and Lührmann et al. (2018), via Our World in Data", "https://ourworldindata.org/grapher/political-regime", max(max(x) for x in D.values())); return len(D)
 
 
 def rules(m):
@@ -90,18 +87,18 @@ def rules(m):
 
 def run():
     m = Mod("pol")
-    for slug, cid, nm, u, y0 in (("electoral-democracy-index", "edi", "Electoral democracy index", "0–1", 1900), ("liberal-democracy-index", "ldi", "Liberal democracy index", "0–1", 1945), ("political-regime", "row", "Political regime (0 closed autocracy – 3 liberal democracy)", "0–3", 1945), ("political-corruption-index", "corr", "Political corruption index (higher is more corrupt)", "0–1", 1945), ("freedom-of-expression-index", "expr", "Freedom of expression index", "0–1", 1945), ("civil-liberties-index", "civ", "Civil liberties index", "0–1", 1945), ("rule-of-law-index", "rol", "Rule of law index (V-Dem)", "0–1", 1945), ("voter-turnout", "turn", "Voter turnout", "%", 1945), ("voter-turnout-of-registered-voters", "turnr", "Voter turnout, registered voters", "%", 1945), ("share-of-women-in-parliament", "wip0", "Women in parliament", "%", 1945), ("political-polarization-score", "polz", "Political polarization (V-Dem)", "", 1945), ("trust-in-government", "trust", "Trust in government", "%", 2006), ("oecd-average-trust-in-governments", "trusto", "Trust in government", "%", 2006)):
+    for slug, cid, nm, u, y0 in (("electoral-democracy-index", "edi", "Electoral democracy index", "0–1", 1900), ("liberal-democracy-index", "ldi", "Liberal democracy index", "0–1", 1945), ("political-corruption-index", "corr", "Political corruption index (higher is more corrupt)", "0–1", 1945), ("freedom-of-expression-index", "expr", "Freedom of expression index", "0–1", 1945), ("rule-of-law-index", "rol", "Rule of law index (V-Dem)", "0–1", 1945), ("voter-turnout", "turn", "Voter turnout", "%", 1945), ("voter-turnout-of-registered-voters", "turnr", "Voter turnout, registered voters", "%", 1945), ("share-of-women-in-parliament", "wip0", "Women in parliament", "%", 1945), ("political-polarization-score", "polz", "Political polarization (V-Dem)", "", 1945), ("oecd-average-trust-in-governments", "trusto", "Trust in government", "%", 2006)):
         def b(slug=slug, cid=cid, nm=nm, u=u, y0=y0):
             d, info = owid(slug, tries=2); c = next((x for x in d if "best" in x or x.endswith("central")), list(d)[0]); m.panel(cid, nm, u, "o_" + cid, owid_iso(d[c]), y0=y0, nd=3 if u == "0–1" else 1); owid_src(m, "o_" + cid, info, c); return list(d)[:6]
         m.block("owid_" + slug, b, ["c:" + cid, "src:o_" + cid])
-    for slug in ("people-living-in-democracies-autocracies", "countries-democracies-autocracies-row", "countries-that-are-democratizing-and-autocratizing", "people-living-in-countries-democratizing-autocratizing", "number-of-coups", "countries-democratizing-autocratizing"):
+    for slug in ("people-living-in-democracies-autocracies", "countries-democracies-autocracies-row", "countries-that-are-democratizing-and-autocratizing"):
         def b2(slug=slug):
             d, info = owid(slug, tries=1); m.o["x"]["o_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: [[a, rnd(v)] for a, v in sorted(s.items())] for e, s in x.items() if e == "WLD"} for c, x in d.items()}}; owid_src(m, "o_" + slug.replace("-", "_"), info); return {c: len(x) for c, x in d.items()}
         m.block("owid_" + slug, b2, ["x:o_" + slug.replace("-", "_")])
     m.block("voteview", lambda: voteview(m), ["x:congress", "x:nominate", "src:voteview"])
     m.block("members", lambda: members(m), ["x:seats", "src:legis"])
     m.block("calendar", lambda: calendar(m), ["x:elections", "src:wiki"])
-    m.block("approval", lambda: approval(m), ["s:appr", "s:disappr", "src:votehub"])
+    m.block("regime", lambda: regime(m), ["c:row", "src:o_row"])
     m.block("rules", lambda: rules(m), ["s:fr_rules", "s:fr_eo", "src:fr"])
     for sid, nm, fr in (("USEPUINDXD", "US economic policy uncertainty", "M"), ("GEPUCURRENT", "Global economic policy uncertainty", "M"), ("USEPUINDXM", "US economic policy uncertainty (monthly)", "M")):
         def b(sid=sid, nm=nm):
@@ -109,7 +106,7 @@ def run():
         m.block("fred_" + sid, b, ["s:" + sid.lower()])
     m.src("epu", "Economic Policy Uncertainty (Baker, Bloom and Davis), via FRED", "https://www.policyuncertainty.com/")
     for code, cid, nm in (("GE.EST", "ge", "Government effectiveness"), ("RL.EST", "rl", "Rule of law"), ("CC.EST", "cc", "Control of corruption"), ("RQ.EST", "rq", "Regulatory quality"), ("VA.EST", "va", "Voice and accountability"), ("PV.EST", "pv", "Political stability")):
-        m.block("wgi_" + cid, lambda code=code, cid=cid, nm=nm: m.panel(cid, nm, "−2.5 to 2.5", "wgi", wb(code, 1996, 3), nd=2), ["c:" + cid])
+        m.block("wgi_" + cid, lambda code=code, cid=cid, nm=nm: m.panel(cid, nm, "−2.5 to 2.5", "wgi", wb("GOV_WGI_" + code, 1996, 3), nd=2), ["c:" + cid])
     m.src("wgi", "Worldwide Governance Indicators, World Bank", "https://www.worldbank.org/en/publication/worldwide-governance-indicators")
     for code, cid, nm, u in (("SG.GEN.PARL.ZS", "wip", "Women in national parliaments", "%"), ("GC.TAX.TOTL.GD.ZS", "tax", "Tax revenue, share of GDP", "%"), ("NY.GDP.PCAP.PP.KD", "gdppc", "GDP per person", "2021 PPP $"), ("SP.POP.TOTL", "pop", "Population", "people")):
         m.block("wb_" + cid, lambda code=code, cid=cid, nm=nm, u=u: m.panel(cid, nm, u, "wb", wb(code, 1990)), ["c:" + cid])

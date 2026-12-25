@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["main"]
-    paths: ["probable-atlas/pipeline/fetch_news.py", ".github/workflows/news.yml"]
+    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", ".github/workflows/news.yml"]
 
 permissions:
   contents: write
@@ -38,6 +38,11 @@ jobs:
           OUT_DIR: out
           PREV_DIR: prev
         run: python probable-atlas/pipeline/fetch_news.py || (echo "news fetch failed; keeping previous files" && cp prev/*.json out/ 2>/dev/null || true)
+      - name: Fetch headlines for modules 3 to 12
+        env:
+          OUT_DIR: out
+          PREV_DIR: prev
+        run: python probable-atlas/pipeline/fetch_news_mods.py || (echo "module news failed; keeping previous files" && cp -n prev/news-m-*.json prev/news-suite.json out/ 2>/dev/null || true)
       - name: Save to news-data branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

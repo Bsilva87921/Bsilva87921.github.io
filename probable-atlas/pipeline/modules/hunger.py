@@ -7,9 +7,10 @@ from places import iso3
 def ipc(m):
     """Integrated Food Security Phase Classification totals from the Humanitarian Data Exchange (open downloads)."""
     pk = None
-    for q in ("ipc-country-data", "global-acute-food-insecurity-country-data", "ipc-global"):
+    for q in ("global-acute-food-insecurity-country-data", "ipc-global-acute-food-insecurity", "ipc-country-data"):
         try:
-            pk = jget(f"https://data.humdata.org/api/3/action/package_show?id={q}", tries=2)["result"]; break
+            x = jget(f"https://data.humdata.org/api/3/action/package_show?id={q}", tries=2)["result"]; log("  hdx", q, [r["name"] for r in x["resources"]][:12])
+            if any(re.search(r"national.*(long|latest)|long.*national", r["name"], re.I) for r in x["resources"]): pk = x; break
         except Exception as e:  # noqa
             log("  hdx", q, str(e)[:120])
     if not pk:
@@ -34,25 +35,6 @@ def ipc(m):
     m.o["x"]["ipc"] = out
     m.src("ipc", "IPC and Cadre Harmonisé analyses, via the Humanitarian Data Exchange", "https://data.humdata.org/dataset/" + pk["name"], max(x["to"] for x in out))
     return f"{len(out)} countries, {pick['name']}"
-
-
-def hungermap(m):
-    got = {}
-    for u in ("https://api.hungermapdata.org/v1/foodsecurity/country", "https://api.hungermapdata.org/v2/info/country", "https://api.hungermapdata.org/v1/foodsecurity/country/region?country=NGA"):
-        try:
-            j = jget(u, tries=2); s = json.dumps(j)[:500]; log("  hungermap", u[-40:], s); got[u] = j
-        except Exception as e:  # noqa
-            log("  hungermap", u[-40:], str(e)[:140])
-    j = got.get("https://api.hungermapdata.org/v1/foodsecurity/country")
-    l = j if isinstance(j, list) else (j or {}).get("body") or (j or {}).get("countries") or []
-    out = []
-    for x in l:
-        c, me = x.get("country") or x, (x.get("metrics") or {}); q = me.get("fcs") or {}
-        if c.get("iso3") and q: out.append([c["iso3"], q.get("people"), rnd(q.get("prevalence"), 3), (me.get("rcsi") or {}).get("people"), x.get("date")])
-    if len(out) < 20: raise RuntimeError(f"hungermap rows {len(out)}")
-    m.o["x"]["hungermap"] = out
-    m.src("wfp", "WFP HungerMap LIVE", "https://hungermap.wfp.org/", max(str(x[4] or "") for x in out))
-    return f"{len(out)} countries"
 
 
 def food_cpi(m):
@@ -81,13 +63,12 @@ def run():
         m.block("wb_" + cid, lambda code=code, cid=cid, nm=nm, u=u: m.panel(cid, nm, u, "wb", wb(code, 2000)), ["c:" + cid])
     m.src("wb", "World Bank, World Development Indicators (FAO, UNICEF, WHO data)", "https://data.worldbank.org/")
     m.block("ipc", lambda: ipc(m), ["x:ipc", "src:ipc"])
-    m.block("hungermap", lambda: hungermap(m), ["x:hungermap", "src:wfp"])
     m.block("food_cpi", lambda: food_cpi(m), ["x:foodcpi", "src:faocpi"])
-    for slug, cid, nm, u, y0 in (("number-undernourished", "nou", "People undernourished", "people", 2000), ("share-healthy-diet-unaffordable", "diet", "Cannot afford a healthy diet", "%", 2015), ("daily-per-capita-caloric-supply", "kcal", "Food supply per person a day", "kcal", 1961), ("global-hunger-index", "ghi", "Global Hunger Index", "score", 2000), ("healthy-diet-unaffordable", "dietn", "People who cannot afford a healthy diet", "people", 2015), ("cost-healthy-diet", "dietc", "Cost of a healthy diet", "$ a day", 2015), ("share-of-children-with-severe-wasting", "swaste", "Children severely wasted", "%", 2000)):
+    for slug, cid, nm, u, y0 in (("number-undernourished", "nou", "People undernourished", "people", 2000), ("share-healthy-diet-unaffordable", "diet", "Cannot afford a healthy diet", "%", 2015), ("daily-per-capita-caloric-supply", "kcal", "Food supply per person a day", "kcal", 1961), ("global-hunger-index", "ghi", "Global Hunger Index", "score", 2000), ("cost-healthy-diet", "dietc", "Cost of a healthy diet", "$ a day", 2015)):
         def b(slug=slug, cid=cid, nm=nm, u=u, y0=y0):
             d, info = owid(slug, tries=2); c = list(d)[0]; m.panel(cid, nm, u, "o_" + cid, owid_iso(d[c]), y0=y0); owid_src(m, "o_" + cid, info, c); return list(d)
         m.block("owid_" + slug, b, ["c:" + cid, "src:o_" + cid])
-    for slug in ("famine-victims-since-1860s", "famine-deaths", "deaths-from-famines-by-decade", "death-rate-from-famines", "famine-death-rate-since-1860s-revised", "number-of-deaths-from-famines", "number-people-undernourished-region", "deaths-famines", "daily-per-capita-supply-of-calories", "child-wasting", "food-emergency-aid", "people-acute-food-insecurity"):
+    for slug in ("deaths-from-famines-by-decade",):
         def b2(slug=slug):
             d, info = owid(slug, tries=1); m.o["x"]["o_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: sorted(s.items())[-180:] for e, s in x.items() if e == "WLD" or len(e) != 3} for c, x in list(d.items())[:4]}}; return {c: len(x) for c, x in d.items()}
         m.block("owid_" + slug, b2)

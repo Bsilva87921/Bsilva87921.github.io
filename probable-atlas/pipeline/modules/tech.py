@@ -47,9 +47,9 @@ def github(m):
 
 
 def arxiv(m):
-    t = text("https://arxiv.org/stats/get_monthly_submissions", tries=3); d = {}
+    t = text("https://arxiv.org/stats/get_monthly_submissions", tries=3); d = {}; log("  arxiv", repr(t[:160]))
     for r in csv.reader(io.StringIO(t)):
-        if r and re.match(r"^\d{4}-\d{2}$", r[0]): d[r[0]] = f(r[1])
+        if r and re.match(r"^\d{4}-\d{2}", r[0]): d[r[0][:7]] = f(r[1])
     d.pop(max(d), None)
     m.series("arxiv", "New papers on arXiv", "papers a month", "M", "arxiv", d, 0, extra={"g": "Research"})
     cats = {}
@@ -73,7 +73,7 @@ def run():
     m.block("epoch", lambda: epoch(m), ["x:models", "src:epoch"])
     m.block("github", lambda: github(m), ["x:github", "src:github"])
     m.block("arxiv", lambda: arxiv(m), ["s:arxiv", "x:arxivcat", "src:arxiv"])
-    for slug in ("technology-adoption-by-households-in-the-united-states", "transistors-per-microprocessor", "solar-pv-prices", "average-battery-cell-price", "lithium-ion-battery-prices", "cost-of-sequencing-a-full-human-genome", "gpu-price-performance", "historical-cost-of-computer-memory-and-storage", "supercomputer-power-flops", "private-investment-in-artificial-intelligence", "newly-funded-artificial-intelligence-companies", "share-of-companies-using-artificial-intelligence", "share-companies-using-artificial-intelligence", "annual-industrial-robots-installed-top-five-countries", "annual-industrial-robots-installed-in-the-world", "solar-pv-cumulative-capacity", "installed-solar-pv-capacity", "electric-car-sales-share", "test-scores-ai-capabilities-relative-human-performance", "ai-adoption-businesses", "us-share-firms-using-ai", "share-of-us-firms-using-ai", "yearly-number-of-objects-launched-into-outer-space", "cost-space-launches-low-earth-orbit", "onshore-wind-cost-per-kilowatt", "share-of-us-workers-using-generative-ai", "electric-cars-share-sales-ev"):
+    for slug in ("technology-adoption-by-households-in-the-united-states", "transistors-per-microprocessor", "solar-pv-prices", "cost-of-sequencing-a-full-human-genome", "historical-cost-of-computer-memory-and-storage", "supercomputer-power-flops", "private-investment-in-artificial-intelligence", "share-companies-using-artificial-intelligence", "solar-pv-cumulative-capacity", "electric-car-sales-share", "yearly-number-of-objects-launched-into-outer-space", "cost-space-launches-low-earth-orbit"):
         def b(slug=slug):
             d, info = owid(slug, tries=1); one = len(next(iter(d.values()))) if d else 0
             m.o["x"]["o_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: [[a, rnd(v)] for a, v in sorted(s.items())[-160:]] for e, s in x.items() if one < 60 or e == "WLD" or e in ("USA", "CHN", "GBR", "DEU", "JPN", "KOR", "IND", "FRA", "NOR", "SWE") or len(e) != 3} for c, x in list(d.items())[:12]}}; owid_src(m, "o_" + slug.replace("-", "_"), info); return {c: len(x) for c, x in d.items()}
@@ -87,7 +87,4 @@ def run():
         m.o["x"]["hn"] = out; m.src("hn", "Hacker News", "https://news.ycombinator.com/", TODAY); return len(out)
     m.block("hn", b_hn, ["x:hn", "src:hn"])
 
-    def b_btos():
-        t = text("https://www.census.gov/hfp/btos/data_downloads", tries=2); l = re.findall(r'href="([^"]+\.(?:xlsx|csv))"', t); log("  btos", l[:30]); return l[:12]
-    m.block("btos_probe", b_btos)
     m.write()

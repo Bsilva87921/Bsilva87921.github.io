@@ -51,7 +51,7 @@ def pip_regions(m):
 def bins(m):
     """World income in percentiles by country (the 1,000-bin global distribution file), for the 'where do you fall' tool."""
     seen = []
-    for did in ("0064304", "0063646"):
+    for did in ():
         try:
             j = jget(f"https://datacatalogapi.worldbank.org/ddhxext/DatasetView?dataset_unique_id={did}", tries=2)
             for r in j.get("Resources") or []: seen.append((did, r.get("name"), (r.get("distribution") or {}).get("url") or r.get("url")))
@@ -141,11 +141,11 @@ def run():
     for code, cid, nm, u in (("PA.NUS.PRVT.PP", "ppp", "Purchasing power: local currency per international dollar", ""), ("FP.CPI.TOTL", "cpi", "Consumer prices", "2010 = 100"), ("SI.DST.10TH.10", "top10", "Income share of the richest 10%", "%"), ("SI.DST.FRST.20", "bot20", "Income share of the poorest 20%", "%"), ("NY.GDP.PCAP.PP.KD", "gdppc", "GDP per person", "2021 PPP $"), ("SI.POV.NAHC", "natpov", "Below the national poverty line", "%"), ("per_allsp.cov_pop_tot", "sp", "Covered by social protection", "%"), ("SP.POP.TOTL", "pop", "Population", "people")):
         m.block("wb_" + cid, lambda code=code, cid=cid, nm=nm, u=u: m.panel(cid, nm, u, "wb", wb(code, 1990)), ["c:" + cid])
     m.src("wb", "World Bank, World Development Indicators", "https://data.worldbank.org/")
-    for slug, cid, nm, u, y0 in (("income-share-top-1-before-tax-wid", "t1inc", "Income share of the richest 1%, before tax", "%", 1900), ("wealth-share-richest-1-percent", "t1wea", "Wealth share of the richest 1%", "%", 1900), ("wealth-share-richest-10-percent", "t10wea", "Wealth share of the richest 10%", "%", 1995), ("income-share-richest-10-percent-before-tax-wid", "t10inc", "Income share of the richest 10%, before tax", "%", 1980), ("gini-coefficient-after-tax-wid", "giniw", "Gini after tax (WID)", "0–1", 1980), ("gini-coefficient-before-tax-wid", "ginib", "Gini before tax (WID)", "0–1", 1980)):
+    for slug, cid, nm, u, y0 in (("income-share-top-1-before-tax-wid", "t1inc", "Income share of the richest 1%, before tax", "%", 1900), ("wealth-share-richest-1-percent", "t1wea", "Wealth share of the richest 1%", "%", 1900), ("wealth-share-richest-10-percent", "t10wea", "Wealth share of the richest 10%", "%", 1995), ("gini-coefficient-before-tax-wid", "ginib", "Gini before tax (WID)", "0–1", 1980)):
         def b(slug=slug, cid=cid, nm=nm, u=u, y0=y0):
             d, info = owid(slug, tries=2); c = list(d)[0]; D = owid_iso(d[c]); keep = D if y0 >= 1980 else {k: v for k, v in D.items()}; m.panel(cid, nm, u, "o_" + cid, keep, y0=y0, nd=3 if u == "0–1" else 1); owid_src(m, "o_" + cid, info, c); return list(d)
         m.block("owid_" + slug, b, ["c:" + cid, "src:o_" + cid])
-    for slug in ("share-of-population-in-extreme-poverty", "world-population-in-extreme-poverty-absolute", "share-of-population-living-in-extreme-poverty-cost-of-basic-needs", "distribution-of-population-between-different-poverty-thresholds-up-to-30-dollars", "intergenerational-income-elasticity", "intergenerational-income-mobility", "great-gatsby-curve", "inequality-of-incomes-before-and-after-taxes-and-transfers-scatter", "gini-coefficient-equivalized-disposable-income-lis", "social-spending-oecd-longrun", "tax-revenues-as-a-share-of-gdp-unu-wider"):
+    for slug in ("world-population-in-extreme-poverty-absolute", "share-of-population-living-in-extreme-poverty-cost-of-basic-needs", "inequality-of-incomes-before-and-after-taxes-and-transfers-scatter", "social-spending-oecd-longrun"):
         def b2(slug=slug):
             d, info = owid(slug, tries=1); m.o["x"]["o_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: (sorted(s.items())[-220:] if e == "WLD" or len(e) != 3 else sorted(s.items())[-1]) for e, s in x.items()} for c, x in list(d.items())[:6]}}; return {c: len(x) for c, x in d.items()}
         m.block("owid_" + slug, b2)

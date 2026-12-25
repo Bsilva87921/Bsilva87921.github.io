@@ -6,9 +6,10 @@ ALIAS = {
     "bolivia": "BOL", "bolivia plurinational state of": "BOL", "brunei": "BRN", "brunei darussalam": "BRN", "burma": "MMR", "myanmar burma": "MMR", "myanmar": "MMR", "cape verde": "CPV", "cabo verde": "CPV", "china": "CHN", "china mainland": "CHN", "congo brazzaville": "COG", "congo": "COG", "republic of the congo": "COG", "republic of congo": "COG", "congo rep": "COG", "congo kinshasa": "COD", "democratic republic of the congo": "COD", "dr congo": "COD", "drc": "COD", "congo dem rep": "COD", "dr congo zaire": "COD", "cote d'ivoire": "CIV", "ivory coast": "CIV",
     "czechia": "CZE", "czech republic": "CZE", "egypt": "EGY", "egypt arab rep": "EGY", "east timor": "TLS", "timor-leste": "TLS", "eswatini": "SWZ", "swaziland": "SWZ", "gambia": "GMB", "gambia the": "GMB", "the gambia": "GMB", "hong kong": "HKG", "china hong kong sar": "HKG", "hong kong sar china": "HKG", "iran": "IRN", "iran islamic republic of": "IRN", "iran islamic rep": "IRN", "korea south": "KOR", "south korea": "KOR", "korea republic of": "KOR", "republic of korea": "KOR", "korea rep": "KOR", "korea north": "PRK", "north korea": "PRK", "democratic people's republic of korea": "PRK", "korea dem people's rep": "PRK", "kyrgyzstan": "KGZ", "kyrgyz republic": "KGZ", "laos": "LAO", "lao pdr": "LAO", "lao people's democratic republic": "LAO", "macedonia": "MKD", "north macedonia": "MKD", "macao": "MAC", "china macao sar": "MAC", "macau": "MAC",
     "micronesia": "FSM", "moldova": "MDA", "republic of moldova": "MDA", "netherlands kingdom of the": "NLD", "netherlands": "NLD", "palestine": "PSE", "west bank and gaza": "PSE", "gaza strip and west bank": "PSE", "state of palestine": "PSE", "russia": "RUS", "russian federation": "RUS", "russia soviet union": "RUS", "slovakia": "SVK", "slovak republic": "SVK", "syria": "SYR", "syrian arab republic": "SYR", "taiwan": "TWN", "taiwan province of china": "TWN", "china taiwan province of": "TWN", "tanzania": "TZA", "united republic of tanzania": "TZA", "turkey": "TUR", "turkiye": "TUR", "united kingdom": "GBR", "uk": "GBR", "united kingdom of great britain and northern ireland": "GBR", "united states": "USA", "united states of america": "USA", "usa": "USA", "venezuela": "VEN", "venezuela bolivarian republic of": "VEN", "venezuela rb": "VEN", "vietnam": "VNM", "viet nam": "VNM", "yemen": "YEM", "yemen rep": "YEM", "yemen north yemen": "YEM", "yemen sanaa": "YEM", "yemen aden": "YEM",
-    "bahamas": "BHS", "bahamas the": "BHS", "somalia": "SOM", "somalia fed rep": "SOM", "european union": "EUU", "eu": "EUU", "world": "WLD", "cambodia": "KHM", "cambodia kampuchea": "KHM", "bosnia-herzegovina": "BIH", "bosnia and herzegovina": "BIH", "serbia": "SRB", "serbia yugoslavia": "SRB", "madagascar": "MDG", "madagascar malagasy": "MDG", "zimbabwe": "ZWE", "zimbabwe rhodesia": "ZWE", "sri lanka": "LKA", "sri lanka ceylon": "LKA", "burkina": "BFA", "burkina faso": "BFA", "kosovo": "XKX", "curacao": "CUW", "saint lucia": "LCA", "st lucia": "LCA", "saint vincent and the grenadines": "VCT", "st vincent and the grenadines": "VCT", "saint kitts and nevis": "KNA", "st kitts and nevis": "KNA", "french guiana": "GUF", "western sahara": "ESH", "south sudan": "SSD", "sudan": "SDN", "trinidad & tobago": "TTO", "trinidad and tobago": "TTO", "sao tome and principe": "STP", "guinea-bissau": "GNB", "gaza": "PSE",
+    "bahamas": "BHS", "bahamas the": "BHS", "somalia": "SOM", "somalia fed rep": "SOM", "european union": "EUU", "eu": "EUU", "world": "WLD", "cambodia": "KHM", "cambodia kampuchea": "KHM", "bosnia-herzegovina": "BIH", "bosnia and herzegovina": "BIH", "serbia": "SRB", "serbia yugoslavia": "SRB", "madagascar": "MDG", "madagascar malagasy": "MDG", "zimbabwe": "ZWE", "zimbabwe rhodesia": "ZWE", "sri lanka": "LKA", "sri lanka ceylon": "LKA", "burkina": "BFA", "burkina faso": "BFA", "kosovo": "XKX", "curacao": "CUW", "saint lucia": "LCA", "st lucia": "LCA", "saint vincent and the grenadines": "VCT", "st vincent and the grenadines": "VCT", "saint kitts and nevis": "KNA", "st kitts and nevis": "KNA", "federated states of micronesia": "FSM", "micronesia fed sts": "FSM", "kingdom of eswatini swaziland": "SWZ", "nauru": "NRU", "czechoslovakia": "CZE", "german democratic republic": "DEU", "germany west germany": "DEU", "macedonia fyr": "MKD", "bahamas the": "BHS", "french guiana": "GUF", "western sahara": "ESH", "south sudan": "SSD", "sudan": "SDN", "trinidad & tobago": "TTO", "trinidad and tobago": "TTO", "sao tome and principe": "STP", "guinea-bissau": "GNB", "gaza": "PSE",
 }
 _names = {}
+_plk = threading.Lock()
 
 
 def norm(s):
@@ -18,6 +19,11 @@ def norm(s):
 
 
 def load():
+    with _plk:
+        return _load()
+
+
+def _load():
     if _names:
         return _names
     try:

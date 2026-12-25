@@ -20,7 +20,7 @@ PINK = {  # Pink Sheet column name (lower case, start) -> id, name, group
     "aluminum": ("p_alu", "Aluminum", "Industrial metals"), "iron ore, cfr spot": ("p_iron", "Iron ore", "Industrial metals"), "copper": ("p_copper", "Copper", "Industrial metals"), "lead": ("p_lead", "Lead", "Industrial metals"), "tin": ("p_tin", "Tin", "Industrial metals"), "nickel": ("p_nickel", "Nickel", "Industrial metals"), "zinc": ("p_zinc", "Zinc", "Industrial metals"),
     "gold": ("p_gold", "Gold", "Precious metals"), "platinum": ("p_plat", "Platinum", "Precious metals"), "silver": ("p_silver", "Silver", "Precious metals"),
 }
-INDEX = {"energy": "i_energy", "non-energy": "i_nonenergy", "total index": "i_total", "agriculture": "i_agri", "food": "i_food", "fertilizers": "i_fert", "metals & minerals": "i_metals", "base metals": "i_base", "precious metals": "i_prec", "raw materials": "i_raw", "grains": "i_grains", "oils & meals": "i_oils", "beverages": "i_bev"}
+INDEX = {"all commodities": "i_total", "energy": "i_energy", "non-energy": "i_nonenergy", "agriculture": "i_agri", "beverages": "i_bev", "food": "i_food", "oils and meals": "i_oils", "grains": "i_grains", "other food": "i_ofood", "raw materials": "i_raw", "timber": "i_timber", "other raw materials": "i_oraw", "fertilizers": "i_fert", "metals and minerals": "i_metals", "base metals": "i_base", "precious metals": "i_prec"}
 
 
 def pink_url():
@@ -59,11 +59,12 @@ def pink():
             ri = list(wi.iter_rows(values_only=True))
             fi = next(i for i, r in enumerate(ri) if r and re.match(r"^\d{4}M\d{2}$", str(r[0] or "")))
             width = max(len(r) for r in ri[:fi + 1])
-            for j in range(1, width):
-                nm = [str(ri[i][j]).strip() for i in range(max(0, fi - 6), fi) if j < len(ri[i]) and ri[i][j]]
-                if nm:
-                    k = re.sub(r"\s+", " ", nm[-1] if not nm[-1].startswith("i") or len(nm) == 1 else nm[-2]).replace("**", "").strip().lower()
-                    idx[k] = {f"{r[0][:4]}-{r[0][5:7]}": f(r[j]) for r in ri[fi:] if r and r[0] and j < len(r) and re.match(r"^\d{4}M\d{2}$", str(r[0]))}
+            head = [" / ".join(str(ri[i][j]).strip() for i in range(max(0, fi - 7), fi) if j < len(ri[i]) and ri[i][j]) for j in range(1, width)]
+            log("  pink index header", head)
+            if "total" not in head[0].lower() or width < 17:
+                raise RuntimeError("index sheet changed: " + str(head)[:200])
+            for j, k in enumerate(INDEX, 1):   # the sheet always lists its sixteen indexes in this order
+                idx[k] = {f"{r[0][:4]}-{r[0][5:7]}": f(r[j]) for r in ri[fi:] if r and r[0] and j < len(r) and re.match(r"^\d{4}M\d{2}$", str(r[0]))}
             return u, out, units, idx
         except Exception as e:  # noqa
             err = e
@@ -76,7 +77,7 @@ MINERALS = {  # commodity -> (id, main measure to use, what it is used for, pric
     "Lithium": ("li", None, "Batteries, ceramics", None), "Cobalt": ("co", "Mine production", "Batteries, superalloys", None), "Nickel": ("ni", "Mine production", "Stainless steel, batteries", "p_nickel"), "Copper": ("cu", "Mine production", "Wiring, motors, buildings", "p_copper"),
     "Rare Earths": ("ree", None, "Magnets, motors, electronics", None), "Graphite (Natural)": ("gr", None, "Battery anodes, steelmaking", None), "Manganese": ("mn", None, "Steel, batteries", None), "Gallium": ("ga", None, "Chips, LEDs, radar", None), "Tungsten": ("w", None, "Cutting tools, defense", None),
     "Antimony": ("sb", None, "Flame retardants, ammunition", None), "Tin": ("sn", None, "Solder, tinplate", "p_tin"), "Zinc": ("zn", "Mine production", "Galvanizing steel", "p_zinc"), "Lead": ("pb", "Mine production", "Car batteries", "p_lead"), "Silver": ("ag", None, "Solar panels, electronics", "p_silver"), "Gold": ("au", None, "Reserves, jewelry, electronics", "p_gold"),
-    "Platinum": ("pt", None, "Catalysts, hydrogen", "p_plat"), "Palladium": ("pd", None, "Catalytic converters", None), "Bauxite": ("al", None, "Aluminum", "p_alu"), "Iron Ore": ("fe", "Usable ore", "Steel", "p_iron"), "Chromium": ("cr", None, "Stainless steel", None), "Vanadium": ("v", None, "Steel, grid batteries", None), "Titanium Mineral Concentrates": ("ti", None, "Aerospace, pigment", None),
+    "Platinum": ("pt", None, "Catalysts, hydrogen", "p_plat"), "Palladium": ("pd", None, "Catalytic converters", None), "Bauxite": ("al", None, "Aluminum", "p_alu"), "Iron Ore": ("fe", "Mine production", "Steel", "p_iron"), "Chromium": ("cr", None, "Stainless steel", None), "Vanadium": ("v", None, "Steel, grid batteries", None), "Titanium Mineral Concentrates": ("ti", None, "Aerospace, pigment", None),
     "Molybdenum": ("mo", None, "Steel alloys", None), "Niobium (Columbium)": ("nb", None, "High-strength steel", None), "Tantalum": ("ta", None, "Capacitors", None), "Fluorspar": ("fl", None, "Steel, refrigerants, batteries", None), "Phosphate Rock": ("p", None, "Fertilizer", "p_phos"), "Potash": ("k", None, "Fertilizer", "p_potash"), "Zirconium": ("zr", None, "Ceramics, reactors", None), "Boron": ("b", None, "Glass, magnets", None), "Barite": ("ba", None, "Drilling fluids", None), "Magnesium Metal": ("mg", None, "Light alloys", None), "Silicon": ("si", None, "Solar cells, alloys", None), "Bismuth": ("bi", None, "Medicines, alloys", None), "Helium": ("he", None, "MRI cooling, chips", None), "Indium": ("in", None, "Touch screens", None), "Tellurium": ("te", None, "Solar cells", None), "Beryllium": ("be", None, "Aerospace alloys", None), "Yttrium": ("y", None, "Phosphors, ceramics", None),
 }
 
@@ -90,11 +91,14 @@ def minerals(m):
             continue
         crit = r[0]["critical_mineral"] == "true"
         prod = [x for x in r if x["measure"] == "Production" and x["year"] == "2025"]
+        if com == "Iron Ore": prod = [x for x in prod if "Usable" in x["detail"]]
+        if com == "Titanium Mineral Concentrates": prod = [x for x in prod if "ilmenite and rutile" in x["detail"] or "world total" not in x["country"].lower()]
         dets = list(dict.fromkeys(x["detail"].split(":")[0] for x in prod))
         det = next((d for d in dets if prefer and prefer.lower() in d.lower()), next((d for d in dets if "mine" in d.lower()), dets[0] if dets else None))
         if det is None:
             continue
         P, tot = {}, None
+        num = lambda x: f(re.sub(r"^[>~<≥]\s*", "", x["value"] or x["value_text"] or ""))
         for x in prod:
             if x["detail"].split(":")[0] != det:
                 continue
@@ -103,27 +107,31 @@ def minerals(m):
                 tot = v
             elif v is not None and "other countries" not in x["country"].lower():
                 P[x["country"]] = v
-        res, rt = {}, None
+        res, rt, atleast = {}, None, False
+        rdet = next((d for d in ("Reserves (million metric tons): Crude", "Reserves: ilmenite and rutile", "Reserves: K2O equivalent") if any(d in x["detail"] for x in r)), "")
         for x in r:
-            if x["measure"] == "Reserves" and x["year"] == "2025":
-                v = f(x["value"])
+            if x["measure"] == "Reserves" and x["year"] == "2025" and rdet in x["detail"]:
+                v = num(x)
+                if "world total" in x["country"].lower() and str(x["value_text"]).startswith(">"): atleast = True
                 if "world total" in x["country"].lower():
                     rt = v if v is not None else rt
                 elif v is not None and "other countries" not in x["country"].lower():
                     res[x["country"]] = max(v, res.get(x["country"], 0))
         unit = prod[0]["unit"]
-        ru = next((x["unit"] for x in r if x["measure"] == "Reserves"), unit)
+        ru = next((x["unit"] for x in r if x["measure"] == "Reserves" and rdet in x["detail"]), unit)
         if not tot:
             tot = sum(P.values()) or None
         if not tot:
             continue
         k = 1000.0 if ("thousand" in unit and "thousand" not in ru and "million" not in ru) else 1.0
-        scale = {"thousand metric tons": 1e3, "million metric tons": 1e6, "metric tons": 1, "kilograms": 1e-3}
+        scale = {"thousand metric": 1e3, "million metric": 1e6, "metric": 1, "kilograms": 1e-3}
+        if com == "Vanadium": ru = "thousand metric tons"   # the release labels these reserves in tons; the report gives thousand tons
         su, sr = next((v for a, v in scale.items() if unit.lower().startswith(a)), None), next((v for a, v in scale.items() if ru.lower().startswith(a)), None)
         yrs = (rt * sr) / (tot * su) if rt and su and sr else (rt / tot if rt and unit == ru else None)
+        if com in ("Platinum", "Palladium"): rt, ru, yrs, atleast = 76e6, "kilograms", 76e6 / (170e3 + 190e3), True   # USGS reports reserves for the platinum group together
         top = sorted(P.items(), key=lambda z: -z[1])[:6]
         hhi = sum((v / tot) ** 2 for v in P.values()) * 1e4
-        out.append(dict(id=mid, n=com.replace(" (Columbium)", "").replace(" (Natural)", "").replace(" Mineral Concentrates", ""), crit=crit, use=use, price=price, unit=unit, det=det, prod=tot, top=[[c, rnd(v / tot * 100, 1)] for c, v in top], hhi=round(hhi), res=rt, resu=ru, rtop=[[c, rnd(v / rt * 100, 1)] for c, v in sorted(res.items(), key=lambda z: -z[1])[:4]] if rt else [], yrs=rnd(yrs, 1) if yrs else None))
+        out.append(dict(id=mid, n=com.replace(" (Columbium)", "").replace(" (Natural)", "").replace(" Mineral Concentrates", ""), crit=crit, use=use, price=price, unit=unit, det=det, prod=tot, top=[[c, rnd(v / tot * 100, 1)] for c, v in top], hhi=round(hhi), res=rt, resu=ru, rtop=[[c, rnd(v / rt * 100, 1)] for c, v in sorted(res.items(), key=lambda z: -z[1])[:4]] if rt else [], yrs=rnd(yrs, 1) if yrs else None, min=atleast))
     if len(out) < 20:
         raise RuntimeError(f"only {len(out)} minerals")
     m.o["x"]["minerals"] = out
@@ -182,9 +190,7 @@ def run():
             m.series(sid, nm, units.get(hit, "$"), "M", "pink", P[hit], extra={"g": grp})
             n += 1
         for k, sid in INDEX.items():
-            hit = next((c for c in idx if c == k), None) or next((c for c in idx if c.startswith(k)), None)
-            if hit:
-                m.series(sid, "World Bank index: " + k.replace("total index", "all commodities"), "2010 = 100", "M", "pink", idx[hit], extra={"g": "Price indexes"})
+            m.series(sid, "World Bank index: " + k, "2010 = 100", "M", "pink", idx[k], extra={"g": "Price indexes"})
         last = max(k for d in P.values() for k, v in d.items() if v is not None)
         m.src("pink", "World Bank Commodity Price Data (The Pink Sheet)", "https://www.worldbank.org/en/research/commodity-markets", last)
         return f"{n} prices to {last}; idx {list(idx)[:16]}"

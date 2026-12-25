@@ -166,7 +166,7 @@ def run():
         def b(slug=slug, k=k):
             d, info = owid(slug); c = next((x for x in d if "yield" in x.lower()), list(d)[0]); m.panel(k, {"y_wheat": "Wheat yield", "y_corn": "Corn (maize) yield", "y_rice": "Rice yield", "y_soy": "Soybean yield"}[k], "t/ha", "o_" + k, owid_iso(d[c]), y0=1961, nd=2); owid_src(m, "o_" + k, info, c); return list(d)
         m.block("owid_" + slug, b, ["c:" + k, "src:o_" + k])
-    for slug in ("maize-attainable-yield", "maize-yield-gap", "wheat-yield-gap", "corn-yield-gap", "attainable-maize-yields", "long-term-cereal-yields-in-the-united-kingdom", "cereal-crop-yield-vs-fertilizer-application", "yields-of-important-staple-crops", "index-of-cereal-production-yield-and-land-use", "long-run-cereal-yields-in-the-uk", "wheat-attainable-yield", "crop-yield-gap", "maize-attainable-yields", "average-corn-yields-in-the-united-states"):
+    for slug in ("maize-attainable-yield", "maize-yield-gap", "index-of-cereal-production-yield-and-land-use"):
         def b2(slug=slug):
             d, info = owid(slug, tries=1); m.o["x"]["yg_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: sorted(s.items())[-1] if len(e) == 3 and e != "WLD" and e != "GBR" and e != "USA" else sorted(s.items())[::3] for e, s in x.items()} for c, x in list(d.items())[:3]}}; return {c: len(x) for c, x in d.items()}
         m.block("owid_" + slug, b2)

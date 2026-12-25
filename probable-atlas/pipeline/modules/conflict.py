@@ -22,11 +22,11 @@ def ucdp_year(m):
 
 def ucdp_cy(m, r, v):
     k = {c.lower(): c for c in r[0]}; cc, yy = k.get("country_cy") or k.get("country"), k.get("year_cy") or k.get("year")
-    get_ = lambda x, n: f(x.get(k.get(n, ""), "")) or 0
+    get_ = lambda x, n: f(x.get(k.get(n) or k.get(n.replace("_cy", "")) or "", "")) or 0
     sb, ns, os_, tot = {}, {}, {}, {}
     for x in r:
         i, y = iso3(x[cc]), int(x[yy]); a = get_(x, "sb_total_deaths_best_cy"); b = get_(x, "ns_total_deaths_best_cy"); c = get_(x, "os_total_deaths_best_cy")
-        if not i: log("  no iso", x[cc]); continue
+        if not i: continue
         for D, val in ((sb, a), (ns, b), (os_, c), (tot, a + b + c)): D.setdefault(i, {})[y] = D.get(i, {}).get(y, 0) + val
     m.panel("deaths", "Deaths in organized violence", "people", "ucdp", {i: d for i, d in tot.items() if any(d.values())}, y0=1989, nd=0)
     for sid, nm, D in (("d_sb", "Deaths in wars involving a state", sb), ("d_ns", "Deaths in conflicts between groups", ns), ("d_os", "Deaths in attacks on civilians", os_)):
@@ -73,7 +73,7 @@ def ucdp_now(m):
         try: got.append((k, add(text(f"https://ucdp.uu.se/downloads/candidateged/GEDEvent_v{yy}_0_{k}.csv", tries=1, timeout=120))))
         except Exception: pass  # noqa
     if not months: raise RuntimeError("no candidate files")
-    ms = sorted(x for x in months if x.startswith(str(YEAR))); m.o["x"]["now"] = {"m": ms, "d": {i: [sum(v.get(x, [0, 0, 0])) for x in ms] for i, v in D.items() if sum(sum(v.get(x, [0, 0, 0])) for x in ms) >= 5}, "t": [[sum(v.get(x, [0, 0, 0])[j] for v in D.values()) for x in ms] for j in range(3)]}
+    lastk = max([int(g[0][1:]) if isinstance(g[0], str) else g[0] for g in got]); ms = sorted(x for x in months if x.startswith(str(YEAR)) and int(x[5:]) <= lastk); m.o["x"]["now"] = {"m": ms, "d": {i: [sum(v.get(x, [0, 0, 0])) for x in ms] for i, v in D.items() if sum(sum(v.get(x, [0, 0, 0])) for x in ms) >= 5}, "t": [[sum(v.get(x, [0, 0, 0])[j] for v in D.values()) for x in ms] for j in range(3)]}
     m.src("cand", "UCDP Candidate Events (monthly, preliminary)", "https://ucdp.uu.se/downloads/", ms[-1], "Hegre et al. (2020)")
     return f"{ms[0]}..{ms[-1]} {got}"
 
@@ -112,8 +112,7 @@ def gpr(m):
     im = h.index("month"); D = {c: {} for c in h}
     for i in range(1, sh.nrows):
         r = sh.row_values(i); a = r[im]
-        if isinstance(a, float): d = xlrd.xldate_as_tuple(a, b.datemode); k = ym(d[0], d[1])
-        else: k = str(a)[:7]
+        k = ymadd("1900-01", i - 1)   # one row a month from January 1900
         for c, v in zip(h, r):
             if c != "month" and isinstance(v, float): D[c][k] = v
     for c, sid, nm in (("GPR", "gpr", "Geopolitical risk index"), ("GPRT", "gprt", "Geopolitical threats"), ("GPRA", "gpra", "Geopolitical acts"), ("GPRH", "gprh", "Geopolitical risk, long history")):
@@ -155,10 +154,13 @@ def views(m):
 
 def aid(m):
     j = jget(f"https://api.hpc.tools/v2/public/plan/year/{YEAR}", tries=3, timeout=90)["data"]; g = {}
-    try:
-        q = jget(f"https://api.hpc.tools/v2/public/fts/flow?year={YEAR}&groupby=plan", tries=3, timeout=120)["data"]["report3"]["fundingTotals"]["objects"][0]["singleFundingObjects"]; g = {str(x.get("id")): x.get("totalFunding") for x in q}
-    except Exception as e:  # noqa
-        log("  fts flow", str(e)[:140])
+    for u, pick in ((f"https://api.hpc.tools/v2/public/plan/overview/progress/{YEAR}", lambda d: {str(x["id"]): (x.get("funding") or {}).get("totalFunding") for x in d["plans"]}), (f"https://api.hpc.tools/v2/public/fts/flow?year={YEAR}&groupby=plan", lambda d: {str(x.get("id")): x.get("totalFunding") for x in d["report3"]["fundingTotals"]["objects"][0]["singleFundingObjects"]})):
+        try:
+            g = {a: b for a, b in pick(jget(u, tries=2, timeout=120)["data"]).items() if b}
+            log("  fts funding", u[-40:], len(g), list(g.items())[:3])
+            if g: break
+        except Exception as e:  # noqa
+            log("  fts", u[-40:], str(e)[:140])
     out = []
     for p in j:
         req = f((p.get("revisedRequirements") if p.get("revisedRequirements") is not None else p.get("origRequirements"))); nm = (p.get("planVersion") or {}).get("name") or p.get("name")
@@ -178,10 +180,10 @@ def run():
     m.block("gpr", lambda: gpr(m), ["s:gpr", "s:gprt", "s:gpra", "s:gprh", "s:gprd", "x:gprc", "src:gpr"])
     m.block("views", lambda: views(m), ["x:views", "src:views"])
     m.block("aid", lambda: aid(m), ["x:plans", "src:fts"])
-    for code, cid, nm, u in (("MS.MIL.XPND.GD.ZS", "mil", "Military spending, share of GDP", "%"), ("MS.MIL.XPND.CD", "milusd", "Military spending", "$"), ("VC.IHR.PSRC.P5", "homi", "Homicides per 100,000 people", ""), ("SM.POP.RHCR.EO", "refo", "Refugees by origin", "people"), ("SM.POP.RHCR.EA", "refa", "Refugees hosted", "people"), ("PV.EST", "stab", "Political stability", "−2.5 to 2.5"), ("SP.POP.TOTL", "pop", "Population", "people")):
-        m.block("wb_" + cid, lambda code=code, cid=cid, nm=nm, u=u: m.panel(cid, nm, u, "wb", wb(code, 1990, 3 if code == "PV.EST" else None)), ["c:" + cid])
+    for code, cid, nm, u in (("MS.MIL.XPND.GD.ZS", "mil", "Military spending, share of GDP", "%"), ("MS.MIL.XPND.CD", "milusd", "Military spending", "$"), ("VC.IHR.PSRC.P5", "homi", "Homicides per 100,000 people", ""), ("SM.POP.RHCR.EO", "refo", "Refugees by origin", "people"), ("SM.POP.RHCR.EA", "refa", "Refugees hosted", "people"), ("SP.POP.TOTL", "pop", "Population", "people")):
+        m.block("wb_" + cid, lambda code=code, cid=cid, nm=nm, u=u: m.panel(cid, nm, u, "wb", wb(code, 1990)), ["c:" + cid])
     m.src("wb", "World Bank, World Development Indicators (SIPRI, UNODC, UNHCR data)", "https://data.worldbank.org/")
-    for slug in ("deaths-in-armed-conflicts-by-type", "deaths-in-state-based-conflicts-by-type", "deaths-in-armed-conflicts", "number-of-armed-conflicts", "estimated-nuclear-warhead-inventories", "nuclear-warhead-inventories", "nuclear-warhead-stockpiles-lines", "un-peacekeeping-forces", "number-of-un-peacekeepers", "deaths-in-wars-project-mars", "battle-related-deaths-in-state-based-conflicts-since-1946"):
+    for slug in ("deaths-in-state-based-conflicts-by-type", "nuclear-warhead-stockpiles-lines", "un-peacekeeping-forces"):
         def b(slug=slug):
             d, info = owid(slug, tries=1); m.o["x"]["o_" + slug.replace("-", "_")] = {"cols": info["cols"], "t": info["title"], "d": {c: {e: [[a, rnd(v)] for a, v in sorted(s.items())[-120:]] for e, s in x.items() if e == "WLD" or len(x) < 14} for c, x in list(d.items())[:8]}}; owid_src(m, "o_" + slug.replace("-", "_"), info); return {c: len(x) for c, x in d.items()}
         m.block("owid_" + slug, b, ["x:o_" + slug.replace("-", "_"), "src:o_" + slug.replace("-", "_")])
