@@ -23,7 +23,7 @@
 .read p{margin:6px 0;color:var(--ink-2);font-size:14.5px;max-width:95ch}
 .read .pill-row{margin-top:10px}
 .sig .sigc{display:flex;flex-direction:column;gap:6px}
-.sig .big{font:600 26px/1.1 var(--f-serif);color:var(--ink)}
+.sig .big{font:650 28.5px/1.1 var(--f-serif);font-variant-numeric:lining-nums proportional-nums;color:var(--ink)}
 .sig .big small{font:500 13px var(--f-sans);color:var(--muted)}
 .sig .big.sm{font-size:18px;text-align:center}
 .sig .gauge{justify-content:center}

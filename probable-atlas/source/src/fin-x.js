@@ -12,7 +12,7 @@ const FINX = (() => {
   /* ---------- kit setup ---------- */
   ALERT.init({ app: 'Probable Atlas', key: 'atlas-fin', icon: '../icons/atlas-192.png' });
   FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your markets, and you get an alert when it makes a big move or a 52-week high or low.' });
-  SHARE.brand({ name: 'Probable Atlas Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#f4bd5a', bg: ['#0a1228', '#1f3a70'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Newsreader",Georgia,serif', fb: '"Instrument Sans",system-ui,sans-serif', fm: '"Instrument Sans",system-ui,sans-serif' });
+  SHARE.brand({ name: 'Probable Atlas Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#f4bd5a', bg: ['#0a1228', '#1f3a70'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   function move(id) {   // today's move: % for prices, basis points for rates
@@ -41,8 +41,8 @@ const FINX = (() => {
   const about = (it, id) => { const re = kwFor(id); return !!re && re.test(it.t + ' ' + (it.x || '')); };
   const myIds = () => FAV.list('mkt:').map(f => f.key.slice(4)).filter(id => F.has(id));
   NEWS.init({
-    url: [NEWS_URL], embed: 'ATLAS_NEWS', title: 'Market news',
-    lede: 'Stocks, bonds and rates, the Fed, earnings, commodities, currencies and crypto, newest first.',
+    url: [NEWS_URL], full: 'atlas', embed: 'ATLAS_NEWS', title: 'Market news',
+    lede: 'Stocks, bonds and rates, the Fed, earnings, commodities, currencies and crypto, from established newsrooms and official bodies. Stories marked Full article open right here.',
     empty: 'Headlines are on their way: the news job refreshes about every half hour.',
     topics: () => {
       const T = [];

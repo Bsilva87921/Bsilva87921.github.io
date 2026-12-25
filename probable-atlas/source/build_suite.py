@@ -89,7 +89,7 @@ def page(m, ver):
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icons/atlas-192.png"><link rel="apple-touch-icon" href="{root}icons/atlas-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Atlas"><meta name="theme-color" content="{m["t2"]}">'
             f"{BOOT}<script>window.ATLAS_ROOT='{root}'</script>"
-            f'<link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/newsreader.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/instrument-sans.woff2" crossorigin>'
+            f'<link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/libre-caslon-condensed.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/public-sans.woff2" crossorigin>'
             f'<link rel="stylesheet" href="{v("atlas.css")}"><style>:root{{--t1:{m["t1"]};--t2:{m["t2"]};--ad:{m["ad"]};--al:{m["al"]}}}</style><script src="{root}ai-config.js"></script>')
     return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(m)}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}</body></html>\n'
 
@@ -121,12 +121,24 @@ def hosted(files, data, out, first):
     for f in os.listdir(os.path.join(SITE, 'pics')):
         if f.endswith('.webp'): shutil.copy(os.path.join(SITE, 'pics', f), os.path.join(out, 'pics', f))
     shutil.copy(os.path.join(SITE, '..', 'assets/probable-3d/probable-3d.js'), out)
+    # the news: nothing remote loads there, so no pictures, and no articles whose publisher asks for its reading counter; the saved
+    # lists hold the newest whole articles that remain and a smaller share of headlines
+    full, wanted = {}, {}
+    for f in os.listdir(data):
+        if f.startswith('news-full-') and not f.startswith('news-full-gu'): full[f[10:-5]] = {i: r for i, r in json.load(open(os.path.join(data, f), encoding='utf-8'))['a'].items() if not r.get('px')}
     for f in sorted(os.listdir(data)):
-        if not f.endswith('.json') or f in ('mod-status.json',): continue
+        if not f.endswith('.json') or f in ('mod-status.json',) or f.startswith('news-full-'): continue
         j = json.load(open(os.path.join(data, f), encoding='utf-8'))
-        if f.startswith('news'):   # pictures from news sites cannot load there
-            j['items'] = [{q: v for q, v in x.items() if q != 'img' and not (q == 'body' and len(''.join(v)) > 9000)} for x in j.get('items', [])][:60]
+        if f.startswith('news'):
+            own = {'news.json': 'atlas'}.get(f, f[7:-5] if f.startswith('news-m-') else ''); W, H = [], []
+            for x in j.get('items', []):
+                k = x.get('ff') or own; whole = x.get('fx') and x['id'] in full.get(k, {})
+                if x.get('fx') and not whole: continue
+                (W if whole else H).append({q: v for q, v in x.items() if q != 'img'})
+                if whole and len(W) <= 30: wanted.setdefault(k, set()).add(x['id'])
+            j['items'] = sorted(W[:30] + H[:20], key=lambda x: x.get('d') or '', reverse=True)
         json.dump(j, open(os.path.join(out, 'data', f), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    for k, ids in wanted.items(): json.dump({'a': {i: full[k][i] for i in ids}}, open(os.path.join(out, 'data', f'news-full-{k}.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     P = {m['k']: {'h': body(m), 'r': script(m['k']), 's': starter(m['k']), 'c': [m['t1'], m['t2'], m['ad'], m['al']]} for m in mods() if script(m['k']) in files}
     one = next(m for m in mods() if m['k'] == first); e = html.escape
     about = f"{DESC[first]} This page also holds the rest of Probable Atlas: twelve modules on the economy, markets, weather, food, health, politics and more, an insights reel, and Mercator, an AI guide that answers from the data."
@@ -145,7 +157,7 @@ if __name__ == '__main__':
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(m, ver))
         done.append(m['k'])
     # the offline worker lists every page and file of this build, and its version changes with them
-    shell = ['/probable-atlas/' + m['slug'] for m in mods() if m['k'] in done] + [f'/probable-atlas/kit/{n}?v={ver[n]}' for n in files] + ['/probable-atlas/kit/fonts/' + f for f in sorted(os.listdir(os.path.join(KIT, 'fonts'))) if f.endswith('.woff2')] + ['/probable-atlas/manifest.webmanifest', '/probable-atlas/icons/atlas-192.png', '/probable-atlas/icons/atlas-512.png', '/probable-atlas/ai-config.js', '/probable-atlas/pics/mercator-face.webp']
+    shell = ['/probable-atlas/' + m['slug'] for m in mods() if m['k'] in done] + [f'/probable-atlas/kit/{n}?v={ver[n]}' for n in files] + ['/probable-atlas/kit/fonts/' + f for f in sorted(os.listdir(os.path.join(KIT, 'fonts'))) if f.endswith('.woff2') and '-ext' not in f] + ['/probable-atlas/manifest.webmanifest', '/probable-atlas/icons/atlas-192.png', '/probable-atlas/icons/atlas-512.png', '/probable-atlas/ai-config.js', '/probable-atlas/pics/mercator-face.webp']
     shell.sort(key=lambda u: not u.endswith('/app/'))
     with open(os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8') as f: f.write(read('sw.js').replace('__VER__', hashlib.sha1(''.join(ver[n] for n in files).encode()).hexdigest()[:8]).replace('__SHELL__', json.dumps(shell)))
     print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', done)

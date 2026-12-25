@@ -48,7 +48,7 @@ const K = (() => {
     const t = Date.parse(iso); if (!isFinite(t)) return '';
     const h = (Date.now() - t) / 36e5;
     if (h < 1) return 'under an hour ago';
-    if (h < 36) return Math.round(h) + ' hours ago';
+    if (h < 36) return Math.round(h) < 2 ? 'an hour ago' : Math.round(h) + ' hours ago';
     return Math.round(h / 24) + ' days ago';
   }
 

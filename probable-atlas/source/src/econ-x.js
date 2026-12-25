@@ -14,7 +14,7 @@ const EX = (() => {
   /* ---------- kit setup ---------- */
   ALERT.init({ app: 'Probable Atlas', key: 'atlas-econ', icon: 'icons/atlas-192.png' });
   FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your countries, its headlines get a filter of their own, and you get alerts when it is in the news or its forecast changes.' });
-  SHARE.brand({ name: 'Probable Atlas Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#56d3c3', bg: ['#07262c', '#17696a'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Newsreader",Georgia,serif', fb: '"Instrument Sans",system-ui,sans-serif', fm: '"Instrument Sans",system-ui,sans-serif' });
+  SHARE.brand({ name: 'Probable Atlas Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#56d3c3', bg: ['#07262c', '#17696a'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   const g = iso => E.imf('NGDP_RPCH', iso, E.CY), inf = iso => E.imf('PCPIPCH', iso, E.CY);
@@ -39,8 +39,8 @@ const EX = (() => {
   const RE = {}; const about = (it, iso) => { const re = RE[iso] || (RE[iso] = reFor(iso)); return !!re && re.test(it.t + ' ' + (it.x || '')); };
   const myIsos = () => FAV.list('cty:').map(f => f.key.slice(4)).filter(iso => E.BYISO[iso]);
   NEWS.init({
-    url: [NEWS_URL], embed: 'ATLAS_NEWS', title: 'Economy news',
-    lede: 'Growth, inflation, jobs, central banks and trade around the world, with official releases from the Federal Reserve, the ECB and BEA, newest first.',
+    url: [NEWS_URL], full: 'atlas', embed: 'ATLAS_NEWS', title: 'Economy news',
+    lede: 'Growth, inflation, jobs, central banks and trade around the world, from established newsrooms and official bodies. Stories marked Full article open right here.',
     empty: 'Headlines are on their way: the news job refreshes about every half hour.',
     topics: () => {
       const T = [], sc = STATE.scope;
