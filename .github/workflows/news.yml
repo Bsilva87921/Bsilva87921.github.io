@@ -15,6 +15,10 @@ on:
         description: "Only check the sources: feeds, licences and republishing rules (nothing is saved)"
         type: boolean
         default: false
+      only:
+        description: "With the check: only these sources (ids from check_sources.py, spaces between)"
+        type: string
+        default: ""
   push:
     branches: ["main"]
     paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", ".github/workflows/news.yml"]
@@ -34,7 +38,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python probable-atlas/pipeline/check_sources.py
+      - run: python probable-atlas/pipeline/check_sources.py $ONLY
+        env:
+          ONLY: ${{ inputs.only }}
   news:
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.check) }}
     runs-on: ubuntu-latest

@@ -288,8 +288,19 @@ def img_of(el, desc):
     return None
 
 
+def tidy_xml(raw):
+    """Feeds are sometimes not quite XML: HTML names for characters, stray control characters, blank lines before the first tag."""
+    s = raw.decode('utf-8', 'replace') if isinstance(raw, bytes) else raw
+    s = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', s).lstrip('\ufeff \t\r\n')
+    s = re.sub(r'&(?!(?:amp|lt|gt|quot|apos);)([A-Za-z][A-Za-z0-9]*);', lambda m: html.unescape(m[0]) if html.unescape(m[0]) != m[0] else '&amp;' + m[1] + ';', s)
+    return re.sub(r'^<\?xml[^>]*\?>', '', s).encode('utf-8')
+
+
 def parse_feed(raw):
-    root = ET.fromstring(raw)
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        root = ET.fromstring(tidy_xml(raw))
     out = []
     if root.tag.endswith('rss') or root.find('channel') is not None:
         for it in root.iter('item'):

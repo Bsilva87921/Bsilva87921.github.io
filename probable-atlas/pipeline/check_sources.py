@@ -92,6 +92,49 @@ CANDIDATES = [
     ('nih', 'NIH', ['https://www.nih.gov/news-releases/feed.xml', 'https://www.nih.gov/news-events/news-releases/rss.xml'], []),
     ('fda', 'FDA', ['https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml'], []),
     ('nws', 'National Hurricane Center', ['https://www.nhc.noaa.gov/index-at.xml'], []),
+    # second round: rules or feeds that the first look could not settle
+    ('r-invmw', 'Investigate Midwest', ['https://www.investigatemidwest.org/rss/', 'https://investigatemidwest.org/feed/'], ['https://www.investigatemidwest.org/republish-our-work/']),
+    ('r-grist', 'Grist', ['https://grist.org/feed/'], ['https://grist.org/terms/', 'https://grist.org/politics/california-governor-gavin-newsoms-complicated-climate-legacy/']),
+    ('r-ycc', 'Yale Climate Connections', ['https://yaleclimateconnections.org/feed/'], ['https://yaleclimateconnections.org/2026/12/an-electric-bus-for-dogs-is-turning-heads-in-savannah-georgia/']),
+    ('r-votebeat', 'Votebeat', ['https://www.votebeat.org/arc/outboundfeeds/rss/'], ['https://www.votebeat.org/pages/republishing/', 'https://www.votebeat.org/republish/texas/2026/12/23/trump-department-justice-request-texas-voter-roll-2026-election/']),
+    ('r-healthbeat', 'Healthbeat', ['https://www.healthbeat.org/arc/outboundfeeds/rss/?outputType=xml', 'https://www.healthbeat.org/arc/outboundfeeds/rss/category/national/?outputType=xml'], []),
+    ('r-mit', 'MIT News', ['https://news.mit.edu/rss/feed'], ['https://news.mit.edu/terms-of-use']),
+    ('r-un', 'UN News', ['https://news.un.org/feed/subscribe/en/news/all/rss.xml'], ['https://www.un.org/en/about-us/copyright', 'https://www.un.org/en/about-us/terms-of-use']),
+    ('r-fao', 'FAO', ['https://www.fao.org/newsroom/en/rss', 'https://www.fao.org/newsroom/rss-feeds/en', 'https://www.fao.org/news/rss-feed/en/', 'https://www.fao.org/feeds/fao-newsroom-rss', 'https://www.fao.org/newsroom/feed/en'], ['https://www.fao.org/newsroom/en']),
+    ('r-scidev', 'SciDev.Net', ['https://www.scidev.net/global/feed/', 'https://www.scidev.net/global/news/feed/'], []),
+    ('r-hcn', 'High Country News', ['https://www.hcn.org/feed/'], ['https://www.hcn.org/syndication/']),
+    ('r-canary', 'Canary Media', ['https://www.canarymedia.com/rss.rss', 'https://www.canarymedia.com/feed', 'https://www.canarymedia.com/articles.rss'], ['https://www.canarymedia.com/republish', 'https://www.canarymedia.com/about']),
+    ('r-yonder', 'The Daily Yonder', ['https://dailyyonder.com/feed/'], ['https://dailyyonder.com/republishing-guidelines/', 'https://dailyyonder.com/republish/']),
+    ('r-floodl', 'Floodlight', ['https://floodlightnews.org/rss/'], ['https://floodlightnews.org/republish/']),
+    ('r-sentient', 'Sentient', ['https://sentientmedia.org/feed/'], ['https://sentientmedia.org/republish/', 'https://sentientmedia.org/republishing-guidelines/']),
+    ('r-nyfed', 'Liberty Street Economics', ['https://libertystreeteconomics.newyorkfed.org/feed/'], ['https://www.newyorkfed.org/privacy/termsofuse', 'https://www.newyorkfed.org/termsofuse', 'https://libertystreeteconomics.newyorkfed.org/about-the-blog/']),
+    ('r-stlfed', 'St. Louis Fed', ['https://www.stlouisfed.org/rss/page%20resources/publications/blog-entries', 'https://www.stlouisfed.org/on-the-economy/rss'], ['https://www.stlouisfed.org/about-us/legal-information', 'https://www.stlouisfed.org/legal']),
+    ('r-sffed', 'San Francisco Fed', ['https://www.frbsf.org/research-and-insights/publications/economic-letter/feed/', 'https://www.frbsf.org/feed/'], ['https://www.frbsf.org/terms-of-use/', 'https://www.frbsf.org/about-us/terms-of-use/']),
+    ('r-dalfed', 'Dallas Fed', ['https://www.dallasfed.org/rss/research.xml', 'https://www.dallasfed.org/rss/news.xml'], ['https://www.dallasfed.org/terms', 'https://www.dallasfed.org/tools/terms']),
+    ('r-rba', 'Reserve Bank of Australia', ['https://www.rba.gov.au/rss/rss-cb-media-releases.xml', 'https://www.rba.gov.au/rss/rss-cb-speeches.xml'], ['https://www.rba.gov.au/copyright/']),
+    ('r-boc', 'Bank of Canada', ['https://www.bankofcanada.ca/content_type/press-releases/feed/', 'https://www.bankofcanada.ca/utility/news/feed/'], ['https://www.bankofcanada.ca/terms/']),
+    ('r-boe', 'Bank of England', ['https://www.bankofengland.co.uk/rss/news', 'https://www.bankofengland.co.uk/rss/speeches'], ['https://www.bankofengland.co.uk/legal']),
+    ('r-statcan', 'Statistics Canada', ['https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom', 'https://www150.statcan.gc.ca/n1/dai-quo/ssi/homepage/rel-com/all_subjects-eng.atom'], ['https://www.statcan.gc.ca/en/terms-conditions/open-licence']),
+    ('r-ons', 'ONS', ['https://www.ons.gov.uk/releasecalendar?rss', 'https://www.ons.gov.uk/publications?rss'], []),
+    ('r-beis', 'UK energy department', [GOV + 'department-for-energy-security-and-net-zero'], []),
+    ('r-defra', 'Defra', [GOV + 'department-for-environment-food-rural-affairs'], []),
+    ('r-dsit', 'UK science department', [GOV + 'department-for-science-innovation-and-technology'], []),
+    ('r-no10', 'UK Prime Minister', [GOV + 'prime-ministers-office-10-downing-street'], []),
+    ('r-dhsc', 'UK health department', [GOV + 'department-of-health-and-social-care'], []),
+    ('r-nasa', 'NASA', ['https://www.nasa.gov/news-release/feed/', 'https://www.nasa.gov/technology/feed/'], []),
+    ('r-voa', 'VOA', ['https://www.voanews.com/api/zq$omekvi_', 'https://www.voanews.com/api/z-$otevtiq'], ['https://www.voanews.com/p/5338.html']),
+    ('r-convag', 'The Conversation', [C + 'topics/agriculture-1012/articles.atom', C + 'topics/farming-1101/articles.atom', C + 'topics/food-system-3103/articles.atom'], []),
+    ('r-convmin', 'The Conversation', [C + 'topics/energy-662/articles.atom', C + 'topics/critical-minerals-41188/articles.atom', C + 'topics/mining-303/articles.atom'], []),
+    ('r-convpov', 'The Conversation', [C + 'topics/poverty-498/articles.atom', C + 'topics/hunger-2091/articles.atom', C + 'topics/famine-4040/articles.atom', C + 'topics/humanitarian-aid-4044/articles.atom'], []),
+    ('r-hill', 'The Texas Tribune', ['https://feeds.texastribune.org/feeds/main/', 'https://www.texastribune.org/feeds/main/'], ['https://www.texastribune.org/republishing-guidelines/']),
+    ('r-capital', 'CalMatters', ['https://calmatters.org/feed/'], ['https://calmatters.org/republish/', 'https://calmatters.org/about/policies/republishing/']),
+    ('r-markup', 'The Markup', ['https://themarkup.org/feeds/rss.xml'], ['https://themarkup.org/republish']),
+]
+JSON_APIS = [
+    ('EC press corner', 'https://ec.europa.eu/commission/presscorner/api/documents?reference=STATEMENT/26/2927&language=en'),
+    ('World Bank news', 'https://search.worldbank.org/api/v2/news?format=json&rows=3&lang_exact=English&sort=lnchdt&order=desc'),
+    ('GOV.UK content', 'https://www.gov.uk/api/content/government/news/over-150-defence-sites-become-anti-drone-zones-as-part-of-enhanced-base-security-measures'),
+    ('CDC media', 'https://tools.cdc.gov/api/v2/resources/media/767280.json'),
 ]
 WORDS = re.compile(r'licen[cs]|creative commons|republish|reproduc|automat|wholesale|systematic|scrap|\bbots?\b|pixel|counter|tracking|\bedit|commercial|\bfeeds?\b|\brss\b|\bapps?\b|aggregat|attribut|credit|public domain|copyright|reuse|re-use', re.I)
 CCURL = re.compile(r'creativecommons\.org/(?:licenses|publicdomain)/[a-z-]+/[\d.]+', re.I)
@@ -120,7 +163,7 @@ def rules(url):
 
 def feed(url):
     raw = N.get(url, 25)
-    root = ET.fromstring(raw); rows = []
+    root = ET.fromstring(N.tidy_xml(raw)); rows = []
     for it in list(root.iter('item')) or root.findall('atom:entry', N.NS):
         if it.tag == 'item':
             u = (it.findtext('link') or it.findtext('guid') or '').strip(); body = it.findtext('content:encoded', namespaces=N.NS) or it.findtext('description') or ''
@@ -162,7 +205,17 @@ def one(c):
     return '\n'.join(out)
 
 
+def api(a):
+    try:
+        raw = N.get(a[1], 25).decode('utf-8', 'replace'); return f'\n== api {a[0]}: {len(raw)} characters\n   ' + re.sub(r'\s+', ' ', raw)[:1800]
+    except Exception as e:
+        return f'\n== api {a[0]}: {type(e).__name__} {str(e)[:80]}'
+
+
 if __name__ == '__main__':
     only = set(sys.argv[1:])
+    if 'apis' in only:
+        for a in JSON_APIS: print(api(a), flush=True)
+    if 'round2' in only: only |= {c[0] for c in CANDIDATES if c[0].startswith('r-')}
     with ThreadPoolExecutor(8) as ex:
         for r in ex.map(one, [c for c in CANDIDATES if not only or c[0] in only]): print(r, flush=True)
