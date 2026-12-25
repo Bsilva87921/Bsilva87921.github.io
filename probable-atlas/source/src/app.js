@@ -111,7 +111,7 @@ const APP = (() => {
     REEL.mount('#agReel', { title: 'Insights', lede: 'What stands out in the data today.' });
     try { await E.load(); } catch (e) { console.error(e); $('#main').innerHTML = `<div class="card empty">The data did not load. Check your connection, then <button type="button" class="lk" onclick="location.reload()">try again</button>.</div>`; $('#fresh').textContent = 'Data did not load'; $('#agReads').hidden = true; return; }
     E.buildCatalog(); header(); hashRoute();
-    CH.init(GUIDEA.wrap('econ', ECHAT.adapter(), { can: 'any of 190 economies, the US recession and inflation models, forecasts and what-if scenarios', own: q => !!ECHAT.indicatorOf(q), foot: 'Answers come from World Bank, IMF and Federal Reserve data and the models on this page.' }), STATE);
+    CH.init(GUIDEA.wrap('econ', ECHAT.adapter(), { can: 'any of 190 economies, the US recession and inflation models, forecasts and what-if scenarios', own: q => !!ECHAT.indicatorOf(q) || ECHAT.scenario(q), foot: 'Answers come from World Bank, IMF and Federal Reserve data and the models on this page.' }), STATE);
     try { FX.init(STATE); } catch (e) { console.error(e); }
     try { EX.init(STATE); } catch (e) { console.error(e); }
     render(true);

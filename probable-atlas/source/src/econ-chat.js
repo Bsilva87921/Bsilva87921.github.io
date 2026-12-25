@@ -15,7 +15,7 @@ const ECHAT = (() => {
     if (/\b(world|global)\b/.test(q)) found.push({ iso: 'WLD', i: q.search(/\b(world|global)\b/) });
     const seen = new Set(); return found.sort((a, b) => a.i - b.i).map(f => f.iso).filter(x => !seen.has(x) && seen.add(x));
   }
-  const IALIAS = [[/next year'?s? growth|growth next year|growth forecast|grow next year/, 'g1'], [/youth unemployment/, 'youth'], [/per (capita|person)|income per|how rich|richest|poorest|gdp per/, 'gdppc'], [/\bppp\b/, 'ppppc'], [/unemployment|jobless|joblessness/, 'unemp'], [/inflation|prices|cost of living/, 'inf'], [/debt to gdp|government debt|public debt|national debt|\bdebt\b/, 'debt'], [/deficit|budget|fiscal balance/, 'bal'], [/current account/, 'ca'], [/\btrade\b|openness/, 'trade'], [/\bfdi\b|foreign direct investment/, 'fdi'], [/reserves/, 'res'], [/external debt/, 'xdebt'], [/investment/, 'inv'], [/savings/, 'sav'], [/manufacturing/, 'manuf'], [/r&d|research/, 'rd'], [/internet/, 'net'], [/corruption/, 'cc'], [/rule of law/, 'rl'], [/government effectiveness|governance/, 'ge'], [/inequality|gini/, 'gini'], [/poverty|poor people/, 'pov'], [/life expectancy/, 'life'], [/population|people live/, 'pop'], [/share of (the )?world/, 'share'], [/biggest economy|largest economy|size of the economy|\bgdp\b(?! growth)/, 'gdp'], [/growth|growing|grow|expansion/, 'g']];
+  const IALIAS = [[/next year'?s? growth|growth next year|growth forecast|grow next year/, 'g1'], [/youth unemployment/, 'youth'], [/per (capita|person)|income per|how rich|richest|poorest|gdp per/, 'gdppc'], [/\bppp\b/, 'ppppc'], [/unemployment|jobless|joblessness/, 'unemp'], [/inflation|prices|cost of living/, 'inf'], [/debt to gdp|government debt|public debt|national debt|\bdebt\b|\bowes?\b|indebted/, 'debt'], [/deficit|budget|fiscal balance/, 'bal'], [/current account/, 'ca'], [/\btrade\b|openness/, 'trade'], [/\bfdi\b|foreign direct investment/, 'fdi'], [/reserves/, 'res'], [/external debt/, 'xdebt'], [/investment/, 'inv'], [/savings/, 'sav'], [/manufacturing/, 'manuf'], [/r&d|research/, 'rd'], [/internet/, 'net'], [/corruption/, 'cc'], [/rule of law/, 'rl'], [/government effectiveness|governance/, 'ge'], [/inequality|gini/, 'gini'], [/poverty|poor people/, 'pov'], [/life expectancy/, 'life'], [/population|people live/, 'pop'], [/share of (the )?world/, 'share'], [/biggest economy|largest economy|size of the economy|\bgdp\b(?! growth)/, 'gdp'], [/growth|growing|grow|expansion|shrink|contract(ing|ion)|in recession/, 'g']];
   const indicatorOf = raw => { const q = N.norm(raw); const m = IALIAS.find(([re]) => re.test(q)); return m ? m[1] : null; };
   const nameOf = iso => iso === 'WLD' ? 'the world' : E.name(iso);
   const val = (id, iso) => { const ind = E.indById(id); return ind ? ind.get(iso) : null; };
@@ -34,13 +34,13 @@ const ECHAT = (() => {
     const q = N.norm(raw), b = usBase(), sc = Object.assign({}, b), notes = [];
     const n = s => parseFloat(s);
     let m;
-    if ((m = q.match(/(?:fed|fed funds|policy rate|interest rates?|rates?)\s(?:\w+\s){0,2}?(cut|cuts|lower|lowers|fall|falls|drop|drops|hike|hikes|raise|raises|rise|rises|up|down)\s(?:\w+\s){0,2}?(?:by\s)?(\d+(?:\.\d+)?)\s?(%|bp|bps|basis points|points?|pp)?/))) { let v = n(m[2]); if (/bp|basis/.test(m[3] || '') || v >= 20) v /= 100; const d = /cut|lower|fall|drop|down/.test(m[1]) ? -v : v; sc.ff = b.ff + d; sc.y3m = b.y3m + d; notes.push(`fed funds ${sgn(d, 2, ' pp')}`); }
-    if ((m = q.match(/(?:10-year|10 year|long rates?|treasury yield)\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s(\d+(?:\.\d+)?)/))) { sc.y10 = n(m[1]); notes.push(`10-year at ${num(sc.y10, 2)}%`); }
-    if ((m = q.match(/oil\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s\$?(\d+)/))) { sc.oil = n(m[1]); notes.push(`oil at $${m[1]}`); }
-    else if ((m = q.match(/oil\s(?:\w+\s){0,2}?(rise|rises|spike|spikes|jump|jumps|fall|falls|drop|drops)\s(?:by\s)?(\d+)\s?%/))) { const f = /fall|drop/.test(m[1]) ? -1 : 1; sc.oil = b.oil * (1 + f * n(m[2]) / 100); notes.push(`oil ${f > 0 ? '+' : '−'}${m[2]}%`); }
-    if ((m = q.match(/unemployment\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s(\d+(?:\.\d+)?)/))) { sc.unemp = n(m[1]); sc.gap = (b.gap || 0) - 2 * (sc.unemp - b.unemp); notes.push(`unemployment ${num(sc.unemp, 1)}%`); }
-    if ((m = q.match(/inflation expectations?\s(?:\w+\s){0,2}?(?:to|at)\s(\d+(?:\.\d+)?)/))) { sc.mich = n(m[1]); notes.push(`expected inflation ${m[1]}%`); }
-    if (/financial (stress|crisis)|credit crunch|banking crisis/.test(q)) { sc.nfci = b.nfci + 1; sc.y10 = b.y10 - 0.5; sc.unemp = b.unemp + 1; sc.gap = (b.gap || 0) - 1.5; notes.push('a credit crunch (financial conditions +1, unemployment +1 pp)'); }
+    if ((m = q.match(/(?:fed|fed funds|policy rate|interest rates?|rates?)\s(?:\w+\s){0,2}?(cut|cuts|lower|lowers|fall|falls|drop|drops|hike|hikes|raise|raises|rise|rises|up|down)\s(?:\w+\s){0,2}?(?:by\s)?(\d+(?:\.\d+)?)\s?(%|bp|bps|basis points|points?|pp)?/))) { let v = n(m[2]); if (/bp|basis/.test(m[3] || '') || v >= 20) v /= 100; const d = /cut|lower|fall|drop|down/.test(m[1]) ? -v : v; sc.ff = b.ff + d; sc.y3m = b.y3m + d; notes.push(`the Fed ${d < 0 ? 'cuts' : 'raises'} rates by ${num(Math.abs(d), Math.abs(d) % 1 ? 2 : 0)} point${Math.abs(d) === 1 ? '' : 's'}`); }
+    if ((m = q.match(/(?:10-year|10 year|long rates?|treasury yield)\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s(\d+(?:\.\d+)?)/))) { sc.y10 = n(m[1]); notes.push(`ten-year yields reach ${num(sc.y10, 2)}%`); }
+    if ((m = q.match(/oil\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s\$?(\d+)/))) { sc.oil = n(m[1]); notes.push(`oil hits $${m[1]} a barrel`); }
+    else if ((m = q.match(/oil\s(?:\w+\s){0,2}?(rise|rises|spike|spikes|jump|jumps|fall|falls|drop|drops)\s(?:by\s)?(\d+)\s?%/))) { const f = /fall|drop/.test(m[1]) ? -1 : 1; sc.oil = b.oil * (1 + f * n(m[2]) / 100); notes.push(`oil ${f > 0 ? 'rises' : 'falls'} ${m[2]}%`); }
+    if ((m = q.match(/unemployment\s(?:\w+\s){0,2}?(?:to|at|hits?|reaches?)\s(\d+(?:\.\d+)?)/))) { sc.unemp = n(m[1]); sc.gap = (b.gap || 0) - 2 * (sc.unemp - b.unemp); notes.push(`unemployment ${sc.unemp >= b.unemp ? 'rises' : 'falls'} to ${num(sc.unemp, 1)}%`); }
+    if ((m = q.match(/inflation expectations?\s(?:\w+\s){0,2}?(?:to|at)\s(\d+(?:\.\d+)?)/))) { sc.mich = n(m[1]); notes.push(`people come to expect ${m[1]}% inflation`); }
+    if (/financial (stress|crisis)|credit crunch|banking crisis/.test(q)) { sc.nfci = b.nfci + 1; sc.y10 = b.y10 - 0.5; sc.unemp = b.unemp + 1; sc.gap = (b.gap || 0) - 1.5; notes.push('a credit crunch hits, with unemployment up one point'); }
     return notes.length ? { sc, base: b, notes } : null;
   }
 
@@ -53,30 +53,43 @@ const ECHAT = (() => {
     const c = countries(q).filter(x => x !== 'WLD'), iso = c[0];
     if (iso && iso !== 'USA') return countryRisk(iso);
     const rec = M.recession(), cl = rec.models.classic, ex = rec.models.extended, nc = M.nowcast(), sahm = mLastVal('SAHMREALTIME');
-    const sc = m => m && m.score ? `AUC ${num(m.score.auc, 2)}${m.score.brier0 ? `, Brier ${num(m.score.brier, 3)} vs ${num(m.score.brier0, 3)} base` : ''}` : '';
-    return { md: `**US recession odds (12 months ahead), probit models:**\n- Yield curve only: **${pct(cl.pNow * 100, 0)}** (${sc(cl)}, out of sample since 1985)\n- Curve + real policy rate + financial conditions: **${pct(ex.pNow * 100, 0)}** (${sc(ex)})\n\n${nc ? `**Nowcast:** GDP growth this quarter about **${sgn(nc.est, 1, '%')}** annualized (80% range ${num(nc.lo, 1)} to ${num(nc.hi, 1)}); last official ${sgn(nc.lastActual, 1, '%')}.` : ''}${sahm ? ` **Sahm rule** indicator: ${num(sahm.v, 2)} (a reading of 0.50+ has marked the early months of past recessions).` : ''}\n\nYield-curve models gave early warnings before most past recessions but also false alarms, notably after the 2022-24 inversion; read them as risk levels, not calls.`, extra: link('Open the recession models', 'models'), follow: ['What is the inflation outlook?', 'What if the Fed cuts rates by 1%?', 'What is the Sahm rule?'] };
+    const p = Math.max(cl.pNow, ex.pNow) * 100, word = p < 20 ? 'Probably not in the next twelve months.' : p < 40 ? 'It is possible, but not the most likely path.' : p < 60 ? 'It is close to even.' : 'The models say it is more likely than not.';
+    return { md: `**${word}** The gap between long and short interest rates puts the odds at **${pct(cl.pNow * 100, 0)}**. Adding the Fed's policy rate and how easy it is to borrow makes it **${pct(ex.pNow * 100, 0)}**.\n\n${nc ? `- Growth this quarter looks like about **${sgn(nc.est, 1, '%')}** a year (range ${num(nc.lo, 1)} to ${num(nc.hi, 1)}). The last official figure was ${sgn(nc.lastActual, 1, '%')}.\n` : ''}${sahm ? `- The Sahm rule, which watches for a jump in unemployment, reads ${num(sahm.v, 2)}. At 0.50 or more a recession has usually begun.\n` : ''}\n**How far to trust it:** in tests since 1985 this model ranked a pre-recession month above a safe one ${num(cl.score.auc * 100, 0)}% of the time. It has also cried wolf, most recently after 2022.`, extra: link('Open the recession models', 'models'), follow: ['What is the inflation outlook?', 'What if the Fed cuts rates by 1%?', 'What is the Sahm rule?'] };
   });
 
   intent('inflation_us', ['inflation outlook', 'inflation forecast', 'is inflation', 'will inflation', 'cpi', 'core inflation', 'pce'], (q) => {
     const c = countries(q).filter(x => x !== 'USA'); if (c.length) return null;
     const inf = M.inflation(), ty = M.taylor(); if (!inf) return null;
     const p12 = inf.path[inf.path.length - 1];
-    return { md: `**US inflation:** CPI ${num(inf.now, 1)}% over 12 months; core ${num(inf.core, 1)}%. The model (current inflation, recent core momentum, household expectations, unemployment gap, oil) projects **${num(p12[1], 1)}%** in 12 months (80% range ${num(p12[2], 1)}% to ${num(p12[3], 1)}%).\n\nOut-of-sample 12-month error since 2000: RMSE ${num(inf.score.rmse, 2)} pp vs ${num(inf.score.rw, 2)} for "inflation stays where it is" and ${num(inf.score.mich, 2)} for household expectations.${ty ? `\n\n**Taylor rule** (core PCE ${num(ty.core, 1)}%, output gap ${sgn(ty.gap, 1, '%')}): fed funds of about ${num(ty.classic, 1)}% vs the actual ${num(lastRaw('DFF'), 2)}%.` : ''}`, extra: link('Open the inflation model', 'models'), follow: ['Will the US go into recession?', 'What if oil hits $120?', 'Which countries have the highest inflation?'] };
+    const dir = p12[1] < inf.now - 0.15 ? 'should ease' : p12[1] > inf.now + 0.15 ? 'should rise' : 'should stay close to where it is';
+    return { md: `**US inflation ${dir}:** from ${num(inf.now, 1)}% now to about **${num(p12[1], 1)}%** in twelve months, with eight chances in ten of landing between ${num(p12[2], 1)}% and ${num(p12[3], 1)}%. Without food and energy it is ${num(inf.core, 1)}%.\n\nThe model uses today's rate, the latest monthly changes, what households expect, unemployment and oil. Since 2000 its typical miss has been ${num(inf.score.rmse, 1)} points, against ${num(inf.score.rw, 1)} for assuming nothing changes.\n\nAcross the world the IMF expects ${num(world('inf'), 1)}% in ${E.CY}.${ty ? ` The Fed's rate is ${num(lastRaw('DFF'), 2)}%, and a common rule of thumb would put it near ${num(ty.classic, 1)}%.` : ''}`, extra: link('Open the inflation model', 'models'), follow: ['Will the US go into recession?', 'What if oil hits $120?', 'Which countries have the highest inflation?'] };
+  });
+
+  intent('nowcast', ['nowcast', 'this quarter', 'growing right now'], () => {
+    const nc = M.nowcast(); if (!nc) return null;
+    return { md: `The US economy is growing at about **${sgn(nc.est, 1, '%')} a year** this quarter, with eight chances in ten of landing between ${num(nc.lo, 1)}% and ${num(nc.hi, 1)}%. The last official figure was ${sgn(nc.lastActual, 1, '%')}.\n\nThis is worked out from monthly jobs, spending, output and homebuilding numbers, before the government publishes its own. In tests its typical miss was ${num(nc.score.rmse, 1)} points, against ${num(nc.score.naive, 1)} for repeating the last figure.\n\nFor the whole year the IMF expects ${fmt('g', val('g', 'USA'))} in ${E.CY} and ${fmt('g1', val('g1', 'USA'))} in ${E.CY + 1}.`, extra: link('Open the models', 'models'), follow: ['Will the US go into recession?', 'What is the inflation outlook?', 'What if the Fed cuts rates by 1%?'] };
+  });
+
+  intent('prices_down', [/\bprices?\b.*\b(come|go|going|coming|get) (back )?down\b/, /\bprices?\b.*\b(drop|fall|cheaper)\b/, /\b(things|groceries|everything)\b.*\bcheaper\b/], () => {
+    const inf = M.inflation(); if (!inf) return null; const p = inf.path[inf.path.length - 1];
+    return { md: `**Probably not, but they should rise more slowly.** US prices are up ${num(inf.now, 1)}% on a year ago, and the model here expects about **${num(p[1], 1)}%** a year from now. That is still a rise: lower inflation means prices climb more slowly, not that they fall.\n\nSince the 1930s US prices as a whole have fallen over a full year only three times, in 1949, 1955 and 2009. Single things, such as fuel or eggs, go down all the time.`, extra: link('Open the inflation model', 'models'), follow: ['What is the inflation outlook?', 'Will the US go into recession?', 'Which countries have the highest inflation?'] };
   });
 
   intent('whatif', ['what if', 'what happens if', 'scenario', 'if the fed', 'if rates', 'if oil', 'if unemployment'], (q) => {
     const p = parseUS(q); if (!p) return null;
     const r = M.usScenario(p.sc), b = M.usScenario(p.base);
     const inf12 = r.path ? r.path[r.path.length - 1][1] : null, base12 = b.path ? b.path[b.path.length - 1][1] : null;
-    return { md: `**Scenario: ${p.notes.join(', ')}.** Re-running the module's fitted models:\n- Recession odds (curve only): **${pct(r.pC * 100, 0)}** vs ${pct(b.pC * 100, 0)} today\n- Recession odds (curve + policy + conditions): **${pct(r.pE * 100, 0)}** vs ${pct(b.pE * 100, 0)} today\n${ok(inf12) ? `- Inflation in 12 months: **${num(inf12, 1)}%** vs ${num(base12, 1)}% on today's inputs\n` : ''}${r.taylor ? `- Taylor-rule fed funds: ${num(r.taylor.classic, 1)}%\n` : ''}\nThese are the same coefficients the Models tab uses, so the scenario shows what the models imply, not what will happen.`, extra: link('Fine-tune it in the What-if lab', 'whatif'), follow: ['What if unemployment rises to 6%?', 'What if oil hits $120?', 'Will the US go into recession?'] };
+    return { md: `**If ${p.notes.join(' and ')}**, the models on this page say:\n- Recession odds from the yield curve: **${pct(r.pC * 100, 0)}**, against ${pct(b.pC * 100, 0)} today\n- Recession odds with policy and lending conditions added: **${pct(r.pE * 100, 0)}**, against ${pct(b.pE * 100, 0)} today\n${ok(inf12) ? `- Inflation in twelve months: **${num(inf12, 1)}%**, against ${num(base12, 1)}% on today's numbers${Math.abs(inf12 - base12) < 0.05 && p.sc.ff !== p.base.ff ? '. This model has no direct link from interest rates to prices' : ''}\n` : ''}${r.taylor ? `- The policy rate a common rule of thumb would call for: ${num(r.taylor.classic, 1)}%\n` : ''}\nThis shows what past patterns imply, not what will happen.`, extra: link('Fine-tune it in the What-if lab', 'whatif'), follow: ['What if unemployment rises to 6%?', 'What if oil hits $120?', 'Will the US go into recession?'] };
   });
 
-  intent('rank', ['highest', 'lowest', 'fastest', 'slowest', 'most', 'least', 'top', 'richest', 'poorest', 'biggest', 'largest', 'smallest', 'which countries', 'rank', 'best', 'worst'], (q) => {
+  intent('rank', ['highest', 'lowest', 'fastest', 'slowest', 'most', 'least', 'top', 'richest', 'poorest', 'biggest', 'largest', 'smallest', 'which countries', 'which economies', 'shrinking', 'rank', 'best', 'worst'], (q) => {
     const n = N.norm(q), id = indicatorOf(q) || (/richest|poorest/.test(n) ? 'gdppc' : /biggest|largest/.test(n) ? 'gdp' : null); if (!id) return null;
-    const ind = E.indById(id), col = E.column(id), low = /lowest|slowest|least|smallest|poorest|worst/.test(n) !== (ind.good === -1 && /best/.test(n));
+    const ind = E.indById(id), col = E.column(id), low = /lowest|slowest|least|smallest|poorest|worst|shrink|contract/.test(n) !== (ind.good === -1 && /best/.test(n));
     const big = /\b(g20)\b/.test(n) ? E.G20 : /\b(major|big|large) (economies|countries)\b/.test(n) ? E.COUNTRIES.filter(c => c.top40).map(c => c.iso) : null;
     const arr = Object.entries(col).filter(([iso]) => !big || big.includes(iso)).sort((a, b) => low ? a[1] - b[1] : b[1] - a[1]).slice(0, 10);
-    return { md: `**${low ? 'Lowest' : 'Highest'}: ${ind.lab}${big ? ' (' + (/g20/.test(n) ? 'G20' : 'top 40 economies') + ')' : ''}:**\n${arr.map(([iso, v], k) => `${k + 1}. ${E.name(iso)}: ${fmt(id, v)}`).join('\n')}${world(id) != null ? `\n\nWorld: ${fmt(id, world(id))}.` : ''}\n\nSource: ${ind.src}.`, extra: link('See the full table', 'indicators'), follow: [`Why is ${E.name(arr[0][0])}'s ${ind.short.toLowerCase()} so ${low ? 'low' : 'high'}?`, 'Compare the US and China', 'Which economies are growing fastest?'] };
+    if (id === 'g' && /shrink|contract/.test(n)) { const neg = Object.entries(col).filter(([, v]) => v < 0).sort((a, b) => a[1] - b[1]); return { md: `**${neg.length} of ${Object.keys(col).length} economies** are expected to shrink in ${E.CY}. The deepest falls:\n${neg.slice(0, 8).map(([iso, v], k) => `${k + 1}. ${E.name(iso)}: ${fmt(id, v)}`).join('\n')}\n\nThe world as a whole is expected to grow ${fmt('g', world('g'))}. Source: ${ind.src}.`, extra: link('See the full table', 'indicators'), follow: [neg[0] ? `How is ${E.name(neg[0][0])}'s economy doing?` : 'How is the world economy doing?', 'Which economies are growing fastest?', 'Will the US go into recession?'] }; }
+    const lead = id === 'g' && !low ? `**${E.name(arr[0][0])}** is growing fastest${big ? (/g20/.test(n) ? ' in the G20' : ' of the 40 largest economies') : ''}, at ${fmt(id, arr[0][1])} in ${E.CY}` : `**${E.name(arr[0][0])}** is ${low ? 'lowest' : 'highest'}${big ? (/g20/.test(n) ? ' in the G20' : ' of the 40 largest economies') : ''} on ${K.low(ind.lab)}, at ${fmt(id, arr[0][1])}`;
+    return { md: `${lead}. The ${low ? 'bottom' : 'top'} ten:\n${arr.map(([iso, v], k) => `${k + 1}. ${E.name(iso)}: ${fmt(id, v)}`).join('\n')}${world(id) != null ? `\n\nWorld: ${fmt(id, world(id))}.` : ''}\n\nSource: ${ind.src}.`, extra: link('See the full table', 'indicators'), follow: [`Why is ${E.name(arr[0][0])}'s ${ind.short.toLowerCase()} so ${low ? 'low' : 'high'}?`, 'Compare the US and China', 'Which economies are growing fastest?'] };
   });
 
   intent('compare', [' vs ', ' versus ', 'compare', ' and '], (q) => {
@@ -92,7 +105,8 @@ const ECHAT = (() => {
     const ind = E.indById(id), v = val(id, iso), rk = rankOf(id, iso), peers = E.peers(iso).map(p => val(id, p.iso)).filter(ok), med = S.median(peers);
     const series = id === 'g' || id === 'g1' ? E.imfS('NGDP_RPCH', iso, 2000, E.CY + 5) : id === 'inf' ? E.imfS('PCPIPCH', iso, 2000, E.CY + 5) : id === 'debt' ? E.imfS('GGXWDG_NGDP', iso, 2000, E.CY + 5) : id === 'unemp' ? E.imfS('LUR', iso, 2000, E.CY + 5) : [];
     const ch = series.length > 4 ? C.line({ series: [{ name: E.name(iso), pts: series, color: 'var(--s1)', projFrom: E.VYEAR - 0.5 }], h: 160, projFrom: E.VYEAR - 0.5, projLabel: 'IMF projection', yFmt: x => num(x, 0) + (ind.unit === '%' ? '%' : ''), tipX: x => String(Math.round(x)) }) : '';
-    return { md: `**${E.name(iso)}**, ${ind.lab}: **${fmt(id, v)}**.${rk ? ` Ranked ${K.ord(rk.r)} of ${rk.n} economies${ind.good ? ` (1st = ${ind.good > 0 ? 'highest' : 'lowest'})` : ''}.` : ''}${ok(med) ? ` Median among ${E.BYISO[iso].inc.toLowerCase()} peers: ${fmt(id, med)}.` : ''}\n\nSource: ${ind.src}.`, extra: ch + clink(iso), follow: [`How is ${E.name(iso)}'s economy doing overall?`, `What should ${E.name(iso)} do?`] };
+    const all_ = Object.values(E.column(id)).filter(ok), below = all_.filter(x => x < v).length;
+    return { md: `**${K.the(E.name(iso)).replace(/^t/, 'T')}**, ${K.low(ind.lab)}: **${fmt(id, v)}**.${rk ? ` That is higher than in ${below} of the other ${all_.length - 1} economies.` : ''}${ok(med) ? ` The middle of its ${E.BYISO[iso].inc.toLowerCase()} peers is ${fmt(id, med)}.` : ''}\n\nSource: ${ind.src}.`, extra: ch + clink(iso), follow: [`How is ${E.name(iso)}'s economy doing overall?`, `What should ${E.name(iso)} do?`] };
   });
 
   intent('country', ['economy', 'how is', "how's", 'doing', 'outlook', 'overview', 'profile', 'tell me about'], (q) => {
@@ -105,12 +119,13 @@ const ECHAT = (() => {
     const c = countries(q); const iso = (c[0] && c[0] !== 'WLD') ? c[0] : (ST && ST.scope !== 'WLD' ? ST.scope : 'USA');
     const list = VR.recsFor(iso).slice(0, 3), strip = h => String(h).replace(/<[^>]+>/g, '');
     if (!list.length) return { md: `No recommendation clears the evidence bar for ${E.name(iso)} right now; its main indicators are near peer norms.`, follow: [`How is ${E.name(iso)}'s economy doing?`] };
-    return { md: `**Evidence-based options for ${E.name(iso)}** (ranked by the Recommendations tab):\n\n${list.map((r, k) => `${k + 1}. **${strip(r.title)}** (${r.confidence} confidence). ${strip(r.impact)}`).join('\n')}\n\nEach comes with the evidence and trade-offs in the Recommendations tab. These are analytical, not political, recommendations.`, extra: link('Read them in full', 'recs'), follow: [`What if ${E.name(iso)} grows 1 pp faster?`, `Compare ${E.name(iso)} with its peers`] };
+    return { md: `What the evidence points to for **${E.name(iso)}**, strongest first:\n\n${list.map((r, k) => `${k + 1}. **${strip(r.title)}** (${r.confidence} confidence). ${strip(r.impact)}`).join('\n')}\n\nEach comes with the evidence and trade-offs in the Recommendations tab. These are analytical, not political, recommendations.`, extra: link('Read them in full', 'recs'), follow: [`What if ${E.name(iso)} grows 1 pp faster?`, `Compare ${E.name(iso)} with its peers`] };
   });
 
   intent('fed', ['fed ', 'federal reserve', 'interest rate', 'fed funds', 'taylor', 'rate cut', 'rate hike', 'monetary policy'], () => {
     const ty = M.taylor(), ff = lastRaw('DFF'), y10 = lastRaw('DGS10'), y3 = lastRaw('DGS3MO');
-    return { md: `**Fed funds** ${num(ff, 2)}%; 3-month bill ${num(y3, 2)}%, 10-year ${num(y10, 2)}% (curve ${sgn(y10 - y3, 2, ' pp')}).${ty ? `\n\nThe **Taylor rule** with core PCE ${num(ty.core, 1)}%, a ${sgn(ty.gap, 1, '%')} output gap and a 1% neutral real rate suggests about **${num(ty.classic, 1)}%** (the "balanced" variant ${num(ty.balanced, 1)}%), so policy is ${ff > ty.classic + 0.5 ? 'tighter' : ff < ty.classic - 0.5 ? 'looser' : 'roughly in line with'} than the rule${ff > ty.classic + 0.5 || ff < ty.classic - 0.5 ? ' suggests' : ''}.` : ''}\n\nThe rule is a benchmark, not a forecast: the Fed also weighs risks, financial stability and uncertainty about the neutral rate.`, extra: link('Open the models', 'models'), follow: ['What if the Fed cuts rates by 1%?', 'Will the US go into recession?'] };
+    const gap = ty ? ff - ty.classic : 0, how = !ty ? '' : gap > 0.5 ? 'tight' : gap < -0.5 ? 'loose' : 'about right';
+    return { md: `${ty ? `**By a common yardstick, Fed policy looks ${how}.** The Taylor rule, which sets the rate from inflation and how hot the economy is, points to about **${num(ty.classic, 1)}%**. The Fed's rate is **${num(ff, 2)}%**${Math.abs(gap) > 0.5 ? `, ${num(Math.abs(gap), 1)} points ${gap > 0 ? 'higher' : 'lower'}` : ''}. A version that gives more weight to jobs points to ${num(ty.balanced, 1)}%.\n\nIt uses inflation of ${num(ty.core, 1)}% without food and energy, and an economy running ${num(Math.abs(ty.gap), 1)}% ${ty.gap >= 0 ? 'above' : 'below'} what it can sustain.` : `The Fed's rate is **${num(ff, 2)}%**.`}\n\nThree-month bills pay ${num(y3, 2)}% and ten-year bonds ${num(y10, 2)}%. The rule is a yardstick, not a forecast: the Fed also weighs risks the formula cannot see.`, extra: link('Open the models', 'models'), follow: ['What if the Fed cuts rates by 1%?', 'Will the US go into recession?'] };
   });
 
   const GLOSS = [
@@ -138,8 +153,9 @@ const ECHAT = (() => {
   intent('markets', ['stock', 'stocks', 'market', 's&p', 'bitcoin', 'portfolio', 'invest', 'bonds', 'gold'], () => ({ md: 'Markets, portfolios and investment questions live in the **Finance & markets** module, which has valuation, volatility, correction-risk and portfolio models.', extra: `<a href="finance/">Open Finance & markets</a>`, follow: ['Will the US go into recession?', 'What is the inflation outlook?'] }));
 
   function worldOverview() {
-    const g = world('g'), g1 = world('g1'), inf = world('inf'), top = Object.entries(E.column('g')).sort((a, b) => b[1] - a[1]).slice(0, 3), al = (V.worldAlerts ? V.worldAlerts() : []).slice(0, 3);
-    return { md: `**World economy (IMF ${E.VINT}):** growth ${num(g, 1)}% in ${E.CY}, ${num(g1, 1)}% expected in ${E.CY + 1}; inflation ${num(inf, 1)}%. Fastest growing: ${top.map(([iso, v]) => `${E.name(iso)} ${num(v, 1)}%`).join(', ')}.${al.length ? '\n\n**Alerts**\n' + al.map(a => `- ${String(a.title).replace(/<[^>]+>/g, '')}`).join('\n') : ''}`, extra: link('Open Live now', 'live'), follow: ['Will the US go into recession?', 'Which countries have the highest inflation?', 'How is China doing?'] };
+    const g = world('g'), g1 = world('g1'), inf = world('inf'), top = Object.entries(E.column('g')).sort((a, b) => b[1] - a[1]).slice(0, 3), al = (V.worldAlerts ? V.worldAlerts() : []).filter(a => !/^World growth/.test(String(a.title).replace(/<[^>]+>/g, ''))).slice(0, 3);
+    const g0 = E.imf('NGDP_RPCH', 'WEOWORLD', E.CY - 1);
+    return { md: `The world economy should grow **${num(g, 1)}%** in ${E.CY}${ok(g0) ? `, ${g < g0 - 0.05 ? 'slower than' : g > g0 + 0.05 ? 'faster than' : 'the same as'} the ${num(g0, 1)}% of ${E.CY - 1}` : ''}, and ${num(g1, 1)}% in ${E.CY + 1}. Prices are rising ${num(inf, 1)}% a year on average.\n\n- Fastest: ${top.map(([iso, v]) => `${E.name(iso)} (${num(v, 1)}%)`).join(', ')}\n${al.map(a => `- ${String(a.title).replace(/<[^>]+>/g, '')}`).join('\n')}\n\nSource: IMF ${E.VINT}.`, extra: link('Open Live now', 'live'), follow: ['Will the US go into recession?', 'Which countries have the highest inflation?', 'How is China doing?'] };
   }
   function countryRisk(iso) {
     const rk = M.growth().risk(iso);
@@ -155,14 +171,18 @@ const ECHAT = (() => {
   function answer(q, st) {
     ST = st; const n = N.norm(q);
     const pri = [];
-    if (/^ (what is|what's|what are|what does|explain|define)\b/.test(n) && GLOSS.some(([keys]) => keys.some(k => n.includes(k))) && !countries(q).length) pri.push('explain');
+    const ahead = /\b(outlook|forecast|expect\w*|next year|right now|now|today|current(ly)?|latest|say(s|ing)?|odds|chance)\b/.test(n);
+    if (/^ (what is|what's|what are|what does|explain|define)\b/.test(n) && !ahead && GLOSS.some(([keys]) => keys.some(k => n.includes(k))) && !countries(q).length) pri.push('explain');
+    if (/\b(grow\w*|gdp|economy)\b/.test(n) && /\b(right now|this quarter|now ?cast|at the moment|currently)\b/.test(n) && countries(q).every(x => x === 'USA') && !/world|global/.test(n)) pri.push('nowcast');
+    if (/\b(fed|federal reserve|taylor rule|monetary policy)\b/.test(n) && !parseUS(q) && !pri.length) pri.push('fed');
+    if (/\binflation\b/.test(n) && ahead && countries(q).every(x => x === 'USA')) pri.push('inflation_us');
     if (parseUS(q) && /what if|if |scenario|happens/.test(n)) pri.push('whatif');
     if (countries(q).filter(x => x !== 'WLD').length >= 2 && /compare| vs | versus |difference|better/.test(n)) pri.push('compare');
-    if (/(highest|lowest|fastest|slowest|most|least|richest|poorest|biggest|largest|top \d+|which countr)/.test(n)) pri.push('rank');
+    if (/(highest|lowest|fastest|slowest|most|least|richest|poorest|biggest|largest|top \d+|which (countr|econom|nation|place)|most in debt|deepest in debt)/.test(n)) pri.push('rank');
     const scored = I.map(x => ({ x, s: N.score(n, x.words) })).filter(o => o.s > 0).sort((a, b) => b.s - a.s);
     for (const it of pri.map(id => I.find(x => x.id === id)).concat(scored.map(o => o.x))) { const r = it.fn(q); if (r) return pack(r); }
     const c = countries(q); if (c.length) return pack(c[0] === 'WLD' ? worldOverview() : countryAnswer(c[0]));
-    return pack({ md: 'I\'m not sure how to answer that from this page\'s data. I can talk about any of the 190+ economies here, US recession and inflation models, and what-if scenarios. For example:', follow: suggestions(st).slice(0, 5) });
+    return pack({ md: 'I can\'t answer that from this page\'s data. It covers 190 economies, the US recession and inflation models, and what-if scenarios. Try one of these:', follow: suggestions(st).slice(0, 5) });
   }
   const pack = r => ({ html: CH.md(r.md) + (r.extra ? `<div class="x">${r.extra}</div>` : ''), follow: r.follow });
   function suggestions(st) {
@@ -220,5 +240,5 @@ ${contextPack(st)}`;
     return null;
   }
   function adapter() { return { answer, suggestions, welcome, system, tools, chart }; }
-  return { adapter, answer, countries, indicatorOf };
+  return { adapter, answer, countries, indicatorOf, scenario: q => !!parseUS(q) };
 })();

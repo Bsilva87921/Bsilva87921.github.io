@@ -13,7 +13,7 @@ const ATL = (() => {
   function fv(v, u = '', d) {
     if (!ok(v)) return '–'; const a = Math.abs(v), usd = /^\$/.test(u), cent = /^¢/.test(u);
     if (u === 'people' || u === 'deaths' || u === 'cases' || a >= 1e7) return (usd ? K.big(v, d == null ? 1 : d, '$') : K.big(v, d == null ? 1 : d));
-    const dd = d != null ? d : a >= 1000 ? 0 : a >= 100 ? (usd ? 0 : u === '%' ? 0 : 1) : a >= 10 ? 1 : a >= 1 ? (u === '%' ? 1 : 2) : a >= 0.1 || a === 0 ? 2 : 3;
+    const dd = d != null ? d : Number.isInteger(v) && a > 0 && !/^[%$¢°]|0–|2\.5/.test(u) && !usd ? 0 : a >= 1000 ? 0 : a >= 100 ? (usd ? 0 : u === '%' ? 0 : 1) : a >= 10 ? 1 : a >= 1 ? (u === '%' ? 1 : 2) : a >= 0.1 || a === 0 ? 2 : 3;
     const s = num(v, dd); return usd ? s.replace(/^(−?)/, '$1$') : cent ? s + '¢' : u === '%' ? s + '%' : s;
   }
   const unit = u => !u || u === '%' || u === 'people' || u === '$' || u === 'deaths' || u === 'cases' || /= ?\d+$|^index$|^0–/.test(u) ? '' : u.replace(/^\$\s*\/?\s*/, m => m.includes('/') ? 'per ' : '').replace(/^¢\/?/, 'per ').replace(/^\$ (trillion|billion|million)$/, '$1');

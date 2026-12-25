@@ -28,6 +28,10 @@ const K = (() => {
   }
   const money = (v, d = 0) => ok(v) ? (v < 0 ? MINUS : '') + '$' + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–';
   function ord(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  /* names inside a sentence: "the United States", "undernourished share", but "GDP", "Gini" and "CO₂" stay as they are */
+  const the = n => /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Comoros|Seychelles|Solomon |Marshall |Central African|Dominican |Czech Republic|Cayman |Faroe |Channel |Virgin |British Virgin|US Virgin|European Union|Palestinian|Gulf|Isle of)/.test(n) ? 'the ' + n : n;
+  const low = n => /^[A-Z][a-z]/.test(n) && !/^(Gini|World|Asia|Africa|Europe|Internet|Brent|Mauna|Arctic|Antarctic|El Ni|Treasury)/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
+  const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const cls = v => !ok(v) ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 
   /* ---- time: monthly index t = y*12 + (m-1); quarterly q = y*4 + (q-1) ---- */
@@ -114,5 +118,5 @@ const K = (() => {
   const uid = (() => { let n = 0; return p => (p || 'k') + (++n); })();
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
-  return { $, $$, esc, ok, clamp, num, pct, sgn, big, money, ord, cls, MON, mIdx, mLab, qIdx, qLab, mYear, qYear, dLab, isoLab, ago, rng, tip, tipRow, drawer, store, uid, debounce, MINUS };
+  return { $, $$, esc, ok, clamp, num, pct, sgn, big, money, ord, the, low, list, cls, MON, mIdx, mLab, qIdx, qLab, mYear, qYear, dLab, isoLab, ago, rng, tip, tipRow, drawer, store, uid, debounce, MINUS };
 })();

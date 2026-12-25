@@ -291,7 +291,7 @@ const CH = (() => {
 
   /* ---------------- shared language helpers for module analysts ---------------- */
   const NLU = {
-    norm: s => ' ' + String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9%$&+./\- ']/g, ' ').replace(/\s+/g, ' ').trim() + ' ',
+    norm: s => ' ' + String(s || '').toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/[’']/g, "'").replace(/[^a-z0-9%$&+./\- ']/g, ' ').replace(/\s+/g, ' ').trim() + ' ',
     has: (q, words) => words.some(w => w instanceof RegExp ? w.test(q) : q.includes(w)),
     score: (q, words) => words.reduce((s, w) => s + ((w instanceof RegExp ? w.test(q) : q.includes(w)) ? 1 : 0), 0),
     money(q) { // $50k, 50,000, $1.2m, 1 million
@@ -307,5 +307,5 @@ const CH = (() => {
 
   function init(adapter, state) { A = adapter; ST = state; if (A.snapshot != null) SNAP = !!A.snapshot; initEngine(); build(); checkSample(); }
   function context(state) { ST = state; }
-  return { init, open, close, isOpen, context, send, md, NLU };
+  return { init, open, close, isOpen, context, send, md, NLU, adapter: () => A, state: () => ST };
 })();
