@@ -87,6 +87,8 @@
 @media (max-width:1100px){.hb-tps{columns:3}.hb-wall{grid-template-columns:repeat(4,minmax(0,1fr))}.hb-bar{grid-template-columns:1fr auto}.hb-bar .hb-find{grid-column:1/-1}.hb-fc{grid-template-columns:minmax(0,1.7fr) 80px 90px minmax(130px,1.2fr) 74px 120px;gap:6px 12px}.hb-reg{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
   [data-mod="hub"] .hb-dg>.tile:last-child:nth-child(even){grid-column:auto}[data-mod="hub"] .hb-dg>.tile:last-child:nth-child(odd){grid-column:1/-1}
+  .hb-scroll .tbl th,.hb-scroll .tbl td{padding-inline:7px}.hb-scroll .tbl td.name{white-space:normal;line-height:1.35}
+  .hb-dl th:nth-child(2),.hb-dl td:nth-child(2){display:none}.hb-scroll .hb-dl th,.hb-scroll .hb-dl td{padding-inline:6px}.hb-dl .btn{padding:8px 13px}
   .hb-tps{columns:1}.hb-tps details{padding:3px 0;border-top:1px solid var(--hair)}.hb-tps details:first-child{border-top:0}.hb-tps summary{min-height:46px}.hb-tps details[open]{padding-bottom:12px}.hb-tps details button{min-height:42px;align-items:center;font-size:15px}
   .hb-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}.hb-wall .w-c i{width:14px;height:14px}
   .hb-peek{grid-template-columns:minmax(0,1fr) auto;padding:11px 13px}.hb-peek .k{display:none}.hb-peek .btn{grid-column:1/-1;justify-self:stretch;text-align:center}
