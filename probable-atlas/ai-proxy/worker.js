@@ -8,7 +8,7 @@
 //
 // Settings (Worker variables): MODEL, MAX_TOKENS, EFFORT (only for models with adaptive thinking), ALLOWED_ORIGINS.
 // Secret: ANTHROPIC_API_KEY. Optional binding: LIMITER (Cloudflare rate limiting, set in wrangler.toml).
-const DEFAULT_MODEL = 'claude-haiku-4-5-20251001';   // fast and inexpensive; set MODEL for another model
+const DEFAULT_MODEL = 'claude-haiku-5-5';   // fast and inexpensive; set MODEL for another model
 const DEFAULT_MAX = 2000;
 const ORIGINS = 'https://bsilva87921.github.io,capacitor://localhost,https://localhost';
 

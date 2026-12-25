@@ -4,7 +4,7 @@
 const PAPP = (() => {
   const mm = q => !!(window.matchMedia && matchMedia(q).matches);
   const standalone = () => mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)') || mm('(display-mode: fullscreen)') || navigator.standalone === true;
-  const embedded = () => !!(window.Capacitor || window.PROBABLE_NATIVE || window.ATLAS_FIN_DATA || window.ATLAS_DATA || window.SPORTS_ARTIFACT);
+  const embedded = () => window.ATLAS_HOSTED || !!(window.Capacitor || window.PROBABLE_NATIVE || window.ATLAS_FIN_DATA || window.ATLAS_DATA || window.SPORTS_ARTIFACT);
   // in the native apps, folder links (…/finance/) open the folder's index.html, and other sites open in the browser
   if (window.PROBABLE_NATIVE) document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented) return;
@@ -48,6 +48,6 @@ const PAPP = (() => {
     help.addEventListener('click', e => { if (e.target.closest('.apphelp-x') || e.target === help) closeHelp(); });
   }
   // ?ask=… opens Ask AI with that question once the page is ready
-  function ask(openFn) { try { const q = new URLSearchParams(location.search).get('ask'); if (q && openFn) setTimeout(() => openFn(q.slice(0, 300)), 500); } catch (e) { /* ignore */ } }
+  function ask(openFn) { try { const q = window.ATLAS_ASK || new URLSearchParams(location.search).get('ask'); if (q && openFn) setTimeout(() => openFn(q.slice(0, 300)), 500); } catch (e) { /* ignore */ } }
   return { init, standalone, ask };
 })();

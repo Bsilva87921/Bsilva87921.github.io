@@ -13,22 +13,25 @@ const SUITE = (() => {
     { k: 'wx', slug: 'weather/', name: 'Weather', full: 'Weather and climate', a: ['#7cc3ff', '#165d9c'], t: ['#3a78b4', '#12264a'], blurb: 'Forecasts for any city and the planet\'s vital signs', q: 'Will 2027 set a heat record?', f: [[64, 40, 1.6], [70, 26, 2.1], [62, 78, 1.9], [56, 46, 2.3]] },
     { k: 'ag', slug: 'agriculture/', name: 'Agriculture', full: 'Agriculture and food', a: ['#d9c763', '#6a5d08'], t: ['#8a6420', '#231a08'], blurb: 'Harvests, stocks, prices and the yield gap', q: 'What if the US corn harvest fails?', f: [[58, 26, 1.6], [24, 48, 1.8], [80, 62, 1.8], [44, 66, 2.0]] },
     { k: 'hunger', slug: 'hunger/', name: 'Hunger', full: 'Hunger and food security', a: ['#ff9d70', '#a63f18'], t: ['#8f4a30', '#2c120e'], blurb: 'Who goes hungry, where it is rising and what helps', q: 'Where is hunger rising fastest?', f: [[66, 50, 1.6], [40, 34, 2.0], [74, 80, 2.0], [86, 28, 2.0]] },
-    { k: 'wealth', slug: 'wealth/', name: 'Wealth', full: 'Wealth, poverty and inequality', a: ['#6ad8a2', '#0d6a43'], t: ['#17614c', '#062a22'], blurb: 'Who owns what, and where your income falls', q: 'Where does my income rank in the world?', f: [[86, 40, 1.6], [62, 66, 1.9], [34, 78, 2.1], [76, 58, 2.2]] },
-    { k: 'tech', slug: 'tech/', name: 'Technology', full: 'Technology and innovation', a: ['#ab9bff', '#5340bd'], t: ['#352b83', '#0f0b2b'], blurb: 'AI, research, patents and how fast things spread', q: 'How fast is AI training compute growing?', f: [[62, 42, 1.4], [24, 18, 1.9], [80, 12, 2.0], [16, 62, 2.0]] },
+    { k: 'wealth', slug: 'wealth/', name: 'Wealth', full: 'Wealth, poverty and inequality', a: ['#6ad8a2', '#0d6a43'], t: ['#17614c', '#062a22'], blurb: 'Who owns what, and where your income falls', q: 'Where does my income rank?', f: [[86, 40, 1.6], [62, 66, 1.9], [34, 78, 2.1], [76, 58, 2.2]] },
+    { k: 'tech', slug: 'tech/', name: 'Technology', full: 'Technology and innovation', a: ['#ab9bff', '#5340bd'], t: ['#352b83', '#0f0b2b'], blurb: 'AI, research, patents and how fast things spread', q: 'How fast is AI growing?', f: [[62, 42, 1.4], [24, 18, 1.9], [80, 12, 2.0], [16, 62, 2.0]] },
     { k: 'conflict', slug: 'conflict/', name: 'Conflict', full: 'Global conflict and security', a: ['#f0a096', '#93372e'], t: ['#4d3c47', '#141016'], blurb: 'Wars, displacement, risk and where aid falls short', q: 'Is the world getting more violent?', f: [[64, 42, 1.5], [70, 28, 2.1], [56, 60, 2.1], [66, 84, 2.2]] },
     { k: 'pol', slug: 'politics/', name: 'Politics', full: 'Politics and governance', a: ['#9db3fb', '#35509f'], t: ['#3b508c', '#121a3c'], blurb: 'Democracy, elections, Congress and policy uncertainty', q: 'How polarized is Congress?', f: [[63, 52, 1.6], [40, 50, 2.0], [64, 66, 2.2], [84, 48, 2.0]] },
-    { k: 'health', slug: 'health/', name: 'Health', full: 'Healthcare and medicine', a: ['#ff9dba', '#a42d58'], t: ['#8a4460', '#2b1120'], blurb: 'Longer lives, outbreaks, drugs and trials', q: 'Which country gets the most health for its money?', f: [[66, 44, 1.5], [78, 18, 2.0], [54, 78, 2.0], [64, 56, 2.3]] },
+    { k: 'health', slug: 'health/', name: 'Health', full: 'Healthcare and medicine', a: ['#ff9dba', '#a42d58'], t: ['#8a4460', '#2b1120'], blurb: 'Longer lives, outbreaks, drugs and trials', q: 'Who gets the most health per dollar?', f: [[66, 44, 1.5], [78, 18, 2.0], [54, 78, 2.0], [64, 56, 2.3]] },
     { k: 'pulse', slug: 'pulse/', name: 'World Pulse', full: 'World Pulse', a: ['#a5dcff', '#1f5f8f'], t: ['#1d3477', '#05080f'], blurb: 'One risk reading across all twelve modules', q: 'What is the biggest risk right now?', f: [[62, 48, 1.3], [54, 34, 1.9], [74, 66, 2.0], [30, 52, 1.8]] }
   ];
   const EXTRA = { home: { k: 'home', slug: 'app/', name: 'Home', full: 'Probable Atlas', a: ['#eec27c', '#0b6f69'], t: ['#17606a', '#081e2a'], blurb: 'The world in twelve modules', q: 'What matters most right now?', f: [[60, 60, 1.4]] }, mercator: { k: 'mercator', name: GUIDE.name, a: ['#eec27c', '#0b6f69'], t: ['#14595f', '#07202e'], f: [[62, 44, 1.5]] } };
   const get = k => MODS.find(m => m.k === k) || EXTRA[k] || EXTRA.home;
   const LIVE = 'https://bsilva87921.github.io/probable-atlas/';
-  const SNAP = !!(window.ATLAS_DATA || window.ATLAS_FIN_DATA || window.ATLAS_MOD_DATA);
-  const ROOT = () => SNAP && !window.ATLAS_SUITE_LOCAL ? LIVE : (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../');
+  /* HOSTED: the whole suite as one page inside Claude, where links between modules are #names and the data is saved beside it */
+  const HOSTED = !!window.ATLAS_HOSTED, LOCAL = () => HOSTED || window.ATLAS_SUITE_LOCAL;
+  const SNAP = HOSTED || !!(window.ATLAS_DATA || window.ATLAS_FIN_DATA || window.ATLAS_MOD_DATA);
+  const ROOT = () => SNAP && !LOCAL() ? LIVE : (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../');
   let cur = 'home';
-  function url(k, o = {}) { const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; return ROOT() + get(k).slug + (window.ATLAS_SUITE_LOCAL || window.PROBABLE_NATIVE ? 'index.html' : '') + q + (o.tab ? '#' + o.tab : ''); }
-  const ext = () => SNAP && !window.ATLAS_SUITE_LOCAL ? ' target="_blank" rel="noopener"' : '';
-  const go = (k, o) => { const u = url(k, o); if (ext()) window.open(u, '_blank', 'noopener'); else location.href = u; };
+  const hex = s => [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2, '0')).join('');
+  function url(k, o = {}) { if (HOSTED) return '#' + get(k).k + (o.ask ? '--ask-' + hex(o.ask) : o.tab ? '--tab-' + o.tab : ''); const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; return ROOT() + get(k).slug + (window.ATLAS_SUITE_LOCAL || window.PROBABLE_NATIVE ? 'index.html' : '') + q + (o.tab ? '#' + o.tab : ''); }
+  const ext = () => SNAP && !LOCAL() ? ' target="_blank" rel="noopener"' : '';
+  const go = (k, o) => { const u = url(k, o); if (HOSTED) window.ATLAS_GO(u); else if (ext()) window.open(u, '_blank', 'noopener'); else location.href = u; };
 
   /* ---------- pictures: wide for desktops, tall for phones, a tiny blurred copy first ---------- */
   const PB = () => window.ATLAS_PICS_URL || ROOT().replace(LIVE, 'https://bsilva87921.github.io/probable-atlas/') + 'pics/';
@@ -94,10 +97,10 @@ const SUITE = (() => {
     <div class="ag-hero-in wrap"><div class="ag-pane glass light"><h1>${esc(o.title || m.full)}</h1><p class="ag-find" id="agFind">${esc(o.find || m.blurb + '.')}</p><div class="ag-reads" id="agReads" aria-live="off">${'<span class="ag-rd sk"></span>'.repeat(4)}</div><div class="ag-cta" id="agCta"><button type="button" class="ag-btn pri" data-ask="${esc(m.q || '')}">${face('sm')}<span>${esc(m.q || GUIDE.ask)}</span></button></div><p class="ag-fresh" id="fresh">Loading the latest data…</p></div></div></section>`; };
   function readings(list) {   // up to four: {lab, val, d (change text), tone, spark: [..], go}
     const el = document.getElementById('agReads'); if (!el) return; const L = (list || []).filter(Boolean).slice(0, 4); el.hidden = !L.length;
-    el.innerHTML = L.map((r, i) => `<button type="button" class="ag-rd" data-rd="${i}"><span class="l">${esc(r.lab)}</span><b class="v" data-count>${esc(r.val)}</b><span class="d ${esc(r.tone || '')}">${esc(r.d || '')}</span>${r.spark ? REELVIZ.spark(r.spark, { w: 96, h: 26 }) : ''}</button>`).join('');
+    el.innerHTML = L.map((r, i) => `<button type="button" class="ag-rd${String(r.val).length > 6 && /[a-z]/i.test(r.val) ? ' lv' : ''}" data-rd="${i}"><span class="l">${esc(r.lab)}</span><b class="v" data-count>${esc(r.val)}</b><span class="d ${esc(r.tone || '')}">${esc(r.d || '')}</span>${r.spark ? REELVIZ.spark(r.spark, { w: 96, h: 26 }) : ''}</button>`).join('');
     el.onclick = e => { const b = e.target.closest('[data-rd]'); if (b && L[+b.dataset.rd].go) L[+b.dataset.rd].go(); };
   }
-  const find = t => { const el = document.getElementById('agFind'); if (el && t) el.textContent = t; };
+  const find = t => { const el = document.getElementById('agFind'); if (el && t) el.textContent = String(t).replace(/(\d) (°C|°F|km|mm|cm|ppm|tonnes|points|pts)/g, '$1\u00a0$2'); };
   function dockHTML(k) {
     const b = (id, ic, l, x = '') => `<button type="button" class="ag-dk" data-dock="${id}" ${x}>${ic}<span>${esc(l)}</span></button>`, home = k === 'home';
     return `<nav class="ag-dock" id="agDock" aria-label="Main"><a class="ag-dk${home ? ' on' : ''}" href="${esc(url('home'))}"${ext()}${home ? ' aria-current="page"' : ''}>${ui('home')}<span>Atlas</span></a>${home ? b('modules', ui('grid'), 'Modules') : b('live', ui('now'), 'Now')}<button type="button" class="ag-dk ask" data-ask="" aria-label="${esc(GUIDE.ask)}">${face()}<span>${esc(GUIDE.name)}</span></button>${home ? b('news', ui('news'), 'News') : b('whatif', ui('lab'), 'Lab')}${home ? b('search', ui('search'), 'Search') : b('more', ui('more'), 'More', 'aria-haspopup="dialog"')}</nav>`;

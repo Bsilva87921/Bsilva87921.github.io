@@ -4,7 +4,7 @@
 #   ANTHROPIC_API_KEY      an Anthropic API key (set a monthly spend limit in the Anthropic Console)
 #   CLOUDFLARE_API_TOKEN   a Cloudflare API token from the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account ID
-# Optional repository variable AI_MODEL picks another model (for example claude-haiku-5-5 or claude-sonnet-5-5).
+# Optional repository variable AI_MODEL picks another model (for example claude-sonnet-5-6 or claude-opus-5-6).
 name: Ask AI proxy
 
 on:

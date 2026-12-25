@@ -8,7 +8,7 @@ const APP = (() => {
   function header() {
     $('#tabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${STATE.tab === k}" aria-controls="main">${esc(l)}</button>`).join('');
     $('#assetSel').innerHTML = `<option value="">Any market or rate</option>` + VMK.assetOptions().map(o => `<optgroup label="${esc(o.group)}">${o.items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('');
-    const i = F.info(), snap = !!window.ATLAS_FIN_DATA;
+    const i = F.info(), snap = SUITE.SNAP;
     $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved copy from ' + esc(K.isoLab((i.fetched || '').slice(0, 10))) : 'Refreshed ' + esc(K.ago(i.fetched))}. Prices through ${esc(K.isoLab(F.CAL[F.N - 1]))}</span>`;
     $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes during US trading hours at bsilva87921.github.io/probable-atlas/finance/' : 'Refreshed automatically during US trading hours.';
   }

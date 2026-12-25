@@ -7120,16 +7120,22 @@ window.MEDIA = MEDIA;
 const CH = (() => {
   const esc = (typeof K !== 'undefined' && K.esc) || (s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const mountCharts = el => { if (A && A.mount) A.mount(el); else if (typeof C !== 'undefined' && C.mount) { C.mount(el); if (C.gc) C.gc(); } };
+  const SR = typeof window !== 'undefined' && !window.PROBABLE_NATIVE && !window.ATLAS_HOSTED && (window.SpeechRecognition || window.webkitSpeechRecognition); let rec = null;
+  function mic(b) {   // speak a question instead of typing it, where the browser offers it
+    if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; b.classList.add('on'); const t = document.getElementById('chatIn');
+    rec.onresult = e => { t.value = [...e.results].map(r => r[0].transcript).join(' '); grow(t); }; rec.onend = () => { rec = null; b.classList.remove('on'); if (t.value.trim()) document.getElementById('chatForm').requestSubmit(); }; rec.onerror = () => { b.classList.remove('on'); }; rec.start();
+  }
+  function say(b) { if (!('speechSynthesis' in window)) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } const m = b.closest('.msg').cloneNode(true); m.querySelectorAll('.meta,.sugg,.src,.stat,svg,table,.chart,.hbars,.pill-row,button,.tiles').forEach(x => x.remove()); speechSynthesis.speak(new SpeechSynthesisUtterance(m.textContent.replace(/\s+/g, ' ').trim())); }
   let A = null, ST = null, built = false, opened = false, busy = false, ctl = null;
   let engine = 'analyst', sample = null, sampleTools = false, sampleChecked = false;
   const turns = []; // LLM conversation (role/content strings)
   const cfg = window.ATLAS_AI || {};
-  let SNAP = !!(window.ATLAS_FIN_DATA || window.ATLAS_DATA);
+  let SNAP = !!(window.ATLAS_HOSTED || window.ATLAS_FIN_DATA || window.ATLAS_DATA);
   const KEYS = { key: 'atlas-ai-key', model: 'atlas-ai-model', engine: 'atlas-ai-engine' };
-  const MODELS = [['claude-sonnet-5', 'Claude Sonnet 5'], ['claude-haiku-4-5-20251001', 'Claude Haiku 4.5 (fastest)'], ['claude-opus-5-5', 'Claude Opus 5.5 (most capable)']];
+  const MODELS = [['claude-sonnet-5-6', 'Claude Sonnet 5.6'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (fastest)'], ['claude-opus-5-6', 'Claude Opus 5.6 (most capable)']];
   const store = { get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }, set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* blocked */ } }, del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
   const apiKey = () => store.get(KEYS.key, true) || store.get(KEYS.key);
-  const ENG = { analyst: 'Built-in analyst', claude: 'Claude · your Claude account', endpoint: 'Claude', key: 'Claude · your API key' };
+  const ENG = { analyst: 'Built-in analyst', claude: 'Claude, on your Claude account', endpoint: 'Claude', key: 'Claude · your API key' };
   // the site's Claude service: checked quietly in the background so a question never waits on a service that is down
   const EP = { up: null, at: 0, model: '' };
   const LIVE_CFG = 'https://bsilva87921.github.io/probable-atlas/ai-config.json';
@@ -7165,12 +7171,12 @@ const CH = (() => {
     if (built) return; built = true;
     const root = document.getElementById('chatRoot') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'chatRoot' }));
     const title = A.title || 'Ask AI';
-    root.innerHTML = `<button type="button" class="askfab" id="askFab" aria-label="${esc(title)}: ask a question about this page"><b aria-hidden="true">✦</b>${esc(title)}</button>
+    root.innerHTML = `<button type="button" class="askfab" id="askFab" aria-label="${esc(A.ask || title)}: ask a question about this page">${A.face ? A.face.replace(' lg', '') : '<b aria-hidden="true">✦</b>'}${esc(A.ask || title)}</button>
       <aside class="chat" id="chat" hidden role="dialog" aria-modal="false" aria-labelledby="chatTitle">
-        <div class="chd"><div><div class="eng" id="chatEng"></div><h2 id="chatTitle">${esc(title)}</h2></div><div class="acts"><button type="button" data-chat="settings" aria-label="Chat settings" title="Settings">⚙</button><button type="button" data-chat="new" aria-label="New conversation" title="New conversation">⟲</button><button type="button" data-chat="close" aria-label="Close chat">×</button></div></div>
+        <div class="chd">${A.face ? `<div class="who">${A.face}<div><h2 id="chatTitle">${esc(title)}</h2><div class="eng" id="chatEng"></div></div></div>` : `<div><div class="eng" id="chatEng"></div><h2 id="chatTitle">${esc(title)}</h2></div>`}<div class="acts"><button type="button" data-chat="settings" aria-label="Chat settings" title="Settings">⚙</button><button type="button" data-chat="new" aria-label="New conversation" title="New conversation">⟲</button><button type="button" data-chat="close" aria-label="Close chat">×</button></div></div>
         <div class="set" id="chatSet" hidden></div>
         <div class="msgs" id="chatMsgs" aria-live="polite"></div>
-        <form id="chatForm"><textarea id="chatIn" rows="1" placeholder="${esc(A.placeholder || 'Ask about the data, models, forecasts or your own scenario…')}" aria-label="Your question"></textarea><button type="submit" id="chatSend">Ask</button></form>
+        <form id="chatForm"><textarea id="chatIn" rows="1" placeholder="${esc(A.placeholder || 'Ask about the data, models, forecasts or your own scenario…')}" aria-label="Your question"></textarea>${A.face && SR ? `<button type="button" class="mic" data-chat="mic" aria-label="Ask by voice" title="Ask by voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg></button>` : ''}<button type="submit" id="chatSend">Ask</button></form>
         <div class="foot">${esc(A.footer || 'Answers come from this page\'s data and models. Educational, not investment advice.')}</div>
       </aside>`;
     document.getElementById('askFab').addEventListener('click', () => open(''));
@@ -7211,11 +7217,13 @@ const CH = (() => {
   function onClick(ev) {
     const b = ev.target.closest('[data-chat]'), q = ev.target.closest('[data-q]:not([data-game])');
     if (q) { send(q.dataset.q); return; }
-    if (!b) { const lnk = ev.target.closest('[data-goto],[data-asset],[data-anchor],[data-game],[data-tabgo]'); if (lnk && window.matchMedia('(max-width:900px)').matches) close(); return; }
+    if (!b) { const lnk = ev.target.closest('[data-goto],[data-asset],[data-anchor],[data-game],[data-tabgo],[data-act],[data-country],[data-series]'); if (lnk && window.matchMedia('(max-width:900px)').matches) close(); return; }
     const a = b.dataset.chat;
     if (a === 'close') close();
     if (a === 'new') { turns.length = 0; welcome(); }
     if (a === 'settings') settings();
+    if (a === 'mic') mic(b);
+    if (a === 'say') say(b);
     if (a === 'savekey') { const v = document.getElementById('apiKey').value.trim(); if (!/^sk-ant-/.test(v)) { alertMsg('That does not look like an Anthropic API key (it should start with sk-ant-).'); return; } store.del(KEYS.key); store.set(KEYS.key, v, !document.getElementById('keyKeep').checked); engine = 'key'; store.set(KEYS.engine, 'key'); paintEng(); document.getElementById('chatSet').hidden = true; alertMsg('Key saved. Questions now go to Claude with this page\'s data and models as tools.'); }
     if (a === 'forget') { store.del(KEYS.key); if (engine === 'key') engine = 'analyst'; paintEng(); document.getElementById('chatSet').hidden = true; alertMsg('Key removed from this browser.'); }
   }
@@ -7224,6 +7232,7 @@ const CH = (() => {
     const m = document.getElementById('chatMsgs'), d = document.createElement('div'); d.className = 'msg ' + role; d.innerHTML = html; m.appendChild(d);
     d.scrollIntoView({ block: 'end', behavior: 'smooth' }); return d;
   }
+  function toAnswer(d) { const m = document.getElementById('chatMsgs'), u = d.previousElementSibling && d.previousElementSibling.classList.contains('user') ? d.previousElementSibling : d; m.scrollTo({ top: m.scrollTop + u.getBoundingClientRect().top - m.getBoundingClientRect().top - 14, behavior: 'smooth' }); }
   function scrollEnd() { const m = document.getElementById('chatMsgs'); m.scrollTop = m.scrollHeight; }
   function setBusy(v) { busy = v; const b = document.getElementById('chatSend'); b.textContent = v ? 'Stop' : 'Ask'; }
 
@@ -7253,19 +7262,23 @@ const CH = (() => {
     return fetch(base() + '/health', { cache: 'no-store', signal: withTimeout(6000) }).then(r => r.ok ? r.json() : { ok: false }).then(j => { EP.up = !!(j && j.ok); EP.model = (j && j.model) || ''; return EP.up; }).catch(() => { EP.up = false; return false; });
   }
   const followHTML = list => list && list.length ? `<div class="sugg">${list.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : '';
+  /* someone in distress gets a person's number at once, whichever engine is on */
+  const CRISIS = /\b(kill(ing)? myself|end(ing)? (it all|my (own )?life)|suicidal|want(ed)? to die|don'?t want to (live|be alive|be here)|wish i (was|were) dead|better off dead|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|take my (own )?life)\b/i;
+  const CARE = `<p><b>I am glad you wrote that, and I am sorry it hurts this much.</b> I am only a guide to data. You deserve a person right now.</p><p>If you might act on this, call your local emergency number. In the US you can <a href="tel:988">call</a> or <a href="sms:988">text 988</a> at any hour. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists who to call.</p><p>If someone you trust is near, please tell them, and stay with them while you call.</p>`;
   function send(q) {
     if (!built) build();
     if (!opened) { opened = true; document.getElementById('chat').hidden = false; document.getElementById('askFab').hidden = true; }
     bubble('user', esc(q));
+    if (CRISIS.test(q)) { bubble('bot', CARE); return scrollEnd(); }
     if (engine === 'analyst') return analyst(q);
     if (engine === 'endpoint' && EP.up === false) { probe(); return analyst(q, 'Claude is unavailable right now'); }
     return llm(q);
   }
-  function analyst(q, note) {
+  async function analyst(q, note) {
     let res;
-    try { res = A.answer(q, ST); } catch (e) { console.error(e); res = { html: `<p class="err">Sorry, that question tripped up the built-in analyst (${esc(e.message)}).</p>`, follow: A.suggestions(ST).slice(0, 3) }; }
-    const d = bubble('bot', `<div class="meta">Built-in analyst${note ? ' · ' + esc(note) : ''}</div>${res.html}${followHTML(res.follow)}`);
-    mountCharts(d); scrollEnd();
+    try { res = A.answer(q, ST); if (res && typeof res.then === 'function') { const w = bubble('bot', '<span class="think"><i></i><i></i><i></i></span>'); scrollEnd(); try { res = await res; } finally { w.remove(); } } } catch (e) { console.error(e); res = { html: `<p class="err">Sorry, that question tripped up the built-in analyst (${esc(e.message)}).</p>`, follow: A.suggestions(ST).slice(0, 3) }; }
+    const d = bubble('bot', `<div class="meta"><span>${A.face ? 'From the page\'s data' : 'Built-in analyst'}${note ? (A.face ? '. ' : ' · ') + esc(note) : ''}</span>${A.face && 'speechSynthesis' in window ? '<button type="button" class="say" data-chat="say" aria-label="Read this answer aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.5v-13L7.500 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.600 7.600 0 0 1 0 11"/></svg></button>' : ''}</div>${res.html}${followHTML(res.follow)}`);
+    mountCharts(d); if (A.face) toAnswer(d); else scrollEnd();
   }
   function toolList(attach) { // the adapter's tools plus a chart tool that draws into the current answer
     const tools = A.tools(ST).slice();
@@ -7912,7 +7925,7 @@ const PX3D = (() => {
 const PAPP = (() => {
   const mm = q => !!(window.matchMedia && matchMedia(q).matches);
   const standalone = () => mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)') || mm('(display-mode: fullscreen)') || navigator.standalone === true;
-  const embedded = () => !!(window.Capacitor || window.PROBABLE_NATIVE || window.ATLAS_FIN_DATA || window.ATLAS_DATA || window.SPORTS_ARTIFACT);
+  const embedded = () => window.ATLAS_HOSTED || !!(window.Capacitor || window.PROBABLE_NATIVE || window.ATLAS_FIN_DATA || window.ATLAS_DATA || window.SPORTS_ARTIFACT);
   // in the native apps, folder links (…/finance/) open the folder's index.html, and other sites open in the browser
   if (window.PROBABLE_NATIVE) document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented) return;
@@ -7956,7 +7969,7 @@ const PAPP = (() => {
     help.addEventListener('click', e => { if (e.target.closest('.apphelp-x') || e.target === help) closeHelp(); });
   }
   // ?ask=… opens Ask AI with that question once the page is ready
-  function ask(openFn) { try { const q = new URLSearchParams(location.search).get('ask'); if (q && openFn) setTimeout(() => openFn(q.slice(0, 300)), 500); } catch (e) { /* ignore */ } }
+  function ask(openFn) { try { const q = window.ATLAS_ASK || new URLSearchParams(location.search).get('ask'); if (q && openFn) setTimeout(() => openFn(q.slice(0, 300)), 500); } catch (e) { /* ignore */ } }
   return { init, standalone, ask };
 })();
 
@@ -8106,6 +8119,7 @@ Object.assign(window, { KXP, HAPTIC, ALERT, BADGE, FAV });
    site's own index (teams, games, countries, markets, sections, news, actions), ranked by how well the words
    match, with recent picks and suggestions when the box is empty and "Ask AI" as the last option. */
 const SRCH = (() => {
+  const AI = () => typeof GUIDE !== 'undefined' ? GUIDE.ask : 'Ask AI';   // the Atlas guide has a name; the Sports Lab says Ask AI
   let O = {}, root = null, inp = null, ul = null, rows = [], sel = 0, last = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%&+.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -8142,7 +8156,7 @@ const SRCH = (() => {
     const top = hit.slice(0, 1).map(i => Object.assign({}, i, { group: 'Top result' }));
     const rest = hit.slice(1).sort((a, b) => gi(a.kind) - gi(b.kind)).slice(0, 24).map(i => Object.assign({}, i, { group: i.kind }));
     const out = top.concat(rest);
-    if (O.ask) out.push({ id: 'ask:' + q, kind: 'Ask AI', group: 'Ask AI', icon: '✦', title: `Ask AI: “${q}”`, sub: 'Answers from this page’s data and models', go: () => O.ask(q) });
+    if (O.ask) out.push({ id: 'ask:' + q, kind: AI(), group: AI(), icon: '✦', title: `${AI()}: “${q}”`, sub: 'Answers from this page’s data and models', go: () => O.ask(q) });
     return out;
   }
   function render() {
@@ -8262,10 +8276,27 @@ const SHARE = (() => {
       ctx.drawImage(c.img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
     }
   }
+  /* an insight over its module's picture: a pane of glass low on the frame, as on the page */
+  async function picture(ctx, c, S, cv) {
+    const m = SUITE.get(c.mod), src = window.ATLAS_PIC_DATA && ATLAS_PIC_DATA[c.mod] || (window.ATLAS_PICS_URL || (SUITE.SNAP ? SUITE.LIVE : (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../')) + 'pics/') + c.mod + '-t.webp', img = await new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; setTimeout(() => r(null), 5000); });
+    const H = 1350; cv.height = H; const g0 = ctx.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, m.t[0]); g0.addColorStop(1, m.t[1]); ctx.fillStyle = g0; ctx.fillRect(0, 0, S, H);
+    if (img) { const k = Math.max(S / img.width, H / img.height), w = img.width * k, h = img.height * k; ctx.drawImage(img, (S - w) / 2, 0, w, h); }
+    const g = ctx.createLinearGradient(0, H * 0.34, 0, H); g.addColorStop(0, m.t[1] + '00'); g.addColorStop(0.7, m.t[1] + 'e6'); g.addColorStop(1, m.t[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, S, H);
+    const X = 96, W = S - 2 * X, chartH = c.chart ? 150 : 0; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.font = `500 58px ${B.fd}`; const tl = wrap(ctx, c.title, W - 24, 4); ctx.font = `400 32px ${B.fb}`; const sl = c.sub ? wrap(ctx, c.sub, W - 24, 3) : [];
+    const ph = 96 + (c.value ? 170 : 0) + tl.length * 66 + (sl.length ? 18 + sl.length * 44 : 0) + (chartH ? chartH + 40 : 0) + 30, top = H - 130 - ph;
+    ctx.save(); rr(ctx, 48, top, S - 96, ph, 52); ctx.clip(); if (img && ctx.filter !== undefined) { ctx.filter = 'blur(26px)'; ctx.drawImage(cv, 0, 0); ctx.filter = 'none'; } ctx.fillStyle = 'rgba(10,18,22,.46)'; ctx.fillRect(48, top, S - 96, ph); ctx.restore();
+    const e = ctx.createLinearGradient(48, top, S - 48, top + ph); e.addColorStop(0, 'rgba(255,255,255,.75)'); e.addColorStop(0.35, 'rgba(255,255,255,.12)'); e.addColorStop(1, 'rgba(255,255,255,.4)'); ctx.strokeStyle = e; ctx.lineWidth = 2; rr(ctx, 48, top, S - 96, ph, 52); ctx.stroke();
+    let y = top + 72; ctx.font = `600 31px ${B.fb}`; ctx.fillStyle = m.a[0]; ctx.fillText(String(c.kicker || m.name).slice(0, 48), X, y); if (c.value != null && c.value !== '') { y += 146; let fs = 158; ctx.font = `600 ${fs}px ${B.fb}`; while (fs > 70 && ctx.measureText(String(c.value)).width > W) { fs -= 6; ctx.font = `600 ${fs}px ${B.fb}`; } ctx.fillStyle = '#fff'; ctx.fillText(String(c.value), X - 5, y); y += 14; }
+    ctx.fillStyle = '#fff'; ctx.font = `500 58px ${B.fd}`; for (const l of tl) { y += 66; ctx.fillText(l, X, y); } if (sl.length) { y += 18; ctx.font = `400 32px ${B.fb}`; ctx.fillStyle = 'rgba(255,255,255,.84)'; for (const l of sl) { y += 44; ctx.fillText(l, X, y); } }
+    if (chartH) { const cc = Object.assign({}, c.chart, { color: m.a[0] }); delete cc.label; if (cc.type === 'spark') chart(ctx, cc, X, y + 40, W - 14, chartH); else if (cc.type === 'bars') { const d = cc.data.filter(b => isFinite(b.v)), mx = Math.max(...d.map(b => Math.abs(b.v))) || 1, bw = W / d.length; d.forEach((b, i) => { const bh = Math.max(6, Math.abs(b.v) / mx * (chartH - 34)); ctx.fillStyle = m.a[0]; ctx.globalAlpha = b.hot || i === 0 ? 1 : 0.5; rr(ctx, X + i * bw + bw * 0.12, y + 30 + chartH - 34 - bh, bw * 0.76, bh, 8); ctx.fill(); ctx.globalAlpha = 1; if (b.label) { ctx.font = `500 20px ${B.fb}`; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'center'; ctx.fillText(String(b.label).slice(0, 9), X + i * bw + bw / 2, y + 30 + chartH); ctx.textAlign = 'left'; } }); } else if (cc.type === 'ring' || cc.type === 'scale') { const p = Math.max(0, Math.min(1, cc.type === 'ring' ? cc.p : (cc.v - cc.lo) / ((cc.hi - cc.lo) || 1))); ctx.fillStyle = 'rgba(255,255,255,.2)'; rr(ctx, X, y + 70, W, 24, 12); ctx.fill(); ctx.fillStyle = m.a[0]; rr(ctx, X, y + 70, Math.max(24, W * p), 24, 12); ctx.fill(); if (cc.loT) { ctx.font = `500 26px ${B.fb}`; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillText(cc.loT, X, y + 136); ctx.textAlign = 'right'; ctx.fillText(cc.hiT || '', X + W, y + 136); ctx.textAlign = 'left'; } } }
+    ctx.font = `500 40px ${B.fd}`; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 18; ctx.fillText('Probable Atlas', 60, 92); ctx.font = `500 28px ${B.fb}`; ctx.textAlign = 'right'; ctx.fillText(c.date || new Date().toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }), S - 60, 90); ctx.shadowBlur = 0; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillText(String(SUITE.LIVE + (m.slug || '')).replace(/^https?:\/\//, '').replace(/\/$/, ''), 60, H - 56);
+    return new Promise(r => { try { cv.toBlob(r, 'image/png'); } catch (err) { r(null); } });
+  }
   async function card(c) {
     await fonts();
     if (c.chart && c.chart.type === 'svg' && c.chart.el) { try { c.chart = { type: 'image', img: await svgImage(c.chart.el) }; } catch (e) { c.chart = null; } }
     const S = 1080, cv = document.createElement('canvas'); cv.width = S; cv.height = S; const ctx = cv.getContext('2d');
+    if (c.mod && window.SUITE) { const done = await picture(ctx, c, S, cv); if (done) return done; }
     const g = ctx.createLinearGradient(0, 0, S * 0.4, S); g.addColorStop(0, B.bg[1]); g.addColorStop(1, B.bg[0]); ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
     const rg = ctx.createRadialGradient(S * 0.86, S * 0.08, 10, S * 0.86, S * 0.08, S * 0.7); rg.addColorStop(0, B.accent + '40'); rg.addColorStop(1, B.accent + '00'); ctx.fillStyle = rg; ctx.fillRect(0, 0, S, S);
     ctx.fillStyle = 'rgba(255,255,255,.035)'; for (let yy = 18; yy < S; yy += 26) for (let xx = 18; xx < S; xx += 26) ctx.fillRect(xx, yy, 2, 2);
@@ -8580,7 +8611,7 @@ const NEWS = (() => {
     const L = items.filter(test || (() => true)).slice(0, n || 5);
     if (!L.length) return opts && opts.empty ? `<p class="kx-n-empty sm">${esc(opts.empty)}</p>` : '';
     const pics = L.some(it => it.img);   // thumbnails only when the list has pictures, so the rows stay aligned
-    return `<ul class="kx-n-list${pics ? '' : ' nopics'}" data-nlist>${L.map(it => `<li><a href="${esc(it.u)}" ${nid(it)} target="_blank" rel="noopener">${pics ? img(it, 'kx-n-thumb') : ''}<span><b>${esc(it.t)}</b><small>${esc(it.s || host(it.u))} · ${esc(ago(it.d))}</small></span></a></li>`).join('')}</ul>`;
+    return `<ul class="kx-n-list${pics ? '' : ' nopics'}" data-nlist>${L.map(it => `<li><a href="${esc(it.u)}" ${nid(it)} target="_blank" rel="noopener">${pics ? img(it, 'kx-n-thumb') : ''}<span><b>${esc(it.t)}</b><small>${esc(it.s || host(it.u))}, ${esc(ago(it.d))}</small></span></a></li>`).join('')}</ul>`;
   }
 
   /* ---------- the reader ---------- */
@@ -8608,7 +8639,7 @@ const NEWS = (() => {
       ? `${it.full ? 'Official release, in full.' : 'Official release: the opening paragraphs; the rest is in the original.'} Source: ${esc(it.credit || it.s)}.`
       : `This is the publisher's summary. ${app ? 'The full article opens right here in the app.' : 'The full article opens on the publisher’s site.'}${it.pw ? ` ${name} may ask you to subscribe.` : ''}`;
     const more = related(it, 4);
-    return `<header class="kx-r-bar"><span class="kx-r-src"><span class="kx-r-ini" aria-hidden="true">${esc((it.s || '?').trim().charAt(0).toUpperCase())}</span><span><b>${name}</b><small><span class="kx-r-when">${esc(ago(it.d))}</span>${it.d ? `<span class="kx-r-at"> · ${esc(new Date(it.d).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</span>` : ''}</small></span></span>
+    return `<header class="kx-r-bar"><span class="kx-r-src"><span class="kx-r-ini" aria-hidden="true">${esc((it.s || '?').trim().charAt(0).toUpperCase())}</span><span><b>${name}</b><small><span class="kx-r-when">${esc(ago(it.d))}</span>${it.d ? `<span class="kx-r-at">, ${esc(new Date(it.d).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</span>` : ''}</small></span></span>
         <span class="kx-r-nav">${rList.length > 1 ? `<button type="button" class="kx-r-b" data-rprev aria-label="Previous story"${rIdx ? '' : ' disabled'}>‹</button><span class="kx-r-pos">${pos}</span><button type="button" class="kx-r-b" data-rnext aria-label="Next story"${rIdx < rList.length - 1 ? '' : ' disabled'}>›</button>` : ''}</span>
         <button type="button" class="kx-r-b kx-r-x" data-rclose aria-label="Close the story">×</button></header>
       <div class="kx-r-in">
@@ -8619,7 +8650,7 @@ const NEWS = (() => {
         ${body ? `<div class="kx-r-body">${body}</div>` : ''}
         <div class="kx-r-cta"><a class="kx-btn pri" href="${esc(it.u)}" target="_blank" rel="noopener" data-rout>${body ? (it.full ? 'View the original' : 'Continue reading') : app ? 'Read the full story' : `Read the full story on ${name}`} <span aria-hidden="true">${app ? '→' : '↗'}</span></a>${O.ask ? '<button type="button" class="kx-btn" data-rask>✦ What it means</button>' : ''}<button type="button" class="kx-btn kx-ico" data-rshare aria-label="Share this story">${window.SHARE ? SHARE.ICON : '↗'}</button></div>
         <p class="kx-r-note">${note}</p>
-        ${more.length ? `<section class="kx-r-more"><h3>More on this</h3><ul class="kx-n-list${more.some(x => x.img) ? '' : ' nopics'}">${more.map(x => `<li><a href="${esc(x.u)}" data-rrel="${esc(key(x))}">${more.some(y => y.img) ? img(x, 'kx-n-thumb') : ''}<span><b>${esc(x.t)}</b><small>${esc(x.s || host(x.u))} · ${esc(ago(x.d))}</small></span></a></li>`).join('')}</ul></section>` : ''}
+        ${more.length ? `<section class="kx-r-more"><h3>More on this</h3><ul class="kx-n-list${more.some(x => x.img) ? '' : ' nopics'}">${more.map(x => `<li><a href="${esc(x.u)}" data-rrel="${esc(key(x))}">${more.some(y => y.img) ? img(x, 'kx-n-thumb') : ''}<span><b>${esc(x.t)}</b><small>${esc(x.s || host(x.u))}, ${esc(ago(x.d))}</small></span></a></li>`).join('')}</ul></section>` : ''}
       </div>`;
   }
   function paintReader() {
@@ -8694,7 +8725,7 @@ const NEWS = (() => {
       open(it, list);
     }, true);
   }
-  function init(o) { O = o || {}; wire(); return { load, render }; }
+  function init(o) { O = o || {}; if (O.page) shown = O.page; wire(); return { load, render }; }
   return { init, load, render, listHTML, ago, open, close, related, get items() { return items; }, get asOf() { return asOf; }, refresh: refreshLive, repaint: paint };
 })();
 

@@ -6,8 +6,11 @@ workers_dev = true
 
 [vars]
 # the model every visitor's question goes to (the deploy workflow can override it with the AI_MODEL repository variable)
-MODEL = "claude-haiku-4-5-20251001"
-MAX_TOKENS = "2000"
+MODEL = "claude-haiku-5-5"
+# thinking counts toward this limit, so it is higher than the length of an answer
+MAX_TOKENS = "4000"
+# how hard the model thinks before it answers: low keeps a chat quick and cheap (low, medium or high)
+EFFORT = "low"
 
 # about one question every five seconds per visitor at most
 [[ratelimits]]

@@ -2,7 +2,8 @@
 """Build Probable Atlas. One shared bundle (kit/atlas.css, kit/atlas.js, fonts) and one page per module.
 
   python3 build_suite.py                 pages and bundle, written into probable-atlas/
-  python3 build_suite.py --saved <data>  also the self-contained copies for claude.ai, into dist/
+  python3 build_suite.py --hosted <data dir> <out dir> [first module]
+                                         the whole suite as one page with its files beside it, on saved data, for claude.ai
 
 Economics and Finance keep their own engines (build lists below); modules 3 to 12 are one small file each (src/mod-<key>.js) on
 the shared engine (src/atlas-engine.js). Names, colours and web addresses come from src/kit-suite.js."""
@@ -67,17 +68,21 @@ SCOPE = {
     'fin': '<div class="scope"><label class="picker"><span class="sr">Open a market</span><select id="assetSel" aria-label="Open a market"><option value="">Any market or rate</option></select></label></div>'}
 
 
-def page(m, ver, saved=None):
-    """saved: a dict with the files to put inside the page, for the self-contained copies."""
+def body(m):
+    k = m['k']; e = html.escape; t = '<a class="skip" href="#main">Skip to the content</a><div id="agHead"></div>'
+    if k == 'home': t += read('home.html')
+    else: t += '<section id="agReel"></section>' + BAR.format(scope=SCOPE.get(k, '')) + '<main class="wrap" id="main"><div class="loading">Loading the latest data</div></main>'
+    return t + f'<footer class="foot"><div class="wrap"><span><a href="https://bsilva87921.github.io/">Probable Atlas by Bruno Silva</a>. {e(FOOT[k])}</span><span id="footVer"></span></div></footer>{SHELL_END}'
+
+
+def script(k): return {'econ': 'econ.js', 'fin': 'fin.js', 'home': 'home.js'}.get(k, f'mod-{k}.js')
+def starter(k): return '' if k in ('econ', 'fin', 'home') else f"<script>ATL.start('{k}')</script>"
+def title_of(m): return 'Probable Atlas' if m['k'] == 'home' else f"Probable Atlas {m['name']}"
+
+
+def page(m, ver):
     k, root = m['k'], '' if m['k'] == 'econ' else '../'
-    title = 'Probable Atlas' if k == 'home' else f"Probable Atlas {m['name']}"; e = html.escape
-    body = f'<a class="skip" href="#main">Skip to the content</a><div id="agHead"></div>'
-    if k == 'home': body += read('home.html')
-    else: body += '<section id="agReel"></section>' + BAR.format(scope=SCOPE.get(k, '')) + '<main class="wrap" id="main"><div class="loading">Loading the latest data</div></main>'
-    body += f'<footer class="foot"><div class="wrap"><span><a href="https://bsilva87921.github.io/">Probable Atlas by Bruno Silva</a>. {e(FOOT[k])}</span><span id="footVer"></span></div></footer>{SHELL_END}'
-    run = {'econ': 'econ.js', 'fin': 'fin.js', 'home': 'home.js'}.get(k, f'mod-{k}.js'); start = '' if k in ('econ', 'fin', 'home') else f"<script>ATL.start('{k}')</script>"
-    if saved:
-        return (f'<title>{e(title)}</title>\n<meta name="claude:search" content="{e(DESC[k])}">\n<style>{saved["css"]}</style>{BOOT}{body}<script>{saved["head"]}</script>' + ''.join(f'<script>{t}</script>' for t in saved['js']) + start)
+    title, e, run, start = title_of(m), html.escape, script(k), starter(k)
     v = lambda n: f'{root}kit/{n}?v={ver[n]}'
     url = LIVE + m['slug']; img = f'{LIVE}pics/{k}-og.jpg'
     head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title)}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
@@ -86,15 +91,56 @@ def page(m, ver, saved=None):
             f"{BOOT}<script>window.ATLAS_ROOT='{root}'</script>"
             f'<link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/newsreader.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/instrument-sans.woff2" crossorigin>'
             f'<link rel="stylesheet" href="{v("atlas.css")}"><style>:root{{--t1:{m["t1"]};--t2:{m["t2"]};--ad:{m["ad"]};--al:{m["al"]}}}</style><script src="{root}ai-config.js"></script>')
-    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}</body></html>\n'
+    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(m)}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}</body></html>\n'
+
+
+HOSTED = r"""<script>
+/* The whole suite in one page. The module comes from the link (#weather), or from the last one opened in this tab. Moving to another
+   module reloads the page with it, so each one starts clean. */
+window.ATLAS_HOSTED = true; window.ATLAS_ROOT = ''; window.ATLAS_DATA_BASE = 'data/'; window.ATLAS_PICS_URL = 'pics/'; window.PROBABLE_MEDIA_FORMATS = ['webp']; window.PROBABLE_3D_URL = 'probable-3d.js';
+(() => {
+  const P = /*PAGES*/, FIRST = '/*FIRST*/', ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
+  const take = u => { const m = /^#?([a-z]+)(?:--(tab|ask)-([A-Za-z0-9]+))?$/.exec(u || ''); return m && P[m[1]] ? m : null; };
+  const m = take(ss.get('atlas-next')) || take(location.hash), last = ss.get('atlas-mod'), k = m ? m[1] : P[last] ? last : FIRST, p = P[k]; ss.set('atlas-next', null); ss.set('atlas-mod', k);
+  if (m && m[2] === 'ask') window.ATLAS_ASK = new TextDecoder().decode(new Uint8Array(m[3].match(/../g).map(h => parseInt(h, 16))));
+  if (m) history.replaceState(null, '', m[2] === 'tab' ? '#' + m[3] : location.pathname + location.search);
+  window.ATLAS_GO = u => { const q = take(u); if (!q) return; if (q[1] === k && !q[2]) { scrollTo({ top: 0, behavior: 'smooth' }); return; } ss.set('atlas-next', u); location.reload(); };
+  addEventListener('hashchange', e => { if (take(location.hash)) { e.stopImmediatePropagation(); ATLAS_GO(location.hash); } });
+  const r = document.documentElement; r.dataset.mod = k; ['--t1', '--t2', '--ad', '--al'].forEach((n, i) => r.style.setProperty(n, p.c[i]));
+  document.write(p.h + '<script src="kit/atlas.js"><\/script><script src="kit/' + p.r + '"><\/script>' + p.s);
+})();
+</script>"""
+
+
+def hosted(files, data, out, first):
+    """One folder to publish as an artifact: index.html, kit/, pics/, data/ and the 3D bundle. No AVIF, no remote pictures."""
+    shutil.rmtree(out, ignore_errors=True)
+    for d in ('kit/fonts', 'pics', 'data'): os.makedirs(os.path.join(out, d))
+    for n, t in files.items(): open(os.path.join(out, 'kit', n), 'w', encoding='utf-8').write(t)
+    for f in os.listdir(os.path.join(KIT, 'fonts')): shutil.copy(os.path.join(KIT, 'fonts', f), os.path.join(out, 'kit/fonts', f))
+    for f in os.listdir(os.path.join(SITE, 'pics')):
+        if f.endswith('.webp'): shutil.copy(os.path.join(SITE, 'pics', f), os.path.join(out, 'pics', f))
+    shutil.copy(os.path.join(SITE, '..', 'assets/probable-3d/probable-3d.js'), out)
+    for f in sorted(os.listdir(data)):
+        if not f.endswith('.json') or f in ('mod-status.json',): continue
+        j = json.load(open(os.path.join(data, f), encoding='utf-8'))
+        if f.startswith('news'):   # pictures from news sites cannot load there
+            j['items'] = [{q: v for q, v in x.items() if q != 'img'} for x in j.get('items', [])][:60]
+        json.dump(j, open(os.path.join(out, 'data', f), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    P = {m['k']: {'h': body(m), 'r': script(m['k']), 's': starter(m['k']), 'c': [m['t1'], m['t2'], m['ad'], m['al']]} for m in mods() if script(m['k']) in files}
+    one = next(m for m in mods() if m['k'] == first); e = html.escape
+    about = f"{DESC[first]} This page also holds the rest of Probable Atlas: twelve modules on the economy, markets, weather, food, health, politics and more, an insights reel, and Mercator, an AI guide that answers from the data."
+    js = HOSTED.replace('/*PAGES*/', json.dumps(P, ensure_ascii=False).replace('</', '<\\/')).replace('/*FIRST*/', first)
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(
+        f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title_of(one))}</title>\n'
+        f'<meta name="claude:search" content="{e(about[:590])}">\n{BOOT}<link rel="stylesheet" href="kit/atlas.css"></head><body>{js}</body></html>\n')
+    n = [os.path.join(r, f) for r, _, fs in os.walk(out) for f in fs]; print('hosted copy:', len(n), 'files,', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB, opens at', first)
 
 
 if __name__ == '__main__':
     files, ver = bundle(); done = []
-    only = set(a for a in sys.argv[1:] if not a.startswith('-'))
     for m in mods():
-        run = {'econ': 'econ.js', 'fin': 'fin.js', 'home': 'home.js'}.get(m['k'], f"mod-{m['k']}.js")
-        if run not in files: continue
+        if script(m['k']) not in files: continue
         d = os.path.join(SITE, m['slug']); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(m, ver))
         done.append(m['k'])
@@ -103,3 +149,5 @@ if __name__ == '__main__':
     shell.sort(key=lambda u: not u.endswith('/app/'))
     with open(os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8') as f: f.write(read('sw.js').replace('__VER__', hashlib.sha1(''.join(ver[n] for n in files).encode()).hexdigest()[:8]).replace('__SHELL__', json.dumps(shell)))
     print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', done)
+    if '--hosted' in sys.argv:
+        i = sys.argv.index('--hosted'); hosted(files, sys.argv[i + 1], sys.argv[i + 2], sys.argv[i + 3] if len(sys.argv) > i + 3 else 'home')

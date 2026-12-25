@@ -8,7 +8,7 @@ const APP = (() => {
     $('#tabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${STATE.tab === k}" aria-controls="main">${esc(l)}</button>`).join('');
     const opts = E.COUNTRIES.filter(c => c.gdp).map(c => [c.iso, c.name]).sort((a, b) => a[1].localeCompare(b[1]));
     $('#countrySel').innerHTML = `<option value="">Any country</option>` + opts.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('');
-    const st = E.ST || {}, fetched = st.fetched_at || E.W.fetched_at, snap = !!window.ATLAS_DATA;
+    const st = E.ST || {}, fetched = st.fetched_at || E.W.fetched_at, snap = SUITE.SNAP;
     $('#fresh').innerHTML = `<span><span class="dot"></span>${snap ? 'Saved copy from ' + esc(K.isoLab((fetched || '').slice(0, 10))) : 'Refreshed ' + esc(K.ago(fetched))}. ${esc(EX.vshort())}</span>`;
     $('#footVer').textContent = snap ? 'This copy runs on saved data. The live version refreshes twice a day at bsilva87921.github.io/probable-atlas/' : 'Refreshed automatically twice a day.';
   }

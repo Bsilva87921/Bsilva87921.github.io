@@ -2,6 +2,7 @@
    site's own index (teams, games, countries, markets, sections, news, actions), ranked by how well the words
    match, with recent picks and suggestions when the box is empty and "Ask AI" as the last option. */
 const SRCH = (() => {
+  const AI = () => typeof GUIDE !== 'undefined' ? GUIDE.ask : 'Ask AI';   // the Atlas guide has a name; the Sports Lab says Ask AI
   let O = {}, root = null, inp = null, ul = null, rows = [], sel = 0, last = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%&+.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -38,7 +39,7 @@ const SRCH = (() => {
     const top = hit.slice(0, 1).map(i => Object.assign({}, i, { group: 'Top result' }));
     const rest = hit.slice(1).sort((a, b) => gi(a.kind) - gi(b.kind)).slice(0, 24).map(i => Object.assign({}, i, { group: i.kind }));
     const out = top.concat(rest);
-    if (O.ask) out.push({ id: 'ask:' + q, kind: 'Ask AI', group: 'Ask AI', icon: '✦', title: `Ask AI: “${q}”`, sub: 'Answers from this page’s data and models', go: () => O.ask(q) });
+    if (O.ask) out.push({ id: 'ask:' + q, kind: AI(), group: AI(), icon: '✦', title: `${AI()}: “${q}”`, sub: 'Answers from this page’s data and models', go: () => O.ask(q) });
     return out;
   }
   function render() {

@@ -4,7 +4,7 @@
 const CH = (() => {
   const esc = (typeof K !== 'undefined' && K.esc) || (s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const mountCharts = el => { if (A && A.mount) A.mount(el); else if (typeof C !== 'undefined' && C.mount) { C.mount(el); if (C.gc) C.gc(); } };
-  const SR = typeof window !== 'undefined' && !window.PROBABLE_NATIVE && (window.SpeechRecognition || window.webkitSpeechRecognition); let rec = null;
+  const SR = typeof window !== 'undefined' && !window.PROBABLE_NATIVE && !window.ATLAS_HOSTED && (window.SpeechRecognition || window.webkitSpeechRecognition); let rec = null;
   function mic(b) {   // speak a question instead of typing it, where the browser offers it
     if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; b.classList.add('on'); const t = document.getElementById('chatIn');
     rec.onresult = e => { t.value = [...e.results].map(r => r[0].transcript).join(' '); grow(t); }; rec.onend = () => { rec = null; b.classList.remove('on'); if (t.value.trim()) document.getElementById('chatForm').requestSubmit(); }; rec.onerror = () => { b.classList.remove('on'); }; rec.start();
@@ -14,12 +14,12 @@ const CH = (() => {
   let engine = 'analyst', sample = null, sampleTools = false, sampleChecked = false;
   const turns = []; // LLM conversation (role/content strings)
   const cfg = window.ATLAS_AI || {};
-  let SNAP = !!(window.ATLAS_FIN_DATA || window.ATLAS_DATA);
+  let SNAP = !!(window.ATLAS_HOSTED || window.ATLAS_FIN_DATA || window.ATLAS_DATA);
   const KEYS = { key: 'atlas-ai-key', model: 'atlas-ai-model', engine: 'atlas-ai-engine' };
-  const MODELS = [['claude-sonnet-5', 'Claude Sonnet 5'], ['claude-haiku-4-5-20251001', 'Claude Haiku 4.5 (fastest)'], ['claude-opus-5-5', 'Claude Opus 5.5 (most capable)']];
+  const MODELS = [['claude-sonnet-5-6', 'Claude Sonnet 5.6'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (fastest)'], ['claude-opus-5-6', 'Claude Opus 5.6 (most capable)']];
   const store = { get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }, set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* blocked */ } }, del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
   const apiKey = () => store.get(KEYS.key, true) || store.get(KEYS.key);
-  const ENG = { analyst: 'Built-in analyst', claude: 'Claude · your Claude account', endpoint: 'Claude', key: 'Claude · your API key' };
+  const ENG = { analyst: 'Built-in analyst', claude: 'Claude, on your Claude account', endpoint: 'Claude', key: 'Claude · your API key' };
   // the site's Claude service: checked quietly in the background so a question never waits on a service that is down
   const EP = { up: null, at: 0, model: '' };
   const LIVE_CFG = 'https://bsilva87921.github.io/probable-atlas/ai-config.json';

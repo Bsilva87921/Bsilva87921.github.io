@@ -52,6 +52,7 @@ const GUIDEA = (() => {
       async answer(q, st) {
         const n = CH.NLU.norm(q); if (/\b(hi|hello|hey|who are you|your name|mercator)\b/.test(n) && n.length < 50) return { html: P(`I am ${esc(GUIDE.name)}, your guide to the Atlas. ${esc(GUIDE.who)} Ask me about ${esc(o.can)}.`), follow: sug(st).slice(0, 3) };
         if (/\b(news|headlines?)\b/.test(n) && window.NEWS) { await NEWS.load().catch(() => 0); const l = NEWS.listHTML(() => true, 6, { empty: '' }); if (l) return { html: P('The latest on this topic:') + l, follow: sug(st).slice(0, 3) }; }
+        if (/\b(matters?|stands? out|overview|summary|summarize|briefing|catch me up|what should i know|key insights?|highlights?)\b/.test(n) && n.length < 90 && REEL.items.length) { const f = (document.getElementById('agFind') || {}).textContent || '', L = REEL.items.slice().sort((a, b) => (a.tone === '') - (b.tone === '')).slice(0, 5); return { html: P(`<b>${esc(f)}.</b>`) + `<ul>${L.map(x => `<li>${x.text && x.value != null ? `<b>${esc(String(x.value))}</b> ${esc(x.text)}` : esc(x.title)}.</li>`).join('')}</ul>`, follow: sug(st).slice(0, 3) }; }
         const k2 = module(q, k); if (k2 && !(o.own && o.own(q))) { const r = await cross(ATL.suite, k2, q, sug(st)); if (r) return r; }
         const r = await base.answer(q, st); if (k2 && /not sure how to answer|could not match|couldn.t match/i.test(String(r.html).slice(0, 300))) { const c = await cross(ATL.suite, k2, q, sug(st)); if (c) return c; } return r;
       },

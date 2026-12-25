@@ -138,7 +138,7 @@ const HOME = (() => {
     try { [S_, CT] = window.ATLAS_BRIEF ? [window.ATLAS_BRIEF, window.ATLAS_COUNTRIES || {}] : await Promise.all([ATL.suite(), get('countries.json').catch(() => ({}))]); } catch (e) { S_ = { mods: {} }; }
     P = S_.places && Object.keys(CT).length ? S_.places : null; const M = S_.mods, rd = (k, j) => { const r = M[k] && M[k].reads[j]; return r ? { ...r, go: () => go(k) } : null; };
     SUITE.find(M.pulse ? M.pulse.find : 'The world in twelve modules'); SUITE.readings([rd('pulse', 0), rd('econ', 0), rd('fin', 0), rd('wx', 0)]);
-    $('#fresh').innerHTML = `<span><span class="dot"></span>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. ${S_.at ? 'Updated ' + esc(K.ago(S_.at.replace(/Z$/, ':00Z'))) : 'The readings did not load, so this page shows what it can'}.</span>`;
+    $('#fresh').innerHTML = `<span><span class="dot"></span>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. ${S_.at ? (SUITE.SNAP ? 'Saved copy from ' + esc(K.isoLab(S_.at.slice(0, 10))) : 'Updated ' + esc(K.ago(S_.at.replace(/Z$/, ':00Z')))) : 'The readings did not load, so this page shows what it can'}.</span>`;
     $('#agCta').insertAdjacentHTML('beforeend', `<button type="button" class="ag-btn" data-hm="reel">${SUITE.ui('play')}Play today's reel</button>`);
     CH.init(GUIDEA.home({ suite: async () => S_, country: P && country, rank, CT: () => CT }), ST);
     since(); reel('today'); mods(); world(); G.qs = P ? deal(day * 7919) : []; five(); guide(); mine(); news();

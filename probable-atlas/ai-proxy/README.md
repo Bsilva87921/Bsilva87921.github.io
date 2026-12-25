@@ -1,7 +1,7 @@
-# Ask AI: Claude in the background
+# Mercator and Ask AI: Claude in the background
 
-Every Probable page (Atlas Economics and Finance, the Atlas home screen's links, the Sports Lab, on the web and in the two
-apps) has an **Ask AI** chat. Once this proxy is on, **Claude answers every visitor by default**, with the page's live
+Every Probable page has a chat: **Mercator**, the guide on all thirteen Atlas pages, and **Ask AI** in the Sports Lab, on the
+web and in the two apps. Once this proxy is on, **Claude answers every visitor by default**, with the page's live
 data and models as tools, and the answer streams in as it is written. If Claude is ever unavailable (no key yet, a busy
 moment, the visitor's question limit, offline), the free **built-in analyst** answers instead, quietly, with a short
 note. Nothing is asked of the visitor.
@@ -31,10 +31,11 @@ website when they open, so they switch to Claude without an app update. The chat
 
 ## Cost
 
-The default model is **Claude Haiku 4.5** (`claude-haiku-4-5-20251001`), fast and inexpensive. A typical question,
-including a look-up or two in the page's data, costs about one to three cents, and less once the instructions are
-cached. To use another model, add a repository *variable* (not a secret) named `AI_MODEL`, for example
-`claude-haiku-5-5` (cheaper still) or `claude-sonnet-5-5` (deeper answers, higher cost), and run the workflow again.
+The default model is **Claude Haiku 5.5** (`claude-haiku-5-5`), the fastest and least expensive: $0.10 per million input
+tokens and $0.50 per million output tokens for prompts this size. A typical question, including a look-up or two in the
+page's data, costs well under a cent, and less once the instructions are cached. To use another model, add a repository
+*variable* (not a secret) named `AI_MODEL`, for example `claude-sonnet-5-6` (deeper answers, higher cost), and run the
+workflow again. `EFFORT` in `wrangler.toml` sets how long the model thinks before it answers.
 The spend limit in the Anthropic Console is the hard ceiling.
 
 ## Turning it off

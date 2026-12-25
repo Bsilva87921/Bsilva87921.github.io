@@ -38,7 +38,7 @@ const REEL = (() => {
   /* an insight from any page ({id, tag, tone, text, val, ask, go, story}) becomes a slide */
   function norm(it, i, mod) {
     const s = it.story || {}, k = it.mod || mod, m = SUITE.get(k), f = it.f || m.f[i % m.f.length];
-    return { id: it.id, mod: k, kicker: s.kicker || it.kicker || it.tag || m.name, title: s.title || it.title || it.text, value: s.value != null ? s.value : it.value != null ? it.value : it.val, tone: it.tone === 'info' || it.tone === 'live' ? '' : it.tone || '', sub: s.sub || it.sub || '', chart: s.chart || it.chart, ask: it.ask || `Explain this: ${s.title || it.text || it.title} (${it.val || s.value || it.value || ''})`, go: it.go, href: it.href, f };
+    return { id: it.id, mod: k, kicker: s.kicker || it.kicker || it.tag || m.name, title: s.title || it.title || it.text, text: it.text, value: s.value != null ? s.value : it.value != null ? it.value : it.val, tone: it.tone === 'info' || it.tone === 'live' ? '' : it.tone || '', sub: s.sub || it.sub || '', chart: s.chart || it.chart, ask: it.ask || `Explain this: ${s.title || it.text || it.title} (${it.val || s.value || it.value || ''})`, go: it.go, href: it.href, f };
   }
   const val = s => s.value != null && s.value !== '' ? `<b class="rl-v ${esc(s.tone)}">${esc(s.value)}</b>` : '';
   const card = (s, i) => `<article class="rl-c" data-i="${i}" style="${SUITE.vars(s.mod)};--fx:${s.f[0]}%;--fy:${s.f[1]}%;--fz:${s.f[2]}">${SUITE.pic(s.mod, { sizes: '(max-width:760px) 110vw, 420px', shape: 'wide' })}

@@ -1,65 +1,54 @@
 # Probable Atlas
 
-A series of world-domain analytics dashboards by Bruno Silva, built on the approach of the [Probable Sports Lab](../live-sports-lab/). Each module has the same eight tabs (Live now, News, data explorer, Models & forecasts, What-if lab, Recommendations, History, How it works), a light/dark switch, a pinned **Insights** bar, a 3D masthead and an **Ask AI** chat that answers questions from the module's own data and models.
+The world in twelve modules, by Bruno Silva. Every module runs on live public data, shows how good its forecasts have been, names its
+sources, and shares one design, one guide (**Mercator**) and one set of rules. Built on the approach of the
+[Probable Sports Lab](../live-sports-lab/).
 
-| Module | Live | What it covers |
-|---|---|---|
-| Home screen (app) | https://bsilva87921.github.io/probable-atlas/app/ | Launcher for every module, what you follow, the latest readings saved on the device (offline too), the news, today's briefing and a turning 3D globe |
-| 1 · Economics | https://bsilva87921.github.io/probable-atlas/ | 214 economies (World Bank, IMF WEO) and 52 FRED series for the US |
-| 2 · Finance & markets | https://bsilva87921.github.io/probable-atlas/finance/ | 61 funds, indexes, futures and crypto plus 34 FRED rate, credit and FX series daily since 1990; the S&P 500 since 1928; Shiller data since 1871; French factors since 1926 |
+**Start here:** https://bsilva87921.github.io/probable-atlas/app/
 
-## What's on every page (Atlas 2.0)
-- **3D masthead.** Economics: a data globe of 11,000 land points with a spike per country for GDP growth, inflation, unemployment or debt (tap a country to open its profile). Finance: a market skyline, one tower per major market (S&P 500, Nasdaq, Russell 2000, Dow, Europe, Japan, the 10-year yield, the dollar, gold, oil, bitcoin and the VIX) that rises in green for a gain and sinks in red for a loss, sized by the day's move and labeled with it; tap a tower for that market's chart. Phones show the six that matter most. Built with three.js `WebGPURenderer` (WebGPU, falling back to WebGL2 automatically, and to the plain masthead when neither is available); it sleeps off screen and has a **Still** switch. Reduced-motion settings are respected.
-- **Insights bar.** A pinned bar at the top that rotates through the readings that matter now (recession odds, nowcast, inflation path, Fed vs the Taylor rule, regime, correction risk, volatility, the curve, valuation, biggest mover). Click one to jump to it, or ask about it. It pauses on hover and can be stepped through by keyboard.
-- **Photography, 3D renders and SVG icons.** A NASA night-lights photograph behind the Economics masthead and the home
-  screen, Manhattan at dusk behind Finance, a pre-rendered 3D object for each of the twelve modules, and a line-icon set
-  (SVG) on the module bar. Photos are served as AVIF with a WebP fallback in several widths, with a blurred placeholder
-  painted first so nothing shifts while they load ([`assets/photos`](../assets/photos/), credits in How it works).
-- **Home screen as a bento grid.** The two live modules as large tiles with their 3D render and latest readings, the
-  briefing, Ask AI, readings and the top story, then the ten modules on the way; frosted-glass tiles over a soft
-  aurora, in light and dark. The apps open in dark mode until you switch.
-- **Ask AI.** See below.
-- **News.** A News tab per module with the latest headlines from official sources (the Federal Reserve, the ECB and BEA) and major outlets (CNBC, MarketWatch, the Financial Times, Investing.com, the BBC, the Guardian, Seeking Alpha, CoinDesk), filtered by topic (markets, Fed and rates, earnings, commodities, crypto, currencies, the economy, official releases; in Economics also growth, inflation, jobs, trade and the country in view) or by source, with search, "What it means" (asks Ask AI) and share. Tapping a story opens it in a reader on the page with its picture, the publisher's summary, related stories and Ask AI; releases from the Federal Reserve Board, BEA and the ECB, which may be reproduced, show in full. The full article is one tap away (inside the app, in an in-app browser). Live now shows the latest five; each market or country profile lists recent headlines about it. Refreshed twice an hour by `.github/workflows/news.yml` (`pipeline/fetch_news.py`).
-- **Follow markets and countries.** Star any market or country in its profile: it shows under *Your markets* or *Your countries* on Live now, leads the search, gets a News filter and triggers alerts (Finance: big daily moves and 52-week highs or lows; Economics: new IMF forecasts and fresh headlines). Alerts show in the page and, once turned on, as notifications.
-- **Search everything.** `⌘K` / `Ctrl K` or `/`: markets and rates, countries, indicators, US series, sections, charts, headlines and actions, with recent picks and an Ask AI fallback.
-- **Today's briefing.** The ring at the left of the Insights bar opens story-style slides with the day's key readings and charts, your markets or countries first, and the top headline; tap to advance, hold to pause, or have it read aloud.
-- **Share cards.** Share a market, a country, an insight, a slide or a headline as a 1080×1080 image.
-- **Small touches.** Pull to refresh on phones, keyboard shortcuts (`?` lists them), numbers that count up, haptic taps in the apps.
-- **Installable app.** A web app manifest and service worker make the suite installable (Install app button, or Add to Home Screen on iPhone and iPad), with offline starts from the last data. The native App Store and Google Play projects are in [`apps/atlas`](../apps/atlas/).
-- Smooth tab changes (View Transitions), scroll-in sections and card depth, all switched off under reduced motion.
+| Module | Page | What it covers | Main sources |
+|---|---|---|---|
+| Home | [app/](https://bsilva87921.github.io/probable-atlas/app/) | Today's insight from each module, the module wall, one country across all twelve modules on a 3D globe, the daily five, what you follow and saved, the news | `insights.json`, written at each deploy |
+| Economics | [/](https://bsilva87921.github.io/probable-atlas/) | 214 economies and 52 US series: growth, inflation, jobs, debt, recession odds, a GDP nowcast | World Bank, IMF, FRED |
+| Finance | [finance/](https://bsilva87921.github.io/probable-atlas/finance/) | 61 markets and 34 rate series, regimes, volatility, correction risk, portfolio lab | Yahoo Finance, FRED, Shiller, Kenneth French |
+| Commodities | [commodities/](https://bsilva87921.github.io/probable-atlas/commodities/) | Energy, metals, farm goods, water and critical minerals | World Bank Pink Sheet, USGS, EIA, Energy Institute |
+| Weather | [weather/](https://bsilva87921.github.io/probable-atlas/weather/) | Climate records, El Niño, storms, and a forecast for any place | NASA, NOAA, NSIDC, Copernicus, Open-Meteo, EM-DAT |
+| Agriculture | [agriculture/](https://bsilva87921.github.io/probable-atlas/agriculture/) | Harvests, stocks, trade, yields and drought in the breadbaskets | USDA, FAO, US Drought Monitor, NASA POWER |
+| Hunger | [hunger/](https://bsilva87921.github.io/probable-atlas/hunger/) | Food crises, undernourishment, child nutrition and food prices | IPC and Cadre Harmonise, FAO, UNICEF via World Bank |
+| Wealth | [wealth/](https://bsilva87921.github.io/probable-atlas/wealth/) | Poverty, inequality and who holds what | World Bank PIP, Federal Reserve DFA, US Census, WID |
+| Technology | [tech/](https://bsilva87921.github.io/probable-atlas/tech/) | AI models and compute, research, patents, internet use, clean tech | Epoch AI, arXiv, GitHub, WIPO, OECD, IRENA |
+| Conflict | [conflict/](https://bsilva87921.github.io/probable-atlas/conflict/) | Wars, deaths, displacement, aid funding and risk | UCDP, UNHCR, OCHA FTS, VIEWS, SIPRI, GPR index |
+| Politics | [politics/](https://bsilva87921.github.io/probable-atlas/politics/) | Democracy, elections, the US Congress and how districts are drawn | V-Dem, Voteview, OECD, Federal Register, national electoral calendars |
+| Health | [health/](https://bsilva87921.github.io/probable-atlas/health/) | Outbreaks, causes of death, medicine and what saves lives | CDC, WHO, openFDA, ClinicalTrials.gov, World Bank |
+| World Pulse | [pulse/](https://bsilva87921.github.io/probable-atlas/pulse/) | One reading of world risk from forty measures, and how shocks spread between modules | All of the above, FRED, New York Fed |
 
-## Module 2 · Finance & markets
-- **Live now:** market pulse, a plain-language read of conditions, four model signals, rule-based alerts, a cross-asset scoreboard, sectors, world markets, the yield curve and the day's biggest movers.
-- **Markets:** an explorer for any market or rate (price, growth of $10k, drawdown, volatility, relative to the S&P 500, log scale, up to five series), return distributions and seasonality, a sortable scorecard of every market, a yield-curve time machine, credit spreads, real yields, and a clustered correlation matrix with rolling stock–bond correlation.
-- **Models & forecasts**, each with an out-of-sample record:
-  - GJR-GARCH volatility and value-at-risk with filtered historical simulation (99% VaR breached on 1.19% of days since 2000; passes Kupiec and Christoffersen tests)
-  - a three-state hidden Markov regime model (separates next-month volatility, not returns)
-  - Shiller CAPE expected 10-year returns (out-of-sample R² 0.16 since 1940)
-  - correction and bear-market risk from ridge logistic regressions (modest skill, reported as such)
-  - a 10-month trend rule tested on Kenneth French data back to 1927, a risk-appetite gauge, and a sector rotation map
-- **What-if lab:** 11 asset classes with forward-looking or historical return assumptions; efficient frontier, risk parity and risk contributions; a 1,500-path fat-tailed Monte Carlo plan with contributions or withdrawals; ten historical stress tests with rebuilt proxies; factor shock scenarios in which unspecified factors move by their conditional expectation; and a monthly-rebalanced backtest.
-- **Recommendations:** evidence cards ranked for a simple investor profile, plus a condition-adjusted starting mix. Educational, not investment advice.
+Each module has the same eight tabs: Now, News, Explore, Models, What-if lab, What works, History, and How it works.
 
-## Ask AI
-- **Built-in analyst (everyone, free):** intent matching over the live data and models; it parses scenarios such as "I'm 35 with $50k saving $500 a month, can I reach $1M by 65?" or "What if rates rise 1%?" and runs them.
-- **Claude (default once the proxy is on):** on this site and in the apps, every question goes to Claude through the proxy in
-  [`ai-proxy/`](ai-proxy/), in the background: no key or setting for the visitor, the answer streams in, and the built-in
-  analyst answers quietly whenever Claude is unavailable. One workflow run turns it on (see the proxy README). In the
-  Claude-hosted copy, Claude answers through the viewer's own Claude account; a visitor can also use their own API key. Claude gets the page's data and models as tools (snapshot, asset stats, model outputs, portfolio analysis, Monte Carlo, scenarios, history, recommendations, charts, navigation).
-- Any page opens the chat with a question from a link: `?ask=Is%20a%20correction%20likely%3F`.
+## What is on every page
+- **An insights reel.** What stands out today, one card per insight. Tap to play full screen (tap or swipe to move, hold to pause),
+  save, share as a picture, ask about it, or have it read aloud.
+- **Mercator, the guide.** Answers from the page's data and models, and from the other modules when a question belongs there. With the
+  proxy on, Claude answers with the page's data as tools; without it, a built-in analyst does ([`ai-proxy/`](ai-proxy/)). The name lives in
+  one place: `GUIDE` in `source/src/kit-suite.js`. Any page opens with a question from a link: `?ask=Is%20a%20recession%20coming%3F`.
+- **Glass over original pictures.** Fourteen scenes modeled and rendered for this project in Blender
+  ([`source/tools/pics`](source/tools/pics/)), wide for desktops and tall for phones, served as AVIF with a WebP fallback and a blurred
+  placeholder. Light and dark themes with a switch on every page.
+- **Three.js views** loaded on demand: a data globe, a market skyline and a yield-curve terrain ([`assets/probable-3d`](../assets/probable-3d/)).
+- **News** from official sources and major outlets, readable in the page. **Search** (`/` or Ctrl K), **follows** and alerts,
+  keyboard shortcuts (`?`), share cards, pull to refresh, and everything still when the device asks for less motion.
+- **Works offline** after the first visit, and installs as an app. The App Store and Google Play projects are in [`apps/atlas`](../apps/atlas/).
 
-## How it's built
+## How it is built
 | Piece | Where |
 |---|---|
-| Economics pipeline (World Bank, IMF, FRED) | `pipeline/fetch_econ.py` |
-| News pipeline (official RSS feeds, major outlets, ESPN for the Sports Lab) | `pipeline/fetch_news.py`: standard library only; keeps the previous headlines for any feed that fails; output on the single-commit `news-data` branch |
-| Markets pipeline (Yahoo Finance via yfinance, FRED, Shiller, French) | `pipeline/fetch_markets.py`: delta-coded log prices on the NYSE calendar, previous good copy kept for any failed series |
-| Schedule | `.github/workflows/atlas-data.yml`: weekday mornings and evenings for everything (each with a backup slot, since GitHub drops some scheduled runs), plus seven runs during US trading hours for markets; output on the single-commit `atlas-data` branch, deployed to `probable-atlas/data/` |
-| Shared kit | `source/src/kit-*.js`: formatting, statistics (OLS with robust errors, probit, AUC/Brier, k-means, PCA), SVG charts at real pixel width, tables, theme switch, the Ask AI chat (`kit-chat.js`), the Insights bar (`kit-insights.js`), the 3D loader (`kit-3d.js`), install support (`kit-app.js`), follows and alerts (`kit-favs.js`), search (`kit-search.js`), share cards (`kit-share.js`), briefing stories (`kit-story.js`), news (`kit-news.js`) and small touches (`kit-ux.js`, styles in `kit-x.css`); shared with the Sports Lab |
-| 3D scenes | [`assets/probable-3d`](../assets/probable-3d/): globe, market skyline, yield-curve terrain and the Sports Lab scoreboard carousel, one bundle loaded on demand |
-| Economics | `source/src/econ-*.js`, `views-*.js`, `econ-fx.js`, `econ-x.js`, `app.js`; build with `python3 source/build.py <data dir>` |
-| Finance | `source/src/fin-*.js`, `fin-fx.js`, `fin-x.js`; build with `python3 source/build_fin.py <data dir>` |
-| Home screen | `source/src/app-home.*`; build with `python3 source/build_app.py` |
-| App shell | `manifest.webmanifest`, `sw.js` (network first for data with a timeout, cached copy offline), `icons/` |
+| Pages | `python3 source/build_suite.py` writes the shared bundle (`kit/`), one small script per module, the thirteen pages and `sw.js` |
+| Shell, reel, engine, guide | `source/src/kit-suite.js`, `kit-reel.js`, `atlas-engine.js`, `atlas-guide.js`; look in `glass.css` |
+| Modules | `source/src/mod-*.js`: each defines its finding, readings, insights, models with backtests, lab, evidence cards, history and answers |
+| Economics, Finance | `econ-*.js`, `views-*.js`, `app.js`; `fin-*.js` |
+| Home | `source/src/home.html`, `home.js`, `home.css` |
+| Shared kit | `source/src/kit-*.js`: statistics (OLS, probit, AUC, Brier, k-means, PCA), SVG charts, tables, chat, search, share cards |
+| Data | `pipeline/`: `fetch_econ.py`, `fetch_markets.py`, `modules/*.py` (ten modules), `fetch_news.py`, `fetch_news_mods.py`; every failed source keeps its last good copy |
+| Insights file | `pipeline/modules/insights.cjs` runs every module's own logic without a browser and writes `data/insights.json` at each deploy |
+| Schedule | `.github/workflows/atlas-data.yml`, `atlas-modules.yml`, `news.yml`; data sits on single-commit branches and `deploy-site.yml` publishes it |
 
-No frameworks beyond three.js for the 3D views; every model runs in the browser on the published data. Analytical and educational, not investment or policy advice.
+No frameworks beyond three.js. Every model runs in the browser on published data. Educational: not investment, medical or policy advice.

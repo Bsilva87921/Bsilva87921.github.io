@@ -5,7 +5,7 @@ const FINX = (() => {
   const { esc } = K;
   const ok = v => v != null && isFinite(v);
   const sg = (v, d, u) => (v > 0 ? '+' : v < 0 ? '−' : '') + K.num(Math.abs(v), d) + (u || '');
-  const SNAP = !!window.ATLAS_FIN_DATA;
+  const SNAP = SUITE.SNAP;
   const ask = q => { if (typeof CH !== 'undefined') CH.open(q); };
   const mk = id => 'mkt:' + id;
 

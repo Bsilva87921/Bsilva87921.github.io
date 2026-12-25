@@ -6,7 +6,7 @@ const EX = (() => {
   const ok = v => v != null && isFinite(v);
   const sg = (v, d, u) => (v > 0 ? '+' : v < 0 ? '−' : '') + K.num(Math.abs(v), d) + (u || '');
   const pc = (v, d) => ok(v) ? K.num(v, d == null ? 1 : d) + '%' : '–';
-  const SNAP = !!window.ATLAS_DATA;
+  const SNAP = SUITE.SNAP;
   const ask = q => { if (typeof CH !== 'undefined') CH.open(q); };
   const ck = iso => 'cty:' + iso;
   const vshort = () => String(E.VINT || '').replace(/World Economic Outlook\s*\(([A-Za-z]+)\s+(\d{4})\)/, (m, mo, y) => 'IMF outlook, ' + mo.slice(0, 3) + ' ' + y);
