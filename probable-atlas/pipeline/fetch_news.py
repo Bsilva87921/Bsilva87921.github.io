@@ -10,7 +10,7 @@ stories whose whole text is in the news-full file. Who is read, and on what term
 A feed that fails keeps its stories from the previous run (PREV_DIR), so one outage never empties the page.
 Standard library only.
 """
-import hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
+import gzip, hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request
 from collections import Counter, namedtuple
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -26,10 +26,9 @@ NOW = datetime.now(timezone.utc)
 
 GOV = 'https://www.gov.uk/search/news-and-communications.atom?organisations[]='
 DJ, NYT, CONV = 'https://feeds.content.dowjones.io/public/rss/', 'https://rss.nytimes.com/services/xml/rss/nyt/', 'https://theconversation.com/'
-WB = 'https://search.worldbank.org/api/v2/news?format=json&rows=60&lang_exact=English&sort=lnchdt&order=desc'
 # id, publisher, url (or a list of addresses to try in order), kind (official | outlet), topics the whole feed belongs to.
 # Left out: BLS (refuses automated readers without a contact address), the IMF (rate-limits automated readers), AP and Reuters
-# (no public feeds; both sell their text).
+# (no public feeds; both sell their text), the World Bank (its news index stopped being updated).
 ATLAS_FEEDS = [
     ('fed-press', 'Federal Reserve', 'https://www.federalreserve.gov/feeds/press_all.xml', 'official', ['fed', 'policy']),
     ('fed-speech', 'Federal Reserve', 'https://www.federalreserve.gov/feeds/speeches.xml', 'official', ['fed', 'policy']),
@@ -43,7 +42,6 @@ ATLAS_FEEDS = [
     ('fdic', 'FDIC', 'https://public.govdelivery.com/topics/USFDIC_26/feed.rss', 'official', ['policy']),
     ('hmt', 'HM Treasury', GOV + 'hm-treasury', 'official', ['global', 'policy']),
     ('ec', 'European Commission', 'https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=60', 'official', ['global', 'policy']),
-    ('wb', 'World Bank', WB, 'official', ['global', 'growth']),
     ('eia', 'EIA', 'https://www.eia.gov/rss/todayinenergy.xml', 'official', ['commodities']),
     ('wsj-econ', 'The Wall Street Journal', DJ + 'socialeconomyfeed', 'outlet', ['growth']),
     ('wsj-mkt', 'The Wall Street Journal', DJ + 'RSSMarketsMain', 'outlet', ['markets']),
@@ -75,8 +73,8 @@ ATLAS_FEEDS = [
     ('conv-au', 'The Conversation', CONV + 'au/business/articles.atom', 'outlet', []),
 ]
 # what a story must mention to belong, for feeds that cover much more than the economy and markets
-ECON = r'\b(econom|inflation|prices?|gdp|growth|recession|tariffs?|trade|exports?|imports?|jobs?|wages?|labou?r|unemploy|interest rates?|central bank|federal reserve|fed\b|bank(s|ing)?|budget|deficit|debt|tax(es)?|fiscal|investment|investors?|stocks?|markets?|shares|bonds?|currenc|dollar|euro|crypto|bitcoin|oil|gas|energy|housing|mortgage|financ|fund|industr|manufactur|supply chain|consumer|spending|productivity|pension|insur|competition|merger|antitrust|state aid|single market)'
-ATLAS_GATE = {x: re.compile(ECON, re.I) for x in ('ec', 'wb', 'conv-us', 'conv-uk', 'conv-ca', 'conv-au', 'hmt', 'wsj-biz', 'nyt-biz', 'cnbc-top', 'fdic')}
+ECON = r'\b(?:econom\w*|inflation|prices?|gdp|growth|recession|tariffs?|trade|exports?|imports?|jobs?|wages?|labou?r|unemploy\w*|interest rates?|central bank\w*|federal reserve|fed|bank(?:s|ing)?|budget\w*|deficits?|debts?|tax(?:es|ation)?|fiscal|invest\w*|stocks?|markets?|shares|bonds?|currenc\w*|dollars?|euros?|euro area|eurozone|crypto\w*|bitcoin|oil|gas|energy|housing|mortgages?|financ\w*|funds?|funding|industr\w*|manufactur\w*|supply chains?|consumers?|spending|productivity|pensions?|insur\w*|competition|mergers?|antitrust|state aid|single market)\b'
+ATLAS_GATE = {x: re.compile(ECON, re.I) for x in ('ec', 'conv-us', 'conv-uk', 'conv-ca', 'conv-au', 'hmt', 'wsj-biz', 'nyt-biz', 'cnbc-top', 'fdic')}
 # topic rules on headline + summary; the page groups these into its filters
 RULES = {
     'fed': r'\b(fed|federal reserve|fomc|powell|rate cuts?|rate hikes?|interest rates?|central bank)\b',
@@ -163,7 +161,7 @@ SOCCER = [(lg, re.compile(rx, re.I)) for lg, rx in [
     ('mls', r'\bmls\b|inter miami|la galaxy|\blafc\b|sounders|atlanta united|red bulls|nycfc|columbus crew|fc cincinnati|orlando city|philadelphia union|toronto fc|whitecaps|portland timbers|austin fc|nashville sc|charlotte fc|st\.? louis city|real salt lake|minnesota united|sporting kansas city|houston dynamo|colorado rapids|earthquakes|chicago fire|d\.?c\.? united|new england revolution|cf montr[eé]al|san diego fc'),
 ]]
 NBA_RE = re.compile(r'\bnba\b|hawks|celtics|brooklyn nets|hornets|chicago bulls|cavaliers|mavericks|nuggets|pistons|warriors|rockets|pacers|clippers|lakers|grizzlies|miami heat|bucks|timberwolves|pelicans|knicks|thunder|orlando magic|76ers|sixers|phoenix suns|trail blazers|sacramento kings|san antonio spurs|raptors|utah jazz|wizards|wembanyama|lebron', re.I)
-FANTASY = re.compile(r'\bfantasy\b', re.I)
+FANTASY = re.compile(r'\bfantasy\b|\b(?:promo|bonus|referral) codes?\b|\bbonus bets?\b|sign-?up (?:bonus|offer)|sportsbook promo', re.I)   # fantasy tips and betting adverts
 
 
 # whole articles about sport that may be shown here: The Conversation's sports pages
@@ -184,7 +182,8 @@ NS = {'media': 'http://search.yahoo.com/mrss/', 'content': 'http://purl.org/rss/
 def get(url, timeout=25):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml, */*'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        raw = r.read()
+    return gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw   # some servers compress without being asked (UN News)
 
 
 def clean(s, n=280):
@@ -277,20 +276,7 @@ def loose(raw):
     return out
 
 
-def worldbank(raw):
-    j, out = json.loads(raw), []
-    g = lambda v: (v.get('cdata!') if isinstance(v, dict) else v) or ''
-    for d in (j.get('documents') or {}).values():
-        if not isinstance(d, dict) or not d.get('url'): continue
-        kind = g(d.get('conttype'))
-        if kind not in ('Press Release', 'Feature Story', 'Speeches and Transcripts', 'Statement', 'Factsheet', 'Results', 'Results Briefs', 'Blogs', 'Immersive Story', 'Story'): continue
-        body = g(d.get('content')); u = d['url'].replace('http://', 'https://')
-        out.append(Row(g(d.get('title')), u, g(d.get('descr')) or body[:400], when(d.get('lnchdt')), None, body, '', [kind]))
-    return out
-
-
 def parse_feed(raw):
-    if raw.lstrip()[:1] == b'{': return worldbank(raw)
     try: root = feed_root(raw)
     except ET.ParseError:
         out = loose(raw)
@@ -381,6 +367,7 @@ def story(r, fid, name, kind, tp):
     if not t or not r.u.startswith('http') or soft(t, r.u, r.cats): return None
     x = clean(r.desc)
     if x.lower().startswith(t.lower()[:40]): x = clean(x[len(t):]) if len(x) > len(t) + 20 else ''
+    x = re.sub(r'^European Commission [A-Z][a-z]+(?: [a-z]+)?(?: Brussels| Strasbourg)?, \d{1,2} [A-Z][a-z]+ \d{4} ', '', x)   # the Commission's letterhead
     it = {'id': iid(r.u, t), 't': t, 'u': r.u, 's': name, 'src': fid, 'k': kind, 'd': (r.d or NOW).isoformat(timespec='seconds'), 'x': x, 'img': None if r.img and NO_HOTLINK.search(r.img) else r.img, 'tp': tp(t + ' ' + x)}
     if name in PAYWALLED: it['pw'] = True
     if SRC.policy(name):

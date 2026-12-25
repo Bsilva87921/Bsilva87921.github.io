@@ -66,12 +66,13 @@
   // followed teams with their league, so "Kings" news about Sacramento never lands under the LA Kings
   const followed = () => FAV.list('team:').map(f => ({ lg: f.key.split(':')[1], n: (f.label || '').toLowerCase() })).filter(f => f.n);
   const aboutFollowed = it => { const F = followed(); if (!F.length) return false; const tx = ((it.tm || []).join(' ') + ' ' + it.t + ' ' + (it.x || '')).toLowerCase(); return F.some(f => (!it.lg || it.lg === f.lg) && (tx.includes(f.n) || (f.n.split(' ').pop().length > 3 && tx.includes(f.n.split(' ').pop())))); };
+  const newsName = lg => NAMES[lg] || (lg === 'depth' ? 'In depth' : lgName(lg));   // features that belong to no single league
   NEWS.init({
-    url: [NEWS_URL], embed: 'SPORTS_NEWS', title: 'Sports news', lede: 'The latest from every league on the board, from ESPN and other major sports outlets, newest first.', live: liveNews,
+    url: [NEWS_URL], embed: 'SPORTS_NEWS', title: 'Sports news', lede: 'The latest from every league on the board, from ESPN and other major sports outlets. Stories marked Full article open right here.', live: liveNews,
     empty: SNAP() ? 'This saved copy has no news feed. The live site shows the latest headlines from every league.' : undefined,
     // one chip per league, in the board's order and with the board's names, whatever source a story came from
-    topics: () => { const have = new Set(NEWS.items.map(i => i.lg)), order = APP.LEAGUES.map(l => l.id).concat(['tennis', 'golf', 'ufc']), T = []; if (FAV.count('team:')) T.push({ id: 'mine', label: '★ My teams', test: aboutFollowed, always: true }); return T.concat(order.filter(lg => have.has(lg)).map(lg => ({ id: lg, label: NAMES[lg] || lgName(lg), test: it => it.lg === lg }))); },
-    tagOf: it => [NAMES[it.lg] || lgName(it.lg)].filter(Boolean),
+    topics: () => { const have = new Set(NEWS.items.map(i => i.lg)), order = APP.LEAGUES.map(l => l.id).concat(['tennis', 'golf', 'ufc', 'depth']), T = []; if (FAV.count('team:')) T.push({ id: 'mine', label: '★ My teams', test: aboutFollowed, always: true }); return T.concat(order.filter(lg => have.has(lg)).map(lg => ({ id: lg, label: newsName(lg), test: it => it.lg === lg }))); },
+    tagOf: it => [newsName(it.lg)].filter(Boolean),
     ask: q => ask(q), askText: it => `What does this mean for ${(it.tm && it.tm[0]) || it.lgName || 'the team'}? "${it.t}"`
   });
   APP.renderNews = el => { el.classList.add('kx-news'); NEWS.render(el); };

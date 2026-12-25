@@ -13,7 +13,7 @@ import json
 O, P = 'official', 'outlet'
 C, G, DJ, NYT, GU = N.CONV, N.GOV, N.DJ, N.NYT, 'https://www.theguardian.com/'
 CB, GV, ME, DE = ('Carbon Brief', 'https://www.carbonbrief.org/feed/'), ('Global Voices', 'https://globalvoices.org/feed/'), ('Mongabay', 'https://news.mongabay.com/feed/'), ('Dialogue Earth', 'https://dialogue.earth/en/feed/')
-WB, OW, FU, FAO, SL = ('World Bank', N.WB), ('Our World in Data', 'https://ourworldindata.org/atom.xml'), ('Futurity', 'https://www.futurity.org/feed/'), ('FAO', 'https://www.fao.org/feeds/fao-newsroom-rss'), ('Stateline', 'https://stateline.org/feed/')
+OW, FU, FAO, SL = ('Our World in Data', 'https://ourworldindata.org/atom.xml'), ('Futurity', 'https://www.futurity.org/feed/'), ('FAO', 'https://www.fao.org/feeds/fao-newsroom-rss'), ('Stateline', 'https://stateline.org/feed/')
 CV = 'The Conversation'
 # id, publisher, url or urls, kind, topics of the whole feed
 FEEDS = {
@@ -25,11 +25,11 @@ FEEDS = {
            ('cbrief', *CB, P, ['climate']), ('eos', 'Eos', 'https://eos.org/feed', P, ['science']), ('ycc', 'Yale Climate Connections', 'https://yaleclimateconnections.org/feed/', P, ['climate']), ('conv-env', CV, C + 'us/environment/articles.atom', P, []), ('conv-ukenv', CV, C + 'uk/environment/articles.atom', P, []), ('mongabay', *ME, P, []), ('de', *DE, P, []), ('gv', *GV, P, []), ('futurity', *FU, P, ['science'])],
     'ag': [('fao', *FAO, O, ['food']), ('defra', 'Defra', G + 'department-for-environment-food-rural-affairs', O, ['policy']), ('ars', 'USDA research', 'https://www.ars.usda.gov/news-events/news/rss', O, ['crops']),
            ('farmdoc', 'farmdoc daily', 'https://farmdocdaily.illinois.edu/feed', P, ['crops']), ('worldgrain', 'World-Grain', 'https://www.world-grain.com/rss/articles', P, ['crops']), ('fdive', 'Food Dive', 'https://www.fooddive.com/feeds/news/', P, ['food']), ('agdive', 'Agriculture Dive', 'https://www.agriculturedive.com/feeds/news/', P, ['crops']), ('civil', 'Civil Eats', 'https://civileats.com/feed/', P, ['food']), ('invmw', 'Investigate Midwest', 'https://www.investigatemidwest.org/rss/', P, ['crops']), ('g-farm', 'The Guardian', GU + 'environment/farming/rss', P, ['crops']),
-           ('de', *DE, P, []), ('mongabay', *ME, P, []), ('conv-food', CV, C + 'topics/food-security-3233/articles.atom', P, ['food']), ('conv-env', CV, C + 'us/environment/articles.atom', P, []), ('conv-africa', CV, C + 'africa/articles.atom', P, []), ('conv-ukenv', CV, C + 'uk/environment/articles.atom', P, []), ('stateline', *SL, P, []), ('gv', *GV, P, []), ('cbrief', *CB, P, []), ('wb', *WB, O, [])],
-    'hunger': [('un-aid', 'UN News', 'https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml', O, ['aid']), ('fao', *FAO, O, []), ('wb', *WB, O, []), ('relief', 'ReliefWeb', 'https://reliefweb.int/updates/rss.xml?search=theme.name%3A%22Food+and+Nutrition%22', O, ['hunger']),
+           ('de', *DE, P, []), ('mongabay', *ME, P, []), ('conv-food', CV, C + 'topics/food-security-3233/articles.atom', P, ['food']), ('conv-env', CV, C + 'us/environment/articles.atom', P, []), ('conv-africa', CV, C + 'africa/articles.atom', P, []), ('conv-ukenv', CV, C + 'uk/environment/articles.atom', P, []), ('stateline', *SL, P, []), ('gv', *GV, P, []), ('cbrief', *CB, P, [])],
+    'hunger': [('un-aid', 'UN News', 'https://news.un.org/feed/subscribe/en/news/topic/humanitarian-aid/feed/rss.xml', O, ['aid']), ('fao', *FAO, O, []), ('relief', 'ReliefWeb', 'https://reliefweb.int/updates/rss.xml?search=theme.name%3A%22Food+and+Nutrition%22', O, ['hunger']),
                ('tnh', 'The New Humanitarian', 'https://www.thenewhumanitarian.org/rss/all.xml', P, ['aid']), ('g-dev', 'The Guardian', GU + 'global-development/rss', P, []), ('devex', 'Devex', 'https://www.devex.com/news/feed.rss', P, ['aid']), ('npr-h', 'NPR', 'https://feeds.npr.org/1004/rss.xml', P, []),
                ('gv', *GV, P, []), ('conv-hung', CV, C + 'topics/food-security-3233/articles.atom', P, ['hunger']), ('conv-africa', CV, C + 'africa/articles.atom', P, []), ('conv-world', CV, C + 'us/world/articles.atom', P, []), ('de', *DE, P, []), ('mongabay', *ME, P, []), ('kffhn', 'KFF Health News', 'https://kffhealthnews.org/feed/', P, []), ('stateline', *SL, P, []), ('owid', *OW, P, [])],
-    'wealth': [('wb', *WB, O, []), ('stlfed', 'St. Louis Fed', 'https://www.stlouisfed.org/rss/page%20resources/publications/blog-entries', O, []), ('census', 'US Census Bureau', 'https://www.census.gov/newsroom/press-releases.xml', O, ['income']),
+    'wealth': [('stlfed', 'St. Louis Fed', 'https://www.stlouisfed.org/rss/page%20resources/publications/blog-entries', O, []), ('census', 'US Census Bureau', 'https://www.census.gov/newsroom/press-releases.xml', O, ['income']),
                ('wsj-econ', 'The Wall Street Journal', DJ + 'socialeconomyfeed', P, []), ('nyt-econ', 'The New York Times', NYT + 'Economy.xml', P, []), ('npr-econ', 'NPR', 'https://feeds.npr.org/1017/rss.xml', P, []), ('pew', 'Pew Research Center', 'https://www.pewresearch.org/feed/', P, []), ('g-ineq', 'The Guardian', GU + 'inequality/rss', P, ['inequality']), ('cnbc-pf', 'CNBC', 'https://www.cnbc.com/id/21324812/device/rss/rss.html', P, ['income']),
                ('taxf', 'Tax Foundation', 'https://taxfoundation.org/feed/', P, ['policy']), ('ineq', 'Inequality.org', 'https://inequality.org/feed/', P, ['inequality']), ('conv-ineq', CV, C + 'topics/inequality-1392/articles.atom', P, ['inequality']), ('conv-us', CV, C + 'us/business/articles.atom', P, []), ('conv-uk', CV, C + 'uk/business/articles.atom', P, []), ('owid', *OW, P, []), ('stateline', *SL, P, []), ('kffhn', 'KFF Health News', 'https://kffhealthnews.org/feed/', P, [])],
     'tech': [('nasa', 'NASA', 'https://www.nasa.gov/feed/', O, ['space']), ('nist', 'NIST', 'https://www.nist.gov/news-events/news/rss.xml', O, ['science']), ('dsit', 'UK Department for Science', G + 'department-for-science-innovation-and-technology', O, ['policy']),
@@ -69,8 +69,8 @@ WELL = r'\b(health|disease|virus|flu\b|covid|measles|malaria|tubercul|hiv|cancer
 VOTE = r'\b(election|vote|voter|ballot|parliament|president|prime minister|government|democra|protest|opposition|court|law\b|constitution|minister|party|campaign|censor|press freedom|civil society|human rights|authoritarian|coup|corruption|policy)'
 HEAVY = {'bbc-world': WAR, 'aljaz': WAR, 'g-world': WAR, 'npr-world': WAR, 'dw': WAR, 'nyt-world': WAR, 'wsj-world': WAR, 'wapo-world': WAR, 'f24': WAR, 'ec': WAR + r'|\b(security|ukraine|enlargement|foreign)\b'}
 GATE = {k: {} for k in FEEDS}
-for k, rx, ids in (('comm', RES, 'conv-energy conv-env de mongabay cbrief gv usgs nyt-energy'), ('wx', EARTH, 'bbc-sci nist conv-env conv-ukenv mongabay de gv futurity eos'), ('ag', FARM, 'de mongabay conv-food conv-env conv-africa conv-ukenv stateline gv cbrief wb defra invmw'),
-                   ('hunger', HUNGRY, 'fao wb g-dev devex npr-h gv conv-hung conv-africa conv-world de mongabay kffhn stateline owid'), ('wealth', RICH, 'wb stlfed wsj-econ nyt-econ npr-econ pew conv-ineq conv-us conv-uk owid stateline kffhn'),
+for k, rx, ids in (('comm', RES, 'conv-energy conv-env de mongabay cbrief gv usgs nyt-energy'), ('wx', EARTH, 'bbc-sci nist conv-env conv-ukenv mongabay de gv futurity eos'), ('ag', FARM, 'de mongabay conv-food conv-env conv-africa conv-ukenv stateline gv cbrief defra invmw'),
+                   ('hunger', HUNGRY, 'fao g-dev devex npr-h gv conv-hung conv-africa conv-world de mongabay kffhn stateline owid'), ('wealth', RICH, 'stlfed wsj-econ nyt-econ npr-econ pew conv-ineq conv-us conv-uk owid stateline kffhn'),
                    ('tech', TECH, 'nist futurity gv conv-tech mitnews'), ('conflict', WAR, 'gv conv-world conv-glob conv-africa ukfcdo'), ('pol', VOTE, 'gv conv-ukpol'), ('health', WELL, 'futurity owid stateline gao conv-health')):
     for i in ids.split(): GATE[k][i] = re.compile(rx, re.I)
 for i, rx in HEAVY.items(): GATE['conflict'][i] = re.compile(rx, re.I)
@@ -89,7 +89,7 @@ def mod(k, gu):
     items = gu.merge(k, items, prev, 'gu-' + k, lambda x: topics(k)(x, []))
     out = N.finish(items, 7, 70, 30, 90, PER.get(k), 12)
     recs = FT.attach(out, N.previous_text(), N.fetch_once, 50)
-    return k, {'asOf': N.NOW.isoformat(timespec='seconds'), 'sources': src, 'items': N.mostly(N.whole_only(out))}, recs
+    return k, {'asOf': N.NOW.isoformat(timespec='seconds'), 'sources': src, 'items': N.mostly(N.whole_only(out), 14 if k == 'hunger' else 20)}, recs
 
 
 def pick(k, items, seen, n=7):

@@ -9,6 +9,9 @@ let html = fs.readFileSync(path.join(SITE, 'live-sports-lab/index.html'), 'utf8'
 const boot = '<script>window.PROBABLE_NATIVE = true; window.SPORTS_TRACK_URL = "https://bsilva87921.github.io/live-sports-lab/data/track.json"; window.SPORTS_NEWS_URL = "https://bsilva87921.github.io/live-sports-lab/data/news.json";</script>';
 html = html.replace('<script src="../probable-atlas/ai-config.js"></script>', boot + '<script src="ai-config.js"></script>');
 html = html.replace(/<link rel="manifest"[^>]*>/, '');
+// the newspaper typefaces of the news pages travel with the app
+html = html.replaceAll('../probable-atlas/kit/fonts/', 'fonts/'); fs.mkdirSync(path.join(WWW, 'fonts'), { recursive: true });
+for (const f of fs.readdirSync(path.join(SITE, 'probable-atlas/kit/fonts'))) if (!/-ext\./.test(f)) fs.copyFileSync(path.join(SITE, 'probable-atlas/kit/fonts', f), path.join(WWW, 'fonts', f));
 fs.writeFileSync(path.join(WWW, 'index.html'), html);
 fs.copyFileSync(path.join(SITE, 'probable-atlas/ai-config.js'), path.join(WWW, 'ai-config.js'));
 fs.copyFileSync(path.join(SITE, 'assets/probable-3d/probable-3d.js'), path.join(WWW, 'assets/probable-3d/probable-3d.js'));

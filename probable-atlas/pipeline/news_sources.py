@@ -6,7 +6,8 @@ only. Opinion pieces are left out for everyone (fetch_news.soft and fetch_news.O
 
 Most publishers allow a headline, a short summary and a link. The ones in FULL also allow the whole article to be shown somewhere
 else, under a licence or a written policy, and only those are shown in full. Their rules were read on 25 Dec 2026 with
-check_sources.py; run it again now and then, because rules change.
+check_sources.py; run it again now and then, because rules change. Global Voices and Dialogue Earth like a short note from sites
+that republish them regularly; that note has to come from the site's owner.
 
 If the site or the apps ever carry ads, charge money or belong to a business, set COMMERCIAL to True: every source whose terms are
 for non-commercial use only then drops out by itself, headlines included where the feed's own terms say so."""
@@ -31,7 +32,7 @@ LICENCE = {
 }
 
 # Publishers whose articles may be shown whole.
-#   lic    licence, from LICENCE            how   where the text comes from: feed, page, govuk, ec, worldbank, guardian
+#   lic    licence, from LICENCE            how   where the text comes from: feed, page, govuk, ec, guardian
 #   rules  the page with the conditions     cap   newest stories kept per list (never everything a publisher puts out)
 #   wait   hours to wait before showing it  end   a line the publisher asks for under the article
 #   own    names that count as the publisher's own when a story says where it first appeared
@@ -58,7 +59,6 @@ FULL = {
     'Inequality.org': dict(lic='cc3', how='page', cap=8, rules='https://inequality.org/about/'),
     'MIT News': dict(lic='perm', how='feed', cap=12, end='Reprinted with permission of MIT News, http://news.mit.edu/', rules='https://news.mit.edu/terms-of-use'),
     'St. Louis Fed': dict(lic='perm', how='page', cap=10, stl=True, rules='https://www.stlouisfed.org/about-us/legal-information'),
-    'World Bank': dict(lic='perm-nc', how='worldbank', cap=12, rules='https://www.worldbank.org/en/about/legal/terms-and-conditions'),
     'FAO': dict(lic='perm', how='page', cap=12, stop=r'^(More on this topic|Contact)$', rules='https://www.fao.org/contact-us/terms/en/'),
     'Bank of Canada': dict(lic='perm', how='page', cap=5, rules='https://www.bankofcanada.ca/terms/'),
     'Reserve Bank of Australia': dict(lic='by4', how='page', cap=5, cut=r'^(Audio\b.*|Q&A Transcript|Transcript)$', stop=r'^(Enquiries|Underlying data)$', rules='https://www.rba.gov.au/copyright/'),
@@ -71,7 +71,7 @@ FULL = {
     'EIA': dict(lic='pd', how='page', cap=18, at='tie-article', stop=r'^More recent articles', cut=r'^(In-brief analysis|In-depth analysis|Data source|Note:)'), 'USGS': dict(lic='pd', how='page', cap=10),
     'NIST': dict(lic='pd', how='page', cap=10), 'CDC': dict(lic='pd', how='page', cap=10, at='cdc-dfe-body__center', stop=r'^###|^Sources and Page Info|^Content Source$', cut=r'^Release$|^CDC Media Relations|^\(\d{3}\) \d{3}|^https?://\S+$|^For immediate release'),
     'FDA': dict(lic='pd', how='page', cap=10, cut=r'^(For Immediate Release|Media|Consumer|Inquiries)\s*:|^#+$'), 'NASA': dict(lic='pd', how='feed', cap=10, at='entry-content', stop=r'^(Keep Exploring|Related Multimedia|Discover More Topics|Explore More|Share|Details|Related Terms|(News )?Media Contacts?)\b|^-end-$', cut=r'^\d+ min read$'),
-    'NOAA': dict(lic='pd', how='feed', cap=8), 'GAO': dict(lic='pd', how='feed', cap=10, heads=r'(What GAO Found|Why GAO Did This Study|What GAO Recommends)'), 'FDIC': dict(lic='pd', how='feed', cap=10, stop=r'^MEDIA CONTACT'), 'USDA research': dict(lic='pd', how='feed', cap=8),
+    'NOAA': dict(lic='pd', how='feed', cap=8), 'GAO': dict(lic='pd', how='feed', cap=10, heads=r'(What GAO Found|Why GAO Did This Study|What GAO Recommends)'), 'FDIC': dict(lic='pd', how='feed', cap=10, stop=r'^MEDIA CONTACT'), 'CBO': dict(lic='pd', how='page', cap=8), 'USDA research': dict(lic='pd', how='feed', cap=8),
     'The Guardian': dict(lic='guardian', how='guardian', cap=40, rules='https://www.theguardian.com/open-platform/terms-and-conditions'),
 }
 # headline feeds whose own terms are for non-commercial use
@@ -92,7 +92,7 @@ ABOUT = {
     'Federal Reserve': 'Central bank, US', 'European Central Bank': 'Central bank, euro area', 'Bank of Canada': 'Central bank', 'Reserve Bank of Australia': 'Central bank', 'Bank of England': 'Central bank', 'St. Louis Fed': 'Central bank research, US', 'New York Fed': 'Central bank research, US',
     'BEA': 'US statistics agency', 'US Census Bureau': 'US statistics agency', 'EIA': 'US energy statistics', 'USGS': 'US science agency', 'NASA': 'US space agency', 'NOAA': 'US weather and ocean agency', 'National Hurricane Center': 'US weather agency', 'NIST': 'US standards agency', 'CDC': 'US health agency', 'FDA': 'US food and drug regulator', 'GAO': 'Congress’s auditor, US', 'CBO': 'Congress’s budget office, US', 'FDIC': 'US bank regulator', 'USDA research': 'US farm science agency', 'US War Department': 'US government',
     'HM Treasury': 'UK government', 'UK Ministry of Defence': 'UK government', 'UK Foreign Office': 'UK government', 'UK Health Security Agency': 'UK government', 'UK Department of Health': 'UK government', 'Defra': 'UK government', 'UK Department for Energy': 'UK government', 'UK Department for Science': 'UK government',
-    'European Commission': 'European Union', 'World Bank': 'Development bank', 'FAO': 'United Nations agency', 'UN News': 'United Nations', 'WHO': 'United Nations agency', 'ReliefWeb': 'United Nations service',
+    'European Commission': 'European Union', 'FAO': 'United Nations agency', 'UN News': 'United Nations', 'WHO': 'United Nations agency', 'ReliefWeb': 'United Nations service',
     'ESPN': 'Sports network', 'CBS Sports': 'Sports network', 'Sky Sports': 'Sports network, UK', 'MLB.com': 'League news', 'The Athletic': 'Sports news, New York Times', 'MMA Fighting': 'Sports news',
 }
 

@@ -34,7 +34,9 @@ Each module has the same eight tabs: Now, News, Explore, Models, What-if lab, Wh
   ([`source/tools/pics`](source/tools/pics/)), wide for desktops and tall for phones, served as AVIF with a WebP fallback and a blurred
   placeholder. Light and dark themes with a switch on every page.
 - **Three.js views** loaded on demand: a data globe, a market skyline and a yield-curve terrain ([`assets/probable-3d`](../assets/probable-3d/)).
-- **News** from official sources and major outlets, readable in the page. **Search** (`/` or Ctrl K), **follows** and alerts,
+- **News** from established newsrooms, universities and official bodies, with most stories readable whole in the page. Publishers
+  are shown in full only where their licence or written policy allows it, with the credit they ask for; everyone else keeps to a
+  headline, a summary and a link. Who is read and on what terms is in [`pipeline/news_sources.py`](pipeline/news_sources.py). **Search** (`/` or Ctrl K), **follows** and alerts,
   keyboard shortcuts (`?`), share cards, pull to refresh, and everything still when the device asks for less motion.
 - **Works offline** after the first visit, and installs as an app. The App Store and Google Play projects are in [`apps/atlas`](../apps/atlas/).
 

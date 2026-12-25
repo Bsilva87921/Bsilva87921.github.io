@@ -387,7 +387,7 @@ def attach(items, prev, get, budget=26, log=print):
         if pol.get('wait') and it.get('d') and datetime.fromisoformat(it['d']) > now - timedelta(hours=pol['wait']): continue
         r = None; old = prev.get(it['id'])
         try:
-            if pol['how'] in ('feed', 'worldbank') and src: r = from_html(it, src, pol, name, False)
+            if pol['how'] == 'feed' and src: r = from_html(it, src, pol, name, False)
             elif old: r = dict(old, b=trim(old['b'], pol)); kept += 1
             elif pol['how'] in ('page', 'govuk', 'ec') and read < budget:
                 read += 1; time.sleep(.25)

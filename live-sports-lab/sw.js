@@ -1,6 +1,6 @@
 /* Probable Sports Lab — service worker: the app shell is cached for instant, offline starts; pages and data are fetched
    fresh when online (network first, with a time limit) and the last good copy is served when offline. */
-const V = 'sports-v3', DATA = 'sports-data';
+const V = 'sports-v4', DATA = 'sports-data';
 const SHELL = ["/live-sports-lab/", "/live-sports-lab/manifest.webmanifest", "/live-sports-lab/icons/sports-192.png", "/live-sports-lab/icons/sports-512.png", "/assets/probable-3d/probable-3d.js?v=3", "/probable-atlas/ai-config.js"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { })))).then(() => self.skipWaiting()));
@@ -31,6 +31,7 @@ async function staleWhileRevalidate(req, name) {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
+  if (/\/data\/news-full-gu-/.test(u.pathname)) return;   // Guardian articles are never kept on the device: their terms allow a copy for a day at most
   if (u.origin === location.origin && u.pathname.startsWith('/live-sports-lab/') && /\/data\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 9000)); return; }
   if (/(^|\.)espn\.com$/.test(u.hostname)) { e.respondWith(networkFirst(req, DATA, 9000, 240)); return; }
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, V, 6000)); return; }
