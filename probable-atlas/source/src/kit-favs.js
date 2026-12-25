@@ -126,11 +126,11 @@ const FAV = (() => {
     subs.forEach(f => { try { f(k, on); } catch (e) { console.warn(e); } });
   }
   function paint(k) {
-    document.querySelectorAll('[data-fav]').forEach(b => { if (k && b.dataset.fav !== k) return; const on = has(b.dataset.fav); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); const l = b.dataset.favLabel || ''; b.setAttribute('aria-label', (on ? 'Unfollow ' : 'Follow ') + l); b.title = on ? 'Following · tap to unfollow' : 'Follow'; });
+    document.querySelectorAll('[data-fav]').forEach(b => { if (k && b.dataset.fav !== k) return; const on = has(b.dataset.fav); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); const l = b.dataset.favLabel || ''; b.setAttribute('aria-label', (on ? 'Unfollow ' : 'Follow ') + l); b.title = on ? 'Following. Tap to unfollow' : 'Follow'; });
   }
   function btn(k, label, cls, meta) {
     const on = has(k);
-    return `<button type="button" class="fav-btn ${cls || ''}${on ? ' on' : ''}" data-fav="${esc(k)}" data-fav-label="${esc(label)}"${meta ? ` data-fav-meta='${esc(JSON.stringify(meta))}'` : ''} aria-pressed="${on}" aria-label="${on ? 'Unfollow' : 'Follow'} ${esc(label)}" title="${on ? 'Following · tap to unfollow' : 'Follow'}">${STAR}</button>`;
+    return `<button type="button" class="fav-btn ${cls || ''}${on ? ' on' : ''}" data-fav="${esc(k)}" data-fav-label="${esc(label)}"${meta ? ` data-fav-meta='${esc(JSON.stringify(meta))}'` : ''} aria-pressed="${on}" aria-label="${on ? 'Unfollow' : 'Follow'} ${esc(label)}" title="${on ? 'Following. Tap to unfollow' : 'Follow'}">${STAR}</button>`;
   }
   function list(prefix) { return Object.entries(data).filter(([k]) => !prefix || k.startsWith(prefix)).map(([k, v]) => Object.assign({ key: k }, v)).sort((a, b) => a.t - b.t); }
   return { init, has, toggle, btn, list, paint, on: f => subs.push(f), count: p => list(p).length };

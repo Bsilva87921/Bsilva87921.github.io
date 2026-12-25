@@ -19,7 +19,7 @@ const CH = (() => {
   const MODELS = [['claude-sonnet-5-6', 'Claude Sonnet 5.6'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (fastest)'], ['claude-opus-5-6', 'Claude Opus 5.6 (most capable)']];
   const store = { get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }, set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* blocked */ } }, del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* blocked */ } } };
   const apiKey = () => store.get(KEYS.key, true) || store.get(KEYS.key);
-  const ENG = { analyst: 'Built-in analyst', claude: 'Claude, on your Claude account', endpoint: 'Claude', key: 'Claude · your API key' };
+  const ENG = { analyst: 'Built-in analyst', claude: 'Claude, on your Claude account', endpoint: 'Claude', key: 'Claude, with your API key' };
   // the site's Claude service: checked quietly in the background so a question never waits on a service that is down
   const EP = { up: null, at: 0, model: '' };
   const LIVE_CFG = 'https://bsilva87921.github.io/probable-atlas/ai-config.json';
@@ -161,7 +161,7 @@ const CH = (() => {
   async function analyst(q, note) {
     let res;
     try { res = A.answer(q, ST); if (res && typeof res.then === 'function') { const w = bubble('bot', '<span class="think"><i></i><i></i><i></i></span>'); scrollEnd(); try { res = await res; } finally { w.remove(); } } } catch (e) { console.error(e); res = { html: `<p class="err">Sorry, that question tripped up the built-in analyst (${esc(e.message)}).</p>`, follow: A.suggestions(ST).slice(0, 3) }; }
-    const d = bubble('bot', `<div class="meta"><span>${A.face ? 'From the page\'s data' : 'Built-in analyst'}${note ? (A.face ? '. ' : ' · ') + esc(note) : ''}</span>${A.face && 'speechSynthesis' in window ? '<button type="button" class="say" data-chat="say" aria-label="Read this answer aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.5v-13L7.500 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.600 7.600 0 0 1 0 11"/></svg></button>' : ''}</div>${res.html}${followHTML(res.follow)}`);
+    const d = bubble('bot', `<div class="meta"><span>${A.face ? 'From the page\'s data' : 'Built-in analyst'}${note ? '. ' + esc(note) : ''}</span>${A.face && 'speechSynthesis' in window ? '<button type="button" class="say" data-chat="say" aria-label="Read this answer aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.5v-13L7.500 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.600 7.600 0 0 1 0 11"/></svg></button>' : ''}</div>${res.html}${followHTML(res.follow)}`);
     mountCharts(d); if (A.face) toAnswer(d); else scrollEnd();
   }
   function toolList(attach) { // the adapter's tools plus a chart tool that draws into the current answer

@@ -125,7 +125,7 @@ def hosted(files, data, out, first):
         if not f.endswith('.json') or f in ('mod-status.json',): continue
         j = json.load(open(os.path.join(data, f), encoding='utf-8'))
         if f.startswith('news'):   # pictures from news sites cannot load there
-            j['items'] = [{q: v for q, v in x.items() if q != 'img'} for x in j.get('items', [])][:60]
+            j['items'] = [{q: v for q, v in x.items() if q != 'img' and not (q == 'body' and len(''.join(v)) > 9000)} for x in j.get('items', [])][:60]
         json.dump(j, open(os.path.join(out, 'data', f), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     P = {m['k']: {'h': body(m), 'r': script(m['k']), 's': starter(m['k']), 'c': [m['t1'], m['t2'], m['ad'], m['al']]} for m in mods() if script(m['k']) in files}
     one = next(m for m in mods() if m['k'] == first); e = html.escape

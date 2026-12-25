@@ -136,7 +136,7 @@ const NEWS = (() => {
   function readerHTML(it) {
     const pos = rList.length > 1 ? `${rIdx + 1} / ${rList.length}` : '';
     const app = inApp(), name = esc(it.s || host(it.u));
-    const body = it.body && it.body.length ? it.body.map(p => `<p>${esc(p)}</p>`).join('') : '';
+    const body = it.body && it.body.length && it.body.join('').length < 9000 ? it.body.map(p => `<p>${esc(p)}</p>`).join('') : '';
     const dek = it.x && norm(it.x) !== norm(it.t) && !(body && norm(it.body[0]).startsWith(norm(it.x).slice(0, 60))) ? `<p class="kx-r-dek">${esc(it.x)}</p>` : '';
     const note = body
       ? `${it.full ? 'Official release, in full.' : 'Official release: the opening paragraphs; the rest is in the original.'} Source: ${esc(it.credit || it.s)}.`

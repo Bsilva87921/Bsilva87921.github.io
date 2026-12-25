@@ -197,6 +197,8 @@ DATELINE = re.compile(r'^[A-Z][\w .\'-]{2,40}, \d{1,2} [A-Z][a-z]+ \d{4}\.?$|^[A
 
 def article_text(raw, limit=4200):
     """The longest run of paragraphs in a page, trimmed to about `limit` characters; returns (paragraphs, complete)."""
+    if raw.lstrip(b'\xef\xbb\xbf \t\r\n')[:1] != b'<':   # a PDF or another file, not a page
+        return [], False
     p = Paras()
     try:
         p.feed(raw.decode('utf-8', 'replace'))
@@ -213,12 +215,16 @@ def article_text(raw, limit=4200):
     for txt in best:
         if len(txt) < 30 or BOILER.search(txt) or DATELINE.match(txt):
             continue
-        if n + len(txt) > limit and out:
+        if n + len(txt) > limit:
             complete = False
+            if not out:                       # one endless paragraph: keep its opening
+                out.append(txt[:limit].rsplit(' ', 1)[0] + '…')
             break
         out.append(txt)
         n += len(txt)
     return out, complete
+
+
 NS = {'media': 'http://search.yahoo.com/mrss/', 'content': 'http://purl.org/rss/1.0/modules/content/', 'atom': 'http://www.w3.org/2005/Atom', 'dc': 'http://purl.org/dc/elements/1.1/'}
 
 
@@ -401,9 +407,15 @@ def atlas():
 REUSE = {'fed-press': 'Federal Reserve Board', 'fed-speech': 'Federal Reserve Board', 'bea': 'U.S. Bureau of Economic Analysis', 'ecb': 'European Central Bank'}
 
 
+def readable(body, limit=9000):
+    """True when saved text is really text: not a file read as text, and not endless."""
+    txt = ''.join(body or [])
+    return bool(txt) and len(txt) <= limit and txt.count('\ufffd') < 5
+
+
 def full_text(items, prev, budget=24):
     """Adds the text of official releases (kept from the previous run when already read)."""
-    known = {it['id']: it for it in prev.get('items', []) if it.get('body')}
+    known = {it['id']: it for it in prev.get('items', []) if readable(it.get('body'))}
     fetched = kept = 0
     for it in items:
         if it.get('src') not in REUSE:
@@ -417,7 +429,7 @@ def full_text(items, prev, budget=24):
         fetched += 1
         try:
             body, complete = article_text(get(it['u'], timeout=20))
-            if sum(len(x) for x in body) >= 200:
+            if sum(len(x) for x in body) >= 200 and readable(body):
                 it['body'], it['full'], it['credit'] = body, complete, REUSE[it['src']]
         except Exception as e:
             print(f'  text {it["src"]:10s} failed ({type(e).__name__}: {str(e)[:60]})')
