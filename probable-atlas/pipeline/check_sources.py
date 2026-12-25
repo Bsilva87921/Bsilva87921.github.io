@@ -285,8 +285,27 @@ def api(a):
         return f'\n== api {a[0]}: {type(e).__name__} {str(e)[:80]}'
 
 
+def outline(url):
+    """How a page is built: the elements that hold its text, with their names, to help fulltext.py find the article."""
+    try: raw = N.get(url, 25).decode('utf-8', 'replace')
+    except Exception as e: return f'\n== page {url}: {type(e).__name__} {str(e)[:80]}'
+    out = [f'\n== page {url}: {len(raw)} characters; authors {re.findall(r"<meta[^>]+(?:author|creator)[^>]*>", raw, re.I)[:3]}']
+    if not raw.lstrip()[:15].lower().startswith(('<!doctype html', '<html')): return out[0] + '\n' + re.sub(r'\s+', ' ', raw)[:2600]
+    root = FT.tree(raw)
+    def go(n, d):
+        for k in n.kids:
+            if isinstance(k, FT.Node) and k.n > .03 * root.n and d < 14:
+                if k.tag not in ('p', 'li', 'span', 'a', 'strong', 'em', 'td', 'tr', 'tbody'): out.append('   ' + '  ' * d + f'{k.tag}.{k.names().strip()[:80]} {k.n}')
+                go(k, d + 1)
+    go(root, 0); b = FT.body_of(root, raw); out.append(f'   picked: {b.tag}.{b.names().strip()[:90]} {b.n} of {root.n}')
+    for x in FT.blocks(b, url)[:3]: out.append('   | ' + str(x)[:300])
+    return '\n'.join(out[:70])
+
+
 if __name__ == '__main__':
     only = set(sys.argv[1:])
+    for a in sys.argv[1:]:
+        if a.startswith('http'): print(outline(a), flush=True)
     if 'apis' in only:
         for a in JSON_APIS: print(api(a), flush=True)
     for a in sorted(only):   # text:<id> prints that publisher's rules in full
