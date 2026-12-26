@@ -1,0 +1,295 @@
+countries 219
+  pip rows 2588 ['region_name', 'region_code', 'country_name', 'country_code', 'reporting_year', 'reporting_level', 'survey_acronym', 'survey_coverage', 'survey_year', 'welfare_type', 'survey_comparability', 'comparable_spell', 'poverty_line', 'headcount', 'poverty_gap', 'poverty_severity', 'watts', 'mean', 'median', 'mld', 'gini', 'polarization', 'decile1', 'decile2', 'decile3', 'decile4', 'decile5', 'decile6', 'decile7', 'decile8', 'decile9', 'decile10', 'cpi', 'ppp', 'reporting_pop', 'reporting_gdp', 'reporting_pce', 'is_interpolated', 'distribution_type', 'estimation_type']
+[wx] gistemp: ok 0s to 2026-11; bands ['24N-90N', '24S-24N', '90S-24S', '64N-90N', '44N-64N', '24N-44N', 'EQU-24N', '24S-EQU', '44S-24S', '64S-44S', '90S-64S']
+[hunger] wb_pou: ok 0s 
+[wealth] pip_country: ok 0s 172 economies
+[wealth] pip_regions: ok 0s {'AFE': ('Eastern and Southern Africa', '1981', '2026'), 'AFW': ('Western and Central Africa', '1981', '2026'), 'EAS': ('East Asia & Pacific', '1981', '2026'), 'ECS': ('Europe & Central Asia', '1981', '2026'), 'LCN': ('Latin America & Caribbean', '1981', '2026'), 'MEA': ('Middle East, North Africa, 
+  ddh files []
+  pink index header ['Total Index', 'Energy', 'Non-energy ** / ', 'Agriculture ** / ', 'Beverages', 'Food ** / ', 'Oils & Meals', 'Grains', 'Other Food **', 'Raw Materials / ', 'Timber', 'Other Raw Mat.', 'Fertilizers ** / ', 'Metals  & Minerals', 'Base Metals (ex. iron ore)', 'Precious Metals / ', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']
+[hunger] wb_fies: ok 1s 
+[comm] pink: ok 1s 47 prices to 2026-11; idx ['all commodities', 'energy', 'non-energy', 'agriculture', 'beverages', 'food', 'oils and meals', 'grains', 'other food', 'raw materials', 'timber', 'other raw materials', 'fertilizers', 'metals and minerals', 'base metals', 'precious metals']
+[wx] gases: ok 1s co2 2026-11 429.18
+[hunger] wb_fiess: ok 1s 
+[wx] enso: ok 1s ('ONI', '2026-10', 2.73)
+[hunger] wb_stunt: ok 1s 
+  psd grains 251440
+[hunger] wb_waste: ok 1s 
+  bins rldbank.org/ddh-published/0063646/DR0090251/world_100bin.csv ['country_code', 'year', 'reporting_level', 'welfare_type', 'percentile', 'avg_welfare', 'pop_share', 'welfare_share', 'quantile', 'pop'] 258800
+[wealth] bins: ok 3s 171 countries from rldbank.org/ddh-published/0063646/DR0090251/world_100bin.csv
+  dfa ['dfa-data-definitions.txt', 'dfa-generation-levels.csv', 'dfa-generation-shares.csv', 'dfa-education-levels.csv', 'dfa-education-shares.csv', 'dfa-income-levels.csv', 'dfa-income-shares.csv', 'dfa-networth-levels.csv', 'dfa-networth-shares.csv', 'dfa-race-levels.csv', 'dfa-race-shares.csv', 'dfa-age-levels.csv', 'dfa-age-shares.csv', 'dfa-general-levels-detail-dictionary.txt', 'dfa-general-shares-detail-dictionary.txt', 'dfa-generation-levels-detail.csv', 'dfa-generation-shares-detail.csv', 'dfa-education-levels-detail.csv', 'dfa-education-shares-detail.csv', 'dfa-income-levels-detail.c
+[wealth] dfa: ok 0s 2026:Q3
+  census h01ar [2025, 137100, 35800, 68600, 110300, 182400, 354000]
+[hunger] wb_over: ok 1s 
+  census h02ar [2025, 137100, 3, 8.2, 13.9, 22.5, 52.4, 23.5]
+  census h03ar [2025, 19100, 51700, 88250, 142500, 331800, 594500]
+[wealth] us_income: ok 1s {'limits': [2025, 137100, 35800, 68600, 110300, 182400, 354000], 'shares': [2025, 137100, 3, 8.2, 13.9, 22.5, 52.4, 23.5], 'means': [2025, 19100, 51700, 88250, 142500, 331800, 594500]}
+[wealth] fred_MEHOINUSA672N: ok 0s 2025-01-01
+[hunger] wb_crop: ok 1s 
+[wealth] fred_SIPOVGINIUSA: ok 0s 2024-01-01
+[wx] ice: ok 3s 2026-12-24
+[hunger] wb_u5m: ok 0s 
+  sea _sla_gbl_free_ref_90.csv 387 2025-02
+[wealth] fred_PPAAUS00000A156NCEN: ok 0s 2025-01-01
+  sea _sla_gbl_free_all_66.csv 387 2025-02
+  psd oil 63680
+  sea evelRise/slr/slr_sla_gbl_free_all_90.csv https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_90.csv -> HTTP Error 404: Not Found
+  sea evelRise/slr/slr_sla_gbl_free_ref_66.csv https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_66.csv -> HTTP Error 404: Not Found
+[wx] sealevel: ok 0s 2025-02
+[hunger] wb_anc: ok 1s 
+[wealth] fred_LES1252881600Q: ok 1s 2026-07-01
+[hunger] wb_odapc: ok 0s 
+[wealth] fred_CSUSHPISA: ok 0s 2026-09-01
+[hunger] wb_pop: ok 0s 
+  psd sugar 47505
+[wealth] fred_FIXHAI: ok 0s 2026-11-01
+  psd coffee 27696
+[hunger] wb_rural: ok 1s 
+[wealth] fred_TDSP: ok 1s 2026-07-01
+[wealth] fred_PSAVERT: ok 0s 2026-11-01
+  hdx global-acute-food-insecurity-country-data ['ipc_global_national_long_latest.csv', 'ipc_global_national_wide_latest.csv', 'ipc_global_level1_long_latest.csv', 'ipc_global_level1_wide_latest.csv', 'ipc_global_area_long_latest.csv', 'ipc_global_area_wide_latest.csv', 'ipc_global_national_long.csv', 'ipc_global_national_wide.csv', 'ipc_global_level1_long.csv', 'ipc_global_level1_wide.csv', 'ipc_global_area_long.csv', 'ipc_global_area_wide.csv']
+  hdx files ['ipc_global_national_long_latest.csv', 'ipc_global_national_wide_latest.csv', 'ipc_global_level1_long_latest.csv', 'ipc_global_level1_wide_latest.csv', 'ipc_global_area_long_latest.csv', 'ipc_global_area_wide_latest.csv', 'ipc_global_national_long.csv', 'ipc_global_national_wide.csv', 'ipc_global_level1_long.csv', 'ipc_global_level1_wide.csv', 'ipc_global_area_long.csv', 'ipc_global_area_wide.csv']
+  psd cotton 54439
+[ag] psd: ok 8s {'barley': (1960, 2026, 31, 60), 'corn': (1960, 2026, 35, 115), 'rice': (1960, 2026, 33, 82), 'sorghum': (1960, 2026, 33, 67), 'wheat': (1960, 2026, 31, 79), 'palm': (1964, 2026, 38, 28), 'soy': (1964, 2026, 33, 48), 'sugar': (1960, 2026, 35, 78), 'coffee': (1960, 2026, 35, 40), 'cotton': (1960, 202
+[wealth] wb_ppp: ok 0s 
+[wealth] wb_cpi: ok 0s 
+[wealth] wb_top10: ok 0s 
+[wealth] wb_bot20: ok 0s 
+[wealth] wb_gdppc: ok 0s 
+[ag] ffpi: ok 1s 6 from s-library/food_price_indices_data.csv?sfvrsn=523ebd2a_86&download=true
+[wealth] wb_natpov: ok 0s 
+[wealth] wb_sp: ok 1s 
+[wealth] wb_pop: ok 0s 
+  ipc cols ['Date of analysis', 'Country', 'Total country population', 'Validity period', 'From', 'To', 'Phase', 'Number', 'Percentage'] 728
+[hunger] ipc: ok 2s 50 countries, ipc_global_national_long_latest.csv
+[hunger] food_cpi: ok 1s 194 countries, median last month 2026-06, max 2026-06
+[ag] drought: ok 2s 2816 weeks to 20261222
+[wealth] owid_income-share-top-1-before-tax-wid: ok 1s ['share__welfare_type_before_tax__quantile_richest_1pct__extrapolated_no']
+[hunger] owid_number-undernourished: ok 1s ['_2_1_1_number_of_undernourished_people__000000000024001__value__006132__millions']
+[hunger] owid_share-healthy-diet-unaffordable: ok 1s ['percent_of_the_population_who_cannot_afford_a_healthy_diet']
+[wealth] owid_wealth-share-richest-1-percent: ok 2s ['share_top_1__welfare_type_wealth__extrapolated_no']
+[hunger] owid_daily-per-capita-caloric-supply: ok 1s ['daily_calories']
+[hunger] owid_global-hunger-index: ok 1s ['global_hunger_index']
+[hunger] owid_cost-healthy-diet: ok 1s ['cost_of_a_healthy_diet_in_ppp_dollars']
+[hunger] owid_deaths-from-famines-by-decade: ok 1s {'decadal_famine_deaths': 6}
+[hunger] wrote 517 KB: 0 series, 17 panels, ['ipc', 'foodcpi', 'o_deaths_from_famines_by_decade']
+[tech] wb_rd: ok 0s 
+[wealth] owid_wealth-share-richest-10-percent: ok 3s ['share_top_10__welfare_type_wealth__extrapolated_no']
+[tech] wb_resr: ok 1s 
+[wealth] owid_gini-coefficient-before-tax-wid: ok 1s ['gini__welfare_type_before_tax__extrapolated_no']
+[comm] futures: ok 17s 23 futures
+[comm] minerals: ok 0s 37 minerals; reserves known for 27
+[tech] wb_pat: ok 1s 
+[wealth] owid_world-population-in-extreme-poverty-absolute: ok 1s {'number_of_people_not_in_extreme_poverty__owid_based_on_world_bank__2016__and_bourguignon_and_morrisson__2002': 1, 'number_of_people_living_in_extreme_poverty__owid_based_on_world_bank__2016__and_bourguignon_and_morrisson__2002': 1}
+[comm] eia_crude: ok 0s 625 weeks to 2026-12-18
+[comm] eia_spr: ok 0s 625 weeks to 2026-12-18
+[comm] eia_gasstk: ok 0s 625 weeks to 2026-12-18
+[comm] eia_dist: ok 0s 625 weeks to 2026-12-18
+[comm] eia_ngstore: ok 0s 625 weeks to 2026-12-18
+[comm] eia_crudeprod: ok 0s 625 weeks to 2026-12-18
+[wealth] owid_share-of-population-living-in-extreme-poverty-cost-of-basic-needs: ok 1s {'headcount_above_cbn': 9, 'headcount_cbn': 9}
+[tech] wb_patn: ok 1s 
+[tech] wb_papers: ok 0s 
+[wx] cities: FAILED 14s https://api.open-meteo.com/v1/forecast?latitude=28.54,40.71,34.05,41.88,29.76,25.76,33.45,47.61,39.74,61.22,21.31,43.65,49.28,19.43,23.11,18.47,4.71,-12.05,-0.1 -> HTTP Error 429: Too Many Requests (kept 2)
+[tech] wb_hitech: ok 0s 
+[comm] energy: ok 1s energy panels
+[tech] wb_net: ok 0s 
+[comm] wb_water: ok 0s 
+[wx] skill: ok 1s [0.84, 1.04, 1.16, 1.33, 1.54, 1.94, 2.18]
+[tech] wb_cell: ok 1s 
+[wealth] owid_inequality-of-incomes-before-and-after-taxes-and-transfers-scatter: ok 3s {'gini_disposable__age_total': 45, 'gini_market__age_total': 45, 'population_historical': 45, 'owid_region': 0}
+[comm] wb_waterpc: ok 1s 
+[tech] wb_bband: ok 1s 
+[wealth] owid_social-spending-oecd-longrun: ok 1s {'share_gdp': 43}
+[wealth] wrote 1005 KB: 18 series, 15 panels, ['pip', 'pipreg', 'pct', 'dfa', 'usinc', 'o_world_population_in_extreme_poverty_absolute', 'o_share_of_population_living_in_extreme_poverty_cost_of_basic_needs', 'o_inequality_of_incomes_before_and_after_taxes_and_transfers_scatter', 'o_social_spending_oecd_longrun']
+[comm] wb_rents: ok 2s 
+[tech] wb_ict: ok 2s 
+[tech] wb_tert: ok 0s 
+[comm] wb_eimp: ok 1s 
+  ucdp cy rganizedviolencecy/organizedviolencecy-261-csv.zip ['country', 'country_id', 'year', 'region', 'govt_name', 'sb_exist', 'sb_dyad_count', 'sb_dyad_ids', 'sb_dyad_names', 'sb_deaths_parties', 'sb_deaths_civilians', 'sb_deaths_unknown', 'sb_total_deaths_best', 'sb_total_deaths_high', 'sb_total_deaths_low', 'sb_intrastate_exist', 'sb_intrastate_dyad_count', 'sb_intrastate_dyad_ids', 'sb_intrastate_dyad_names', 'sb_intrastate_govt_inv_incomp', 'sb_intrastate_deaths_parties', 'sb_intrastate_deaths_civilians', 'sb_intrastate_deaths_unknown', 'sb_intrastate_deaths_best', 'sb_intrastate_death
+[conflict] ucdp_year: ok 2s 193 countries
+[conflict] ucdp_acd: ok 1s v261 to 2025
+[tech] wb_gdppc: ok 1s 
+[comm] wb_fuelx: ok 1s 
+[comm] wb_metx: ok 1s 
+[tech] wb_gdpppp: ok 1s 
+[tech] wb_pop: ok 0s 
+[comm] owid_ffyears: ok 1s ['gas_reserves_to_production_ratio', 'coal_reserves_to_production_ratio', 'oil_reserves_to_production_ratio']
+  epoch https://epoch.ai/data/notable_ai_models.csv ['Model', 'Organization', 'Publication date', 'Domain', 'Task', 'Parameters', 'Parameters notes', 'Active parameters', 'Training compute (FLOP)', 'Training compute notes', 'Training dataset', 'Training dataset size (total)', 'Dataset size notes', 'Confidence', 'Link', 'Reference', 'Citations', 'Authors', 'Abstract', 'Organization categorization', 'Country (of organization)', 'Notability criteria', 'Notability criteria notes', 'Epochs', 'Training time (hours)', 'Training time notes'] 1119
+  hw ['Hardware name', 'Manufacturer', 'Type', 'Notes', 'Release date', 'Release price (USD)', 'Tensor-FP16/BF16 performance (FLOP/s)', 'FP8 performance (FLOP/s)', 'FP4 performance (FLOP/s)', 'Memory (bytes)', 'Memory bandwidth (byte/s)', 'Intranode bandwidth (byte/s)', 'Internode bandwidth (bit/s)', 'TDP (W)', 'FP64 (double precision) performance (FLOP/s)', 'FP32 (single precision) performance (FLOP/s)', 'TF32 (TensorFloat-32) performance (FLOP/s)', 'FP16 (half precision) performance (FLOP/s)', 'INT16 performance (OP/s)', 'INT8 performance (OP/s)', 'INT4 performance (OP/s)', 'Foundry', 'Die S
+[tech] epoch: ok 0s 1119 models to 2026-12-17
+[comm] owid_oilres: ok 1s ['oil_reserves_m3']
+[comm] owid_gasres: ok 2s ['gas_reserves_m3']
+[conflict] ucdp_now: ok 6s 2026-01..2026-11 [('q09', 16633), (10, 2418), (11, 2211)]
+[comm] owid_coalres: ok 1s ['coal_reserves_tonnes']
+[comm] wrote 1232 KB: 92 series, 14 panels, ['minerals', 'ffyears', 'oilres', 'gasres', 'coalres']
+[ag] belts: ok 22s 16 regions
+[pol] owid_electoral-democracy-index: ok 1s ['electdem_vdem__estimate_best', 'owid_region']
+[pol] owid_liberal-democracy-index: ok 1s ['libdem_vdem__estimate_best', 'owid_region']
+[ag] wb_cyield: ok 1s 
+[pol] owid_political-corruption-index: ok 1s ['corruption_vdem__estimate_best', 'owid_region']
+[ag] wb_fprod: ok 1s 
+[pol] owid_freedom-of-expression-index: ok 1s ['freeexpr_vdem__estimate_best', 'owid_region']
+[ag] wb_fert: ok 1s 
+[conflict] unhcr: ok 7s 2026: 6019 pairs; total [28505014.0, 15751116.0, 64937492.0]
+[pol] owid_rule-of-law-index: ok 2s ['rule_of_law_vdem__estimate_best', 'owid_region']
+  gpr ['month', 'GPR', 'GPRT', 'GPRA', 'GPRH', 'GPRHT', 'GPRHA', 'SHARE_GPR', 'N10', 'SHARE_GPRH', 'N3H', 'GPRH_NOEW'] 1524
+[ag] wb_agshare: ok 1s 
+  gpr daily empty series gprd
+[conflict] gpr: ok 0s to 2026-11; 44 countries
+  views runs ['r_2021_05_01', 'r_2021_06_01', 'r_2021_07_01', 'r_2021_08_01', 'r_2021_09_01', 'r_2021_10_01', 'r_2021_11_01', 'r_2021_12_01']
+  views meta {'model_tree': {'cm': {'sb': [{'parent': '', 'node': 'main_mean_ln'}, {'parent': 'main_mean_ln', 'node': 'main_mean'}, {'parent': 'main_mean_ln', 'node': 'main_dich'}], 'ns': [], 'os': [], 'px': []}, 'pgm': {'sb': [{'parent': '', 'node': 'main_mean_ln'}, {'parent': 'main_mean_ln', 'node': 'main_mean
+[pol] owid_voter-turnout: ok 1s ['turnout_vdem', 'owid_region']
+[ag] wb_agemp: ok 1s 
+[pol] owid_voter-turnout-of-registered-voters: ok 0s ['turnout_vdem', 'owid_region']
+[pol] owid_share-of-women-in-parliament: ok 1s ['wom_parl_vdem__estimate_best', 'owid_region']
+[ag] wb_arable: ok 2s 
+[pol] owid_political-polarization-score: ok 1s ['v2cacamps__estimate_best']
+[ag] wb_foodimp: ok 1s 
+[pol] owid_oecd-average-trust-in-governments: ok 1s ['trust_in_government', 'owid_region']
+  views cols ['country_id', 'month_id', 'name', 'gwcode', 'isoab', 'year', 'month', 'main_mean_ln', 'main_dich', 'main_mean']
+[conflict] views: ok 4s fatalities003_2026_11_t01 2026-12..2027-11 191
+  fts flow 56 [('1525', 111096797), ('1506', 246317900), ('1501', 473326359)]
+[conflict] aid: ok 1s 37 plans, need 35.1bn funded 15.7bn
+[conflict] wb_mil: ok 0s 
+[ag] wb_foodexp: ok 1s 
+[pol] owid_people-living-in-democracies-autocracies: ok 1s {'population_regime__category__1': 7, 'population_regime__category_closed_autocracy': 7, 'population_regime__category_electoral_autocracy': 7, 'population_regime__category_electoral_democracy': 7, 'population_regime__category_liberal_democracy': 7}
+[conflict] wb_milusd: ok 0s 
+[conflict] wb_homi: ok 0s 
+[pol] owid_countries-democracies-autocracies-row: ok 1s {'num_countries_regime__category_closed_autocracy': 7, 'num_countries_regime__category_electoral_autocracy': 7, 'num_countries_regime__category_electoral_democracy': 7, 'num_countries_regime__category_liberal_democracy': 7}
+[conflict] wb_refo: ok 1s 
+[ag] wb_cprod: ok 1s 
+[pol] owid_countries-that-are-democratizing-and-autocratizing: ok 1s {'num_regime_trich_ert__category_autocratizing_regime': 7, 'num_regime_trich_ert__category_stable_regime': 7, 'num_regime_trich_ert__category_democratizing_regime': 7}
+[ag] owid_wheat-yields: ok 1s ['wheat_yield']
+  ghcn SW000002485 https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/SW000002485.csv.gz -> HTTP Error 404: Not Found
+[conflict] wb_refa: ok 1s 
+[conflict] wb_pop: ok 0s 
+[ag] owid_maize-yields: ok 0s ['maize_yield']
+[ag] owid_rice-yields: ok 1s ['rice__00000027__yield__005412__tonnes_per_hectare']
+  voteview 51067 ['congress', 'chamber', 'icpsr', 'state_icpsr', 'district_code', 'state_abbrev', 'party_code', 'occupancy', 'last_means', 'bioname', 'bioguide_id', 'born', 'died', 'nominate_dim1', 'nominate_dim2', 'nominate_log_likelihood', 'nominate_geo_mean_probability', 'nominate_number_of_votes', 'nominate_number_of_errors', 'conditional', 'nokken_poole_dim1', 'nokken_poole_dim2']
+[pol] voteview: ok 1s 119: [119, 224, 228, 1] [119, 46, 58, 2]
+[conflict] owid_deaths-in-state-based-conflicts-by-type: ok 1s {'number_deaths_ongoing_conflicts__conflict_type_intrastate__internationalized': 6, 'number_deaths_ongoing_conflicts__conflict_type_intrastate__non_internationalized': 6, 'number_deaths_ongoing_conflicts__conflict_type_extrasystemic': 6, 'number_deaths_ongoing_conflicts__conflict_type_interstate': 6
+[pol] members: ok 0s {'rep': {'Republican': 218, 'Democrat': 213}, 'sen': {'Democrat': 48, 'Republican': 52}}
+[ag] owid_soybean-yields: ok 1s ['soybeans__00000236__yield__005412__tonnes_per_hectare']
+[pol] calendar: ok 0s 136: [['2027', 'SVN', 'President'], ['2027', 'TJK', 'President'], ['2027', 'TLS', 'President'], ['2027', 'ARE', 'Parliament'], ['2027-01-30', 'DEU', 'President'], ['2027-05-24', 'NLD', 'Senate']]
+[ag] owid_maize-attainable-yield: ok 1s {'maize_attainable_yield': 121}
+  regime ['entity', 'code', 'year', 'regime_row_owid'] ['Afghanistan', 'AFG', '1789', 'Closed autocracy']
+[pol] regime: ok 1s 175
+[conflict] owid_nuclear-warhead-stockpiles-lines: ok 1s {'number_of_warheads': 11}
+[ag] owid_maize-yield-gap: ok 1s {'maize_yield_gap': 119}
+[conflict] owid_un-peacekeeping-forces: ok 1s {'size_of_total_peacekeeping_force__united_nations_peacekeeping': 1}
+[conflict] wrote 436 KB: 15 series, 7 panels, ['now', 'flows', 'gprc', 'views', 'plans', 'o_deaths_in_state_based_conflicts_by_type', 'o_nuclear_warhead_stockpiles_lines', 'o_un_peacekeeping_forces']
+[health] wb_le: ok 0s 
+[health] wb_hepc: ok 1s 
+[ag] owid_index-of-cereal-production-yield-and-land-use: ok 2s {'cereals__00001717__area_harvested__005312__hectares': 236, 'cereals__00001717__production__005510__tonnes': 236, 'cereals__00001717__yield__005412__tonnes_per_hectare': 236, 'population_historical': 268}
+[ag] wrote 1698 KB: 8 series, 13 panels, ['psd', 'belts', 'yg_maize_attainable_yield', 'yg_maize_yield_gap', 'yg_index_of_cereal_production_yield_and_land_use']
+[pulse] fred_VIXCLS: ok 0s 2026-12-23
+[health] wb_hegdp: ok 1s 
+[health] wb_oop: ok 0s 
+[pulse] fred_BAA10Y: ok 0s 2026-12-23
+[health] wb_u5: ok 0s 
+[health] wb_mmr: ok 0s 
+[health] wb_mcv: ok 0s 
+[pulse] fred_NFCI: ok 1s 2026-12-18
+[pulse] fred_T10Y3M: ok 1s 2026-12-24
+[pulse] fred_UNRATE: ok 0s 2026-11-01
+[pulse] fred_INDPRO: ok 1s 2026-11-01
+[pulse] fred_CPIAUCSL: ok 0s 2026-11-01
+[pulse] fred_ICSA: ok 0s 2026-12-19
+[pulse] fred_DGS10: ok 1s 2026-12-22
+[pulse] fred_DTWEXBGS: ok 0s 2026-12-18
+[pulse] fred_DCOILBRENTEU: ok 1s 2026-12-22
+[pulse] fred_PALLFNFINDEXM: ok 0s 2026-11-01
+[pulse] fred_PFOODINDEXM: ok 0s 2026-11-01
+[pulse] fred_PNRGINDEXM: ok 0s 2026-11-01
+[wx] extremes: ok 38s 15 stations: New York (Central Park) 1869, Orlando 1953, Miami 1948, Phoenix 1934, Chicago (O'Hare) 1959, Los Angeles (LAX) 1945, Houston (Hobby) 1931, Oxford 1960, Oxford 1815, Tokyo 1951, Berlin 1948, Berlin (Dahlem) 1876, Sydney 1859, Melbourne 1856, Madrid 1920
+[wx] emissions: ok 2s 2025
+[wx] owid_annual-temperature-anomalies: ok 1s {'temperature_anomaly': 213}
+[pulse] fred_USEPUINDXD: ok 4s 2026-12-24
+[pulse] fred_GEPUCURRENT: ok 0s 2026-11-01
+[wx] owid_number-of-natural-disaster-events: ok 1s {'n_events': 11}
+[pulse] fred_STLFSI4: ok 0s 2026-12-18
+[wx] owid_deaths-from-natural-disasters: ok 0s {'death_count__age_group_allages__sex_both_sexes__cause_natural_disasters': 201}
+[pulse] fred_CFNAI: ok 0s 2026-11-01
+[pulse] fred_XTEXVA01CNM667S: ok 0s 2026-09-01
+[pulse] fred_TSIFRGHT: ok 0s 2026-09-01
+[pulse] gscpi: ok 0s 2026-11
+[pulse] wrote 60 KB: 21 series, 0 panels, []
+[wx] owid_decadal-deaths-disasters-type: ok 2s {'total_dead_drought_decadal': 238, 'total_dead_earthquake_decadal': 238, 'total_dead_volcanic_activity_decadal': 238, 'total_dead_flood_decadal': 238, 'total_dead_landslide_decadal': 238, 'total_dead_extreme_weather_decadal': 238, 'total_dead_wildfire_decadal': 238, 'total_dead_extreme_temperature_
+[wx] owid_economic-damage-from-natural-disasters: ok 1s {'total_damages': 11}
+[wx] owid_global-precipitation-anomaly: ok 1s {'precipitation_anomaly': 195}
+[wx] events: ok 3s 250 events, 487 quakes
+[wx] wrote 716 KB: 14 series, 7 panels, ['zonal', 'iceyr_n', 'iceyr_s', 'cities', 'skill', 'stations', 'number_of_natural_disaster_events', 'deaths_from_natural_disasters', 'decadal_deaths_disasters_type', 'economic_damage_from_natural_disasters', 'global_precipitation_anomaly', 'events', 'quakes']
+[pol] rules: ok 21s {'rules': [(2024, 3248), (2025, 2441), (2026, 2912)], 'prorule': [(2024, 1769), (2025, 1498), (2026, 1795)], 'eo': [(2024, 18), (2025, 239), (2026, 74)]}
+[pol] fundamentals: ok 0s 79 years, last ['2026 Q3', 2.28]
+[pol] fred_USEPUINDXD: ok 0s 2026-12-24
+[pol] fred_GEPUCURRENT: ok 0s 2026-11-01
+[pol] fred_USEPUINDXM: ok 0s 2026-11-01
+[pol] wgi_ge: ok 0s 
+[pol] wgi_rl: ok 0s 
+[pol] wgi_cc: ok 0s 
+[pol] wgi_rq: ok 1s 
+[pol] wgi_va: ok 0s 
+[pol] wgi_pv: ok 0s 
+[pol] wb_wip: ok 0s 
+[pol] wb_tax: ok 0s 
+[pol] wb_gdppc: ok 0s 
+[pol] wb_pop: ok 0s 
+[pol] wrote 1237 KB: 5 series, 21 panels, ['o_people_living_in_democracies_autocracies', 'o_countries_democracies_autocracies_row', 'o_countries_that_are_democratizing_and_autocratizing', 'congress', 'nominate', 'seats', 'elections', 'fund']
+[health] wb_dtp: ok 92s 
+[health] wb_docs: ok 0s 
+[health] wb_beds: ok 0s 
+[health] wb_ncd: ok 1s 
+[health] wb_diab: ok 37s 
+[health] wb_smok: ok 1s 
+[health] wb_tb: ok 1s 
+[health] wb_mal: ok 1s 
+[health] wb_hiv: ok 81s 
+[health] wb_dncd: ok 1s 
+[health] wb_dcom: ok 1s 
+[health] wb_dinj: ok 1s 
+[health] wb_h2o: ok 0s 
+[health] wb_old: ok 0s 
+[health] wb_gdppc: ok 0s 
+[health] wb_pop: ok 0s 
+  nssp ['week_end', 'geography', 'county', 'percent_visits_combined', 'percent_visits_covid', 'percent_visits_influenza', 'percent_visits_rsv', 'percent_visits_smoothed', 'percent_visits_smoothed_covid', 'percent_visits_smoothed_1', 'percent_visits_smoothed_rsv', 'ed_trends_covid', 'ed_trends_influenza', 'ed_trends_rsv', 'hsa', 'hsa_counties', 'hsa_nci_id', 'fips', 'trend_source', 'buildnumber'] 221
+[health] nssp: ok 1s 2026-12-19T00:00:00.000
+  causes ['year_and_quarter', 'time_period', 'cause_of_death', 'rate_type', 'unit', 'rate_overall', 'rate_sex_female', 'rate_sex_male', 'rate_alaska', 'rate_alabama', 'rate_arkansas', 'rate_arizona'] 924
+[health] uscauses: ok 1s 21 causes to 2025-Q3
+[health] overdose: ok 0s 2026-07 65693.0
+  measles keys ['lastUpdated', 'lastUpdated_esp', 'data']
+  measles {'year': '2026', 'cases': '9210', 'filter': '2000-Present*', 'filter_esp': '2000-Presente*'} 69
+  measles keys ['lastUpdated', 'lastUpdated_esp', 'data']
+  measles {'week_start': '2026-12-13', 'week_end': '2026-12-19', 'cases': '136'} 259
+[health] measles: ok 0s [(2023, 59.0), (2024, 285.0), (2025, 2289.0), (2026, 9210.0)]
+[health] don: ok 3s [['2026-12-20', 'Middle East respiratory syndrome (MERS) - China', ['CHN'], 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638'], ['2026-12-19', 'Nipah virus infection-India', ['IND'], 'https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634'], ['2026-12-18', 'Yel
+  fda shortCat https://api.fda.gov/drug/shortages.json?search=status:"Current"&count=therapeutic_category.exact&limit=20 -> HTTP Error 
+  fda shortStat https://api.fda.gov/drug/shortages.json?count=status.exact -> HTTP Error 404: Not Found
+[health] fda: ok 24s {'recalls': 4, 'recallsF': 4, 'recallsD': 3, 'orig': 27, 'short': 40, 'classI': 20}
+[health] trials: ok 12s 65447
+[health] owid_healthy-life-expectancy-at-birth: ok 1s ['healthy_life_expectancy__hale__at_birth__years__sex_both_sexes']
+[health] owid_life-expectancy: ok 0s ['life_expectancy_0']
+[health] owid_share-of-adults-defined-as-obese: ok 1s ['obesity_among_adults__bmi__gt__30_kg_m2__crude_estimate__pct__sex_both_sexes__age_group_18plus__years_of_age', 'owid_region']
+[health] owid_total-healthcare-expenditure-gdp: ok 1s ['current_health_expenditure__che__as_percentage_of_gross_domestic_product__gdp__pct']
+[health] owid_median-age: ok 1s ['median_age__sex_all__age_all__variant_estimates', 'median_age__sex_all__age_all__variant_medium__projected']
+[health] owid_global-vaccination-coverage: ok 1s {'coverage__antigen_hepb3': 215, 'coverage__antigen_hib3': 218, 'coverage__antigen_ipv1': 219, 'coverage__antigen_mcv1': 219, 'coverage__antigen_pcvc': 191, 'coverage__antigen_pol3': 218, 'coverage__antigen_rcv1': 204, 'coverage__antigen_rotac': 163, 'coverage__antigen_dtpcv3': 219}
+[health] owid_universal-health-coverage-index: ok 1s {'uhc_service_coverage_index__sdg_3_8_1': 209}
+[health] owid_child-mortality-around-the-world: ok 1s {'mortality_rate__sex_all__age_0_4__variant_estimates': 253}
+[health] wrote 1253 KB: 6 series, 28 panels, ['edstate', 'uscauses', 'don', 'fda', 'trials', 'o_global_vaccination_coverage', 'o_universal_health_coverage_index', 'o_child_mortality_around_the_world']
+[tech] github: ok 297s 24 repos
+  arxiv 'month,submissions\r\n1991-07-01,2\r\n1991-08-01,28\r\n1991-09-01,58\r\n1991-10-01,76\r\n1991-11-01,64\r\n1991-12-01,78\r\n1992-01-01,193\r\n1992-02-01,134\r\n1992-03-01,120\r\n1992'
+[tech] arxiv: ok 537s 2026-11 41912.0; {'cs.AI': [1135, 1730, 1027, 1117, 1946, 2818, 4281, 4761, 7419, 12526, 14808, 21862, 33048, 45172, 65122], 'cs.LG': [1339, 1407, 1739, 2490, 3576, 5254, 10499, 19293, 25892, 26536, 28723, 33024, 39798, 46035, 60536], 'cs.CL': [225, 334, 557, 832, 1692, 2400, 3730, 5393, 7125, 8083,
+[tech] owid_technology-adoption-by-households-in-the-united-states: ok 1s {'technology_diffusion__comin_and_hobijn__2004__and_others': 45}
+[tech] owid_transistors-per-microprocessor: ok 1s {'transistors': 1}
+[tech] owid_solar-pv-prices: ok 0s {'cost': 1}
+[tech] owid_cost-of-sequencing-a-full-human-genome: ok 0s {'cost_per_genome': 1}
+[tech] owid_historical-cost-of-computer-memory-and-storage: ok 1s {'memory': 1, 'flash': 1, 'ddrives': 1, 'ssd': 1}
+[tech] owid_supercomputer-power-flops: ok 1s {'computational_capacity_fastest_supercomputer': 1}
+[tech] owid_private-investment-in-artificial-intelligence: ok 0s {'private_investment': 4}
+[tech] owid_share-companies-using-artificial-intelligence: ok 0s {'pct_of_respondents': 6}
+[tech] owid_solar-pv-cumulative-capacity: ok 1s {'solar_photovoltaic_gw': 226}
+[tech] owid_electric-car-sales-share: ok 1s {'ev_sales_share': 64}
+[tech] owid_yearly-number-of-objects-launched-into-outer-space: ok 1s {'annual_launches': 116}
+[tech] owid_cost-space-launches-low-earth-orbit: ok 1s {'cost_per_kg': 61, 'launch_class': 0}
+[tech] hn: ok 2s 24
+[tech] wrote 913 KB: 1 series, 14 panels, ['models', 'hw', 'github', 'arxivcat', 'o_technology_adoption_by_households_in_the_united_states', 'o_transistors_per_microprocessor', 'o_solar_pv_prices', 'o_cost_of_sequencing_a_full_human_genome', 'o_historical_cost_of_computer_memory_and_storage', 'o_supercomputer_power_flops', 'o_private_investment_in_artificial_intelligence', 'o_share_companies_using_artificial_intelligence', 'o_solar_pv_cumulative_capacity', 'o_electric_car_sales_share', 'o_yearly_number_of_objects_launched_into_outer_space', 'o_cost_space_launches_low_earth_orbit', 'hn']
+links ['ag', 'hunger', 'pulse']
