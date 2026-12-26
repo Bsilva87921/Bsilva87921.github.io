@@ -1,0 +1,45 @@
+@ ag
+# Growing
+Crop yield|yields,yield,cereal yield|How much is harvested from each hectare or acre. Higher yields have fed most of the world's added people since 1960.||Yield gap; Hectare
+Yield gap|yield gaps|The difference between what a farm harvests and what the best farms get in the same conditions.||Crop yield
+Hectare|hectares|An area 100 meters on a side, about 2.5 acres or one and a half soccer fields.||Arable land
+Arable land||Land plowed and planted with crops. The amount per person has roughly halved since the 1960s.||Hectare
+Area harvested|harvested area|The land crops were actually gathered from. Production is this times the yield.||Crop yield
+Bushel|bushels|A unit US grain is sold in: 60 pounds of wheat or soybeans, 56 pounds of corn.||Metric ton
+Metric ton|metric tons,tonne,tonnes|1,000 kilograms, or about 2,205 pounds. World crop figures use it.||Bushel
+Marketing year|crop year,2026/27|The twelve months after a harvest, written as 2026/27. Each crop has its own.||Ending stocks
+Fertilizer|fertilizers,fertiliser|Plant food added to soil, mostly nitrogen, phosphorus and potassium. About half of the world's people are fed by crops grown with it.||Haber-Bosch process; Potash
+Haber-Bosch process|Haber-Bosch,Haber process|The way to make fertilizer from nitrogen in the air, using natural gas. It has been called the invention that feeds the world.||Fertilizer; Natural gas
+Irrigation|irrigated|Bringing water to crops. Irrigated land is about a fifth of farmland but grows some 40% of the food.||Freshwater withdrawal
+Growing season||The months warm and wet enough for a crop.||Crop yield
+Winter wheat||Wheat sown in the fall and harvested in early summer. It needs a cold spell to form grain.||Growing season
+Green Revolution||The jump in harvests from the 1960s, thanks to better seeds, fertilizer and irrigation, first in Mexico and then across Asia.||Crop yield; Fertilizer
+Genetically modified crop|GMO,GMOs,genetically modified|A crop with genes changed in a laboratory, often to resist insects or weedkiller.||Crop yield
+Pest|pests,pesticide,pesticides|Insects, fungi and weeds that damage crops. Between a fifth and two fifths of harvests are lost to them.||Crop yield
+Soil health|soil|How well soil holds water, air and food for plants. It builds slowly and can wash away quickly.||Fertilizer
+Crop rotation||Growing different crops on the same land in turn, which feeds the soil and starves pests.||Soil health
+Drought Monitor|US Drought Monitor,area in drought|A weekly map that grades US drought from D0 to D4, drawn by scientists who weigh rain, soil and river data.||Drought
+Livestock|cattle,poultry|Animals raised for meat, milk, eggs or wool. They use most of the world's farmland, counting the fields that grow their feed.||Feed conversion
+Feed conversion|animal feed,feed|How much feed it takes to gain a kilogram of meat: roughly two for chicken and more than six for beef.||Livestock
+Aquaculture|fish farming|Raising fish and shellfish. It now provides about half of the seafood people eat.||Livestock
+Avian influenza|bird flu,H5N1|A virus that kills poultry and wild birds and sometimes jumps to cattle and people. Outbreaks push up egg prices.||Zoonotic disease
+# Selling
+Grain|grains,cereals|The seeds of grasses: wheat, rice, corn, barley, sorghum and oats. They supply nearly half of the calories people eat.||Crop yield
+Ending stocks|stocks at the end of the season,carryover,grain stocks|What is left in storage when the next harvest starts.||Stocks-to-use ratio
+Stocks-to-use ratio|stocks-to-use,days of use|Ending stocks divided by a year of use. Below about 20% for grains, prices get jumpy.|The Atlas also shows it as days: how long stocks would last with no new harvest.|Ending stocks
+FAO Food Price Index|food price index,food prices|A monthly number for world prices of cereals, vegetable oil, dairy, meat and sugar. The average of 2014 to 2016 is 100.|It tracks what traders pay for bulk food, which reaches shop prices only slowly.|Food inflation
+Food inflation||How fast food prices rise in shops. Poorer households feel it most because they spend more of their income on food.||Inflation; FAO Food Price Index
+Export ban|export bans,export restriction,export restrictions|A rule that stops food leaving a country to keep prices low at home. It pushes prices up everywhere else.||Tariff
+Breadbasket|breadbaskets|A region that grows far more grain than it eats, such as the US Midwest, Ukraine or Punjab.||Multiple breadbasket failure
+Multiple breadbasket failure|breadbasket failure|Bad harvests in several big growing regions in the same year. It is rare and would strain the whole world's food.||Breadbasket; Price shock
+Crop insurance||Cover that pays farmers when a harvest or its price falls short.||Futures
+Farm subsidy|farm subsidies|Public money for farmers, paid through price support, insurance or direct payments.||Subsidy
+Value chain|food system|Every step from seed to plate: growing, storing, processing, moving and selling.||Food loss and waste
+Food loss and waste|food waste,food loss|Food that is grown and never eaten. About a third is lost, in fields and storage in poor countries and in homes and shops in rich ones.||Value chain
+Smallholder|smallholders,small farmers|A farmer with a small plot, often under two hectares. They grow about a third of the world's food.||Arable land
+Vegetable oil|palm oil,soybean oil|Oil pressed from palm, soy, sunflower or rapeseed. Palm gives the most oil for each hectare, and its spread has cost a lot of rainforest.||Land-use change
+Biofuel|biofuels,ethanol|Fuel made from crops. More than a third of the US corn harvest goes into ethanol.||Renewable energy
+Food production index||A country's farm output compared with a base period, here 2014 to 2016 equal to 100.||Index number
+Teleconnection|teleconnections|A weather link between distant places, such as El Niño in the Pacific and drought in southern Africa.||El Niño
+Water footprint||All the water used to make a product. A kilogram of beef takes around 15,000 liters, most of it rain on pasture.||Freshwater withdrawal
+WASDE|USDA|The monthly US Department of Agriculture report on world crop supply and demand. Prices often jump when it comes out.||Ending stocks

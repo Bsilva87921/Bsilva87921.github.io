@@ -1,0 +1,33 @@
+@ hunger
+# Measuring hunger
+Undernourishment|undernourished,chronic hunger,chronically hungry|Eating too few calories for an active, healthy life, month after month. The FAO estimates it from food supply, incomes and population.||Food insecurity; Hidden hunger
+Food insecurity|food insecure,moderate or severe food insecurity|Not having steady access to enough good food. At the moderate level people cut quality or skip meals. At the severe level they go a day or more without eating.||Undernourishment; Food security
+Food security||When everyone can get enough safe, nourishing food at all times. It has four parts: supply, access, use and stability.||Food insecurity
+Integrated Food Security Phase Classification|IPC,IPC phase,phase 3,Cadre Harmonisé|The scale governments and the UN use for food crises, in five phases: minimal, stressed, crisis, emergency and catastrophe.|Phase 3 or worse means people need help now.|Famine; Acute food insecurity
+Acute food insecurity|food crisis,food crises,crisis or worse|Hunger bad enough to put lives or livelihoods at immediate risk: phase 3 or higher on the IPC scale.||Integrated Food Security Phase Classification
+Famine|famines|The worst phase. It is declared when at least 20% of households face an extreme lack of food, 30% of children are acutely malnourished and two people in 10,000 die each day from hunger or disease.|Because the bar is so high, many people die before the word is used.|Integrated Food Security Phase Classification
+Global Hunger Index||A 0 to 100 score built from undernourishment, child stunting, child wasting and child deaths. Lower is better, and 20 or more is serious.||Stunting; Wasting
+Calorie|calories,kilocalories,kcal|A unit of energy in food. Most adults need 2,000 to 2,500 a day.||Food supply per person
+Food supply per person||The calories available for each person after exports, animal feed and losses. It is what could be eaten, not what is.||Calorie
+Hidden hunger|micronutrient deficiency,micronutrients|Getting enough calories but too few vitamins and minerals such as iron, iodine and vitamin A.||Undernourishment
+Healthy diet|cost of a healthy diet,cannot afford a healthy diet|A diet with enough variety to stay well. The FAO prices the cheapest one that meets national guidelines and compares it with incomes.||Poverty line
+# Children
+Malnutrition|malnourished|Getting too little, too much or the wrong mix of food. It includes stunting, wasting and obesity.||Stunting; Wasting
+Stunting|stunted|Being too short for one's age after long periods of poor food and illness in early life. It can hold back learning for good.||Malnutrition; First 1,000 days
+Wasting|wasted,acute malnutrition|Being too thin for one's height, often after sudden hunger or illness. It is the most dangerous form for a child.||Malnutrition; Therapeutic food
+First 1,000 days||From pregnancy to a child's second birthday, when food matters most for the body and brain.||Stunting
+Therapeutic food|ready-to-use therapeutic food,RUTF|A rich peanut paste that lets most badly malnourished children recover at home in six to eight weeks.||Wasting
+School meals|school feeding|Food served at school. It keeps children fed and brings more of them to class, girls most of all.||Malnutrition
+# Causes and help
+Food access||Being able to buy or grow food. Most hunger today comes from lack of money or from war, not from a lack of food in the world.||Food security
+Humanitarian aid|humanitarian,relief,emergency aid|Help that keeps people alive in a crisis: food, water, shelter, medicine.||Foreign aid; Cash transfer
+Foreign aid|official development assistance,ODA,aid received|Money and help that richer countries give to poorer ones. The UN target of 0.7% of national income is met by only a few donors.||Humanitarian aid
+Cash transfer|cash transfers|Giving people money instead of goods. Studies find they mostly spend it on food, and local markets benefit too.||Social protection
+Funding gap|funding shortfall|What a relief plan needs minus what donors have paid.||Humanitarian aid
+World Food Programme|WFP|The UN agency that delivers food aid, the largest in the world. It won the Nobel Peace Prize in 2020.||Humanitarian aid
+Food and Agriculture Organization|FAO|The UN agency for food and farming, based in Rome. It publishes the world's main hunger and food price figures.||World Food Programme
+Siege|blockade|Cutting a place off from supplies. Starving civilians as a weapon is a war crime.||International humanitarian law
+Coping strategy|coping strategies|What families do when food runs short: eating less, selling animals or tools, taking children out of school.||Acute food insecurity
+Resilience||How well people or systems absorb a blow and recover.||Early warning system
+Lean season|lean seasons|The months before harvest, when last year's food has run out.||Food access
+Rural population|rural share of people|People who live outside towns. Most of the world's poorest and hungriest live there.||Smallholder

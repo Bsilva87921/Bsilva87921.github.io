@@ -21,7 +21,7 @@ on:
         default: ""
   push:
     branches: ["main"]
-    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", ".github/workflows/news.yml"]
+    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", "probable-atlas/pipeline/videos.py", ".github/workflows/news.yml"]
 
 permissions:
   contents: write
@@ -71,6 +71,11 @@ jobs:
           PREV_DIR: prev
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}   # optional: a free key adds whole Guardian articles
         run: python probable-atlas/pipeline/fetch_news_mods.py || (echo "module news failed; keeping previous files" && cp -n prev/news-m-*.json prev/news-full-*.json prev/news-suite.json out/ 2>/dev/null || true)
+      - name: Fetch video clips and check the lessons
+        env:
+          OUT_DIR: out
+          PREV_DIR: prev
+        run: python probable-atlas/pipeline/videos.py || (echo "videos failed; keeping the previous list" && cp -n prev/videos*.json prev/video-check.json out/ 2>/dev/null || true)
       - name: Save to news-data branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

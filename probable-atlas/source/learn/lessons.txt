@@ -1,0 +1,456 @@
+# id | modules | title | channel | glossary terms it teaches (the first is the main one). A + before the id puts it in that module's course.
+@ econ
++3ez10ADR_gM|econ|Introduction to economics|CC|Opportunity cost;Trade-off
+g9uUIUqhrSQ|econ|What economics is about|MR|Trade-off
+_7a8gV86wGo|econ|What is economics?|IM|Supply and demand
+x-hYzRncxTc|econ|What is opportunity cost?|MR|Opportunity cost
+mA-UQW7yHO0|econ|There is no such thing as a free lunch|SF|Opportunity cost;Trade-off
++g9aDizJpd_s|econ|Supply and demand|CC|Supply and demand;Shortage
+kUPm2tMCbGE|econ|The demand curve|MR|Supply and demand
+nKvrbOq1OfI|econ|The supply curve|MR|Supply and demand
+7eZcPs9z9OA|econ|The equilibrium price and quantity|MR|Supply and demand
+J82_xd5XxXg|econ|Elasticity of demand|MR|Elasticity
+gguIcyQzSog|econ|Elasticity of supply|MR|Elasticity
++d8uTB5XorBw|econ|Macroeconomics: GDP, jobs and inflation|CC|Gross domestic product (GDP);Unemployment rate;Business cycle
+mjJmo5mN5yA|econ|What is gross domestic product?|MR|Gross domestic product (GDP)
+1Il5IQHcYP8|econ|Gross domestic product, simply|SF|Gross domestic product (GDP);Real GDP
+hBqWRayc1kE|econ|What is GDP? Back to basics|IM|Gross domestic product (GDP);GDP per person
+iLom1WlqwS0|econ|What is GDP?|CN|Gross domestic product (GDP)
+s4W7LKK22_Q|econ|Working out GDP from spending|KA|Gross domestic product (GDP);Consumer spending
+SXMhCO2vYcE|econ|What GDP leaves out|KA|Gross domestic product (GDP)
+lBDT2w5Wl84|econ|Real GDP and nominal GDP|KA|Real GDP;Nominal
+L-0LuSw2bTM|econ|The GDP deflator|KA|GDP deflator
+khDAji7dXw0|econ|Understanding economic growth|KA|Economic growth;Productivity
+UHiUYj5EA0w|econ|Productivity and growth|CC|Productivity;Economic growth
+eVAS-t83Tx0|econ|The Solow model of growth|MR|Capital;Economic growth
+8Xg9rRmskHg|econ|Factors of production|SF|Capital;Human capital
+L_UtnL-QPeY|econ,wealth|Invest in me: human capital|WB|Human capital
+2wM0jHL6TQs|econ|The circular flow of the economy|SF|Consumer spending
++BHw4NStQsT8|econ,pulse|Recession, hyperinflation and stagflation|CC|Recession;Hyperinflation;Stagflation;Depression
+SwaCg7Gwtzw|econ,pulse|What causes a recession?|TE|Recession;Business cycle
+TXrOpjG4dUs|econ|The business cycle|KA|Business cycle;Expansion
+GCQfMWAikyU|econ|The Great Depression|CC|Depression;Deflation
++T8-85cZRI9o|econ|Inflation, bubbles and tulips|CC|Inflation;Consumer price index;Bubble
+AaR1mPrdbTc|econ|Introduction to inflation|KA|Inflation
+yahEP620480|econ|What is inflation?|KA|Inflation
+APqGR9s2Ywg|econ|What is inflation?|BE|Inflation
+-JTw7gNwT6Y|econ|What is in the consumer price basket|KA|Consumer price index
+_qpgzgkrB6A|econ|Working out inflation from prices|KA|Consumer price index;Inflation
+V41_kZuOE0w|econ|Who wins and loses from inflation|KA|Inflation;Deflation
+78-BlZXm7wA|econ|Zimbabwe and hyperinflation|MR|Hyperinflation;Money supply
+IOoV1Q_VGFA|econ|Unemployment|SF|Unemployment rate
+C9onjpQGpSg|econ|The unemployment rate|KA|Unemployment rate;Labor force participation
+W9MuBVpEc78|econ|Kinds of unemployment|KA|Natural rate of unemployment;Unemployment rate
+mWwXmH-n5Bo|econ,wealth|Labor markets and the minimum wage|CC|Minimum wage;Supply and demand
+v7ZWTZ9NgU4|econ|The Phillips curve|KA|Phillips curve
+Dugn51K_6WA|econ,fin|Money and finance|CC|Bond;Stock;Money supply
+XNu5ppFZbHo|econ|What gives a dollar bill its value?|TE|Money supply;Federal Reserve
+_LPh72gx6GE|econ|What counts as money: M0, M1 and M2|KA|Money supply
+93_Va7I7Lgg|econ|Fractional reserve banking made simple|MR|Money supply;Central bank
+fTTGALaRZoc|econ,fin|Banking explained|KG|Central bank;Moral hazard
+CvRAqR2pAgw|econ|How money is created|BE|Money supply;Central bank
++1dq7mMort9o|econ|Monetary policy and the Federal Reserve|CC|Monetary policy;Federal Reserve;Federal funds rate
+wLyh5fSTLLw|econ|What is the Fed?|FR|Federal Reserve;Central bank
+YJ_jW6T1yGQ|econ|The Federal Reserve System|SF|Federal Reserve;Federal Open Market Committee
+9ngrjkktmeI|econ|What does the European Central Bank do?|EC|Central bank;Monetary policy
+cmzXGgzWH7g|econ|What is the Bank of England?|BE|Central bank
+J9wRq6C2fgo|econ|How quantitative easing works|BE|Quantitative easing
+GFTKKyYSCKs|econ|Why can't governments print unlimited money?|TE|Quantitative easing;Money supply
+q59tZKP0HME|econ|The quantity theory of money|MR|Money supply;Inflation
+mFI58RRCDbs|econ|Nominal and real interest|KA|Real interest rate;Interest rate
+yiE7QgcJwwQ|econ|Real and nominal interest rates|KA|Real interest rate
+ntxMOKXHlfo|econ|Monetary and fiscal policy|KA|Fiscal policy;Monetary policy
+otmgFQHbaDo|econ|Fiscal policy and stimulus|CC|Fiscal policy;Multiplier
+3sUCSGVYzI0|econ,pol|Deficits and debts|CC|Budget deficit;Government debt;Debt-to-GDP ratio
+tpMsBi47k8Q|econ|Deficits and debt|KA|Budget deficit;Government debt
+u2iPcCmtbFQ|econ,pol|What is the federal debt?|GA|Government debt
+UsJmBBtwzYY|econ|The tax and spending multiplier|KA|Multiplier
+7Qtr_vA3Prw|econ,wealth|Taxes|CC|Tax revenue;Redistribution
+NI9TLDIPVcs|econ|Specialization and trade|CC|Comparative advantage;Exports
+YiZn5fpPHgY|econ|International trade 101|SF|Exports;Imports;Trade balance
+geoe-6NBy10|econ|Imports, exports and exchange rates|CC|Trade balance;Exchange rate;Current account
+-5x6j_P1OSI|econ|Exchange rates|KA|Exchange rate;Devaluation
+cZqeh93Kkvk|econ|Is the trade deficit a problem?|PI|Trade balance;Current account
+HF7wbKXCyxM|econ|Let's talk tariffs|WT|Tariff
+nuuFfECMt0E|econ|The World Trade Organization explained|WT|Tariff;Trade openness
+jsDwMGH5E8U|econ,fin|How global trade runs on US dollars|WS|Reserve currency;Exchange rate
+-6bVeDab6UA|econ,fin|What was the Bretton Woods system?|CS|Reserve currency;International Monetary Fund
+9MpVjxxpExM|econ,wealth|Globalization, trade and poverty|CC|Globalization;Extreme poverty
+5SnR-e0S6Ic|econ|Globalization: the upside|CC|Globalization
+13JOGWzY8kE|econ|Market failures, taxes and subsidies|CC|Externality;Subsidy
+01lKDkYSFDg|econ|Price controls and subsidies|CC|Subsidy;Shortage
+eNxk5-EJFrY|econ|Markets and price signals|CC|Supply and demand
+tZvjh1dxz08|econ|Schools of economic thought|CC|Fiscal policy
+zhL5DCizj5c|econ,comm|Coal, steam and the Industrial Revolution|CC|Coal;Productivity
+CxC161GvMPc|econ,wx|What is the tragedy of the commons?|TE|Externality
+@ fin
++p7HKvqRI_Bo|fin|How does the stock market work?|TE|Stock;Stock market index
+98qfFzqDKR8|fin|What it means to buy a company's stock|KA|Stock;Market capitalization
++rs1md3e4aYU|fin|Bonds and stocks compared|KA|Bond;Stock
+mxsYHiDVNlk|fin|Introduction to balance sheets|KA|Asset;Liability
+_HK5gpg39pY|fin|Understanding financial statements|CC|Earnings
++I7FDx4DPapw|fin|Bond prices and interest rates|KA|Bond yield;Bond;Interest-rate risk
++b_cAxh44aNQ|fin,econ|Introduction to the yield curve|KA|Yield curve;Treasury yield
+7JilH9cXn1k|fin,econ|When the yield curve inverts|WS|Inverted yield curve;Yield curve
+sCZaT5nvrao|fin|Why the yield curve matters|BT|Inverted yield curve
++GtaoP0skPWc|fin|Introduction to interest|KA|Compounding;Interest rate
+-IDmLERenrU|fin|Shorting a stock|KA|Short selling
++3g6P0lRXotI|fin,comm|Introduction to futures|KA|Futures;Derivative
+AnATlMVA12E|fin,comm|Futures and forward curves|KA|Contango;Backwardation
+1mnKCkmeaYs|fin|Hedging with futures and margin|KA|Hedge;Margin call
+2HIRaOQDRho|fin|Betting on a big move with options|KA|Option;Volatility
+AuCH7fHZsZ4|fin|Arbitrage basics|KA|Arbitrage
+a1lVOO9Y080|fin|Credit default swaps|KA|Credit default swap;Default
+uVq384nqWqg|fin|What is a swap?|MW|Swap
++GPOv72Awo68|fin,econ,pulse|The 2008 financial crisis|CC|Systemic risk;Leverage;Moral hazard
+RkIM0Mbc8YQ|fin|How mortgage securities could be worth nothing|KA|Default;Credit rating
+I5ZR0jMlxX0|fin|What causes economic bubbles?|TE|Bubble;Market crash
+A5w-dEgIU1M|fin|The equation that beat Wall Street|VE|Option;Implied volatility
++bBC-nXj3Ng4|fin,tech|But how does bitcoin actually work?|BB|Bitcoin;Blockchain;Cryptocurrency
+Hf4BgvN5f_E|fin,wealth|How a credit score is determined|SF|Credit rating
+D--q6OVHJbQ|fin|The financial system|BE|Systemic risk;Liquidity
+dqxQ3E1bubI|fin,econ|Behavioral economics|CC|Market efficiency
+@ comm
++mlWmJt8O8Kw|comm|What is OPEC?|CN|OPEC;Crude oil
++zaXBVYr9Ij0|comm,wx|Fossil fuels 101|SE|Fossil fuel;Crude oil;Natural gas;Coal
+Uti2niW2BRA|comm|Fracking explained|KG|Fracking;Natural gas
+Tudal_4x4F0|comm|How does fracking work?|TE|Fracking
+rcOFV4y5z8c|comm|Nuclear energy: how does it work?|KG|Nuclear power
+HEYbgyL5n1g|comm|Three reasons nuclear energy is terrible|KG|Nuclear power
+pVbLlnmxIbY|comm|Three reasons nuclear energy is awesome|KG|Nuclear power;Low-carbon electricity
+2W4v5_ZVQOA|comm|The nuclear fuel cycle|IA|Nuclear power
+Jzfpyo-q-RM|comm|The worst nuclear accidents in history|KG|Nuclear power
++pT7vRUGeEtA|comm,wx,tech|Can we make electricity without fossil fuels?|CC|Low-carbon electricity;Renewable energy
+rDkaZWirNME|comm,tech|How can we store renewable energy?|CC|Battery;Renewable energy
+3yH5TuLYRcs|comm,wx|Staying warm and cool without fossil fuels|CC|Fossil fuel;Primary energy
+1-YtC3nwWwU|comm,tech|Transport without gasoline|CC|Electric vehicle;Green hydrogen
+xKxrkht7CpY|comm,tech|How do solar panels work?|TE|Solar power
+WcLlpWmEpQ8|comm,tech|Why don't we cover the desert with solar panels?|TE|Solar power
+EhAemz1v7dQ|comm,wx|Do we need nuclear energy to stop climate change?|KG|Nuclear power;Energy mix
+mZsaaturR6E|comm,tech|Fusion power explained|KG|Nuclear fusion
++c43fsYa_rjc|comm|Rare earths and critical materials|EE|Rare earths;Critical mineral
+W0GDcrU8Nt8|comm|The race for rare earths|CI|Rare earths;Supply concentration
+9u63I3sw2Ek|comm|Latin America's place in mining|CS|Critical mineral;Mineral reserves
+jf_4z4AKwJg|comm|Where does gold come from?|TE|Gold;Precious metals
+9OVtk6G2TnQ|comm,tech|How batteries work|TE|Battery
++otrpxtAmDAk|comm,hunger|Fresh water scarcity|TE|Water stress;Freshwater withdrawal
+OCzYdNSJF-k|comm,wx|Are we running out of clean water?|TE|Water stress;Aquifer
+oaDkph9yQBs|comm,wx|The Earth's water cycle|NG|Water cycle
+7Bxw4kkeHJ8|comm|What are rocks and how do they form?|CC|Ore grade
+RS7IzU2VJIQ|comm,wx|Plastic pollution|KG|Externality
+@ wx
++9PFhrpyWV-w|wx|What is climate change?|CC|Climate change;Greenhouse effect;Climate
+tMwFNMfjFuU|wx|Climate change and geography|CC|Climate change
+dcBXmj1nMTQ|wx|What is climate change?|AJ|Climate change
+EtW2rrLHs08|wx|Climate change 101|GE|Climate change
+G4H1N_yXBiA|wx|Causes and effects of climate change|GE|Climate change;Greenhouse gas
+ffjIyms1BX4|wx|Climate science: what you need to know|BS|Climate change;Greenhouse effect
+ztWHqUFJRTs|wx|Earth's giant game of Tetris|TE|Carbon cycle;Emissions
++Q26Z4JWVZvk|wx|Why do we release so much gas?|CC|Greenhouse gas;Emissions;Methane
+0-DtXqr-gPQ|wx|What is the carbon cycle?|NO|Carbon cycle;Carbon dioxide
+aLuSi_6Ol8M|wx|The global carbon cycle|CC|Carbon cycle
+x1SgmFa0r04|wx|A year in the life of Earth's carbon dioxide|NG|Carbon dioxide;Keeling curve
+jWoCXLuTIkI|wx|The climate spiral|NC|Global temperature;Temperature anomaly
++zK2SIl79Kn4|wx|What is net zero?|RS|Net zero;Carbon removal
+bjIXPPlg1TQ|wx,tech|Can we capture greenhouse gases?|CC|Carbon removal
+ipVxxxqwBQw|wx|Who is responsible for climate change?|KG|Cumulative emissions;Consumption-based emissions
+wbR-5mHI6bo|wx|Is it too late to stop climate change?|KG|Net zero;Emissions
+yiw6_JakZFc|wx|Can you fix climate change?|KG|Carbon footprint
+LxgMdjyw8uw|wx|We will fix climate change|KG|Climate mitigation
+Z5YvjG4lTpQ|wx,pol|International climate agreements|CC|Paris Agreement
+ML70W4O6F4E|wx,econ|The hidden price of climate change|CC|Externality;Carbon price
+BlAfFgKQ5r8|wx,econ|Environmental economics|CC|Carbon price;Externality
+eVUuwHGLIYo|wx|How will climate change continue to affect us?|CC|Tipping point;Sea level rise
+3p51wKUuwOU|wx|How can we respond to climate change?|CC|Climate adaptation;Climate mitigation
+dSu5sXmsur4|wx|Geoengineering|KG|Albedo
+7ODrQW0vSmA|wx|Are natural disasters actually natural?|CC|Natural disaster
+-FBq5lE1Kz0|wx|Natural hazards|CC|Natural disaster
++NCPTbfQyMt8|wx|Is the weather becoming more extreme?|TE|Attribution science;Weather;Climate
++lrPS2HiYVp8|wx|How does the climate system work?|MO|Climate;Climate model
++wVlfyhs64IY|wx,ag|El Niño and La Niña explained|NO|El Niño;La Niña
+WPA-KpldDVc|wx|The science of El Niño|MO|El Niño
+d6s0T0m3F8s|wx|El Niño 101|GE|El Niño
+jK20dl3g9R8|wx|From La Niña to El Niño|NG|La Niña;El Niño
+SSx_gisp24w|wx|What are hurricanes, typhoons and tropical cyclones?|MO|Hurricane
+wPDoIrGUrEc|wx|How do hurricanes form?|SJ|Hurricane
+LlXVikDkyTg|wx|Hurricanes 101|GE|Hurricane;Saffir-Simpson scale
+2GgUn2QTJtE|wx|Hurricane storm surge|NO|Storm surge
+06ke7hr1m_Q|wx|The different types of cyclones|CC|Hurricane;Weather front
+lmWh9jV_1ac|wx|How do tornadoes form?|TE|Tornado
+4PXj7bOD7IY|wx|Floods 101|GE|Flood
+5hghT1W33cY|wx|Wildfires 101|GE|Wildfire
+Wx9vPv-T51I|wx|How tsunamis work|TE|Early warning system
+G7Ewqm0YHUI|wx|What are weather fronts?|MO|Weather front
+huweohIh_Bw|wx|What is the jet stream?|MO|Jet stream
+SesRrocIFtc|wx|What is precipitation?|MO|Precipitation
+zBnKgwnn7i4|wx|How does rain form?|MO|Water cycle;Precipitation
+SqbTrbxWT1o|wx|Wind direction and speed|MO|Air pressure
+EkDhlzA-lwI|wx|How the barometer works|TE|Air pressure
+11ZI9aqurfA|wx|What does the atmosphere do?|CC|Ozone layer;Air pressure
+OrhQmxK7s5A|wx|How does air temperature shape a place?|CC|Weather;Climate
+ao_-OjDQwfk|wx|Where does wind come from?|CC|Air pressure
+EK_UOLsN72Q|wx|What is a cloud?|CC|Water cycle;Dew point
+xiGhLGFkJjo|wx|How do we classify climates?|CC|Climate;Climate normal
+p4pWafuvdrY|wx|How do ocean currents work?|TE|Ocean current
+xa6SdvFA3w0|wx|How do oceans circulate?|CC|Ocean current
+6vgvTeuoDWY|wx|The ocean, a driving force for weather|NG|Ocean heat;Ocean current
+CCmTY0PKGDs|wx|Perpetual ocean|NG|Ocean current
+OgYSITk0fSM|wx|The future of glaciers|CC|Glacier;Ice sheet
+JwBOYXSP61A|wx|The Greenland ice sheet in a changing climate|CB|Ice sheet;Sea level rise
+IUOXe4jdNco|wx|Old sea ice in the Arctic|CB|Sea ice
+e6rglsLy1Ys|wx,health|Air pollution 101|GE|Air quality index
+WIdWjqZsGgg|wx|Whatever happened to acid rain?|TE|Externality
+Ic-J6hcSKa8|wx,ag|Deforestation|GE|Land-use change
+FlkHfAWadaM|wx|Can planting trees fix climate change?|CC|Carbon removal;Land-use change
+YF8AAJSTJoM|wx|Climate change, chaos and the Little Ice Age|CC|Climate
+@ ag
++Yocja_N5s1I|ag|The agricultural revolution|CC|Arable land
++o1_D4FscMnU|ag|The chemical reaction that feeds the world|TE|Haber-Bosch process;Fertilizer
++xFqecEtdGZ0|ag|Can we create the perfect farm?|TE|Crop yield;Soil health
++QAkW_i0bDpQ|ag,hunger|Population, sustainability and Malthus|CC|Green Revolution;Population growth
+7TmcXYp8xu4|ag|Are genetically modified crops good or bad?|KG|Genetically modified crop
+lT3xvugz7SU|ag|Why do we have GMOs?|FD|Genetically modified crop
+oKH3alRVQs8|ag|Which GMO crops are grown and sold?|FD|Genetically modified crop
+8PmM6SUn7Es|ag|Is organic really better?|KG|Pest;Fertilizer
++NxvQPzrg2Wg|ag|Why meat is the best worst thing in the world|KG|Livestock;Feed conversion
+92TFJTtuq6k|ag,wx|What is eutrophication?|NO|Fertilizer
+OXOXn_5PtNI|ag|The future of ocean farming|NO|Aquaculture
+invUp0SX49g|ag|Let's talk about soil|FA|Soil health
+Ymy0IO7nizw|ag,wx|Soil carbon, the treasure beneath our feet|FA|Soil health;Carbon cycle
+bHB5iiDDJ-s|ag,health|Why is it so easy for birds to spread illness?|TE|Avian influenza;Zoonotic disease
+KQF9WdZrH_c|ag|What are ecosystems?|CC|Soil health
+@ hunger
++raSHAqV8K9c|hunger,ag|Feeding nine billion|EF|Food security;Yield gap
++aWAFRGSqrE0|hunger|Understanding the food crisis scale|CF|Integrated Food Security Phase Classification;Acute food insecurity
++GEpHedstdSA|hunger|What is a famine?|CP|Famine
++Sgae8SA-rcI|hunger,wx|Drought and famine|CC|Famine;Drought
+36u4b7my5vI|hunger,ag|Will there be a global food shortage?|WF|Food access;Price shock
+2tON9VGfYUw|hunger,wx|Can we limit the impact of climate shocks?|WF|Early warning system;Resilience
+mkATj4G2F6I|hunger,wealth|Shopping with a dollar in Cambodia|WF|Extreme poverty;Food access
+NNUGlwrdBlk|hunger,conflict|Stories from Yemen|WF|Humanitarian aid
+nxJEwC38Wsc|hunger,ag|Rising food prices and hunger|WB|Food inflation;Undernourishment
+tAvA_cOeeOI|hunger,wealth|Foreign aid and remittances|CC|Foreign aid;Remittances
+QsBT5EQt348|hunger,health|Overpopulation explained|KG|Population growth;Fertility rate
+@ wealth
++0xMCWr0O3Hs|wealth|Income and wealth inequality|CC|Inequality;Wealth;Income
++rEnf_CFoyv0|wealth|Is inequality inevitable?|TE|Gini index;Inequality
++jbkSRLYSojo|wealth,health|200 countries, 200 years, 4 minutes|BC|Life expectancy;GDP per person
+hVimVzgtD6w|wealth,health|The best stats you've ever seen|TT|Child mortality;GDP per person
++D9N7QaIOkG8|wealth|Why is it so hard to escape poverty?|TE|Poverty trap;Social protection
+kl39KHS07Xc|wealth|Universal basic income explained|KG|Universal basic income
+6MK6tuZ7Rws|wealth,econ|How do we create a better economy?|TE|Economic growth
+FACK2knC08E|wealth,health|Don't panic: the facts about population|GM|Extreme poverty;Population growth
+VxuCwLEyrfU|wealth|Ending poverty and investing in opportunity|WB|Extreme poverty
+8lPbkHVxenU|wealth,econ|The economics of education|CC|Human capital;Education spending
+4XQXiCLzyAw|wealth,econ|The economics of immigration|CC|Remittances
+joG6-QZc-fw|wealth,econ|The underground economy|CC|Informal economy
+O-t8-Vq0HO0|wealth,econ|The economics of happiness|CC|GDP per person
+s_iwrt7D5OA|wealth,econ|Globalization: good or bad?|CC|Globalization
+oUGpjpEGTfE|wealth|Would a wealth tax help? A debate|PI|Redistribution;Wealth
+B3u4EFTwprM|wealth,econ|Capitalism and socialism|CC|Redistribution
+@ tech
++a0_lo_GDcFw|tech|What is artificial intelligence?|CC|Artificial intelligence
+0yCJMt9Mx9c|tech|How does artificial intelligence learn?|TE|Machine learning;Reinforcement learning
+4qVRBYAdLAo|tech|Supervised learning|CC|Machine learning;Training
+JnnaDNNb380|tech|Unsupervised learning|CC|Machine learning;Cluster analysis
++aircAruvnKk|tech|But what is a neural network?|BB|Neural network;Parameter
+oV3ZY6tJiA0|tech|Neural networks and deep learning|CC|Neural network
+IHZwWFHWa-w|tech|How neural networks learn|BB|Training;Neural network
+Ilg3gGewQ5U|tech|Backpropagation, intuitively|BB|Training
+lgKrup5oi_A|tech|Training neural networks|CC|Training
++LPZh9BOjkQs|tech|Large language models explained briefly|BB|Large language model;Token
+wjZofJX0v4M|tech|Transformers, the tech behind language models|BB|Transformer;Large language model
+eMlx5fFNoYc|tech|Attention in transformers, step by step|BB|Attention;Context window
+oi0JXuL19TA|tech|Natural language processing|CC|Large language model
+nIgIv4IfJ6s|tech|Reinforcement learning|CC|Reinforcement learning
+_U21fT8VLp0|tech|Robotics|CC|Automation
+nw7zmdBLQ6U|tech|AI playing games|CC|Reinforcement learning
+PIAPzioNt9Y|tech|Humans and AI working together|CC|AI agent;Automation
+gV0_raKR2UQ|tech|Algorithmic bias and fairness|CC|Algorithmic bias
+3wLqsRLvV-c|tech|The Turing test|TE|Artificial general intelligence
+ixIoDYVfKA0|tech|The ethical dilemma of self-driving cars|TE|Automation
+WSKi8HfcxEk|tech,econ|Why automation is different this time|KG|Automation
+fa8k8IQ1_X0|tech|AI, humanity's final invention?|KG|Artificial general intelligence
+5dZ_lvDgevk|tech|In the age of AI: a documentary|FL|Artificial intelligence;Automation
++IkRXpFIRUl4|tech|How are microchips made?|TE|Semiconductor;Transistor
+dX9CGRZwD-w|tech|How microchips are made, step by step|BR|Semiconductor;Moore's law
+2DG3pMcNNlw|tech|What is 5G?|CN|Broadband
++Kas0tIxDvrg|tech,health|Exponential growth and epidemics|BB|Exponential growth;Logistic growth;Epidemic
+@ conflict
++HwpzzAefx9M|conflict|What are the rules of war?|IC|International humanitarian law;War crime
+xliM7atAwD0|conflict|Why the rules of war are under threat|IC|International humanitarian law
+61oxfFXk9jM|conflict|What are cluster munitions?|IC|International humanitarian law
+YdDnbJucqUo|conflict|The treaty banning nuclear weapons|IC|Nuclear warhead;Nuclear Non-Proliferation Treaty
+fKXgbFOmrTg|conflict,tech|Drones and what the law says|IC|Drone
++25bwiSikRsI|conflict|What does it mean to be a refugee?|TE|Refugee;Asylum seeker;Internally displaced person
++QoIafzc0k74|conflict,pol|How does the United Nations work?|RM|UN Security Council;Peacekeeping
+nDgIVseTkuE|conflict,pol|What are the universal human rights?|TE|Freedom of expression;Crimes against humanity
+_XPZQ0LAlR4|conflict|Archdukes, cynicism and World War I|CC|Interstate war
+Q78COTwT7nE|conflict|World War II|CC|Interstate war
++y9HjvHZfCUI|conflict|The Cold War|CC|Deterrence;Proxy war;Arms race
+PMhIQNkO_Y0|conflict,pol|Foreign policy|CC|Sanctions;Deterrence
+JjIgNfURISY|conflict,health|The weaponization of outbreaks|CC|Siege
++rRhHY7Mh5T0|conflict,hub|War, measured with statistics|CC|Conflict forecast;Battle deaths
+bFDMh_dyshY|conflict|A war game over Taiwan|CS|Stress test;Deterrence
+0JmifIknEZA|conflict|Russia's military in Ukraine|CF2|Interstate war
+@ pol
++lrk4oY7UxpQ|pol|Introduction to US government|CC|Democracy
+n9defOwVWS8|pol|The two houses of Congress|CC|Congress;Senate;House of Representatives
++0bf3CwYCxXw|pol|Separation of powers, checks and balances|CC|Separation of powers;Veto
+HuFR5XBYLfU|pol|How power is divided in the US government|TE|Separation of powers
+J0gosGXSgsI|pol|Federalism|CC|Federalism
+T3ywDYoD-QY|pol|What is federalism?|ID|Federalism
+0UzKD8rZCc0|pol|What is a constitution?|ID|Constitution
+EeWfe2eZ_CI|pol|Why do constitutions matter?|ID|Constitution
+kCCmuftyj8A|pol|Constitutional compromises|CC|Constitution
+qxiD9AEX4Hc|pol|Congressional elections|CC|Midterm election;Incumbent
+evLR90Dx79M|pol|Congressional committees|CC|Congress
+L8urcMLGFyU|pol|Congressional leadership|CC|Filibuster;Congress
++66f4-NKEYz4|pol|How a bill becomes a law|CC|Filibuster;Veto;Congress
+ZT9ipQdYL-s|pol|How members of Congress decide|CC|Polarization
+5l02sK5LovI|pol|Presidential power|CC|Executive order
+fnHb-zyWh14|pol|Presidential powers, part two|CC|Executive order
+fMvfOWalNKE|pol|Are there limits to presidential power?|CC|Executive order;Separation of powers
+I8EQAnKntLs|pol|Bureaucracy basics|CC|Federal rule
+tIvUo3bP4Eo|pol|Types of bureaucracies|CC|Federal rule;Regulatory quality
+mXw-hEB263k|pol|Legal system basics|CC|Rule of law
+IGyx5UEwgtA|pol|The structure of the courts|CC|Judicial review
+mWYFwl93uCM|pol|Judicial review|CC|Judicial review
+7sualy8OiKk|pol|How the Supreme Court works|CC|Judicial review
+Zeeq0qaEaLw|pol|Freedom of speech|CC|Freedom of expression
+kbwsF-A2sTg|pol|Civil rights and liberties|CC|Freedom of expression;Rule of law
++48EZKXweGDo|pol|Election basics|CC|Primary election;General election;Electoral College
+W9H3gvnN468|pol|The Electoral College explained|TE|Electoral College;Popular vote;Swing state
+9Q9WAe_aqPs|pol|The Electoral College, for and against|CC|Electoral College;Popular vote
++YcUDBgYodIE|pol|Gerrymandering|TE|Gerrymandering
+MnhFm5QVVTo|pol|How gerrymandering works|CC|Gerrymandering;Redistribution of seats
+oJXxCfwkb-o|pol|Is gerrymandering getting worse?|CC|Gerrymandering
+eermkiaFoWc|pol|How voters decide|CC|Voter turnout;Electorate
+xsxcuVjn3NA|pol|Why don't more people vote?|CC|Voter turnout
+2A5QlpAyKSQ|pol|Political campaigns|CC|Primary election
+Y22FuMI7vXI|pol|Where campaign money comes from|CC|Lobbying
+VEmOUHxessE|pol|Political parties|CC|Coalition;Polarization
+HT8ikFog_pQ|pol|Why the US has two main parties|CC|First past the post;Proportional representation
+j_k_k-bHigM|pol|Political ideology|CC|Polarization
++dsGoS_M7AW8|pol|Why US politics is so divided|CC|Polarization;Affective polarization
+bOvBA7oIIgc|pol|Interest groups|CC|Lobbying;Civil society
+6F0g4N415uw|pol|The media|CC|Freedom of expression
+DC5l7pXDQVo|pol|Why Congress is older than the public|CC|Incumbent;Congress
+zczyT3xZqiY|pol|The congressional watchdog|GA|Government effectiveness
+Eq-FMB4epyw|pol,hub|What is the census?|CE|Redistribution of seats;Sample
+@ health
++5aww-Bpgkf4|health|What is public health?|CC|Public health
+_luU3I03JwE|health|Introduction to epidemiology|CC|Epidemiology;Incidence;Prevalence
++vk6e0pCbh1k|health|How do we investigate outbreaks?|CC|Epidemiology;Epidemic
+_qAzXb7mA2g|health|What is outbreak science?|CC|Epidemic
+40cyYqqQmJ4|health|How do outbreaks start?|CC|Epidemic;Zoonotic disease
+ATK_qlg6tTY|health|Why do we have fewer outbreaks?|CC|Chronic disease;Infectious disease
+UG8YbNbdaco|health|How pandemics spread|TE|Pandemic
+gxAaO2rsdIs|health,hub|Simulating an epidemic|BB|Reproduction number;Simulation
+0nLxb3ms28A|health,hub|Can we predict an outbreak's future?|CC|Reproduction number;Forecast
+DaHTOFphlMY|health|How does disease move?|CC|Infectious disease;Epidemic
+zN58Uj1pxg4|health|How public health tackles outbreaks|CC|Public health
+wbtpOhIP9Bc|health|The health system during an outbreak|CC|Hospital beds
+fXt42GzI1FU|health|How cooperation ends an outbreak|CC|World Health Organization
++rb7TVW77ZCs|health|How do vaccines work?|TE|Vaccine;Immune system
+xSbMX0MFJCY|health|Viruses and vaccines|CC|Virus;Vaccine
+74WQgNa3OsQ|health|How fast can a vaccine be made?|TE|Vaccine;Clinical trial
+v-NEr3KCug8|health|How COVID-19 vaccines were made so quickly|TE|COVID-19;Vaccine
+zBkVCpbNnkU|health|How high is the risk from vaccine side effects?|KG|Side effect;Vaccine;Relative risk
+PSRJfaAYkW4|health|How does your immune system work?|TE|Immune system
+zQGOcOUBi6s|health|The immune system explained|KG|Immune system;Bacteria
+D9tTi-CDjDU|health|What is a coronavirus?|TE|COVID-19;Virus
+LsqCA50d7BM|health|Why is the common cold so hard to cure?|TE|Virus
+wefiAkgs09M|health|We can prevent the next epidemic|TE|Epidemic;Pandemic
+znnp-Ivj2ek|health|What causes antibiotic resistance?|TE|Antibiotic resistance
+ZvhFeGEDFC8|health|Solving the antibiotic resistance crisis|TE|Antibiotic resistance
+xZbcwi7SfZE|health|The antibiotic apocalypse explained|KG|Antibiotic resistance
+yqUFy-t4MlQ|health|How we conquered smallpox|TE|Vaccine;Herd immunity
+oBSandHijDc|health|How to eradicate a disease|TE|Herd immunity;Polio
+_ivM7J2ao1s|health|Why polio is so dangerous|TE|Polio
+0TipTogQT3E|health|Why it's so hard to cure HIV|TE|HIV
+5_78Fyk7mlE|health|How close are we to ending HIV?|TE|HIV
+IaQdv_dBDqM|health|Why is meningitis so dangerous?|TE|Infectious disease
+7D-gxaie6UI|health|The deadliest infectious disease of all time|CC|Tuberculosis
+N9LC-3ZKiok|health|How a few scientists changed the way we think about disease|TE|Bacteria;Infectious disease
+Rnln3C-Las4|health|The diseases that changed humanity forever|TE|Epidemic
+gePOX4nbMU4|health|Why rabies is so dangerous|TE|Zoonotic disease;Virus
++CcdSeqqMR5M|health,wealth|How society affects your health|CC|Risk factor
+g3vf0I_j9kk|health|How the environment affects your health|CC|Risk factor
+rKaG9VaM0pw|health|Stress and your health|CC|Mental health;Risk factor
+VvRr0oL6s_E|health|The future of public health|CC|Public health
+XiCrniLQGYc|health|I had a black dog, his name was depression|WH|Mental health
+3_PYnWVoUzM|health|What happens during a heart attack?|TE|Heart disease
+Ab9OZsDECZw|health|How blood pressure works|TE|Hypertension
+BmFEoCFDi-w|health|How cancer cells behave differently|TE|Cancer
+RgWQCGX3MOk|health|How does chemotherapy work?|TE|Cancer
+yJXTXN4xrI8|health|What is Alzheimer's disease?|TE|Alzheimer's disease
+GASaqPv0t0g|health|Why do our bodies age?|TE|Life expectancy;Median age
++dsfPOpE-GEs|health|What are clinical trial phases?|NI|Clinical trial;Randomized controlled trial;Placebo
+VccBlBIGPBY|health|How does the FDA approve new drugs?|FD|Drug approval
+h1_XOSJgZvs|health|Biosimilar medicines|FD|Generic drug
+4wIBCoxuOJ0|health|How one scientist averted a health crisis|TE|Drug approval
++cbBKoyjFLUY|health,econ|The economics of health care|CC|Health spending;Universal health coverage
+AecowUb79Xk|health,econ|The economics of death|CC|Quality-adjusted life year
+roAQHn5rEoQ|health,wealth|Social inequalities in health|NH|Risk factor
+2LyzBoHo5EI|health,hub|Why the world population won't exceed 11 billion|TG|Fertility rate;Population growth
+@ pulse
+@ hub
++sxQaBpKfDRk|hub|What is statistics?|CC|Sample;Data source
+tN9Xl1AcSv8|hub|Mathematical thinking|CC|Order of magnitude
++kn83BA7cRNM|hub|Mean, median and mode|CC|Mean;Median;Mode
+SzZ6GpcfoQY|hub|Working out the mean, variance and standard deviation|SQ|Standard deviation;Variance;Mean
+R4yfNi_8Kqw|hub|Measures of spread|CC|Standard deviation;Range
++hEWY6kkBdpo|hub|Charts are like pasta|CC|Distribution
+HMkllhBI91Y|hub|Plots and outliers|CC|Outlier
+E91bGT9BjYk|hub|How to spot a misleading graph|TE|Logarithmic scale
+bPFNxD3Yg6U|hub|The shape of data|CC|Distribution;Skewness
++GtV-VYdNt_g|hub|Correlation doesn't equal causation|CC|Correlation;Causation;Confounder
+xZ_z8KWkhXE|hub|Correlation, clearly explained|SQ|Correlation
+qtaqvPAeEJY|hub|Covariance, clearly explained|SQ|Correlation;Variance
+8B271L3NtAw|hub|Mixing up causality and correlation|TX|Causation;Confounder
+sxYrzzy3cq8|hub|How statistics can be misleading|TE|Confounder
+kkBDa-ICvyY|hub,health|Controlled experiments|CC|Randomized controlled trial;Causation
+Rf-fIpB4D50|hub,pol|Sampling and bias in surveys|CC|Selection bias;Opinion poll;Sample
+ZwqOoD17_LU|hub,health|Reading science in the news|CC|Relative risk
+OyddY7DlV58|hub|Probability: rules and patterns|CC|Probability;Independent events
+oZCskBpHWyk|hub|Updating your beliefs with Bayes|CC|Bayes' theorem;Base rate
+HZGCoVF3YvM|hub|Bayes' theorem, seen|BB|Bayes' theorem
+9wCnvr7Xw4E|hub|Bayes' theorem, clearly explained|SQ|Bayes' theorem
+lG4VkPoG3ko|hub,health|The medical test paradox|BB|Base rate;Bayes' theorem
+8idr1WZ1A7Q|hub|Probabilities of probabilities|BB|Probability
+KtT_cgMzHx8|hub|The birthday problem|TE|Probability
+Kgudt4PXs28|hub|The last banana|TE|Probability;Expected value
+jL9en6NvQfk|hub|Randomness|CC|Law of large numbers
+uAxyI_XfqXk|hub|Z-scores and percentiles|CC|Z-score;Percentile
+rBjft49MAO8|hub|The normal distribution|CC|Normal distribution
+zeJD6dqJ5lo|hub|But what is the central limit theorem?|BB|Normal distribution;Law of large numbers
+YAlJCEDH2uY|hub|The central limit theorem, clearly explained|SQ|Normal distribution
++yDEvXB6ApWc|hub|Confidence intervals|CC|Confidence interval;Margin of error
+TqOeMYtOc1w|hub|Confidence intervals, clearly explained|SQ|Confidence interval
+bf3egy7TQ2Q|hub|How p-values help us test ideas|CC|P-value;Null hypothesis
+vemZtEM63GY|hub|P-values: what they are|SQ|P-value;Statistical significance
+0oc49DyA3hU|hub|Hypothesis testing|SQ|Null hypothesis
+PPD8lER8ju4|hub|Problems with p-values|CC|P-value;Statistical significance
+Cm0vFoGVMB8|hub|Effect sizes|CC|Effect size
++Gx0fAjNHb1M|hub|P-hacking|CC|Multiple testing
+vBzEGSm23y8|hub|The replication crisis|CC|Peer review;Multiple testing
+42QuXLucH3Q|hub|Is most published research wrong?|VE|P-value;Multiple testing
++WWqE7YHR4Jc|hub|Regression|CC|Regression;Residual
+nk2CQITm_eo|hub|Linear regression, clearly explained|SQ|Regression;R-squared
+2AQKmw14mHM|hub|R-squared, clearly explained|SQ|R-squared
+yIYKR4sgzI8|hub|Logistic regression|SQ|Logistic regression
+HMOI_lkzW08|hub|The idea of principal components|SQ|Principal component analysis
+4b5d3muPQmA|hub|Finding clusters|SQ|Cluster analysis
+IUn8k5zSI6g|hub|Finding patterns without labels|CC|Cluster analysis
+EuBBz3bI-aA|hub|Bias and variance in models|SQ|Overfitting
+fSytzGwwBVw|hub|Cross-validation|SQ|Cross-validation;Backtest
+J4Wdy0Wc_xQ|hub|Random forests|SQ|Gradient boosting
+3CC4N4z3GJc|hub|Gradient boosting|SQ|Gradient boosting
+4jRBRDbJemM|hub|ROC and AUC, clearly explained|SQ|Area under the curve
+hRAFPdDppzs|hub|Accuracy and precision|TE|Calibration
++uJFdLKkuYc4|hub,pulse|When predictions succeed|CC|Forecast;Calibration;Forecast skill
+jmLid2x9eKg|hub,tech|Supervised machine learning|CC|Machine learning
+JBlm4wnjNMY|hub,tech|Neural networks in statistics|CC|Neural network
+vku2Bw7Vkfs|hub,tech|Introduction to big data|CC|Data source
+Im3GkAYUivE|hub,tech|Problems with big data|CC|Selection bias

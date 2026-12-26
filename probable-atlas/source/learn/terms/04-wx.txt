@@ -1,0 +1,79 @@
+@ wx
+# Weather
+Weather||What the air is doing now and over the next days: temperature, rain, wind.|Climate is what you expect and weather is what you get.|Climate
+Climate||The usual weather of a place, averaged over 30 years.||Weather; Climate normal
+Climate normal|1991 to 2020 average,1991–2020 average,climate normals|The 30-year average that weather is compared with. The current one covers 1991 to 2020.||Temperature anomaly
+Weather forecast|weather forecasts,numerical weather prediction|A prediction made by computers that split the air into boxes and work out how each one changes. A five-day forecast today is about as good as a one-day forecast in 1980.||Ensemble forecast; Forecast skill
+Ensemble forecast|ensemble|Running a forecast many times with slightly different starts. If the runs agree, the forecast is more certain.||Weather forecast; Probability
+Chance of rain|precipitation probability,chance of precipitation|How likely it is that at least a little rain will fall at a place in that period. A 30% chance means it stays dry seven times in ten.||Probability
+Air pressure|atmospheric pressure,barometric pressure|The weight of the air above you. Falling pressure usually brings clouds and rain, rising pressure clears the sky.||Weather front
+Weather front|cold front,warm front,fronts|The line where warm and cold air meet. Rain and storms often form along it.||Air pressure
+Jet stream||A fast river of wind about 10 km up that steers storms from west to east.||Weather front
+Humidity|relative humidity|How much water the air holds compared with the most it could hold at that temperature.||Heat index; Dew point
+Dew point||The temperature at which the air would be full of water. Above about 21 °C (70 °F) it feels sticky.||Humidity
+Heat index|feels like,wet-bulb temperature|How hot it feels once humidity is counted. Sweat cools less when the air is damp.||Humidity; Heat wave
+Wind chill||How cold it feels when wind is counted.||Heat index
+Precipitation|rainfall|Water that falls from the sky as rain, snow, sleet or hail.||Drought
+UV index||The strength of the sun's burning rays, from 0 to 11 and up. At 3 or more, cover up or use sunscreen.||Ozone layer
+Air quality index|AQI|A scale for how dirty the air is. In the US version, above 100 is unhealthy for sensitive people and above 150 for everyone.||Particulate matter
+Particulate matter|PM2.5,fine particles|Tiny specks in the air from smoke, engines and dust. The smallest, called PM2.5, get deep into the lungs and the blood.||Air quality index
+# Extreme weather
+Heat wave|heatwave,heat waves,extreme heat|Several days much hotter than usual for the place. Heat kills more people than any other weather in most years.||Heat index
+Drought|droughts|A long spell with far less water than normal. The US Drought Monitor grades it from D0, abnormally dry, to D4, exceptional.||Water stress; Precipitation
+Flood|floods,flooding,flash flood|Water covering land that is normally dry. It is the most common natural disaster in the world.||Storm surge; Precipitation
+Hurricane|hurricanes,typhoon,typhoons,tropical cyclone,tropical cyclones,cyclone|A spinning tropical storm with winds of at least 119 km/h (74 mph). It is called a typhoon in the northwest Pacific and a cyclone in the Indian Ocean.||Saffir-Simpson scale; Storm surge
+Saffir-Simpson scale|category 5,category 3|A scale of 1 to 5 for hurricane winds. It leaves out rain and storm surge, which kill more people.||Hurricane
+Storm surge||The rise of the sea pushed ashore by a storm's wind. It is the deadliest part of many hurricanes.||Hurricane; Sea level rise
+Tornado|tornadoes|A spinning column of air from a thunderstorm to the ground. The Enhanced Fujita scale rates it 0 to 5 by the damage it leaves.||Weather front
+Wildfire|wildfires|An uncontrolled fire in forest, bush or grass. Heat and drought make them larger.||Drought; Heat wave
+Natural disaster|natural disasters|A natural event that overwhelms a community. Deaths have fallen over a century thanks to warnings and stronger buildings, while damage has risen.||Flood; Early warning system
+Attribution science|attribution study,attribution studies|Working out how much climate change altered the odds or strength of one weather event, by comparing models with and without warming.||Climate model
+Return period|100-year flood,one in 100 year|How often an event of a given size is expected. A 100-year flood has a 1% chance every year, so two in a row can happen.||Probability
+# Climate
+Climate change|global warming,warming,warming world|The long-term rise in the Earth's temperature and the changes that come with it, caused mainly by burning fossil fuels.||Greenhouse effect; Global temperature
+Global temperature|global mean temperature,global average temperature|The average temperature near the surface over land and sea. It is given as a difference from a past average.||Temperature anomaly; Preindustrial
+Temperature anomaly|temperature anomalies,vs 1951–1980|How much warmer or colder it was than the average of a chosen period. NASA uses 1951 to 1980.||Global temperature; Climate normal
+Preindustrial|pre-industrial,preindustrial level,late 1800s|The climate before heavy use of fossil fuels, usually taken as the average of 1850 to 1900.||Paris Agreement
+Greenhouse effect||Gases in the air letting sunlight in and holding back heat on the way out. Without it the Earth would be about 33 °C colder. People are making it stronger.||Greenhouse gas
+Greenhouse gas|greenhouse gases,greenhouse gas emissions|A gas that traps heat: carbon dioxide, methane, nitrous oxide and others.||Carbon dioxide; Methane
+Carbon dioxide|CO₂,CO2|The main gas behind global warming. It comes mostly from burning coal, oil and gas, and part of it stays in the air for centuries.||Parts per million; Emissions
+Parts per million|ppm|How many molecules out of a million are a given gas. Carbon dioxide was about 280 before industry and has passed 420.||Carbon dioxide; Keeling curve
+Keeling curve|Mauna Loa|The record of carbon dioxide measured on Mauna Loa in Hawaii since 1958. It rises every year, with a dip each northern summer as plants grow.||Carbon dioxide
+Methane||A gas from leaks, landfills, rice fields and cattle. It traps about 80 times as much heat as carbon dioxide over 20 years but fades in about a decade.||Greenhouse gas; Carbon dioxide equivalent
+Nitrous oxide||A greenhouse gas that comes mostly from fertilizer. It stays in the air for over a century.||Greenhouse gas; Fertilizer
+Carbon dioxide equivalent|CO₂e,CO2e|A way to add up different gases by how much they warm the planet compared with carbon dioxide.||Greenhouse gas
+Emissions|carbon emissions,CO₂ emissions,CO2 emissions|Greenhouse gases released into the air by people.|Yearly emissions are like water running into a bath. The warming follows the level in the bath, not the tap.|Net zero; Carbon budget
+Consumption-based emissions|consumption-based|Emissions counted where goods are used instead of where they are made. Rich countries look worse this way because they import so much.||Emissions; Carbon footprint
+Carbon footprint||All the greenhouse gases a person, product or country is responsible for.||Emissions
+Cumulative emissions|emitted since 1750|Everything a country has released since industry began. Warming follows this total closely.||Carbon budget
+Carbon budget||How much more carbon dioxide can be released while keeping warming under a limit.||Cumulative emissions; Paris Agreement
+Net zero|net-zero|When what is put into the air equals what is taken out. Warming roughly stops once carbon dioxide reaches net zero.||Emissions; Carbon removal
+Carbon removal|carbon capture,direct air capture|Taking carbon dioxide out of the air and storing it, with trees, soils or machines.||Net zero
+Carbon price|carbon tax,cap and trade,carbon pricing|A charge on each ton of emissions, so polluting costs money. It can be a tax or a market in permits.||Externality; Emissions
+Paris Agreement|Paris climate agreement|The 2015 deal in which nearly every country agreed to hold warming well below 2 °C and to try for 1.5 °C.||Net zero; Preindustrial
+IPCC|Intergovernmental Panel on Climate Change|The UN body that sums up the science of climate change every six or seven years, written by hundreds of scientists.||Climate model
+Climate model|climate models|A computer simulation of air, oceans, ice and land, run forward for decades under different paths for emissions.||Climate sensitivity; Scenario
+Climate sensitivity||How much the planet warms if carbon dioxide doubles. The best estimate is about 3 °C.||Climate model; Carbon dioxide
+Transient climate response to emissions|TCRE|How much the planet warms for each trillion tons of carbon dioxide released: about 0.45 °C. The emissions lab in the Weather module uses it.||Cumulative emissions; Climate sensitivity
+Feedback loop|feedbacks,ice-albedo feedback|A change that feeds on itself. Melting ice uncovers dark sea, which takes in more heat and melts more ice.||Albedo; Tipping point
+Albedo||How much sunlight a surface sends back. Fresh snow reflects about 80% and open sea about 6%.||Feedback loop; Sea ice
+Tipping point|tipping points|A threshold after which a change carries on by itself, such as the loss of a large ice sheet.||Feedback loop
+Land-use change|deforestation,land use emissions|Clearing forests and draining wetlands, which releases the carbon stored in them.||Emissions
+# Oceans and ice
+El Niño|El Nino,ENSO,Oceanic Niño Index,Niño index|A warming of the tropical Pacific every two to seven years that shifts rain and heat around the world and lifts the global temperature.|An index of +0.5 °C or more for several months counts as El Niño, and above +2.0 is very strong.|La Niña; Global temperature
+La Niña|La Nina|The cool opposite of El Niño. It tends to bring more Atlantic hurricanes and drought to the southern United States.||El Niño
+Sea ice|sea ice extent,Arctic sea ice,Antarctic sea ice|Frozen seawater that floats. The Arctic's summer minimum has shrunk by about 12% a decade since 1979.|Melting sea ice does not raise the sea much, because it already floats. Ice on land does.|Albedo; Ice sheet
+Ice sheet|ice sheets,Greenland ice|Ice more than a kilometer thick over land. Greenland's holds enough water to raise the sea about 7 meters, over many centuries.||Sea level rise
+Glacier|glaciers|A slow river of ice on land, fed by snow. Nearly all of the world's glaciers are shrinking.||Ice sheet; Sea level rise
+Sea level rise|sea level,global mean sea level|The ocean getting higher because water expands as it warms and ice on land melts. It is now rising about 4 to 5 mm a year.||Ice sheet; Storm surge
+Ocean heat|ocean heat content|Heat stored in the sea, which takes up about 90% of the extra warmth.||Sea level rise
+Ocean acidification||The sea turning more acidic as it absorbs carbon dioxide, which makes it harder for corals and shellfish to build shells.||Carbon dioxide
+Ocean current|ocean currents,Atlantic meridional overturning circulation,AMOC|A steady flow of seawater that carries heat around the planet.||Climate
+Carbon cycle||The movement of carbon between air, plants, soil, rocks and sea.||Carbon dioxide
+Water cycle||Water rising from the sea and land as vapor, forming clouds and falling again.||Precipitation
+Ozone layer||A layer of gas high in the air that blocks most of the sun's ultraviolet rays. It is slowly healing since the world banned the chemicals that damaged it.||UV index
+Early warning system|early warning|A way to tell people about a storm, flood or famine in time to act. It is one of the cheapest ways to save lives.||Natural disaster
+Reanalysis|ERA5|A best estimate of past weather everywhere on Earth, made by running old observations through a modern forecast model.||Weather forecast
+Warming stripes||A picture of rising temperature: one colored bar for each year, blue for cool and red for warm.||Temperature anomaly
+Climate adaptation|adaptation|Preparing for the climate that is coming: sea walls, heat plans, tougher crops.||Climate mitigation
+Climate mitigation|mitigation|Cutting emissions to limit how much the climate changes.||Climate adaptation; Net zero

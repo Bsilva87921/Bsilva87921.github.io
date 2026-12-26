@@ -1,0 +1,47 @@
+@ conflict
+# War and violence
+Armed conflict|armed conflicts,conflicts|Fighting over power or land in which at least 25 people die in a year, with a government on at least one side. That is the count used by the Uppsala Conflict Data Program.||Battle deaths; Civil war
+War|wars|In the usual data, a conflict with at least 1,000 battle deaths in a year.||Armed conflict
+Battle deaths|battle-related deaths,battle death|People killed in fighting, soldiers and civilians caught in it. Deaths from hunger and disease that war causes are far more and are counted separately.||Excess deaths; Armed conflict
+Interstate war|wars between states,interstate|War between countries. It is rarer than civil war and often deadlier.||Civil war
+Civil war|civil wars,civil conflict,intrastate|War inside one country, between the government and armed groups.||Interstate war; Internationalized civil war
+Internationalized civil war|civil wars with foreign troops,foreign troops|A civil war in which another country sends soldiers. These now make up a large share of all wars.||Civil war; Proxy war
+Proxy war|proxy wars|A war in which outside powers back opposite sides without fighting each other directly.||Internationalized civil war
+Non-state conflict|conflicts between groups|Fighting between armed groups with no government involved, such as gangs or rival militias.||Armed conflict
+One-sided violence|attacks on civilians,violence against civilians|A government or armed group deliberately killing civilians.||War crime
+Organized violence|deaths in organized violence|All three kinds of deadly violence taken together: wars with a state, fights between groups and attacks on civilians.||Armed conflict; Non-state conflict; One-sided violence
+Terrorism|terrorist,terrorist attack|Violence against civilians meant to spread fear for a political end. There is no single agreed definition.||One-sided violence
+Insurgency|insurgents,insurgent|An armed revolt against a government that controls the country, usually fought in small attacks.||Civil war
+Ceasefire|ceasefires,truce|An agreement to stop fighting. It is not a peace deal, and many break down within weeks.||Peace agreement
+Peace agreement|peace deal,peace talks|A signed settlement that deals with what a war was about.||Ceasefire; Peacekeeping
+Peacekeeping|peacekeepers,UN peacekeepers|Troops sent with consent to keep a peace that has been agreed. Studies find they lower the chance of war starting again.||Peace agreement; UN Security Council
+Conflict trap||The tendency of war to lead to more war, because it wrecks the economy and leaves weapons and grudges behind.||Civil war
+Homicide rate|homicides,homicide,murder rate|Killings per 100,000 people in a year, not counting war. Worldwide, homicide kills more people than war in most years.||Per 100,000 people
+Excess deaths|indirect deaths|Deaths above what would normally be expected. The count captures hunger, disease and lost hospitals as well as weapons.||Battle deaths
+# People who flee
+Refugee|refugees|Someone who has crossed a border to escape war or persecution. The 1951 Refugee Convention gives them the right not to be sent back to danger.||Asylum seeker; Internally displaced person
+Asylum seeker|asylum seekers,asylum-seekers,asylum|Someone who has asked another country for protection and is waiting for an answer.||Refugee
+Internally displaced person|internally displaced,IDP,IDPs,displaced inside their country,displaced|Someone forced from home who has not left the country. They outnumber refugees and have fewer protections.||Refugee
+Displacement|forced displacement|People being driven from their homes by war, violence or disaster.||Refugee; Internally displaced person
+UNHCR|UN Refugee Agency|The UN agency that protects and helps refugees.||Refugee
+Statelessness|stateless|Having no country that counts you as its citizen, which can shut people out of school, work and travel.||Refugee
+# Law
+International humanitarian law|laws of war,rules of war,Geneva Conventions|The rules of war: spare civilians, treat the wounded and prisoners decently, do not attack hospitals. Every country has signed the Geneva Conventions of 1949.||War crime
+War crime|war crimes|A serious breach of the rules of war by a person, such as killing prisoners or bombing civilians on purpose.||International Criminal Court
+Crimes against humanity||Murder, torture and similar acts carried out as part of a wide or planned attack on civilians, in war or peace.||War crime; Genocide
+Genocide||Acts meant to destroy a national, ethnic, racial or religious group, in whole or in part, as set out in a 1948 treaty.||Crimes against humanity
+International Criminal Court|ICC|The court in The Hague that tries people for the gravest crimes. About 125 countries belong. The United States, Russia and China do not.||War crime
+UN Security Council|Security Council|The UN body that can order sanctions and send peacekeepers. Its five permanent members can each block a decision.||Veto; Peacekeeping
+Sanctions|sanction|Limits on trade, money or travel used to press a government or person without force.||UN Security Council
+# Arms and risk
+Military spending|defense spending,military expenditure|What a government spends on its armed forces, usually shown as a share of GDP. NATO members have promised to move well past the old 2% goal.||NATO; Arms race
+Arms race||Rival countries each building up weapons because the other does.||Military spending; Deterrence
+Arms embargo||A ban on selling weapons to a country or group.||Sanctions
+NATO|North Atlantic Treaty Organization|A defense alliance of 32 countries in Europe and North America. An attack on one is treated as an attack on all.||Deterrence
+Deterrence|deter,mutually assured destruction|Preventing an attack by making clear that it would cost more than it gains.||Nuclear warhead
+Nuclear warhead|nuclear warheads,nuclear weapon,nuclear weapons|The explosive part of a nuclear weapon. Nine countries have about 12,000 of them, and Russia and the United States hold nearly 90%.||Deterrence; Nuclear Non-Proliferation Treaty
+Nuclear Non-Proliferation Treaty|Non-Proliferation Treaty,NPT|The 1968 deal in which most countries agreed not to build nuclear weapons and those that had them agreed to work toward giving them up.||Nuclear warhead
+Drone|drones|An aircraft without a pilot on board. Cheap ones have changed how wars are fought.||Armed conflict
+Geopolitical risk index|geopolitical risk,geopolitical threats,geopolitical acts|A count of how often leading newspapers mention wars, threats and terrorism, scaled so the long-run average is 100.||Risk; Index number
+Conflict forecast|violence forecast,VIEWS|A prediction of where violence will happen, month by month, made from past fighting, politics and other data. The best known comes from a research project called VIEWS.||Forecast; Probability
+Fragile state|fragile states|A country whose government cannot keep order or provide basic services in much of its territory.||Conflict trap

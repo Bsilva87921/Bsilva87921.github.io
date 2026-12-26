@@ -1,0 +1,16 @@
+@ pulse
+World Pulse|the Pulse|The Atlas's own reading of risk in the world, from 0 to 100. It averages twelve gauges, and each one says how its latest month compares with every month since 1990.|A reading of 70 means more strain than in most months on record. It describes now and does not predict.|Percentile; Composite index
+Composite index|composite|One number made from several others. It is easy to follow, but the choice of parts and weights matters.||Index number; World Pulse
+Systemic risk|systemic|The danger that trouble in one place brings down the whole system.||Contagion; Cascade
+Contagion||Trouble spreading from one market or country to others.||Systemic risk
+Cascade|cascades,knock-on effects|One failure setting off the next, like a power cut that stops trains and then factories.||Systemic risk
+Polycrisis||Several crises at once that make each other worse.||Systemic risk
+Black swan|black swans|A rare event with a huge effect that looks obvious only afterwards.||Tail risk
+Tipping risk|early warning signal,early warning signals|A sign that a system is getting less stable, such as wider swings or slower recovery.||Tipping point
+Supply chain|supply chains,supply-chain pressure|All the steps from raw material to customer. The New York Fed's pressure index shows how strained they are, with zero as normal.||Freight; Shortage
+Freight|shipping,freight volumes,shipping cost|Moving goods by ship, train, truck or plane. Volumes and prices show how trade is really doing.||Supply chain
+Chokepoint|chokepoints,Suez Canal,Strait of Hormuz,Panama Canal|A narrow passage that much of the world's trade must use. About a fifth of the world's oil goes through the Strait of Hormuz in normal times.||Supply chain; Energy security
+Risk|risks|How likely something bad is, together with how much harm it would do.||Probability; Uncertainty
+Uncertainty||Not knowing what will happen or how likely it is. Good forecasts show it instead of hiding it.||Risk; Prediction interval
+Stress test|stress tests|Asking what would happen under a severe but believable shock.||Scenario
+National activity index|Chicago Fed National Activity Index,CFNAI|A single US number made from 85 monthly series. Zero means growth at its usual pace.||Composite index

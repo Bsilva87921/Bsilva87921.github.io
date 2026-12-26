@@ -1,0 +1,65 @@
+@ pol
+# Kinds of rule
+Democracy|democracies,democratic|Rule by the people, usually through free elections, with rights that protect those who lose.||Electoral democracy; Liberal democracy
+Electoral democracy|electoral democracies,electoral democracy index|A country with free and fair elections in which several parties compete, but weaker checks on those in power.||Liberal democracy; Electoral autocracy
+Liberal democracy|liberal democracies,liberal democracy index|A democracy that also protects minority rights, the courts and a free press from the government. Liberal here is about limits on power, not left or right.||Electoral democracy; Rule of law
+Electoral autocracy|electoral autocracies|A country that holds elections that are not free or fair.||Closed autocracy; Electoral democracy
+Closed autocracy|closed autocracies|A country where people cannot choose the head of government or parliament through elections with more than one party.||Electoral autocracy
+Autocratization|autocratizing,democratic backsliding,backsliding|A country becoming less democratic, step by step or all at once.||Democratization
+Democratization|democratizing|A country becoming more democratic.||Autocratization
+V-Dem|Varieties of Democracy|A research project at the University of Gothenburg that asks thousands of experts to score every country on hundreds of questions about democracy.||Expert survey; Electoral democracy
+Expert survey|expert-coded|A measure built from the judgments of specialists. Several score each country, and a model allows for how strict each one is.||V-Dem
+Federalism|federal|Splitting power between a national government and states or provinces.||Constitution
+Constitution||A country's highest law. It sets out who holds power and the rights people have.||Judicial review; Separation of powers
+Separation of powers|checks and balances|Dividing power between those who make laws, those who carry them out and those who judge them, so none can act alone.||Judicial review; Veto
+Civil society||Groups outside government and business: charities, unions, churches, clubs, campaigners.||Freedom of expression
+Freedom of expression|free speech,press freedom,free press|The right to say and publish what you think without punishment.||Civil society
+# Quality of government
+Rule of law||Laws that apply to everyone, including the powerful, and courts that enforce them fairly.||Corruption; Judicial review
+Corruption|control of corruption,political corruption|Using public office for private gain.|Real corruption is hidden, so the scores measure what experts and businesses see.|Rule of law
+Government effectiveness||How well public services work and how free they are from political pressure.||Regulatory quality
+Regulatory quality|regulation,regulations|How well a government writes and applies rules that let businesses grow.||Government effectiveness
+Political stability||How unlikely a country is to see political violence or a sudden change of government.||Voice and accountability
+Voice and accountability||How far people can choose their government, speak freely and hold leaders to account.||Freedom of expression
+Worldwide Governance Indicators|governance indicators|World Bank scores for six sides of government, from about minus 2.5 to plus 2.5, built from many surveys.||Rule of law
+Trust in government|public trust|The share of people who say they trust their government, from surveys.||Opinion poll
+Tax revenue|taxes|What a government collects in taxes, usually as a share of GDP. Rich countries collect two to three times the share poor ones do.||Fiscal policy
+# Elections and voting
+Voter turnout|turnout|The share of people who vote, either of all adults or of those who registered. The two can be far apart.||Electorate
+Electorate|registered voters|Everyone who has the right to vote.||Voter turnout
+Primary election|primary,primaries,caucus|A vote in which a party's supporters choose its candidate.||General election
+General election||The main election, in which voters choose between the parties' candidates.||Primary election
+Midterm election|midterms,midterm|The US election halfway through a president's term. The president's party usually loses seats.||Congress
+Runoff|run-off,runoffs|A second vote between the top candidates when nobody wins enough the first time.||General election
+Electoral College||The 538 electors who formally choose the US president. A candidate needs 270, and most states give all of theirs to the winner in that state.||Swing state; Popular vote
+Popular vote||The total of all votes cast across a country.||Electoral College
+Swing state|swing states,battleground state|A US state that either main party could win.||Electoral College
+Gerrymandering|gerrymander,redistricting|Drawing voting districts to favor one side.||Redistribution of seats
+Redistribution of seats|apportionment|Sharing out seats among states or districts after a census.||Gerrymandering
+Proportional representation||A voting system in which parties get seats in line with their share of the vote.||First past the post; Coalition
+First past the post|winner-take-all|A voting system in which whoever gets the most votes in a district wins it, even with less than half.||Proportional representation
+Coalition|coalition government|Two or more parties governing together because none has a majority.||Parliamentary system
+Opinion poll|poll,polls,polling|A survey of a sample of voters. The margin of error covers chance alone, not a badly chosen sample.||Margin of error; Sample
+Incumbent|incumbents|The person who holds the office now. Incumbents usually have an edge.||Midterm election
+Referendum|ballot measure|A direct vote by the people on a question instead of a candidate.||General election
+Women in parliament|women in national parliaments|The share of seats held by women. The world average is a little over a quarter.||Parliamentary system
+# How the US government works
+Congress|US Congress|The US lawmaking body: the House with 435 members and the Senate with 100.||House of Representatives; Senate
+House of Representatives|US House,the House|The larger half of the US Congress. Seats follow population and every member faces voters every two years.||Senate; Congress
+Senate|US Senate,the Senate|The smaller half of the US Congress: two members for each state, elected for six years. It confirms judges and approves treaties.||Filibuster; House of Representatives
+Filibuster|cloture|Holding up a bill in the US Senate by refusing to end debate. It takes 60 votes to move on.||Senate
+Veto||The power to block a decision. Congress can override a US president's veto with two thirds of both houses.||Separation of powers
+Executive order|executive orders|A US president's written instruction to federal agencies. It has the force of law but the next president can undo it.||Federal rule
+Federal rule|final rule,final rules,rulemaking|A detailed regulation written by a US agency to carry out a law, after the public has had a chance to comment.||Executive order; Regulatory quality
+Judicial review|judicial independence|The power of courts to strike down laws or acts that break the constitution. It only works if judges are free from pressure.||Constitution
+Government shutdown|shutdown|When much of the US government closes because Congress has not agreed on spending.||Congress; Budget deficit
+Debt ceiling|debt limit|The cap Congress sets on how much the US government may borrow to pay for spending it has already approved.||Government debt
+Lobbying|lobbyist,lobbyists|Trying to influence laws and rules on behalf of a company, group or cause.||Civil society
+Parliamentary system|parliament,prime minister|A system in which the government comes from parliament and falls if it loses its support.||Coalition; Presidential system
+Presidential system||A system in which voters choose the president separately from the lawmakers.||Parliamentary system
+# Polarization and uncertainty
+Polarization|polarized,political polarization|How far apart political camps have moved, in their views or in how much they dislike each other.||DW-NOMINATE; Affective polarization
+Affective polarization||Dislike and distrust of the other side as people, apart from any disagreement on issues.||Polarization
+DW-NOMINATE|NOMINATE,voting records|A method that places every member of Congress on a line from their roll-call votes. The distance between the parties' averages shows how polarized Congress is.||Polarization; Congress
+Economic policy uncertainty|policy uncertainty,EPU|An index of how often newspapers link the economy, policy and uncertainty. High readings tend to go with less hiring and investment.||Index number; Risk
+Populism|populist|Politics that sets ordinary people against an elite that is said to ignore them. It appears on the left and the right.||Polarization

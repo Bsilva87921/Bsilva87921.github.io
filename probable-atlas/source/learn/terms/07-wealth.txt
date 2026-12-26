@@ -1,0 +1,47 @@
+@ wealth
+# Income and wealth
+Income|household income|Money that comes in over a period: pay, profits, rent, interest, benefits. Income is a flow and wealth is a stock.||Wealth; Median income
+Wealth|net worth,household wealth|What you own minus what you owe at one moment: homes, savings, shares and pensions, less debts.||Income; Asset
+Asset|assets|Something of value that can be owned, such as a house, a share or cash.||Wealth; Liability
+Liability|liabilities|Something owed, such as a loan.||Asset
+Median income|median household income|The income of the household in the middle, with half earning more and half less. The very rich do not pull it up the way they pull up an average.||Median; Income
+Disposable income||What is left to spend after taxes and benefits.||Income; Saving rate
+Equivalised income|household size|Income adjusted for how many people share it, since two people do not need twice as much as one.||Income
+Saving rate|personal saving rate|The share of after-tax income people do not spend.||Disposable income
+Household debt payments|household debt,debt payments|What households pay on mortgages, cards and loans as a share of their income after tax.||Disposable income
+Housing affordability|affordability index|Whether a typical family can qualify for a mortgage on a typical home. A score of 100 means just enough income, and more is better.||Mortgage rate
+Usual weekly earnings|median weekly earnings|What a full-time worker in the middle earns in a week before tax.||Real wages
+# Inequality
+Inequality|income inequality,wealth inequality,wealth gap|How unevenly income or wealth is shared. Wealth is always more uneven than income.||Gini index; Top 1%
+Gini index|Gini,Gini coefficient|One number for inequality, from 0 if everyone had the same to 100 if one person had everything. Sweden is around 30, the United States about 41 and South Africa about 63.||Lorenz curve; Inequality
+Lorenz curve||A line showing what share of income goes to the poorest 10%, 20% and so on. The further it sags below the diagonal, the more unequal the country.||Gini index
+Top 1%|richest 1%,top 0.1%,one percent|The hundredth of people with the most income or wealth. In the United States they hold about 30% of all household wealth.||Income share; Wealth
+Income share|income shares|The part of all income that goes to one group, such as the richest tenth.||Quintile; Top 1%
+Quintile|quintiles,poorest fifth,richest fifth,middle fifth|One fifth of people, lined up from poorest to richest.||Decile; Percentile
+Decile|deciles,richest 10%,poorest 10%|One tenth of people, lined up from poorest to richest.||Quintile; Percentile
+Palma ratio||The income of the richest 10% divided by that of the poorest 40%.||Gini index
+Pre-tax income|before tax,market income|Income before the government takes taxes and pays benefits. The gap between this and income after tax shows how much a country evens things out.||Redistribution
+Redistribution|progressive tax|Using taxes and benefits to narrow the gap between rich and poor.||Pre-tax income; Social protection
+Social mobility|economic mobility,intergenerational mobility|How likely children are to end up richer or poorer than their parents. It tends to be lower where inequality is high.||Inequality; Great Gatsby curve
+Great Gatsby curve||The pattern of unequal countries also having less mobility from one generation to the next.||Social mobility
+Elephant curve||A chart of income growth around the world since 1988: strong for the Asian middle class and the very rich, weak for the working class in rich countries.||Inequality; Globalization
+Gender pay gap|pay gap|The difference between what men and women earn, usually compared at the middle. Part of it comes from different jobs and hours, and part stays unexplained.||Median income
+# Poverty
+Poverty line|poverty lines,national poverty line,official poverty rate|The income below which a person counts as poor. Rich countries set theirs far higher than the world's.||Extreme poverty; Relative poverty
+Extreme poverty|$3 a day,extremely poor,international poverty line|Living on less than $3 a day in 2021 prices, adjusted for what money buys in each country. It is the World Bank's lowest line.||Poverty line; Purchasing power parity
+Relative poverty||Having much less than most people around you, often set at 60% of the median income.||Poverty line; Median income
+Multidimensional poverty|basic needs,meet basic needs|Poverty measured by what people lack: schooling, clean water, electricity, health care, a sound home.||Poverty line
+Poverty trap|poverty traps|When being poor keeps people poor, because they cannot afford the school, tools or health care that would help them out.||Social mobility
+Household survey|household surveys|Interviews with thousands of homes about income and spending. They are the source of poverty figures, and they miss the very rich.||Sample; Poverty line
+# Policy
+Social protection|safety net,social safety net|Programs that catch people in hard times: pensions, unemployment pay, child benefits, cash for poor families.||Cash transfer; Universal basic income
+Universal basic income|basic income,UBI|A regular payment to everyone, with no conditions.||Cash transfer
+Minimum wage||The lowest hourly pay the law allows. Moderate rises lift pay with little loss of jobs in most studies, and large ones are still debated.||Income
+Earned income tax credit|EITC,tax credit|A US payment to low earners through the tax system that grows as they work more, up to a point.||Redistribution
+Child tax credit|child benefit|A payment or tax cut for parents. The larger US version in 2021 cut child poverty by nearly half for a year.||Social protection
+Microfinance|microcredit,microloan|Small loans and savings for people banks turn away. It helps some businesses grow but has not ended poverty by itself.||Poverty trap
+Financial inclusion||Having a bank account or mobile money and being able to use it.||Microfinance
+Human Development Index|HDI|A UN score from 0 to 1 that mixes income, schooling and life expectancy.||GDP per person; Life expectancy
+Informal economy|informal work|Work outside the reach of tax and labor law, such as street selling. In poorer countries most jobs are informal.||Social protection
+Capital gain|capital gains|The profit from selling something for more than you paid.||Asset
+Cost-of-living adjustment|COLA|A raise that only keeps pay or benefits up with prices. US Social Security gets one each January.||Real wages; Cost of living

@@ -1,0 +1,70 @@
+@ tech
+# Artificial intelligence
+Artificial intelligence|AI|Computer systems that do things we link with thinking: reading, writing, seeing, planning.||Machine learning; Large language model
+Machine learning|machine-learning|Programs that learn patterns from examples instead of following rules written by hand.||Training; Neural network
+Neural network|neural networks,deep learning|A model made of layers of simple connected units, loosely based on the brain. Deep learning means many layers.||Machine learning; Parameter
+Large language model|LLM,LLMs,language model,language models|A neural network trained on huge amounts of text to predict the next word, which turns out to be enough to answer questions and write code.||Token; Transformer
+Transformer|transformers|The design behind most modern AI, introduced in 2017. It lets every word in a passage look at every other word.||Large language model; Attention
+Attention||The part of a transformer that decides which words matter to each other.||Transformer
+Token|tokens|A piece of text a model reads or writes, about three quarters of an English word.||Large language model; Context window
+Context window||How much text a model can take in at once, counted in tokens.||Token
+Parameter|parameters,weights|The numbers inside a model that training adjusts. Large models have hundreds of billions.||Neural network; Training
+Training|training run,training runs|Teaching a model by showing it examples and adjusting it after each mistake.||Training compute; Inference
+Training compute|compute,FLOP,floating-point operations|The number of calculations used to train a model. It has grown four to five times a year since 2010 for the largest models.||Training; Graphics processing unit
+Inference||Running a trained model to get an answer. It costs far less than training each time, but it happens billions of times.||Training
+Scaling law|scaling laws|The finding that models get better in a predictable way with more data, more parameters and more compute.||Training compute
+Fine-tuning|fine-tuned|Extra training on a narrower set of examples to make a model good at one job.||Training
+Reinforcement learning||Learning by trial and reward. It is how programs mastered Go and how chat models are taught what people prefer.||Machine learning
+Generative AI|generative|AI that makes new text, pictures, sound or video.||Large language model
+Hallucination|hallucinations|When an AI states something false with confidence.||Large language model
+AI agent|AI agents,agentic|An AI that plans steps and uses tools to finish a task, not only answer a question.||Large language model
+Algorithmic bias|bias in AI|Unfair results that come from skewed data or design, such as a hiring tool that marks down one group.||Machine learning
+Open-weight model|open-weight,open source model|A model whose parameters anyone can download and run.||Parameter
+Benchmark test|AI benchmark|A standard set of questions used to compare models. Scores can rise because the test leaked into the training data.||Large language model
+Computer vision||Teaching computers to understand pictures and video.||Machine learning
+Artificial general intelligence|AGI|A loosely defined goal: AI that matches people across most kinds of thinking work.||Artificial intelligence
+# Chips and computers
+Semiconductor|semiconductors,chip,chips,microchip|A material such as silicon that can switch current on and off, and the chips made from it.||Transistor; Graphics processing unit
+Transistor|transistors|A tiny electronic switch. A modern chip holds tens of billions of them.||Moore's law
+Moore's law||The observation that the number of transistors on a chip doubles about every two years. It has held, a little slower lately, since the 1960s.||Transistor; Exponential growth
+Graphics processing unit|GPU,GPUs|A chip that does many simple sums at once. First built for games, it became the workhorse of AI.||Semiconductor; Training compute
+Data center|data centers,data centre|A building full of computers that store data and run services. AI is making their use of power climb fast.||Cloud computing; Gigawatt
+Cloud computing|the cloud|Renting computers and storage over the internet.||Data center
+Supercomputer|supercomputers,exascale|A machine built for the heaviest calculations. The fastest can do more than a billion billion sums a second, which is called exascale.||Training compute
+Quantum computing|quantum computer,quantum|Computing with particles that can be in several states at once. It could crack some problems that ordinary computers cannot, but useful machines are still being built.||Supercomputer
+Computer memory|memory,flash,solid state|Where a computer keeps data: fast memory for work in progress and slower storage for keeping. The price of a given amount has fallen by a factor of millions since the 1970s.||Moore's law
+# How technology spreads
+Adoption curve|adoption,diffusion,S-curve,S curve|The path by which new things spread: slowly, then fast, then slowly again as the last people join in. Drawn on a chart it looks like an S.||Logistic growth; Early adopter
+Early adopter|early adopters|People who take up something new before most others.||Adoption curve
+Logistic growth|logistic|Growth that starts fast and slows as it nears a ceiling.||Adoption curve; Exponential growth
+Exponential growth|exponential|Growth by the same percentage again and again, so the amounts added keep getting bigger.||Doubling time
+Doubling time||How long something takes to double.||Exponential growth; Rule of 72
+Learning curve|Wright's law,learning rate|The pattern of costs falling by a steady share each time the total made doubles. For solar panels it has been about 20%.||Solar power
+Network effect|network effects|When something becomes more useful as more people use it, such as a phone or a payment app.||Adoption curve
+General-purpose technology||An invention that changes nearly every industry, such as steam, electricity or computers.||Productivity
+Automation|automated|Machines or software doing work people used to do. It removes some jobs, changes many and creates others.||Artificial intelligence; Productivity
+Digital divide||The gap between those who have good internet access and those who do not.||Broadband
+Broadband|fixed broadband|A fast internet connection that is always on.||Digital divide
+Internet users|internet access|The share of people who have used the internet in the past three months.||Digital divide
+Mobile subscription|mobile subscriptions|A phone line or SIM card. There are more than people in many countries, because some have two.||Internet users
+# Science and invention
+Research and development|R&D,R&D spending|Money spent on finding and developing new things. The world spends a bit over 2.5% of its output on it, and Israel and South Korea about 5% or more.||Patent; Productivity
+Patent|patents,patent applications|A right to stop others from copying an invention for about 20 years, in return for publishing how it works.|Counts show activity, not quality. Many patents are never used.|Research and development
+Preprint|preprints,arXiv|A research paper posted online before other scientists have checked it. arXiv is the main site for physics and computing.||Peer review
+Peer review|peer-reviewed|Checking of a study by other experts before it is published.||Preprint
+Citation|citations|A mention of one paper in another, used as a rough sign of influence.||Peer review
+High-tech exports|high-tech|Exports that take a lot of research to make, such as aircraft, medicines and computers.||Exports; Research and development
+Venture capital|private investment in AI,startup|Money put into young companies that might grow very large. Most fail and a few pay for the rest.||Initial public offering
+Genome sequencing|human genome,genome|Reading the order of the letters in DNA. Reading one person's cost about $100 million in 2001 and a few hundred dollars now.||Gene editing
+Gene editing|CRISPR|Changing DNA at a chosen spot. CRISPR made it cheap and precise, and the first treatment based on it was approved in 2023.||Genome sequencing
+Satellite|satellites,objects launched into space|A machine in orbit for phone signals, maps, weather or science. Launches have jumped since companies began building networks of thousands.||Low Earth orbit
+Low Earth orbit||The zone up to 2,000 km above the ground, where most satellites and the space station fly.||Satellite
+# Energy technology
+Solar power|solar,photovoltaic,solar panel,solar panels|Electricity made straight from sunlight. Panel prices have fallen by about 90% since 2010.||Learning curve; Installed capacity
+Installed capacity|capacity factor,solar capacity|The most a set of power plants can make at once. Sun and wind plants make a fraction of it on average, called the capacity factor.||Gigawatt
+Electric vehicle|electric vehicles,EV,EVs,electric car,electric cars,electric share of new cars|A car driven by a battery and motor. Counts of new cars usually include plug-in hybrids.||Battery; Adoption curve
+Battery|batteries,lithium-ion,energy storage|A store of energy in chemical form. Lithium-ion packs cost about 90% less than in 2010.||Lithium; Electric vehicle
+Green hydrogen|hydrogen|Hydrogen made with clean electricity, for steel, ships and other things that are hard to run on batteries.||Renewable energy
+Nuclear fusion|fusion|Joining light atoms to release energy, as the sun does. Laboratories have managed it briefly, and power plants are still some way off.||Nuclear power
+Cybersecurity|cyberattack,cyberattacks,ransomware|Protecting computers and data from theft and damage.||Encryption
+Encryption|encrypted|Scrambling data so only someone with the key can read it.||Cybersecurity

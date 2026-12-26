@@ -1,0 +1,88 @@
+@ all
+# Reading numbers
+Percentage point|percentage points|The plain difference between two percentages. Going from 4% to 5% is one percentage point, but a rise of 25%.||Basis point
+Per 100,000 people|per 100,000,per 1,000 people,per capita|A count divided by population, so big and small places can be compared.||Mortality rate
+Index number|index numbers,index value|A number set to 100 at a starting point, so later values show the change. An index of 132 means 32% above the base.||Base year
+Base year|base period|The year an index is measured from.||Index number
+Year over year|year-over-year,yearly change,change in a year|A comparison with the same time last year. It avoids the ups and downs of the seasons.||Seasonal adjustment
+Seasonal adjustment|seasonally adjusted|Taking out the pattern that repeats every year, such as holiday shopping, so the real trend shows.||Year over year
+Revision|revisions,revised|A later correction to a published number as fuller data arrive. First estimates of jobs and GDP often change.||Nowcast
+Logarithmic scale|log scale,logarithmic|An axis where each step multiplies instead of adding: 1, 10, 100. Steady growth looks like a straight line on it.||Exponential growth
+Order of magnitude|orders of magnitude|A factor of ten.||Logarithmic scale
+Moving average|moving averages,rolling average|The average of the last few readings, updated each time. It smooths out noise and lags behind turns.||Trend
+Trend|trends|The direction a number is going once short-term noise is set aside.||Mann-Kendall test; Moving average
+Outlier|outliers|A reading far from the rest. It may be an error or the most interesting point in the data.||Standard deviation
+Real-time data|latest reading|The newest number available. The Atlas shows its date, since some data arrive months late.||Revision
+# Describing data
+Mean|average,averages|The total divided by the count. A few very large values can pull it up.||Median
+Median|medians|The middle value when all are lined up. It is a better picture of the typical case when some values are extreme.||Mean; Percentile
+Mode||The value that comes up most often.||Median
+Percentile|percentiles,own history|Where a value stands in a lineup from 0 to 100. The 90th percentile is higher than 90% of the rest.|The Atlas uses it to say how unusual today's reading is in a metric's own past.|Quintile; Median
+Standard deviation|standard deviations|How far values usually sit from the average. In a bell curve about two thirds are within one of them.||Variance; Z-score
+Variance||The standard deviation squared.||Standard deviation
+Z-score|z-scores,standardized|How many standard deviations a value is from the average. Beyond 2 is unusual.||Standard deviation
+Distribution|distributions,probability distribution,histogram|How often each value occurs. A histogram draws it as bars.||Normal distribution; Skewness
+Normal distribution|bell curve|The bell-shaped pattern many natural measurements follow: most in the middle, few at the ends.||Standard deviation; Fat tail
+Skewness|skewed,skew|How lopsided a distribution is. Incomes are skewed, with a long tail of very high ones.||Distribution
+Fat tail|kurtosis|A distribution with more extreme values than a bell curve would have. Markets and wars both have one.||Tail risk; Normal distribution
+Range|interquartile range|The gap between the lowest and highest values. The interquartile range covers only the middle half.||Percentile
+# Relationships
+Correlation|correlations,correlated,correlation coefficient|How closely two things move together, from minus 1 (opposite) through 0 (no link) to plus 1 (in step).|Two things can move together without either causing the other.|Causation; Spearman correlation
+Causation|causal,cause and effect|When a change in one thing brings about a change in another. Showing it takes an experiment or a very careful study.||Correlation; Randomized controlled trial
+Confounder|confounding,confounders|A hidden third factor behind an apparent link. Ice cream and drownings rise together because of summer.||Correlation; Causation
+Spearman correlation|rank correlation|Correlation worked out on rankings instead of raw values, so a few extremes cannot distort it.||Correlation
+Granger causality|Granger test,Granger|A test of whether the past of one series helps predict another. It shows usefulness for forecasting, not true cause.||Correlation; Lead and lag
+Lead and lag|lead-lag,lagged,lag|One series turning before another by a steady amount of time.||Granger causality; Leading indicator
+Autocorrelation|persistence|How much a reading resembles the one before it. High values mean today looks like yesterday.||Random walk
+Regression|linear regression,regression line|Fitting a line or curve that predicts one thing from others.||R-squared; Residual
+R-squared|R²,explained variance|The share of the ups and downs that a model accounts for, from 0 to 1. A high value does not mean the model predicts well.||Regression; Overfitting
+Residual|residuals|What is left after a model's prediction is taken away from the actual value.||Regression
+Principal component analysis|PCA,principal component,principal components|A way to boil many related series down to a few common patterns.||Correlation
+Cluster analysis|clustering,cluster,clusters|Sorting things into groups that resemble each other.||Principal component analysis
+Interpolation|interpolated,imputed|Filling a gap between two known values with an estimate.||Real-time data
+# Testing
+Statistical significance|statistically significant,significant|A result that would be unlikely if there were really nothing going on. It says nothing about how big or useful the effect is.||P-value; Effect size
+P-value|p-values|The chance of seeing a result at least this strong if there were no real effect. Below 0.05 is a common cut-off.||Statistical significance; Multiple testing
+Effect size|effect sizes|How big a difference is, apart from whether it is significant.||Statistical significance
+Confidence interval|confidence intervals|A range that would contain the true value in, say, 95 of 100 repeated studies.||Margin of error; Prediction interval
+Margin of error||How far a survey result may be from the truth because only some people were asked. A typical poll of 1,000 has about 3 points.||Opinion poll; Sample
+Sample|samples,sampling,sample size|The part of a group that is actually measured, used to learn about the whole.||Selection bias; Margin of error
+Selection bias|survivorship bias,sampling bias|When what gets counted differs from what was left out. Looking only at companies that survived makes all of them seem wise.||Sample
+Multiple testing|false discovery rate,data dredging,p-hacking|Trying so many things that some look real by luck. A false discovery rate corrects for it.|The Atlas applies this to its 100,000-odd pairs of metrics before showing a link.|P-value
+Null hypothesis|hypothesis,hypothesis test|The starting assumption that nothing is going on, which a test tries to reject.||P-value
+Mann-Kendall test|Mann-Kendall,trend test|A test of whether a series is really rising or falling. It only looks at the order of values, so one extreme cannot fool it.||Trend; Sen's slope
+Sen's slope||The typical yearly change in a series, taken as the median of all the slopes between pairs of points.||Mann-Kendall test
+Structural break|structural breaks,change point,change points,turning point|A point where a series starts behaving differently, such as inflation after 2021.||Trend
+Stationary series|stationary,stationarity,unit root|A series whose average and swings stay about the same over time. Many forecasting methods need one.||Random walk; Autocorrelation
+# Chance
+Probability|probabilities,odds,likelihood|How likely something is, from 0 (never) to 1 (certain). A 70% chance still fails three times in ten.||Forecast; Base rate
+Base rate|base rates|How often something happens in general, before you know any details. Good forecasts start from it.||Probability; Bayes' theorem
+Bayes' theorem|Bayesian,Bayes|A rule for updating what you believe when new evidence arrives.||Base rate
+Expected value||The average result if a chance event were repeated many times.||Probability
+Independent events|independent|Events that do not affect each other. A coin that landed heads four times is still 50-50.||Probability
+Law of large numbers||The more often you repeat something random, the closer the average gets to its true value.||Expected value; Sample
+Regression to the mean||Extreme results tend to be followed by more ordinary ones, just because luck does not last.||Probability
+Relative risk|absolute risk,relative risks|How many times more likely something is in one group than another. Always ask for the absolute risk too: double a tiny risk is still tiny.||Risk factor
+# Forecasting
+Forecast|forecasts,projection,projections|A statement about the future with a likely value and, if it is honest, a range.||Prediction interval; Backtest
+Prediction interval|prediction intervals,80% range,forecast range|The range a future value should fall in most of the time. An 80% range should be right eight times in ten.||Forecast; Calibration
+Backtest|backtests,backtested,out of sample,out-of-sample|Testing a method on the past as if you did not know what came next.|The Atlas publishes the backtest of every forecast, including the ones that did badly.|Forecast skill; Overfitting
+Forecast skill|skill score|How much better a forecast is than a simple guess, such as no change. Zero means no better.||Naive forecast; Backtest
+Naive forecast|no change,no-change forecast|Guessing that the next value will equal the last one. It is surprisingly hard to beat.||Forecast skill; Random walk
+Calibration|calibrated,well calibrated|Whether things given a 70% chance happen about 70% of the time.||Brier score; Probability
+Brier score||The average squared miss of a set of probability forecasts. Lower is better, and always saying 50% scores 0.25.||Calibration
+Mean absolute error|MAE,MASE,forecast error|The average size of a forecast's misses. MASE divides it by the misses of a simple guess, so below 1 is better than guessing.||Forecast skill
+Exponential smoothing|ETS,Holt-Winters|A forecast that gives more weight to recent values and can follow a trend and seasons.||Theta method; ARIMA
+Theta method|Theta|A simple forecast that averages a straight trend line with a smoothed version of the series. It won a well-known forecasting contest in 2000.||Exponential smoothing
+ARIMA|autoregressive,AR model|A family of models that predict a series from its own past values and past errors.||Autocorrelation; Exponential smoothing
+Model average|ensemble model,combined forecast|Combining several forecasts. The average is usually better than most of its parts.||Forecast
+Overfitting|overfit|When a model learns the noise in old data and then fails on new data.||Backtest; Cross-validation
+Cross-validation||Testing a model on parts of the data it was not trained on, over and over.||Overfitting
+Logistic regression|probit,probit model,logit|A model that gives the probability of a yes-or-no outcome, such as a recession within a year.||Probability; Regression
+Gradient boosting|random forest,decision tree|A model that adds up many small decision trees, each one fixing the mistakes of those before it.||Machine learning; Overfitting
+Area under the curve|AUC,ROC curve|How well a model ranks yes cases above no cases. 0.5 is a coin flip and 1 is perfect.||Brier score
+Scenario|scenarios,what-if|A story about how things could go, used to see the consequences. It is not a prediction.||Forecast; Stress test
+Simulation|simulations|Running a model on a computer to see what it would do.||Monte Carlo simulation
+Elasticity estimate|sensitivity,sensitivity analysis|How much a result changes when one assumption is changed.||Scenario
+Uncertainty band|fan chart,shaded band|The shaded area around a forecast line. It widens because the far future is harder to know.||Prediction interval
+Data source|sources,primary source|Where a number comes from. The Atlas names it beside every metric.||Revision

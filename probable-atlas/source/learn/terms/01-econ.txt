@@ -1,0 +1,118 @@
+@ econ
+# Growth and output
+Gross domestic product (GDP)|GDP,gross domestic product|The value of everything a country produces for sale in a year: goods, services, government work and building. It is the broadest single measure of an economy's size.|It counts what is made, not who gets it, so it says little by itself about how people live.|Real GDP; GDP per person; Purchasing power parity
+Real GDP|inflation-adjusted GDP|GDP with price rises taken out, so a change means more or less was actually produced.|Growth rates in the news are almost always real growth.|Nominal; GDP deflator; Economic growth
+Economic growth|GDP growth,real GDP growth|How much more an economy produces than it did before, after inflation. Rich countries usually grow 1 to 3% a year and poorer ones faster when they are catching up.|At 2% a year an economy doubles in about 35 years. At 7% it takes ten.|Real GDP; Productivity; Recession
+GDP per person|GDP per capita,output per person,income per person|A country's output divided by its population. It is the usual first look at how rich the average person is.|An average can hide a wide gap between rich and poor. The median shows the middle.|Gross domestic product (GDP); Median income; Purchasing power parity
+Purchasing power parity|PPP,purchasing-power parity,international dollars,*international dollar|A way to compare countries that adjusts for local prices, so the same basket of goods counts the same everywhere. The results are given in international dollars.|A haircut or a meal costs less in a poorer country, so incomes there look larger in these terms than at market exchange rates.|GDP per person; Exchange rate
+Nominal|nominal GDP,nominal terms,current dollars|Measured in the prices of the day, with no adjustment for inflation.|A nominal rise can be all inflation and no real gain.|Real terms; Inflation
+Real terms|in real terms,inflation-adjusted,constant prices,constant dollars|Measured after taking inflation out, so amounts from different years can be compared fairly.||Nominal; Inflation
+Annualized rate|annualized,seasonally adjusted annual rate|A short change scaled up to show what it would come to if it went on for a full year.|One strong or weak quarter looks bigger when annualized. The United States reports GDP this way and most countries do not.|Economic growth; Seasonal adjustment
+Business cycle|business cycles,economic cycle|The rise and fall of an economy around its long-run path: expansion, peak, recession, recovery.|Cycles vary in length. US expansions since 1945 have run from one year to more than ten.|Recession; Expansion
+Recession|recessions|A broad fall in activity that lasts more than a few months. In the United States a committee of economists at the NBER sets the dates by looking at jobs, income, spending and output.|Two falling quarters of GDP is a rule of thumb, not the official test.|NBER; Yield curve; Sahm rule
+Expansion|economic expansion|The part of the cycle when output, jobs and incomes are growing.||Business cycle; Recession
+Depression|economic depression|A very deep and long recession, with output down by a tenth or more or years of high unemployment. The best known ran from 1929 through the 1930s.||Recession; Deflation
+NBER|National Bureau of Economic Research|The private research body whose committee dates US recessions, often a year or so after they begin.||Recession
+Productivity|labor productivity,output per hour|How much is produced for each hour worked. Over decades it is the main reason living standards rise.||Economic growth; Capital
+Potential output|potential GDP,output gap|What an economy can produce with its workers and equipment busy but not overstretched. The gap between that and actual output is the output gap.|Output above potential tends to push prices up. Output below it means idle workers.|Economic growth; Natural rate of unemployment
+Nowcast|nowcasts,nowcasting,GDPNow|An estimate of growth for the quarter now under way, updated as each new number comes in. The Atlanta Fed's GDPNow is the best known.|It gets more accurate as the quarter goes on.|Economic growth; Forecast
+Consumer spending|consumption,household spending,personal consumption|What households spend on goods and services. In the United States it is about two thirds of the economy.||Gross domestic product (GDP); Retail sales
+Retail sales|*retail trade|What shops, restaurants and online sellers take in each month. It is an early read on consumer spending.||Consumer spending
+Investment|gross capital formation,business investment,fixed investment|In economics, spending on things that will produce more later: machines, buildings, software, homes and roads. Buying shares is not investment in this sense.|Fast-growing countries often invest 30% or more of what they produce.|Capital; Gross savings
+Gross savings|national savings,savings rate|The part of a country's income that is not spent on consumption. It pays for investment at home or is lent abroad.||Investment; Current account
+Industrial production|factory output,manufacturing output|How much factories, mines and power plants produce. It swings more than the rest of the economy, so it shows turning points early.||Capacity utilization; Recession
+Capacity utilization|*capacity use|The share of an industry's equipment that is in use. High use leaves little room to produce more without raising prices.||Industrial production
+Services|services output,service sector|Work sold rather than goods made: health care, banking, transport, teaching, haircuts. In rich countries it is more than two thirds of output.||Manufacturing
+Manufacturing|*manufactured goods|Turning materials into goods in factories. As countries grow rich its share of jobs usually shrinks even while output rises.||Services; Industrial production
+Leading indicator|leading indicators|A number that tends to turn before the economy does, such as building permits, new claims for unemployment benefits or the yield curve.||Yield curve; Building permits; Lagging indicator
+Lagging indicator|lagging indicators|A number that turns after the economy does. Unemployment is the classic example.||Leading indicator; Unemployment rate
+Housing starts|*home building|The number of new homes on which building has begun. Housing reacts early to interest rates, so it often turns before the rest of the economy.||Building permits; Mortgage rate
+Building permits|building permit|Official permission to build new homes. Permits come before starts, which makes them an early signal.||Housing starts; Leading indicator
+Home price index|Case-Shiller,house prices,home prices|A measure of house prices that compares repeat sales of the same homes, so a change in the mix of homes sold does not mislead.||Housing affordability; Mortgage rate
+# Prices
+Inflation|inflation rate,price growth|How fast prices are rising overall. At 3% a basket of goods that cost $100 last year costs $103 now.|Falling inflation means prices are rising more slowly, not that they are coming down.|Consumer price index; Core inflation; Deflation
+Consumer price index|CPI,CPI-U|The cost of a fixed basket of things households buy, from rent to eggs, tracked month by month. Its yearly change is the usual inflation figure.||Inflation; Personal consumption expenditures index; Core inflation
+Core inflation|core CPI,core PCE,core prices|Inflation without food and energy, whose prices jump around. It gives a steadier view of where prices are heading.||Inflation; Consumer price index
+Personal consumption expenditures index|PCE,PCE price index,PCE prices|A second US measure of consumer prices. It follows what people actually buy as they switch between goods, and it is the one the Federal Reserve targets at 2%.||Consumer price index; Federal Reserve
+GDP deflator|deflator|A price measure that covers everything an economy produces, not only what consumers buy. It turns nominal GDP into real GDP.||Real GDP; Inflation
+Deflation|falling prices|A general fall in prices. It sounds welcome, but people put off buying, debts grow heavier and output can shrink.||Inflation; Depression
+Disinflation||Inflation that is slowing down. Prices still rise, only less quickly.||Inflation; Deflation
+Hyperinflation||Inflation so fast that money loses its use, often defined as 50% or more in a single month. Zimbabwe in 2008 and Germany in 1923 are the well-known cases.||Inflation; Money supply
+Stagflation||High inflation together with weak growth and high unemployment, as in the 1970s. Raising rates helps with one problem and worsens the other.||Inflation; Recession
+Inflation expectations|expected inflation,inflation expectation|What people and markets think inflation will be. If they expect more, workers ask for higher pay and firms raise prices, so expectations can come true.||Breakeven inflation; Inflation
+Cost of living||What it takes to pay for ordinary life in a place: housing, food, transport, health care and taxes.||Consumer price index; Real wages
+# Jobs
+Unemployment rate|unemployment,jobless rate|The share of people in the labor force who have no job and are looking for one. People who have stopped looking are not counted.|It can fall for a bad reason: people giving up the search.|Labor force participation; Underemployment; Natural rate of unemployment
+Underemployment|U-6,underemployment rate|A wider count that adds people who want full-time work but only have part-time, and those who recently gave up looking.||Unemployment rate
+Labor force participation|participation rate,labor force participation rate|The share of adults who are working or looking for work.|Aging lowers it even when the job market is healthy.|Unemployment rate; Prime-age employment
+Prime-age employment|prime-age employment rate,employment-to-population ratio|The share of people aged 25 to 54 who have a job. It avoids the effect of students and retirees, so many economists trust it most.||Labor force participation
+Nonfarm payrolls|payrolls,payroll jobs|The number of paid jobs in the United States outside farms, reported on the first Friday of most months. The monthly change is the most watched number in economics.|The first report is revised, sometimes by a lot.|Unemployment rate; Revision
+Job openings|JOLTS,vacancies|Jobs that employers are trying to fill. More openings than unemployed people means workers have the upper hand.||Unemployment rate
+Initial jobless claims|jobless claims,unemployment claims|The number of people who asked for unemployment benefits for the first time that week. It is one of the earliest signs of layoffs.||Leading indicator; Unemployment rate
+Real wages|real earnings,real pay|Pay after inflation. If pay rises 4% and prices rise 5%, real wages have fallen.||Inflation; Average hourly earnings
+Average hourly earnings|*hourly pay|What employees are paid for an hour, on average.||Real wages
+Natural rate of unemployment|natural rate,NAIRU|The unemployment that remains in a healthy economy, as people change jobs and skills. Below it, pay and prices tend to speed up.|It cannot be measured directly, only estimated.|Unemployment rate; Potential output
+Sahm rule|Sahm|A recession alarm made by economist Claudia Sahm: it rings when the three-month average unemployment rate rises half a point above its low of the past year.|It has marked every US recession since 1970 early on, with a rare false alarm in 2024.|Recession; Unemployment rate
+Phillips curve||The idea that low unemployment goes with higher inflation. The link was strong in the 1960s and has been loose since.||Inflation; Unemployment rate
+Youth unemployment||Unemployment among people aged 15 to 24. It is usually two to three times the overall rate.||Unemployment rate
+Working-age population||People aged 15 to 64, the ages when most people work. When this group shrinks, growth gets harder.||Labor force participation; Dependency ratio
+Dependency ratio||The number of children and older people for each 100 people of working age.||Working-age population; Median age
+# Money and central banks
+Central bank|central banks|A country's money authority. It sets short-term interest rates, issues money and backs up the banking system. The US one is the Federal Reserve.||Federal Reserve; Monetary policy
+Federal Reserve|the Fed,Fed policy,Federal Reserve System|The US central bank. Congress asks it to aim for the most jobs and stable prices, which it reads as 2% inflation.||Federal funds rate; Central bank; Federal Open Market Committee
+Federal Open Market Committee|FOMC|The twelve Federal Reserve officials who vote on US interest rates, eight times a year.||Federal Reserve; Federal funds rate
+Federal funds rate|fed funds rate,fed funds,policy rate|The overnight interest rate the Federal Reserve steers. Mortgages, car loans and savings rates tend to follow it.||Federal Reserve; Monetary policy
+Monetary policy||How a central bank uses interest rates and its own balance sheet to keep inflation and jobs on track. Higher rates cool spending and lower rates encourage it.|The full effect can take a year or more.|Central bank; Federal funds rate; Quantitative easing
+Quantitative easing|QE,asset purchases|A central bank buying bonds with new money to push long-term interest rates down when short-term rates are already near zero.||Quantitative tightening; Monetary policy
+Quantitative tightening|QT|The reverse of quantitative easing: a central bank lets the bonds it holds run off, which takes money out of the system.||Quantitative easing
+Interest rate|interest rates|The price of borrowing money, given as a yearly percentage.||Real interest rate; Federal funds rate
+Real interest rate|real rates,real rate|The interest rate minus inflation: what a lender really gains.|If a loan costs 5% and inflation is 3%, the real rate is about 2%.|Interest rate; Inflation
+Mortgage rate|30-year mortgage,mortgage rates|The yearly interest on a home loan. In the United States the 30-year fixed rate follows the 10-year Treasury yield, usually one and a half to three points above it.||Treasury yield; Housing affordability
+Money supply|M2,M1|The amount of money in an economy. M2 counts cash, bank accounts and small savings.||Quantitative easing; Inflation
+Financial conditions|financial conditions index|How easy it is to borrow and raise money, taking interest rates, credit spreads and share prices together.||Credit spread; Monetary policy
+Private credit|credit to the private sector,domestic credit|Loans to households and companies, usually given as a share of GDP. Fast growth can be a warning sign.||Debt-to-GDP ratio
+Consumer sentiment|consumer confidence|How households feel about their finances and the economy, from regular surveys such as the University of Michigan's.|Mood and spending do not always move together.|Consumer spending
+# Government
+Fiscal policy|fiscal stimulus|How a government uses spending and taxes to steer the economy. Spending more or taxing less in a slump is called stimulus.||Budget deficit; Monetary policy
+Budget deficit|deficit,deficits,fiscal deficit|What a government spends beyond what it takes in during a year. It fills the gap by borrowing.|The deficit is one year's gap. The debt is all the gaps added up.|Government debt; Budget surplus
+Budget surplus|fiscal surplus|What is left when a government takes in more than it spends in a year.||Budget deficit
+Government debt|national debt,federal debt,public debt,government gross debt|Everything a government owes from past borrowing.||Debt-to-GDP ratio; Budget deficit
+Debt-to-GDP ratio|debt to GDP,share of GDP,percent of GDP,*% of GDP|A country's debt compared with a year of its output. It shows the burden better than the amount alone.|There is no single danger line. What matters most is interest compared with growth.|Government debt; Net lending
+Net lending|net lending/borrowing,net borrowing|A government's yearly balance in IMF terms: income minus spending. A minus sign means it is borrowing.||Budget deficit
+Interest outlays|debt service,interest payments|What a government pays each year on its debt.||Government debt; Interest rate
+External debt|foreign debt|What a country, its government, companies and banks owe to lenders abroad. Debt in a foreign currency gets heavier if the local currency falls.||Government debt; Exchange rate
+Austerity||Cutting spending or raising taxes to shrink a deficit.||Fiscal policy
+# Trade and money across borders
+Exports|export|Goods and services sold to other countries.||Imports; Trade balance
+Imports|import|Goods and services bought from other countries.||Exports; Tariff
+Trade balance|trade deficit,trade surplus,net exports|Exports minus imports. More exports is a surplus and more imports a deficit.|A deficit is not a loss by itself. It often means a country is investing more than it saves.|Current account; Exports
+Current account|current account balance,current account deficit|A country's trade balance plus income from abroad and money sent home. A deficit has to be paid for with money from other countries.||Trade balance; Foreign direct investment
+Tariff|tariffs,import duty|A tax on imported goods, paid by the importer. Buyers usually pay part of it through higher prices.||Imports; Trade balance
+Trade openness|exports plus imports|Exports plus imports as a share of GDP. Small countries trade far more than large ones.||Exports; Globalization
+Exchange rate|exchange rates,currency rate|The price of one currency in another.||Trade-weighted dollar; Purchasing power parity
+Trade-weighted dollar|broad dollar,dollar index|The dollar's value against the currencies of US trading partners, weighted by how much each one trades.||Exchange rate
+Devaluation|depreciation,currency depreciation|A fall in a currency's value. Exports get cheaper for foreigners and imports dearer at home.||Exchange rate; Inflation
+Foreign reserves|reserves,currency reserves|Foreign money and gold a central bank holds to pay for imports and defend its currency.||Exchange rate; Central bank
+Foreign direct investment|FDI|Money put into a business in another country to own or control it, such as building a factory.||Current account
+Remittances|remittance|Money that people working abroad send home to family. For many poorer countries it is larger than aid.||Current account; Foreign aid
+Globalization||The growing ties between countries through trade, money, people and ideas.||Trade openness
+Emerging market|emerging markets,emerging economies|A middle-income country that is growing and opening to investors, such as India, Brazil or Indonesia.||Advanced economy
+Advanced economy|advanced economies,developed economies|A rich country with a high income per person and a broad range of industries, as grouped by the IMF.||Emerging market
+International Monetary Fund|IMF|An organization of 191 countries that lends to governments in trouble and publishes forecasts for the world economy.||World Bank
+World Bank||An organization that lends to developing countries for schools, roads, power and health. Its open data feed much of this Atlas.||International Monetary Fund
+# Ideas
+Supply and demand|supply,demand|What sellers offer and what buyers want at each price. The market price settles where the two meet.|When a price jumps, ask which side moved.|Elasticity; Shortage
+Elasticity|elastic,inelastic,price elasticity|How strongly buyers or sellers react to a price change. Demand for gasoline is inelastic: people still drive when it gets expensive.||Supply and demand
+Opportunity cost||What you give up by choosing one thing over the next best.||Trade-off
+Trade-off|trade-offs|A choice in which getting more of one good thing means less of another.||Opportunity cost
+Externality|externalities|A cost or benefit that falls on people outside a deal. Pollution is the classic one.||Carbon price
+Subsidy|subsidies|Public money that lowers the price of something for buyers or raises what sellers get.||Fiscal policy
+Shortage|shortages|When people want to buy more than is for sale at the going price.||Supply and demand
+Multiplier|fiscal multiplier|How much total output changes for each dollar of new spending. Above one, the spending grows as it passes from hand to hand.||Fiscal policy
+Moral hazard||Taking more risk because someone else will pay if it goes wrong, as when banks expect to be rescued.||Systemic risk
+Comparative advantage||The idea that countries gain by making what they are relatively best at and trading for the rest, even if one of them is better at everything.||Exports; Opportunity cost
+Capital|capital stock|The machines, buildings, software and tools used to produce things. In finance the word also means money put to work.||Investment; Productivity
+Human capital||The skills, knowledge and health that let people produce. Schooling adds to it.||Productivity; Education spending
+Education spending||What governments spend on schools and universities, usually as a share of GDP.||Human capital
+Electricity access|access to electricity|The share of people with electricity at home. It says nothing about how often the power fails.||Infrastructure
+Infrastructure||The shared systems an economy runs on: roads, ports, power, water and internet.||Investment

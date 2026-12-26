@@ -1,0 +1,117 @@
+@ fin
+# Stocks
+Stock|stocks,share,shares,equity,equities|A slice of ownership in a company. Its price moves with what buyers think the company will earn.||Stock market index; Dividend; Bond
+Stock market index|stock index,market index,*index|A list of stocks tracked as one number, such as the S&P 500. It shows how a whole market is doing.||S&P 500; Market capitalization
+S&P 500|S&P|An index of about 500 large US companies, weighted by size. It covers roughly 80% of the value of the US market.|The ten biggest companies can make up a third or more of it, so it leans on a few names.|Stock market index; Equal weight
+Nasdaq|Nasdaq Composite,Nasdaq 100|Indexes of companies listed on the Nasdaq exchange, heavy in technology.||Stock market index
+Dow Jones Industrial Average|the Dow,Dow Jones|An index of 30 large US companies, weighted by share price rather than size. It is old and famous but narrow.||Stock market index
+Russell 2000|small-cap,small caps,small companies|An index of about 2,000 smaller US companies. They lean more on the home economy and on borrowing.||Market capitalization; Size factor
+Market capitalization|market cap|A company's share price times its number of shares: what the market says the whole company is worth.||Stock market index
+Equal weight|equal-weighted|An index that gives every company the same weight. If it lags the normal index, a few giants are doing the lifting.||S&P 500
+Dividend|dividends,dividend yield|Cash a company pays its shareholders, usually every three months. The dividend yield is a year of dividends divided by the share price.||Stock; Return
+Earnings|company earnings,profits,earnings per share|A company's profit after costs and taxes. Per share, it is that profit divided by the number of shares.||Price-to-earnings ratio
+Price-to-earnings ratio|P/E,P/E ratio,price-earnings|The share price divided by a year of earnings per share: how many dollars buyers pay for one dollar of profit.|A high ratio means buyers expect growth, or are paying too much.|CAPE; Earnings
+CAPE|Shiller P/E,cyclically adjusted P/E,Shiller CAPE|The price-to-earnings ratio using ten years of inflation-adjusted profits, which smooths out good and bad years. Robert Shiller made it popular.|High readings have gone with weak returns over the next ten years, but say little about the next one.|Price-to-earnings ratio; Valuation
+Valuation|valuations,overvalued,undervalued|How expensive an asset is compared with what it earns or owns.||CAPE; Price-to-earnings ratio
+Bull market|bull markets|A long rise in prices, often counted from a 20% gain off the low.||Bear market
+Bear market|bear markets|A fall of 20% or more from the last peak. US stocks have had one about every six years on average.||Correction; Drawdown
+Correction|market correction,corrections|A fall of 10% to 20% from the last peak. The US market has one in most two-year stretches.||Bear market; Drawdown
+Market crash|crash,crashes|A sudden, steep fall in prices over days or weeks, such as October 1987 or March 2020.||Bear market; Volatility
+Bubble|bubbles,speculative bubble|Prices that have run far above what the asset can earn, held up by the belief that someone will pay even more.||Valuation; Market crash
+Sector|sectors|A group of companies in the same line of business, such as energy, health care or banks.||Rotation
+Rotation|sector rotation|Money moving from one part of the market to another, for example from fast growers to steady payers.||Sector
+Initial public offering|IPO,going public|The first time a company sells its shares to the public.||Stock
+Stock buyback|buybacks,share repurchase|A company buying its own shares. With fewer shares left, each one gets a larger part of the profit.||Dividend; Earnings
+Short selling|shorting,short seller|Borrowing shares and selling them, hoping to buy them back cheaper. Losses have no limit if the price rises instead.||Hedge
+Exchange-traded fund|ETF,ETFs|A fund that holds many assets and trades like a single share. Most follow an index at low cost.||Index fund; Expense ratio
+Index fund|index funds,passive investing|A fund that simply holds what is in an index instead of picking winners. Over long periods most active funds trail it after costs.||Exchange-traded fund; Expense ratio
+Expense ratio||The yearly fee a fund takes, as a share of what you hold. A 1% fee takes about a quarter of the final sum over 30 years.||Index fund; Compounding
+# Bonds and rates
+Bond|bonds|A loan that can be bought and sold. The issuer pays interest and returns the money on a set date.|When interest rates rise, prices of existing bonds fall.|Bond yield; Duration; Treasury
+Bond yield|yield to maturity,bond yields|The yearly return from holding a bond to the end, given today's price. Price and yield move in opposite directions.||Bond; Treasury yield
+Coupon|coupons|The fixed interest a bond pays each year.||Bond yield
+Maturity|maturities|The date a bond pays its money back.||Bond; Duration
+Treasury|Treasuries,Treasury bond,Treasury bonds,Treasury note,Treasury bill,Treasury bills|Debt issued by the US government. Bills last a year or less, notes two to ten years and bonds 20 or 30.||Treasury yield; Risk-free rate
+Treasury yield|Treasury yields,10-year Treasury,10-year yield,ten-year Treasury|What the US government pays to borrow. The 10-year yield is the anchor for mortgages and company loans.||Yield curve; Federal funds rate
+Yield curve|term spread,10-year minus 2-year,10-year minus 3-month|A line that shows bond yields from short loans to long ones. It normally slopes up, because lenders want more for waiting longer.||Inverted yield curve; Treasury yield
+Inverted yield curve|inversion,inverted|When short-term yields are above long-term ones. It has come before every US recession since the 1960s, usually by a year or so.|It says little about timing, and it stayed inverted from 2022 to 2024 without a recession right after.|Yield curve; Recession
+Duration|bond duration|How much a bond's price moves when rates change. With a duration of 7, a one-point rise in rates costs about 7%.||Bond; Interest-rate risk
+Interest-rate risk|rate risk|The chance that a bond loses value because interest rates go up.||Duration
+Credit spread|credit spreads,corporate spread,option-adjusted spread,OAS|The extra yield companies pay over government bonds of the same length. It widens when investors fear defaults.|It is one of the quickest signs of stress.|High-yield bond; Default
+Investment grade|investment-grade|Bonds judged unlikely to default, rated BBB or higher.||High-yield bond; Credit rating
+High-yield bond|high-yield,junk bond,junk bonds|A bond from a company judged more likely to default. It pays more to make up for the risk.||Investment grade; Credit spread
+Credit rating|credit ratings,Aaa,Baa|A grade for how likely a borrower is to pay back, from AAA down to D.||Default; Investment grade
+Default|defaults|Failing to pay a debt on time.||Credit rating; Credit default swap
+Credit default swap|CDS|A contract that pays out if a borrower defaults, like insurance on a loan.||Default
+Treasury inflation-protected securities|TIPS,inflation-protected|US government bonds whose value rises with consumer prices. Their yield is a real yield.||Real yield; Breakeven inflation
+Real yield|real yields|What a bond pays after inflation. Rising real yields tend to weigh on stocks and gold.||Treasury inflation-protected securities; Real interest rate
+Breakeven inflation|breakeven,breakevens,5-year 5-year forward|The inflation rate at which normal and inflation-protected bonds would pay the same. It is the market's own guess at inflation.||Treasury inflation-protected securities; Inflation expectations
+SOFR|Secured Overnight Financing Rate|The cost of borrowing cash overnight against US Treasuries. It replaced Libor as the base for many loans.||Repo market; Interest rate
+Basis point|basis points,*bp|One hundredth of a percentage point. A rise from 4.00% to 4.25% is 25 basis points.||Percentage point
+Risk-free rate|risk-free|The return you can get with almost no risk, usually from short US Treasury bills. Everything riskier should pay more.||Risk premium; Sharpe ratio
+Repo market|repo|Where banks and funds borrow cash overnight against bonds. When it seizes up, trouble spreads fast.||SOFR; Liquidity
+# Risk and return
+Return|returns,total return|What an investment earned over a period, including price changes and cash paid out.||Dividend; Compounding
+Total return index|growth of $100|The value of money invested at the start with every payment put back in.||Return
+Compounding|compound interest,compounded|Earning returns on past returns. At 7% a year money doubles in about ten years.||Rule of 72; Return
+Rule of 72||Divide 72 by a growth rate to get the years it takes to double. At 6%, about twelve.||Compounding
+Volatility|volatile,market volatility|How much prices jump around, usually as the standard deviation of returns over a year.|Large US stocks average about 16% a year. Bitcoin is several times that.|VIX; Standard deviation
+VIX|volatility index,fear gauge|The market's guess at how much the S&P 500 will move over the next 30 days, taken from option prices.|Below 15 is calm, above 30 is stressed.|Volatility; Option
+MOVE index|MOVE|The bond market's version of the VIX: expected swings in US Treasury yields.||VIX; Treasury yield
+Risk premium|equity risk premium,risk premia|The extra return investors ask for holding something risky instead of something safe.||Risk-free rate
+Sharpe ratio||Return above the risk-free rate divided by volatility: reward for each unit of risk. Above 1 over many years is very good.||Volatility; Risk-free rate
+Drawdown|drawdowns,maximum drawdown|The fall from a peak to the low that follows. It shows what holding on would have felt like.||Correction; Bear market
+Diversification|diversified,diversify|Spreading money across things that do not move together, so one bad result hurts less.||Correlation; Asset allocation
+Asset allocation|allocation|How money is split between stocks, bonds, cash and other things. It explains most of the difference between portfolios.||Diversification; Rebalancing
+60/40 portfolio|60/40,sixty-forty|A classic mix of 60% stocks and 40% bonds. The bonds usually cushion falls in stocks, though not in 2022.||Asset allocation
+Rebalancing|rebalance|Bringing a portfolio back to its planned mix by selling what has grown and buying what has lagged.||Asset allocation
+Beta|market beta|How much an investment moves when the market moves 1%. Above 1 swings more than the market and below 1 swings less.||Alpha; Volatility
+Alpha||Return beyond what the risk taken would explain. It is rare, and rarer after fees.||Beta
+Value at risk|VaR|A loss that should not be exceeded on most days. A one-day 99% figure of 3% means a worse day about once in 100.|It says nothing about how bad the worst days get.|Expected shortfall; Volatility
+Expected shortfall|conditional value at risk,CVaR|The average loss on the days that are worse than the value at risk.||Value at risk
+Tail risk|fat tails,tail risks|The chance of extreme results, which happen in markets far more often than a bell curve says.||Normal distribution; Value at risk
+Risk appetite|risk-on,risk-off|How willing investors are to hold risky things. The Atlas gauge runs from fear to greed.||VIX; Credit spread
+Leverage|leveraged,margin|Using borrowed money to make a bigger bet. It multiplies losses as well as gains.||Hedge fund; Margin call
+Margin call||A demand for more cash when a leveraged bet goes against you. Many at once can turn a dip into a rush for the exits.||Leverage
+Liquidity|liquid,illiquid|How easily something can be sold quickly without moving its price.||Repo market; Bid-ask spread
+Bid-ask spread|bid-ask|The gap between what buyers offer and what sellers ask. It is a cost of trading and widens in a panic.||Liquidity
+Hedge|hedging,hedges|A position that gains when your main one loses, held as protection.||Option; Futures
+Hedge fund|hedge funds|A lightly regulated fund for wealthy investors and institutions that can borrow and bet on falls.||Leverage
+Arbitrage||Buying something in one place and selling it in another where it costs more, for a small, nearly riskless gain. It keeps prices in line.||Liquidity
+Market efficiency|efficient market,efficient markets|The idea that prices already hold all public information, so beating the market by skill is hard.||Index fund; Random walk
+# Styles
+Factor investing|factor,factors,smart beta|Tilting toward traits that have paid extra over long periods, such as cheap, small, steady or rising stocks.|Factors can lag for ten years or more.|Value stock; Momentum; Size factor
+Value stock|value stocks,value factor,cheap stocks|A company whose shares are cheap compared with its profits or assets.||Growth stock; Factor investing
+Growth stock|growth stocks|A company expected to grow quickly, whose shares usually cost more for each dollar of profit.||Value stock
+Momentum|momentum stocks,winners over losers|The habit of recent winners to keep winning for some months. It works until it reverses, often sharply.||Factor investing
+Size factor|size premium|The extra return small companies have sometimes earned over large ones.||Russell 2000; Factor investing
+Quality stock|quality stocks,profitability factor|A company with high, steady profits and little debt.||Factor investing
+Low-volatility stock|low-volatility stocks,low volatility|A company whose shares swing less than the market's.||Beta; Factor investing
+# Derivatives
+Derivative|derivatives|A contract whose value comes from something else, such as a stock, a rate or a barrel of oil.||Option; Futures; Swap
+Option|options,call option,put option|The right, but not the duty, to buy (a call) or sell (a put) at a set price before a set date.||VIX; Implied volatility
+Implied volatility||The volatility that would make an option's price fair. It shows how big a move traders expect.||VIX; Option
+Futures|futures contract,futures price|A contract to buy or sell at a set price on a future date. Farmers, airlines and traders use them to lock in prices.||Contango; Hedge
+Swap|swaps,interest rate swap|A deal to trade one stream of payments for another, such as a fixed rate for a floating one.||Derivative
+# Money and crypto
+Foreign exchange|forex,FX|The market where currencies are traded, the largest in the world at several trillion dollars a day.||Exchange rate
+US dollar index|DXY|The dollar against six currencies, mostly the euro. Up means a stronger dollar.||Trade-weighted dollar
+Reserve currency||A currency other countries hold and trade in. The dollar is the main one, at a little under 60% of reserves.||Foreign reserves
+Cryptocurrency|crypto,cryptocurrencies|Digital money kept on a shared record instead of at a bank.||Bitcoin; Blockchain
+Bitcoin|BTC|The first and largest cryptocurrency, started in 2009. Its supply is capped at 21 million coins, and its price has fallen by more than half several times.||Cryptocurrency; Volatility
+Ether|Ethereum|The coin of the Ethereum network, which can also run programs called smart contracts.||Cryptocurrency; Blockchain
+Blockchain||A shared ledger kept by many computers at once, so no single one can change the record.||Cryptocurrency
+Stablecoin|stablecoins|A crypto token meant to stay at one dollar, backed by cash or short-term debt.||Cryptocurrency
+Gold|gold price|A metal people hold when they distrust money or fear trouble. It pays no interest, so it tends to do better when real yields fall.||Real yield; Safe haven
+Safe haven|safe-haven,safe havens|Something investors run to in a crisis, such as US Treasuries, gold, the yen or the Swiss franc.||Gold; Risk appetite
+Real estate investment trust|REIT,REITs|A company that owns buildings and pays out most of its rent as dividends.||Dividend
+Emerging-market stock|emerging-market stocks|Shares of companies in countries such as China, India, Taiwan and Brazil.||Emerging market
+# Models in this module
+Market regime|regime,regimes|A spell in which the market behaves a certain way: calm, choppy or stressed. A hidden Markov model finds them from returns alone.||Hidden Markov model; Volatility
+Hidden Markov model|Markov model|A model that assumes the market is in one of a few states it cannot see directly, and works out the odds of each from what it can see.||Market regime
+GARCH model|GARCH,GJR-GARCH|A forecast of tomorrow's volatility from today's. It knows that big moves tend to follow big moves, and that falls add more than rises.||Volatility
+Monte Carlo simulation|Monte Carlo|Running a model thousands of times with random draws to see the range of results.||Distribution; Simulation
+Random walk||A path in which each step is unpredictable from the last. Stock prices over short periods come close to one.||Market efficiency
+Dollar-cost averaging||Investing the same amount on a schedule, so you buy more when prices are low and less when they are high.||Volatility
+Portfolio|portfolios|Everything an investor holds, taken together.||Asset allocation
+Efficient frontier||The mixes that give the most expected return for each level of risk.||Sharpe ratio; Asset allocation

@@ -1,0 +1,72 @@
+@ health
+# How long we live
+Life expectancy||The number of years a newborn would live if today's death rates stayed the same all their life.|It is not a prediction for a real person. It drops in a bad year and recovers, as it did after COVID-19.|Healthy life expectancy; Mortality rate
+Healthy life expectancy|healthy years|Years a newborn can expect to live in good health. It is about nine or ten years less than life expectancy.||Life expectancy
+Mortality rate|mortality,death rate,death rates|Deaths in a period divided by the number of people, usually per 1,000 or 100,000.||Age-adjusted rate; Per 100,000 people
+Age-adjusted rate|age-adjusted,age-standardized|A rate worked out as if every place had the same mix of ages, so an old country and a young one can be compared.||Mortality rate
+Child mortality|under-5 deaths,under-five mortality,under-5 mortality|Children who die before their fifth birthday for every 1,000 born. It has fallen by more than half since 2000.||Infant mortality; Vaccine
+Infant mortality||Babies who die before their first birthday for every 1,000 born.||Child mortality
+Maternal mortality|maternal deaths|Women who die from pregnancy or childbirth for every 100,000 births. Most of these deaths could be prevented.||Prenatal care
+Median age||The age that splits a population in half. Japan's is close to 50 and Niger's is about 15.||Dependency ratio
+Fertility rate|birth rate,births per woman|The number of children a woman would have at today's birth rates. About 2.1 keeps a population steady.||Median age; Population growth
+Population growth|population|How fast the number of people changes, from births, deaths and migration. World growth peaked in the 1960s and is now below 1% a year.||Fertility rate
+Cause of death|leading causes of death,all causes|The illness or injury that set off the events leading to a death, as written on the certificate. Heart disease and cancer lead in most countries.||Chronic disease
+# Disease
+Chronic disease|chronic diseases,noncommunicable disease|A long-lasting illness that does not spread between people, such as heart disease, cancer, diabetes and lung disease. Together they cause about three quarters of deaths worldwide.||Risk factor
+Infectious disease|infectious diseases,infection,infections|An illness caused by germs that can pass from one person or animal to another.||Epidemic; Vaccine
+Epidemic|epidemics,outbreak,outbreaks|More cases of a disease than expected in a place and time. An outbreak is the same thing on a smaller scale.||Pandemic; Reproduction number
+Pandemic|pandemics|An epidemic that spreads across many countries and continents.||Epidemic
+Endemic||A disease that is always present in a place at a fairly steady level, such as malaria in parts of Africa.||Epidemic
+Epidemiology|epidemiologist,epidemiologists|The study of who gets sick, where, when and why.||Incidence; Prevalence
+Reproduction number|R0,R number|How many people one sick person infects on average. Above 1 an outbreak grows and below 1 it fades.||Herd immunity; Epidemic
+Herd immunity||When enough people are immune that a disease cannot spread easily, which protects those who are not. Measles needs about 95%.||Vaccine; Reproduction number
+Incidence|new cases|The number of new cases in a period.||Prevalence
+Prevalence||The share of people who have a condition at one time, new and old cases together.||Incidence
+Case fatality rate||Deaths divided by known cases. It looks high early in an outbreak, when mild cases go uncounted.||Mortality rate
+Incubation period||The time between catching a germ and feeling ill.||Infectious disease
+Zoonotic disease|zoonotic,zoonosis,spillover|A disease that jumps from animals to people. Most new infectious diseases start this way.||Avian influenza; Epidemic
+Virus|viruses|A tiny germ that can only copy itself inside living cells. Antibiotics do not work on it.||Bacteria; Vaccine
+Bacteria|bacterial|Single-celled living things. Most are harmless or helpful, and some cause illness that antibiotics can treat.||Antibiotic resistance
+Antibiotic resistance|antimicrobial resistance,drug-resistant,antibiotic,antibiotics|When germs evolve so that medicines no longer kill them. It is linked to more than a million deaths a year.||Bacteria
+Influenza|flu|A virus that comes back each winter and changes often enough that the vaccine has to be updated every year.||Virus; Respiratory syncytial virus
+COVID-19|covid,coronavirus|The disease caused by a coronavirus first found in late 2019. It killed an estimated 15 million people or more by the end of 2021.||Pandemic; Excess deaths
+Respiratory syncytial virus|RSV|A common cold-weather virus that can be dangerous for babies and older people. Vaccines arrived in 2023.||Influenza
+Tuberculosis|TB|A bacterial infection, mostly of the lungs. It can be cured, yet it kills more people than any other single infection.||Bacteria
+Malaria||A parasite spread by mosquitoes. Most of its victims are young children in Africa. Two vaccines are now in use.||Endemic
+HIV|HIV/AIDS,AIDS|A virus that weakens the immune system. Daily medicine or a shot every few months keeps people healthy and stops them passing it on.||Virus
+Measles||One of the most contagious diseases known. Two doses of vaccine prevent about 97% of cases.||Herd immunity; Vaccine
+Polio|poliomyelitis|A virus that can cause paralysis. Vaccines have cut cases by more than 99% since 1988, and wild polio remains in only two countries.||Vaccine
+Diabetes|type 2 diabetes|A condition in which the body cannot control sugar in the blood. The common form, type 2, is linked to weight and age.||Obesity; Chronic disease
+Obesity|body mass index,BMI,overweight|Carrying enough extra weight to raise the risk of illness, usually counted as a body mass index of 30 or more. The index divides weight in kilograms by height in meters squared.||Diabetes; Risk factor
+Heart disease|cardiovascular disease,stroke|Diseases of the heart and blood vessels. They are the world's leading cause of death.||Hypertension
+Hypertension|high blood pressure,blood pressure|Blood pushing too hard on the artery walls. It often has no signs and raises the risk of stroke and heart attack.||Heart disease
+Cancer|tumor,tumors|Cells that grow out of control and can spread. It is many diseases, not one.||Chronic disease
+Alzheimer's disease|Alzheimer,dementia|A disease that slowly destroys memory and thinking. It is the most common cause of dementia.||Chronic disease
+Overdose|overdose deaths,opioid,opioids,fentanyl|Taking more of a drug than the body can handle. In the United States most deaths involve fentanyl, a very strong man-made opioid.|Naloxone can reverse an opioid overdose. In an emergency in the United States call 911.|Cause of death
+Mental health||How well a person can cope with life, feel and think. In the United States, call or text 988 to reach someone at any hour.||Risk factor
+Risk factor|risk factors|Something that makes an illness more likely, such as smoking or high blood pressure. It raises the odds, it does not decide them.||Relative risk
+Emergency visits|emergency department,emergency visits for flu|Trips to a hospital emergency room. The share caused by flu, COVID-19 and RSV shows a season building before other counts do.||Influenza
+# Prevention and care
+Vaccine|vaccines,vaccination,vaccinated,immunization|Something that trains the immune system to recognize a germ before meeting it. Vaccines have saved some 150 million lives in 50 years.||Herd immunity; Immune system
+Immune system|immunity|The body's defense against germs.||Vaccine
+DTP vaccine|DTP|A shot against diphtheria, tetanus and whooping cough. The share of children who get three doses is a common test of a health system.||Vaccine
+Prenatal care|antenatal care|Check-ups during pregnancy that catch problems early.||Maternal mortality
+Safely managed water|safely managed drinking water,safe drinking water,sanitation|Clean water at home, there when needed. About one person in four still goes without it.||Infectious disease
+Universal health coverage|universal health coverage index|When everyone can get the care they need without being ruined by the cost. The index runs from 0 to 100.||Out-of-pocket spending
+Health spending|health spending per person|Everything spent on health care by governments, insurers and patients. The United States spends about twice as much per person as other rich countries.||Out-of-pocket spending
+Out-of-pocket spending|out-of-pocket,out of pocket|What patients pay themselves. A high share pushes families into poverty.||Universal health coverage
+Hospital beds|doctors per 1,000 people|A simple count of what a health system has. It says nothing about quality.||Universal health coverage
+Public health||Work that keeps whole populations well: clean water, vaccines, safe food, warnings about outbreaks.||Epidemiology
+World Health Organization|WHO|The UN agency for health, based in Geneva.||Public health
+Centers for Disease Control and Prevention|CDC|The US public health agency. It tracks outbreaks and gives advice on vaccines.||Public health
+# Medicines
+Clinical trial|clinical trials,trial,trials|A test of a treatment in people. Phase 1 checks safety in a small group, phase 2 looks for an effect and phase 3 compares it with the usual care in hundreds or thousands.||Randomized controlled trial; Placebo
+Randomized controlled trial|randomized trial,randomised|A test in which chance decides who gets the treatment, so the groups are alike in everything else. It is the best way to show cause.||Placebo; Causation
+Placebo|placebo effect|A dummy treatment that looks like the real one. People often feel better on it, which is why trials need one.||Randomized controlled trial
+Drug approval|drug approvals,FDA,FDA approval|Permission to sell a medicine after its benefits have been shown to outweigh its risks. In the United States the FDA decides.||Clinical trial
+Generic drug|generic,biosimilar,biosimilars|A copy of a medicine sold after the patent ends, often for a small fraction of the price. For drugs made in living cells the copy is called a biosimilar.||Patent
+GLP-1 drug|GLP-1,semaglutide|A medicine that copies a gut hormone. It lowers blood sugar and appetite and is used for diabetes and weight loss.||Diabetes; Obesity
+Side effect|side effects,adverse event|An unwanted effect of a treatment. A reported event after a shot or pill is not proof that it was the cause.||Causation
+Efficacy|effectiveness|How well a treatment works in a trial. Effectiveness is how well it works in everyday life, which is often a little lower.||Clinical trial
+Quality-adjusted life year|QALY|One year lived in perfect health. It lets very different treatments be compared by what they give for the money.||Cost-effectiveness
+Cost-effectiveness|cost-effective|How much good is done for each dollar spent.||Quality-adjusted life year

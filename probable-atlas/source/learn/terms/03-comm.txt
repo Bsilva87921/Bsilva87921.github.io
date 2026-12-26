@@ -1,0 +1,68 @@
+@ comm
+# Markets
+Commodity|commodities,raw material,raw materials|A basic good that is much the same whoever makes it: oil, copper, wheat, coffee.||Futures; Spot price
+Spot price|spot prices,spot|The price for delivery right away.||Futures
+Contango||When futures cost more than the spot price. It is common when stocks are plentiful, and it eats into the returns of commodity funds.||Backwardation; Futures
+Backwardation||When the spot price is above futures prices, usually because supplies are tight now.||Contango
+Commodity supercycle|supercycle,supercycles|A decade or more of high commodity prices driven by a wave of building, such as China's after 2000.||Commodity
+Benchmark price|benchmark,benchmarks|A price the rest of the market is quoted against, such as Brent for oil.||Brent crude; WTI crude
+Commodity index|commodity price index|A single number for the price of many commodities at once. The World Bank's covers energy, farm goods, fertilizers and metals.||Commodity
+# Energy
+Crude oil|oil,crude|Oil as it comes out of the ground, before a refinery turns it into gasoline, diesel and jet fuel.||Brent crude; Barrel; OPEC
+Brent crude|Brent|Oil from the North Sea whose price is the benchmark for about two thirds of the oil traded in the world.||WTI crude; Crude oil
+WTI crude|WTI,West Texas Intermediate|The US benchmark for oil, priced at Cushing, Oklahoma.||Brent crude
+Barrel|barrels,*bbl|The unit oil is sold in: 42 US gallons, or 159 liters.||Crude oil
+OPEC|OPEC+|A group of oil-exporting countries that agree how much to pump. With Russia and others it is called OPEC+ and controls about half of world supply.||Crude oil; Spare capacity
+Spare capacity||Oil output that could be switched on within weeks. When there is little of it, any outage sends prices up.||OPEC
+Natural gas|gas price,Henry Hub|A fuel for heating, power and industry. It is hard to ship, so its price can differ several times over between regions.||Liquefied natural gas
+Liquefied natural gas|LNG|Natural gas cooled to about minus 162 °C until it turns liquid, so ships can carry it.||Natural gas
+Million British thermal units|MMBtu|The unit natural gas is priced in. A typical US home uses about one every five or six days.||Natural gas
+Coal||The most carbon-heavy fuel. It still makes about a third of the world's electricity.||Fossil fuel
+Fossil fuel|fossil fuels|Coal, oil and natural gas, formed from ancient plants and sea life. Burning them releases carbon dioxide.||Carbon dioxide; Renewable energy
+Refinery|refineries,refining|A plant that turns crude oil into fuels.||Crack spread
+Crack spread||The gap between the price of fuels and the crude they are made from: a refinery's rough profit.||Refinery
+Distillate|distillates,diesel,heating oil|The middle part of a barrel: diesel and heating oil. Low stocks show up in the cost of freight.||Refinery
+Strategic petroleum reserve|SPR|Oil the US government keeps in salt caverns for emergencies.||Crude oil
+Fracking|hydraulic fracturing,shale|Pumping water, sand and chemicals into rock to free oil and gas. It made the United States the world's largest producer.||Crude oil; Natural gas
+Primary energy|energy use per person|All the energy a country uses before any is lost in turning it into power or motion.||Energy mix
+Energy mix||The share of each source in a country's energy: oil, gas, coal, nuclear, hydro, wind, solar.||Primary energy
+Renewable energy|renewables,renewable|Energy from sources that do not run out: sun, wind, flowing water, heat from the ground, plants.||Solar power; Low-carbon electricity
+Low-carbon electricity|low-carbon,clean electricity|Power from renewables and nuclear plants, which release little or no carbon dioxide.||Renewable energy; Nuclear power
+Nuclear power|nuclear energy|Electricity from splitting uranium atoms. It gives off almost no carbon, but plants are slow and costly to build and the waste needs careful storage.||Low-carbon electricity
+Hydropower||Electricity from falling water. It is still the largest renewable source of power in the world.||Renewable energy
+Energy security||Having enough energy at a price people can pay, even when a supplier cuts off or a line fails.||Net energy imports
+Net energy imports||Energy bought from abroad minus energy sold, as a share of what a country uses. A minus sign means it is a net seller.||Energy security
+Gigawatt|gigawatts,*GW|A unit of power. One gigawatt is about the output of a large power plant and can supply several hundred thousand US homes.||Watt; Terawatt-hour
+Terawatt-hour|TWh,terawatt-hours,kilowatt-hour,kWh|A unit of energy: a trillion watts for one hour. A kilowatt-hour, the unit on a power bill, is a billionth of it.||Gigawatt
+Watt|kilowatt,megawatt|A rate of using or making energy. A kettle draws about 2,000 watts.||Gigawatt
+# Metals and minerals
+Critical mineral|critical minerals|A mineral that matters a lot to the economy or defense and whose supply could be cut off. Governments keep official lists.||Rare earths; Supply concentration
+Rare earths|rare earth,rare earth elements|Seventeen metals used in magnets, motors and electronics. They are not very rare, but few places mine them cleanly and China refines most of them.||Critical mineral
+Lithium||A light metal that carries the charge in most rechargeable batteries.||Battery; Critical mineral
+Cobalt||A metal used in batteries and jet engines. Most of it is mined in the Democratic Republic of Congo.||Battery; Critical mineral
+Copper||The metal of wires and motors. Its price is watched as a sign of how factories and builders are doing.||Base metals
+Gallium||A soft metal used in chips and LEDs. Nearly all of it is refined in China.||Critical mineral; Semiconductor
+Base metals|industrial metals|Common metals used in industry: copper, aluminum, zinc, nickel, lead and tin.||Precious metals
+Precious metals|platinum,palladium,silver|Scarce metals held for value as well as use: gold, silver, platinum and palladium.||Gold; Troy ounce
+Iron ore||The rock steel is made from. China buys most of what is traded.||Steel
+Steel||Iron with a little carbon. It is the most used metal by far, and making it causes about 7% of energy-related carbon emissions.||Iron ore
+Aluminum||A light metal made from bauxite with a great deal of electricity, so its price follows the price of power.||Base metals
+Troy ounce|troy ounces,per oz|The unit for gold and silver: 31.1 grams, a little more than a kitchen ounce.||Precious metals
+Ore grade|grade|How much metal is in the rock. As the best deposits run down, more rock has to be moved for each ton of metal.||Mineral reserves
+Mineral reserves|proven reserves|What can be mined at a profit today. Resources are the larger amount known or thought to exist.|Reserves grow when prices rise or methods improve, so dividing them by yearly use does not give a true end date.|Ore grade
+Supply concentration|concentration,Herfindahl index|How much of the supply comes from a few countries or companies. The more concentrated, the easier it is to cut off.||Supply risk; Critical mineral
+Supply risk|scarcity score|The Atlas score for how easily a mineral's supply could be disrupted, from 0 to 100. It counts how few countries produce it, how stable they are and how hard it is to replace.||Supply concentration
+Recycling rate||The share of a material that comes from scrap rather than from the ground.||Supply risk
+Resource rents|natural resource rents|What a country earns from its oil, gas, minerals and forests beyond the cost of getting them out.||Resource curse
+Resource curse||The pattern of countries rich in oil or minerals often growing slowly and being badly governed.||Resource rents
+# Crops and water
+Soft commodities|softs,arabica,robusta|Crops that are grown rather than mined, such as coffee, cocoa, sugar and cotton.||Commodity
+Cocoa||The bean chocolate is made from. More than half comes from Ivory Coast and Ghana, so bad weather there moves the world price.||Soft commodities
+Timber|lumber,sawnwood,logs|Wood for building and paper. Lumber prices follow house building closely.||Housing starts
+Rubber|natural rubber|The sap of a tropical tree, used mostly for tires.||Commodity
+Potash|phosphate,urea,DAP|The three main plant foods are nitrogen (urea), phosphate and potash. Their prices follow natural gas and trade rules.||Fertilizer
+Water stress|water scarcity,water-stressed|How much of a region's renewable water is taken out each year. Above 40% counts as high stress.||Freshwater withdrawal
+Freshwater withdrawal|water withdrawal,renewable fresh water|Water taken from rivers, lakes and the ground. About 70% of it goes to farming.||Water stress; Irrigation
+Aquifer|aquifers,groundwater|Rock or sand underground that holds water. Many are being pumped faster than rain refills them.||Water stress
+Stockpile|stockpiles,inventories,inventory|Goods held in storage. Low stocks make prices jumpier.||Spot price
+Price shock|price shocks,supply shock|A sudden, large change in a price, usually from a cut in supply.||Shortage; Supply and demand
