@@ -12,7 +12,7 @@ function ll(lat, lon, r, out) {           // y up, lon 0 facing +z
 }
 
 export async function globe(el, data, opts) {
-  const st = await new Stage(el, Object.assign({ fov: 30, bg: opts.bg || '#0c1a22', autoSpin: 0.07, limits: { yaw: [-Math.PI, Math.PI], pitch: [-0.55, 0.55], wrapYaw: true }, bloom: { strength: 0.75, radius: 0.45, threshold: 0.5 } }, opts)).init();
+  const st = await new Stage(el, Object.assign({ fov: 30, bg: opts.bg || '#0c1a22', autoSpin: 0.07, limits: { yaw: [-Math.PI, Math.PI], pitch: [-0.55, 0.55], wrapYaw: true }, bloom: { strength: 0.42, radius: 0.45, threshold: 0.6 } }, opts)).init();
   const { scene, rig, camera } = st;
   const accent = new THREE.Color(opts.accent || '#46c2b0');
   camera.position.set(0, 0, 3.75); camera.lookAt(0, 0, 0);
@@ -33,14 +33,14 @@ export async function globe(el, data, opts) {
   /* globe body */
   const bodyMat = new THREE.MeshStandardNodeMaterial({ roughness: 0.85, metalness: 0.0 });
   const fres = pow(oneMinus(abs(dot(normalView, positionViewDirection))), 2.6);
-  bodyMat.colorNode = mix(color('#0f2a3a'), color('#081720'), smoothstep(-1, 1, positionLocal.y).mul(0.6));
-  bodyMat.emissiveNode = vec3(accent.r, accent.g, accent.b).mul(fres.mul(0.35));
+  bodyMat.colorNode = mix(color('#1a2c41'), color('#0b1522'), smoothstep(-1, 1, positionLocal.y).mul(0.6));
+  bodyMat.emissiveNode = vec3(accent.r, accent.g, accent.b).mul(fres.mul(0.2));
   rig.add(new THREE.Mesh(new THREE.SphereGeometry(0.995, 72, 48), bodyMat));
   /* atmosphere: a soft halo just outside the silhouette (a disc behind the globe, facing the camera) */
   const atmMat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const rr = uv().sub(0.5).length().mul(3.0);                                   // plane is 3 units wide → rr is world radius
   atmMat.colorNode = vec3(accent.r, accent.g, accent.b);
-  atmMat.opacityNode = smoothstep(0.985, 1.02, rr).mul(pow(oneMinus(smoothstep(1.0, 1.4, rr)), 2.2)).mul(0.42);
+  atmMat.opacityNode = smoothstep(0.985, 1.02, rr).mul(pow(oneMinus(smoothstep(1.0, 1.4, rr)), 2.2)).mul(0.2);
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), atmMat); halo.position.z = -0.05; halo.renderOrder = -1; scene.add(halo);
   /* graticule */
   {
@@ -48,7 +48,7 @@ export async function globe(el, data, opts) {
     for (let lat = -60; lat <= 60; lat += 30) for (let lo = -180; lo < 180; lo += 3) { pts.push(ll(lat, lo, 1.002), ll(lat, lo + 3, 1.002)); }
     for (let lo = -180; lo < 180; lo += 30) for (let la = -84; la < 84; la += 3) { pts.push(ll(la, lo, 1.002), ll(la + 3, lo, 1.002)); }
     const g = new THREE.BufferGeometry().setFromPoints(pts);
-    rig.add(new THREE.LineSegments(g, new THREE.LineBasicNodeMaterial({ color: new THREE.Color('#2b5068'), transparent: true, opacity: 0.35, depthWrite: false })));
+    rig.add(new THREE.LineSegments(g, new THREE.LineBasicNodeMaterial({ color: new THREE.Color('#42607f'), transparent: true, opacity: 0.35, depthWrite: false })));
   }
 
   /* land dots */
@@ -56,8 +56,8 @@ export async function globe(el, data, opts) {
     const L = data.land || [], n = Math.floor(L.length / 2);
     const g = new THREE.CircleGeometry(1, 6);
     const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.6, side: THREE.DoubleSide });
-    m.colorNode = mix(color('#2f5874'), color('#4f86a6'), hash(instanceIndex));
-    m.emissiveNode = color('#123447').mul(0.6);
+    m.colorNode = mix(color('#435f7d'), color('#7391b0'), hash(instanceIndex));
+    m.emissiveNode = color('#1b2f45').mul(0.6);
     const dots = new THREE.InstancedMesh(g, m, Math.max(1, n));
     const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
     const r = n > 9000 ? 0.0062 : 0.0082;
@@ -91,7 +91,7 @@ export async function globe(el, data, opts) {
     const center = m.center ?? 0;
     const devs = cs.map(c => Math.abs(c.value - center)).sort((a, b) => a - b);
     const cap = m.cap || devs[Math.floor(devs.length * 0.95)] || 1;
-    const pos = new THREE.Color(m.pos || '#5cc8ff'), neg = new THREE.Color(m.neg || '#ff7a59'), mid = new THREE.Color('#9fb3c2');
+    const pos = new THREE.Color(m.pos || '#8fb4de'), neg = new THREE.Color(m.neg || '#d99680'), mid = new THREE.Color('#9fb3c2');
     const prev = new Map(cur.map(c => [c.iso, c.h]));
     target = cs.map(c => {
       const dv = c.value - center, k = clamp(Math.abs(dv) / cap, 0, 1);

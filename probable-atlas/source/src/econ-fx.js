@@ -44,7 +44,7 @@ const FX = (() => {
     const desc = rows.slice().sort((a, b) => (ind.good === -1 ? a.v - b.v : b.v - a.v));
     const rank = new Map(desc.map((x, i) => [x.c.iso, i + 1]));
     const fmt = v => ind.fmt ? ind.fmt(v) : (ind.unit === '%' ? sg(v, ind.d ?? 1, '%') : K.num(v, ind.d ?? 1) + (ind.unit || ''));
-    const good = ind.good || 0, blue = '#5cc8ff', coral = '#ff7a59';
+    const good = ind.good || 0, blue = '#8fb4de', coral = '#d99680';
     return {
       land: land(),
       countries: rows.map(x => ({ iso: x.c.iso, name: x.c.name || E.name(x.c.iso), lat: x.p[0], lon: x.p[1], value: x.v, text: id === 'debt' || id === 'unemp' ? K.num(x.v, ind.d ?? 0) + '%' : fmt(x.v), rank: good ? rank.get(x.c.iso) : null, of: rows.length })),
@@ -65,7 +65,7 @@ const FX = (() => {
   async function mount3d() {
     try {
       const cs = getComputedStyle(document.documentElement);
-      ctl = await PX3D.mount(fig, 'globe', globeData(cur), { bg: '#07262c', accent: cs.getPropertyValue('--ad').trim() || '#56d3c3', centerLon: -40, onPick: c => { if (c && c.iso) APP.openCountry(c.iso); } });
+      ctl = await PX3D.mount(fig, 'globe', globeData(cur), { bg: '#0b1420', accent: cs.getPropertyValue('--ad').trim() || '#b1c6e2', centerLon: -40, onPick: c => { if (c && c.iso) APP.openCountry(c.iso); } });
       PX3D.motionToggle(fig, ctl);
       const chips = document.createElement('div'); chips.className = 'm3-chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Globe indicator');
       chips.innerHTML = METRICS.map(([id, l]) => `<button type="button" data-gm="${id}" aria-pressed="${id === cur}">${esc(l)}</button>`).join('');

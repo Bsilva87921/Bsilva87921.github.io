@@ -14,7 +14,7 @@ const EX = (() => {
   /* ---------- kit setup ---------- */
   ALERT.init({ app: 'Probable Atlas', key: 'atlas-econ', icon: 'icons/atlas-192.png' });
   FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your countries, its headlines get a filter of their own, and you get alerts when it is in the news or its forecast changes.' });
-  SHARE.brand({ name: 'Probable Atlas Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#56d3c3', bg: ['#07262c', '#17696a'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
+  SHARE.brand({ name: 'Probable Atlas Economics', url: 'https://bsilva87921.github.io/probable-atlas/', accent: '#b1c6e2', bg: ['#0b1420', '#293747'], ink: '#f2f5f9', muted: '#b4c0cf', up: '#a5dcbf', down: '#f0b5ae', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   const g = iso => E.imf('NGDP_RPCH', iso, E.CY), inf = iso => E.imf('PCPIPCH', iso, E.CY);

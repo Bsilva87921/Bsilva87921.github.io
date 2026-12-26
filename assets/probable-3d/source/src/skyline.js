@@ -7,7 +7,7 @@ import { vec2, vec3, color, mix, smoothstep, oneMinus, positionLocal, sin, abs, 
 
 const SP = 1.0, GAP = 0.5, TW = 0.62, K = 0.62;     // spacing, extra gap between groups, tower width, world units per 1%
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const UP = new THREE.Color('#22c37a'), DN = new THREE.Color('#ff5b57'), FLAT = new THREE.Color('#8b98ad');
+const UP = new THREE.Color('#4a9f7c'), DN = new THREE.Color('#bf5d55'), FLAT = new THREE.Color('#8492a6');
 const capOf = w => w < 480 ? 6 : w < 640 ? 8 : w < 900 ? 9 : 12;
 const hOf = v => Math.max(0.06, 0.82 * Math.log1p(Math.abs(v))) * (v < 0 ? -1 : 1);   // log scale: big days stay big without flattening the rest
 
@@ -16,10 +16,10 @@ function towerGeo() {                                 // a bevelled box with its
 }
 
 export async function skyline(el, data, opts) {
-  const st = await new Stage(el, Object.assign({ fov: 30, bg: opts.bg || '#0c1a22', limits: { yaw: [-0.32, 0.32], pitch: [-0.1, 0.14], wrapYaw: false }, bloom: { strength: 0.55, radius: 0.42, threshold: 0.6 }, tapOpens: true }, opts)).init();
+  const st = await new Stage(el, Object.assign({ fov: 30, bg: opts.bg || '#0c1a22', limits: { yaw: [-0.32, 0.32], pitch: [-0.1, 0.14], wrapYaw: false }, bloom: { strength: 0.32, radius: 0.42, threshold: 0.66 }, tapOpens: true }, opts)).init();
   const { scene, rig, camera } = st;
   const accent = new THREE.Color(opts.accent || '#F2B33D');
-  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x0a1218, 1.15));
+  scene.add(new THREE.HemisphereLight(0xe6edf7, 0x0b121c, 1.15));
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-4, 7, 6); scene.add(key);
   const rim = new THREE.DirectionalLight(accent, 0.7); rim.position.set(5, 2, -6); scene.add(rim);
 
@@ -29,7 +29,7 @@ export async function skyline(el, data, opts) {
     const p = uv().mul(vec2(24, 8)), line = v => smoothstep(0.47, 0.5, abs(fract(v).sub(0.5)));
     const grid = max(line(p.x), line(p.y));
     const edge = oneMinus(smoothstep(0.32, 0.5, max(abs(uv().x.sub(0.5)), abs(uv().y.sub(0.5)))));
-    floorMat.colorNode = mix(color('#14303d'), color('#6fa3b5'), grid.mul(0.7));
+    floorMat.colorNode = mix(color('#17273b'), color('#86a1bf'), grid.mul(0.7));
     floorMat.opacityNode = edge.mul(grid.mul(0.16).add(0.4));
   }
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 7), floorMat); floor.rotation.x = -Math.PI / 2; floor.renderOrder = 5; rig.add(floor);

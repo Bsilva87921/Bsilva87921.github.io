@@ -7,7 +7,7 @@ import { vec3, color, mix, attribute, float } from 'three/tsl';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const W = 9.2, D = 3.4, HY = 0.2, SUB = 4;   // width (time), depth (maturity), height per percentage point, sub-steps between maturities
-const STOPS = [[0, '#1d2a5c'], [1.5, '#22508c'], [3, '#1f8aa0'], [4.5, '#36b98f'], [6, '#a9d35c'], [8, '#f6d860']];   // one direction of lightness: low yields dark, high yields bright
+const STOPS = [[0, '#1a2a42'], [1.5, '#28496f'], [3, '#416d98'], [4.5, '#6d96bd'], [6, '#a4c0da'], [8, '#e8eff6']];   // one direction of lightness: low yields dark, high yields bright
 const tmpA = new THREE.Color(), tmpB = new THREE.Color();
 function ramp(y, out) {
   if (y <= STOPS[0][0]) return out.set(STOPS[0][1]);
@@ -16,7 +16,7 @@ function ramp(y, out) {
 }
 
 export async function surface(el, data, opts) {
-  const st = await new Stage(el, Object.assign({ fov: 32, bg: opts.bg || '#0c1a22', limits: { yaw: [-1.25, 0.95], pitch: [-0.22, 0.32], wrapYaw: false }, bloom: { strength: 0.6, radius: 0.4, threshold: 0.62 } }, opts)).init();
+  const st = await new Stage(el, Object.assign({ fov: 32, bg: opts.bg || '#0c1a22', limits: { yaw: [-1.25, 0.95], pitch: [-0.22, 0.32], wrapYaw: false }, bloom: { strength: 0.34, radius: 0.4, threshold: 0.7 } }, opts)).init();
   const { scene, rig, camera } = st;
   const accent = new THREE.Color(opts.accent || '#F2B33D');
   const setCam = a => { const far = a < 1.1 ? 1.8 : a < 1.6 ? 1.5 : a < 2 ? 1.12 : 1; camera.position.set(1.6 * far, 3.7 * far, 9.4 * far); camera.lookAt(0.35, 0.6, 0); };   // aimed a little right of center: room on the right for the maturity and yield labels
@@ -75,7 +75,7 @@ export async function surface(el, data, opts) {
     // floor frame
     const fr = [new THREE.Vector3(-W / 2, 0, -D / 2), new THREE.Vector3(W / 2, 0, -D / 2), new THREE.Vector3(W / 2, 0, -D / 2), new THREE.Vector3(W / 2, 0, D / 2), new THREE.Vector3(W / 2, 0, D / 2), new THREE.Vector3(-W / 2, 0, D / 2), new THREE.Vector3(-W / 2, 0, D / 2), new THREE.Vector3(-W / 2, 0, -D / 2)];
     for (let k = 1; k <= 4; k++) { const y = k * 2 * HY; fr.push(new THREE.Vector3(-W / 2, y, -D / 2), new THREE.Vector3(W / 2 + 0.5, y, -D / 2)); }   // wall lines run past today's curve to their labels
-    rig.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(fr), new THREE.LineBasicNodeMaterial({ color: new THREE.Color('#5d7f99'), transparent: true, opacity: 0.45, depthWrite: false })));
+    rig.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(fr), new THREE.LineBasicNodeMaterial({ color: new THREE.Color('#6d849d'), transparent: true, opacity: 0.45, depthWrite: false })));
   }
   /* inverted months: coral bands on the floor under the surface */
   {
@@ -83,7 +83,7 @@ export async function surface(el, data, opts) {
     for (let r = 0; r < R; r++) if (inv[r]) { const x0 = xOf(Math.max(0, r - 0.5)), x1 = xOf(Math.min(R - 1, r + 0.5)); v.push(x0, 0.002, -D / 2, x1, 0.002, -D / 2, x1, 0.002, D / 2, x0, 0.002, -D / 2, x1, 0.002, D / 2, x0, 0.002, D / 2); }
     if (v.length) {
       const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
-      const bm = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color('#ff5d5d'), transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
+      const bm = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color('#d9766e'), transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
       rig.add(new THREE.Mesh(bg, bm));
     }
   }

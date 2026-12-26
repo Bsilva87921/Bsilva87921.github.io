@@ -15,7 +15,7 @@ ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/
 LIVE = 'https://bsilva87921.github.io/probable-atlas/'
 
 CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css']
-JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-reel.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
+JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']

@@ -1,6 +1,6 @@
-/* Probable Atlas · the insights reel. On the page it is a strip of picture cards, each one reading that matters now, that
-   turns by itself until you touch it. Tap a card and it opens full screen: one insight per screen, swipe up for the next,
-   with save, share, listen and Ask Mercator beside it. Saved insights stay on this device and show on the Atlas home. */
+/* Probable Atlas · the insights reel. On the page it is a strip of picture cards, each one reading that matters now, with arrows at both
+   ends, a line that shows where you are, and a first-visit hint to swipe. It turns by itself until you touch it. Tap a card and it opens
+   full screen in the viewer (kit-deck.js): swipe left for the next, right to go back. Saved insights stay on this device. */
 const REELVIZ = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let n = 0;
@@ -33,8 +33,8 @@ window.SAVED = SAVED;
 
 const REEL = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DUR = 9000; let O = {}, L = [], host = null, timer = 0, at = 0, touched = false, vis = false, hold = false, full = null;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const DUR = 9000; let O = {}, L = [], host = null, timer = 0, at = 0, touched = false, vis = false, hold = false, taught = 0;
   /* an insight from any page ({id, tag, tone, text, val, ask, go, story}) becomes a slide */
   function norm(it, i, mod) {
     const s = it.story || {}, k = it.mod || mod, m = SUITE.get(k), f = it.f || m.f[i % m.f.length];
@@ -44,63 +44,72 @@ const REEL = (() => {
   const card = (s, i) => `<article class="rl-c" data-i="${i}" style="${SUITE.vars(s.mod)};--fx:${s.f[0]}%;--fy:${s.f[1]}%;--fz:${s.f[2]}">${SUITE.pic(s.mod, { sizes: '(max-width:760px) 110vw, 420px', shape: 'wide' })}
     <button type="button" class="rl-o" data-rl="${i}" aria-label="${esc(`${s.kicker}: ${s.title} ${s.value || ''}. Open full screen`)}"><span class="rl-p"><span class="rl-k">${SUITE.icon(s.mod)}${esc(s.kicker)}</span>${val(s)}<span class="rl-t">${esc(s.title)}</span>${s.chart ? `<span class="rl-z">${REELVIZ.draw(s.chart, { h: s.chart.type === 'bars' ? 58 : 44 })}</span>` : ''}</span></button>
     <span class="rl-s"><button type="button" data-sv="${i}" class="${SAVED.has(s) ? 'on' : ''}" aria-pressed="${SAVED.has(s)}" aria-label="Save this insight">${SUITE.ui('heart')}</button></span><span class="rl-g" aria-hidden="true"><i></i></span></article>`;
+  const track = () => host && host.querySelector('.rl-track');
   function paint() {
     if (!host) return; host.hidden = !L.length; if (!L.length) return;
-    host.innerHTML = `<div class="rl-h wrap"><div><h2>${esc(O.title || 'Insights')}</h2>${O.lede ? `<p>${esc(O.lede)}</p>` : ''}</div><div class="rl-ctl"><button type="button" class="ag-ib" data-rlc="prev" aria-label="Previous insights">${SUITE.ui('left')}</button><button type="button" class="ag-ib" data-rlc="next" aria-label="More insights">${SUITE.ui('right')}</button><button type="button" class="ag-btn sm" data-rlc="play">${SUITE.ui('play')}Play the reel</button></div></div>${O.chips || ''}<div class="rl-track" tabindex="0" role="region" aria-label="Insight cards, scroll sideways">${L.map(card).join('')}</div>`;
-    const t = host.querySelector('.rl-track'); t.style.setProperty('--rl', '6.5s');
-    const stop = () => { touched = true; clearTimeout(timer); host.querySelectorAll('.now').forEach(x => x.classList.remove('now')); };
+    host.innerHTML = `<div class="rl-h wrap"><div><h2>${esc(O.title || 'Insights')}</h2>${O.lede ? `<p>${esc(O.lede)}</p>` : ''}</div><div class="rl-ctl">${O.more || ''}<button type="button" class="ag-btn sm" data-rlc="play">${SUITE.ui('play')}Play full screen</button></div></div>${O.chips || ''}<div class="rl-w"><div class="rl-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Insight cards. Swipe or use the arrow keys to move">${L.map(card).join('')}</div>
+      <button type="button" class="rl-ar l" data-rlc="prev" aria-label="Back">${SUITE.ui('left')}</button><button type="button" class="rl-ar r" data-rlc="next" aria-label="Next">${SUITE.ui('right')}</button><div class="rl-hint" aria-hidden="true">${SWIPE.HAND}<span>${fine() ? 'More this way' : 'Swipe left or right'}</span></div></div>
+      <div class="rl-nav wrap"><button type="button" class="rl-au" data-rlc="auto"></button><div class="rl-bar" role="presentation"><i></i></div><span class="rl-say" aria-live="off"></span></div>`;
+    const t = track(); t.style.setProperty('--rl', '6.5s'); auto();
     t.addEventListener('pointerdown', stop, { passive: true }); t.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true }); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); step(e.key === 'ArrowRight' ? 1 : -1); } });
     t.addEventListener('mouseenter', () => { hold = true; t.classList.add('rl-hold'); clearTimeout(timer); }); t.addEventListener('mouseleave', () => { hold = false; t.classList.remove('rl-hold'); tick(); });
+    let q = 0; t.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; where(); }); }, { passive: true }); where(); requestAnimationFrame(where);
+    host.querySelector('.rl-bar').addEventListener('pointerdown', slide);
   }
-  function step(d) { const t = host && host.querySelector('.rl-track'); if (!t) return; const w = t.querySelector('.rl-c').offsetWidth + 14; t.scrollBy({ left: d * Math.max(w, Math.floor(t.clientWidth / w - 0.3) * w), behavior: 'smooth' }); }
+  /* where you are: the line, the count, and arrows that switch off at either end */
+  function where() {
+    const t = track(); if (!t) return; const C_ = t.children, w = C_.length > 1 ? C_[1].offsetLeft - C_[0].offsetLeft : C_[0].offsetWidth, max = t.scrollWidth - t.clientWidth, x = t.scrollLeft, a = Math.min(L.length - 1, Math.round(x / w)), vw = t.clientWidth - (C_[0].offsetLeft - t.offsetLeft) * 2, see = Math.max(1, Math.floor((vw + 20) / w)), first = x >= max - 4 ? Math.max(0, L.length - see) : a, b = Math.min(L.length, first + see), i = host.querySelector('.rl-bar i');
+    i.style.width = (Math.min(1, see / L.length) * 100).toFixed(1) + '%'; i.style.left = ((max > 0 ? x / max : 0) * (1 - Math.min(1, see / L.length)) * 100).toFixed(1) + '%';
+    host.querySelector('.rl-say').textContent = max < 8 ? `${L.length} insights` : see > 1 ? `${first + 1} to ${b} of ${L.length}` : `${first + 1} of ${L.length}`;
+    host.querySelector('.rl-ar.l').disabled = x < 6; host.querySelector('.rl-ar.r').disabled = x >= max - 6; host.classList.toggle('rl-fits', max < 8);
+    if (touched && x > w * 0.6 && !SWIPE.seen('strip')) learned();
+  }
+  function slide(e) {   // the line can be dragged or tapped too
+    const b = e.currentTarget, t = track(), mv = ev => { const r = b.getBoundingClientRect(); t.scrollTo({ left: Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (t.scrollWidth - t.clientWidth), behavior: 'instant' }); }; stop(); b.setPointerCapture(e.pointerId); t.style.scrollSnapType = 'none'; mv(e); const up = () => { t.style.scrollSnapType = ''; b.removeEventListener('pointermove', mv); }; b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up, { once: true }); b.addEventListener('pointercancel', up, { once: true });
+  }
+  const learned = () => { SWIPE.mark('strip'); const h = host.querySelector('.rl-hint'); if (h) h.classList.remove('on'); track().classList.remove('rl-nudge'); };
+  function stop() { touched = true; clearTimeout(timer); host.querySelectorAll('.now').forEach(x => x.classList.remove('now')); const h = host.querySelector('.rl-hint'); if (h) h.classList.remove('on'); track().classList.remove('rl-nudge'); auto(); }
+  function auto() { const b = host && host.querySelector('.rl-au'); if (!b) return; const on = !touched && !calm(); b.innerHTML = SUITE.ui(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Stop the cards turning by themselves' : 'Let the cards turn by themselves'); }
+  function step(d) { const t = track(); if (!t) return; const w = t.querySelector('.rl-c').offsetWidth + 14; t.scrollBy({ left: d * Math.max(w, Math.floor(t.clientWidth / w - 0.3) * w), behavior: calm() ? 'instant' : 'smooth' }); }
+  /* the first visit: the cards lean to the left once or twice and a hand shows the way */
+  function teach() { if (taught || touched || SWIPE.seen('strip') || !vis || DECK.isOpen) return; taught = 1; setTimeout(() => { const t = track(), h = host.querySelector('.rl-hint'); if (!t || touched || t.scrollWidth - t.clientWidth < 8) return; h.classList.add('on'); if (!calm()) t.classList.add('rl-nudge'); setTimeout(() => { h.classList.remove('on'); t.classList.remove('rl-nudge'); }, 5200); }, 900); }
   function tick() {   // the strip turns one card at a time while it is on screen and untouched
-    clearTimeout(timer); if (touched || hold || !vis || calm() || full || document.hidden || L.length < 2) return; const t = host.querySelector('.rl-track'), C_ = [...t.querySelectorAll('.rl-c')]; C_.forEach((c, i) => c.classList.toggle('now', i === at));
+    clearTimeout(timer); if (touched || hold || !vis || calm() || DECK.isOpen || document.hidden || L.length < 2) return; const t = track(), C_ = [...t.querySelectorAll('.rl-c')]; C_.forEach((c, i) => c.classList.toggle('now', i === at));
     timer = setTimeout(() => { at = (at + 1) % L.length; const c = C_[at], pad = parseFloat(getComputedStyle(t).scrollPaddingLeft) || 0; t.scrollTo({ left: at === 0 ? 0 : c.offsetLeft - pad, behavior: 'smooth' }); tick(); }, 6500);
   }
   function mount(el, o) {
     host = typeof el === 'string' ? document.querySelector(el) : el; if (!host) return; O = o || {}; host.classList.add('rl'); host.setAttribute('aria-label', O.title || 'Insights');
     host.addEventListener('click', e => {
       const sv = e.target.closest('[data-sv]'); if (sv) { save(L[+sv.dataset.sv], sv); return; }
-      const c = e.target.closest('[data-rlc]'); if (c) { const a = c.dataset.rlc; if (a === 'play') open(L, 0); else { touched = true; clearTimeout(timer); step(a === 'next' ? 1 : -1); } return; }
+      const c = e.target.closest('[data-rlc]'); if (c) { const a = c.dataset.rlc; if (a === 'play') open(L, 0); else if (a === 'auto') { if (touched) { touched = false; at = Math.round(track().scrollLeft / (track().querySelector('.rl-c').offsetWidth + 14)); auto(); hold = false; tick(); } else stop(); } else { stop(); if (a === 'next') SWIPE.mark('strip'); step(a === 'next' ? 1 : -1); } return; }
       const b = e.target.closest('[data-rl]'); if (b) open(L, +b.dataset.rl);
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) tick(); else clearTimeout(timer); }, { threshold: 0.35 }).observe(host);
-    document.addEventListener('visibilitychange', tick);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { tick(); teach(); } else clearTimeout(timer); }, { threshold: 0.35 }).observe(host);
+    document.addEventListener('visibilitychange', tick); addEventListener('resize', () => { if (host && track()) where(); });
   }
   let sig = ''; function chips(h) { O.chips = h; const c = host && host.querySelector('.rl-chips'); if (c) c.outerHTML = h; }
-  function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; at = 0; paint(); if (vis) tick(); }
+  function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; at = 0; paint(); if (vis) { tick(); teach(); } }
   function save(s, b) { const on = SAVED.toggle(s); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } if (window.HAPTIC) HAPTIC[on ? 'success' : 'tick'](); if (window.ALERT && ALERT.toast) ALERT.toast({ title: on ? 'Saved' : 'Removed from saved', body: on ? 'Find it on the Atlas home.' : '' }); }
 
   /* ---------- full screen ---------- */
-  let F = [], fi = 0, raf = 0, t0 = 0, pz = false, back = null;
-  const slide = (s, i) => `<article class="rf-c" data-i="${i}" style="${SUITE.vars(s.mod)};--fx:${s.f[0]}%">${SUITE.pic(s.mod, { shape: 'tall', sizes: '(max-width:760px) 100vw, 430px', eager: i < 2 })}
-    <div class="rf-p"><span class="rl-k">${SUITE.icon(s.mod)}${esc(s.kicker)}</span>${val(s)}<h3>${esc(s.title)}</h3>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}${s.chart ? `<div class="rl-z">${REELVIZ.draw(s.chart, { h: 74 })}</div>` : ''}</div>
-    <div class="rf-r"><div><button type="button" class="rf-b${SAVED.has(s) ? ' on' : ''}" data-rf="save" aria-label="Save">${SUITE.ui('heart')}</button><span>Save</span></div><div><button type="button" class="rf-b" data-rf="share" aria-label="Share">${SUITE.ui('share')}</button><span>Share</span></div><div><button type="button" class="rf-b" data-rf="ask" aria-label="${esc(GUIDE.ask)}">${SUITE.face()}</button><span>Ask</span></div><div><button type="button" class="rf-b" data-rf="go" aria-label="See the data">${SUITE.ui('open')}</button><span>Open</span></div></div></article>`;
+  let F = [];
+  const rail = b => `<div class="rf-r">${b.map(([a, l, ic, on]) => `<div><button type="button" class="rf-b${on ? ' on' : ''}" data-dk="${a}" aria-label="${esc(l)}">${ic}</button><span>${esc(l)}</span></div>`).join('')}</div>`;
+  const slideHTML = s => `${SUITE.pic(s.mod, { shape: 'tall', sizes: '(max-width:760px) 100vw, 430px', eager: true })}<div class="rf-p"><span class="rl-k">${SUITE.icon(s.mod)}${esc(s.kicker)}</span>${val(s)}<h3>${esc(s.title)}</h3>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}${s.chart ? `<div class="rl-z">${REELVIZ.draw(s.chart, { h: 74 })}</div>` : ''}</div>${rail([['save', 'Save', SUITE.ui('heart'), SAVED.has(s)], ['share', 'Share', SUITE.ui('share')], ['ask', 'Ask', SUITE.face()], ['go', 'Open', SUITE.ui('open')]])}`;
   function open(list, i) {
-    F = (list && list.length ? list : L).map((x, j) => x.f && x.kicker != null ? x : norm(x, j, SUITE.cur)); if (!F.length) return; clearTimeout(timer); back = document.activeElement; if (full) full.remove();
-    full = document.createElement('div'); full.className = 'rf'; full.setAttribute('role', 'dialog'); full.setAttribute('aria-modal', 'true'); full.setAttribute('aria-label', 'Insights reel');
-    full.innerHTML = `<div class="rf-bg"></div><div class="rf-s" tabindex="-1">${F.map(slide).join('')}</div><div class="rf-h"><div class="rf-d" aria-hidden="true">${F.map(() => '<i><b></b></i>').join('')}</div><div class="rf-t">${SUITE.mark}<span id="rfN"></span><button type="button" class="rf-b" data-rf="say" aria-label="Read aloud">${SUITE.ui('sound')}</button><button type="button" class="rf-b" data-rf="pause" aria-label="Pause">${SUITE.ui('pause')}</button><button type="button" class="rf-b" data-rf="close" aria-label="Close the reel">${SUITE.ui('x')}</button></div></div><div class="rf-n"><button type="button" class="rf-b" data-rf="prev" aria-label="Previous insight">${SUITE.ui('up')}</button><button type="button" class="rf-b" data-rf="next" aria-label="Next insight">${SUITE.ui('down')}</button></div>`;
-    document.body.appendChild(full); document.documentElement.classList.add('kx-lock'); const S_ = full.querySelector('.rf-s'); pz = calm();
-    full.addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if (b) act(b.dataset.rf, b); else if (e.target.closest('.rf-c')) pause(!pz); else if (e.target === full || e.target.classList.contains('rf-bg')) close(); });
-    full.addEventListener('keydown', e => { const k = e.key; if (k === 'Escape') { e.stopPropagation(); close(); } else if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); to(fi + 1); } else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); to(fi - 1); } else if (k === ' ' && !e.target.closest('button')) { e.preventDefault(); pause(!pz); } else if (k === 'Tab') { const f = [...full.querySelectorAll('.rf-h button,.rf-c.on button,.rf-n button')].filter(x => x.offsetParent); if (!f.length) return; const j = f.indexOf(document.activeElement); e.preventDefault(); f[(j + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus({ preventScroll: true }); } });
-    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting && x.intersectionRatio > 0.6) on(+x.target.dataset.i); }), { root: S_, threshold: [0.6, 0.95] }); S_.querySelectorAll('.rf-c').forEach(c => io.observe(c));
-    fi = -1; S_.scrollTop = i * S_.clientHeight; on(i); pause(pz); cancelAnimationFrame(raf); raf = requestAnimationFrame(run); full.querySelector('[data-rf="close"]').focus({ preventScroll: true });
+    F = (list && list.length ? list : L).map((x, j) => x.f && x.kicker != null ? x : norm(x, j, SUITE.cur)); if (!F.length) return; clearTimeout(timer);
+    DECK.open({ label: 'Insights', n: F.length, start: i || 0, mod: j => F[j].mod, title: j => F[j].kicker, slide: j => slideHTML(F[j]), dur: () => DUR, top: `<button type="button" class="rf-b" data-dk="say" aria-label="Read aloud">${SUITE.ui('sound')}</button>`, act, hide: hush,
+      end: { title: 'You are up to date', text: F.length > 1 ? `That was all ${F.length} insights. They refresh through the day.` : 'Insights refresh through the day.', html: `<div class="dk-end-b"><button type="button" class="ag-btn pri" data-dk="again">${SUITE.ui('hist')}Start again</button>${O.end || ''}<button type="button" class="ag-btn" data-dk="close">Close</button></div>` }, closed: () => { hush(); if (host && L.length) { paintSaved(); tick(); } } });
   }
-  function on(i) { if (i === fi || !F[i]) return; fi = i; t0 = performance.now(); full.querySelectorAll('.rf-c').forEach((c, j) => c.classList.toggle('on', j === i)); full.querySelectorAll('.rf-d i').forEach((d, j) => { d.classList.toggle('past', j < i); d.firstChild.style.width = ''; }); full.querySelector('#rfN').textContent = `${i + 1} of ${F.length}`; full.querySelector('.rf-bg').style.backgroundImage = `url(${SUITE.blur(F[i].mod)})`; if (window.HAPTIC) HAPTIC.tick(); }
-  function run() { if (!full) return; raf = requestAnimationFrame(run); if (pz) { t0 += 16.7; return; } const p = Math.min(1, (performance.now() - t0) / DUR), b = full.querySelectorAll('.rf-d i')[fi]; if (b) b.firstChild.style.width = (p * 100).toFixed(1) + '%'; if (p >= 1) { if (fi < F.length - 1) to(fi + 1); else pause(true); } }
-  function to(i) { if (i < 0 || i >= F.length) { if (i >= F.length) close(); return; } const S_ = full.querySelector('.rf-s'); S_.scrollTo({ top: i * S_.clientHeight, behavior: calm() ? 'auto' : 'smooth' }); }
-  function pause(v) { pz = v; const b = full && full.querySelector('[data-rf="pause"]'); if (b) { b.innerHTML = SUITE.ui(v ? 'play' : 'pause'); b.setAttribute('aria-label', v ? 'Play' : 'Pause'); } }
-  function act(a, b) {
-    const s = F[fi]; if (a === 'close') return close(); if (a === 'pause') return pause(!pz); if (a === 'prev') return to(fi - 1); if (a === 'next') return to(fi + 1);
-    if (a === 'save') return save(s, b); if (a === 'say') return say(s);
-    if (a === 'share') { pause(true); if (window.SHARE) SHARE.share({ kicker: s.kicker, title: s.title, value: s.value, tone: s.tone, sub: s.sub, chart: s.chart, mod: s.mod }, { file: 'probable-atlas-insight' }); return; }
-    if (a === 'ask') { close(); setTimeout(() => { if (s.mod === SUITE.cur || SUITE.cur === 'home' && typeof CH !== 'undefined') { if (typeof CH !== 'undefined') CH.open(s.ask); } else SUITE.go(s.mod, { ask: s.ask }); }, 80); return; }
-    if (a === 'go') { close(); if (typeof s.go === 'function') setTimeout(s.go, 60); else if (s.href) location.href = s.href; else if (s.mod !== SUITE.cur) SUITE.go(s.mod); }
+  function act(a, b, i) {
+    const s = F[i]; if (!s) return; if (a === 'save') return save(s, b); if (a === 'say') return say(s);
+    if (a === 'share') { DECK.pause(true); if (window.SHARE) SHARE.share({ kicker: s.kicker, title: s.title, value: s.value, tone: s.tone, sub: s.sub, chart: s.chart, mod: s.mod }, { file: 'probable-atlas-insight' }); return; }
+    if (a === 'ask') { DECK.close(); setTimeout(() => { if (typeof CH !== 'undefined' && (s.mod === SUITE.cur || SUITE.cur === 'home')) CH.open(s.ask); else SUITE.go(s.mod, { ask: s.ask }); }, 80); return; }
+    if (a === 'go') { DECK.close(); if (typeof s.go === 'function') setTimeout(s.go, 60); else if (s.href) location.href = s.href; else if (s.mod !== SUITE.cur) SUITE.go(s.mod); }
   }
-  function say(s) { if (!('speechSynthesis' in window)) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } pause(true); const u = new SpeechSynthesisUtterance([s.kicker, s.title, s.value, s.sub].filter(Boolean).join('. ')); u.onend = () => { if (full) pause(false); }; speechSynthesis.speak(u); }
-  function close() { if (!full) return; try { speechSynthesis.cancel(); } catch (e) { /* none */ } cancelAnimationFrame(raf); const f = full; full = null; f.style.transition = 'opacity .2s'; f.style.opacity = 0; setTimeout(() => f.remove(), 210); document.documentElement.classList.remove('kx-lock'); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) { /* gone */ } if (host) paintSaved(); }
+  let said = null; function hush() { if (said) { said = null; try { speechSynthesis.cancel(); } catch (e) { /* none */ } } }
+  function say(s) { if (!('speechSynthesis' in window)) return; if (said) { hush(); DECK.pause(false); return; } DECK.pause(true); const u = said = new SpeechSynthesisUtterance([s.kicker, s.title, s.value, s.sub].filter(Boolean).join('. ')); u.onend = () => { if (said === u) { said = null; if (DECK.isOpen) DECK.next(); setTimeout(() => DECK.pause(false), 500); } }; speechSynthesis.speak(u); }
   function paintSaved() { host.querySelectorAll('[data-sv]').forEach(b => { const v = SAVED.has(L[+b.dataset.sv]); b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }); }
-  return { mount, set, chips, open, close, norm, get items() { return L; }, get isOpen() { return !!full; } };
+  return { mount, set, chips, open, close: () => DECK.close(), norm, rail, get items() { return L; }, get isOpen() { return DECK.isOpen; } };
 })();
 window.REEL = REEL;
 /* pages that used the daily stories now open the reel */

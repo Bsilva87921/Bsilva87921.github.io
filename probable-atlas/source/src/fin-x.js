@@ -12,7 +12,7 @@ const FINX = (() => {
   /* ---------- kit setup ---------- */
   ALERT.init({ app: 'Probable Atlas', key: 'atlas-fin', icon: '../icons/atlas-192.png' });
   FAV.init({ key: 'atlas-favs', followNote: 'It shows under Your markets, and you get an alert when it makes a big move or a 52-week high or low.' });
-  SHARE.brand({ name: 'Probable Atlas Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#f4bd5a', bg: ['#0a1228', '#1f3a70'], ink: '#f2f6f6', muted: '#b7c3c5', up: '#5fdc9c', down: '#ff9d92', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
+  SHARE.brand({ name: 'Probable Atlas Finance', url: 'https://bsilva87921.github.io/probable-atlas/finance/', accent: '#b1c6e2', bg: ['#0b1420', '#293747'], ink: '#f2f5f9', muted: '#b4c0cf', up: '#a5dcbf', down: '#f0b5ae', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
 
   /* ---------- helpers ---------- */
   function move(id) {   // today's move: % for prices, basis points for rates
@@ -29,7 +29,7 @@ const FINX = (() => {
   const tabLabel = k => (TABS.find(t => t[0] === k) || [k, k])[1];
   function marketCard(id) {
     const s = F.ser(id), q = F.quote(id), m = move(id), ytd = s.log ? F.ytd(id) : F.chg(id, 252);
-    return { mod: 'fin', kicker: `${F.CLS[s.cls] || 'Market'}${F.tick(id) ? ', ' + F.tick(id) : ''}, ${K.isoLab(q.date)}`, title: F.short(id), value: m ? m.txt : level(id), tone: m ? (m.tone === 'flat' ? 'info' : m.tone) : 'info', sub: `${level(id)}, ${s.log ? (ok(ytd) ? sg(ytd, 1, '%') + ' this year' : '') : (ok(ytd) ? sg(ytd * 100, 0, ' bp') + ' in a year' : '')}`, chart: sparkData(id, 252) ? { type: 'spark', data: sparkData(id, 252), color: m && m.tone === 'down' ? '#ff7b72' : '#43d17a' } : null, url: 'https://bsilva87921.github.io/probable-atlas/finance/' };
+    return { mod: 'fin', kicker: `${F.CLS[s.cls] || 'Market'}${F.tick(id) ? ', ' + F.tick(id) : ''}, ${K.isoLab(q.date)}`, title: F.short(id), value: m ? m.txt : level(id), tone: m ? (m.tone === 'flat' ? 'info' : m.tone) : 'info', sub: `${level(id)}, ${s.log ? (ok(ytd) ? sg(ytd, 1, '%') + ' this year' : '') : (ok(ytd) ? sg(ytd * 100, 0, ' bp') + ' in a year' : '')}`, chart: sparkData(id, 252) ? { type: 'spark', data: sparkData(id, 252), color: m && m.tone === 'down' ? '#f0b5ae' : '#a5dcbf' } : null, url: 'https://bsilva87921.github.io/probable-atlas/finance/' };
   }
 
   /* ---------- news ---------- */

@@ -1,8 +1,8 @@
 /* ---------- Finance module ---------- */
-:root{--band-accent:#F2B33D}
+:root{--band-accent:#b1c6e2}
 .mast.fin .grat{opacity:.5}
 .mast.fin .brand .eyebrow{color:var(--band-accent)}
-.modnav button[aria-current="true"]{color:#2A1B00}
+.modnav button[aria-current="true"]{color:#0f1a2a}
 .tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tiles.t5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -14,7 +14,7 @@
 .tiles.pulse .tile.hero{grid-column:span 2;grid-row:span 2;justify-content:space-between}
 .tiles.pulse .tile.hero .val{font-size:42px}
 .tiles.pulse .tile .spark{width:100%;height:auto}
-.tile.hero .delta.down,.tile.hero .down{color:#FF9B9B}.tile.hero .delta.up,.tile.hero .up{color:#7EE0A6}.tile.hero .muted{color:var(--band-muted)}
+.tile.hero .delta.down,.tile.hero .down{color:var(--dn-lt)}.tile.hero .delta.up,.tile.hero .up{color:var(--up-lt)}.tile.hero .muted{color:var(--band-muted)}
 @media (max-width:1100px){.tiles.pulse{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.tiles.pulse{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.pulse .tile.hero{grid-row:auto}.tiles.pulse .tile.hero .val{font-size:34px}}
 .grid.g-5-7{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}

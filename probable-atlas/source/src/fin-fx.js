@@ -56,12 +56,12 @@ const FX = (() => {
   /* the skyline is built once and moves with the page, so changing tabs never restarts it */
   function place(main, st) {
     if (st.tab !== 'live') return; const at = main.querySelector('.read') || main.firstElementChild; if (!at) return;
-    if (!fig) { fig = document.createElement('section'); fig.className = 'stage3 sky'; fig.id = 'mast3d'; fig.setAttribute('aria-label', '3D skyline of today\'s moves across the markets'); fig.innerHTML = '<div class="m3-cap"><b>Today across the markets</b><span>Each tower is one market. Taller means a bigger move, green is up and red is down. Tap one for its chart.</span></div><div class="px3d sky-host"><div class="px3d-fallback">Loading the skyline</div></div>'; }
+    if (!fig) { fig = document.createElement('section'); fig.className = 'stage3 skyl'; fig.id = 'mast3d'; fig.setAttribute('aria-label', '3D skyline of today\'s moves across the markets'); fig.innerHTML = '<div class="m3-cap"><b>Today across the markets</b><span>Each tower is one market. Taller means a bigger move, green is up and red is down. Tap one for its chart.</span></div><div class="px3d sky-host"><div class="px3d-fallback">Loading the skyline</div></div>'; }
     at.after(fig); if (!ctl && !busy) { busy = true; PX3D.idle(mount3d); }
   }
   async function mount3d() {
     try {
-      ctl = await PX3D.mount(fig.querySelector('.sky-host'), 'skyline', skylineData(), { bg: '#0f1d3c', accent: getComputedStyle(document.documentElement).getPropertyValue('--ad').trim() || '#f4bd5a', onPick: d => { if (d && d.id) { if (window.HAPTIC) HAPTIC.tap(); FV.openAsset(d.id); } } });
+      ctl = await PX3D.mount(fig.querySelector('.sky-host'), 'skyline', skylineData(), { bg: '#101a2b', accent: getComputedStyle(document.documentElement).getPropertyValue('--ad').trim() || '#b1c6e2', onPick: d => { if (d && d.id) { if (window.HAPTIC) HAPTIC.tap(); FV.openAsset(d.id); } } });
       PX3D.motionToggle(fig, ctl); fig.classList.add('on');
     } catch (e) { fig.classList.add('off'); }
   }

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
-    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#081E2A' --iconBackgroundColorDark '#081E2A' --splashBackgroundColor '#081E2A' --splashBackgroundColorDark '#081E2A'",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#0B1420' --iconBackgroundColorDark '#0B1420' --splashBackgroundColor '#0B1420' --splashBackgroundColorDark '#0B1420'",
     "sync": "npm run build:web && npx cap sync",
     "android": "npm run sync && npx cap open android",
     "ios": "npm run sync && npx cap open ios"
