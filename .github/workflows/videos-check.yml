@@ -1,0 +1,32 @@
+# Checks, by hand, which video channels publish a public feed and which videos may be played inside another site. Saves nothing.
+name: Check video sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Only these video ids (spaces between)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Channels
+        if: ${{ inputs.ids == '' }}
+        run: python probable-atlas/pipeline/check_videos.py channels probable-atlas/source/learn/try-channels.txt
+      - name: Videos
+        env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          if [ -n "$IDS" ]; then echo "$IDS" | tr ' ' '\n' > /tmp/ids.txt; else cp probable-atlas/source/learn/try-ids.txt /tmp/ids.txt; fi
+          python probable-atlas/pipeline/check_videos.py ids /tmp/ids.txt

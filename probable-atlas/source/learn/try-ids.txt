@@ -1,0 +1,103 @@
+aircAruvnKk | what is a neural network
+IHZwWFHWa-w | gradient descent
+Ilg3gGewQ5U | backpropagation
+wjZofJX0v4M | transformers
+eMlx5fFNoYc | attention
+LPZh9BOjkQs | LLMs explained briefly
+HZGCoVF3YvM | Bayes theorem
+zeJD6dqJ5lo | central limit theorem 3b1b
+Kas0tIxDvrg | exponential growth and epidemics
+gxAaO2rsdIs | simulating an epidemic
+8idr1WZ1A7Q | probabilities of probabilities
+lG4VkPoG3ko | medical test paradox
+nk2CQITm_eo | linear regression statquest
+yIYKR4sgzI8 | logistic regression statquest
+vemZtEM63GY | p values statquest
+0oc49DyA3hU | hypothesis testing statquest
+SzZ6GpcfoQY | mean variance sd statquest
+YAlJCEDH2uY | clt statquest
+TqOeMYtOc1w | confidence intervals statquest
+HMOI_lkzW08 | pca statquest
+fSytzGwwBVw | cross validation statquest
+J4Wdy0Wc_xQ | random forests statquest
+EuBBz3bI-aA | bias variance statquest
+4b5d3muPQmA | k means statquest
+3CC4N4z3GJc | gradient boost statquest
+4jRBRDbJemM | ROC AUC statquest
+9wCnvr7Xw4E | bayes statquest
+xZ_z8KWkhXE | correlation statquest
+qtaqvPAeEJY | covariance statquest
+2AQKmw14mHM | r squared statquest
+p7HKvqRI_Bo | how does the stock market work ted-ed
+E91bGT9BjYk | misleading graph ted-ed
+sxYrzzy3cq8 | statistics misleading ted-ed
+CxC161GvMPc | tragedy of the commons ted-ed
+25bwiSikRsI | refugee ted-ed
+YcUDBgYodIE | gerrymandering ted-ed
+W9H3gvnN468 | electoral college ted-ed
+HuFR5XBYLfU | power divided us government ted-ed
+ztWHqUFJRTs | climate tetris ted-ed
+_UwexvaCMWA | nuclear power ted-ed
+xKxrkht7CpY | solar panels ted-ed
+yiw6_JakZFc | can you fix climate change kurzgesagt
+LxgMdjyw8uw | we will fix climate change kurzgesagt
+QsBT5EQt348 | overpopulation kurzgesagt
+dSu5sXmsur4 | geoengineering kurzgesagt
+xZbcwi7SfZE | antibiotic apocalypse kurzgesagt
+zBkVCpbNnkU | side effects of vaccines kurzgesagt
+fa8k8IQ1_X0 | AI final invention kurzgesagt
+HwpzzAefx9M | rules of war in a nutshell ICRC
+PHe0bXAIuk0 | how the economic machine works dalio
+kUPm2tMCbGE | demand curve MRU
+W5nHpAn6FvQ | equilibrium price MRU
+b_cAxh44aNQ | yield curve khan
+rs1md3e4aYU | bonds vs stocks khan
+98qfFzqDKR8 | stock khan
+GtaoP0skPWc | compound interest khan
+I7FDx4DPapw | bond prices khan
+AuCH7fHZsZ4 | arbitrage khan
+3g6P0lRXotI | futures khan
+AnATlMVA12E | forward curves khan
+-IDmLERenrU | shorting stock khan
+2HIRaOQDRho | straddle khan
+I5ZR0jMlxX0 | bubbles ted-ed
+SwaCg7Gwtzw | recession ted-ed
+XNu5ppFZbHo | dollar value ted-ed
+GFTKKyYSCKs | print money ted-ed
+6MK6tuZ7Rws | doughnut ted-ed
+rEnf_CFoyv0 | inequality ted-ed
+p4pWafuvdrY | ocean currents ted-ed
+NCPTbfQyMt8 | extreme weather ted-ed
+lmWh9jV_1ac | tornadoes ted-ed
+WIdWjqZsGgg | acid rain ted-ed
+Wx9vPv-T51I | tsunamis ted-ed
+WcLlpWmEpQ8 | desert solar ted-ed
+EkDhlzA-lwI | barometer ted-ed
+LQwZwKS9RPs | volcano ted-ed
+nDgIVseTkuE | human rights ted-ed
+HSup86qC3zg | 5 phases of food security
+aWAFRGSqrE0 | IPC explained
+GEpHedstdSA | what is a famine
+jrZdNLWqXPU | el nino NOAA ocean today
+jK20dl3g9R8 | la nina to el nino
+a9s5bAAN6C4 | noaa scientist el nino
+g0V5Ry4mCsc | explainer el nino
+mlWmJt8O8Kw | what is opec
+W0GDcrU8Nt8 | rare earth supply chains
+TyY1Yq-NZUI | in depth rare earths
+c43fsYa_rjc | rare earth critical materials
+7JilH9cXn1k | yield curve WSJ
+oR1zEkWSMj0 | inverted yield curve
+_W8gWUTHaNY | inverted yield curve reversing
+sCZaT5nvrao | yield curve liz
+UcyOiVuzAQY | lorenz gini
+wVkFAwJG3W4 | lorenz gini 2
+wPDoIrGUrEc | hurricanes
+LlXVikDkyTg | hurricanes 101
+2lR7s1Y6Zig | climate
+G4H1N_yXBiA | causes of climate change natgeo
+QA2HuUhDOAs | food
+EtW2rrLHs08 | climate change basics EPA
+ScX29WBJI3w | climate
+dcBXmj1nMTQ | climate change nutshell
+ffjIyms1BX4 | climate
