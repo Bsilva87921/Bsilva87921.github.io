@@ -1,0 +1,1 @@
+{"fetched_at":"2026-12-26T03:50:42Z","yfinance":true,"sources":{"Yahoo Finance":"61/61","FRED daily":"34/34","FRED monthly":"3/3","FRED quarterly":"2/2","Shiller":"ok 2026-12","Kenneth French":"ok 1926-07"},"errors":[],"fallback":{},"seconds":26,"log":["prices 61/61 21s","fred done 23s","markets.json 2171529 bytes; 9314 days; 95 series","markets-long.json 207709 bytes"]}
