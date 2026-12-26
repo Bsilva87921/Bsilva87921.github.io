@@ -2,7 +2,8 @@
 """Asks YouTube, from the build machine, which channels publish a public feed and which videos may be played inside another site.
 Uses only the two open doors YouTube offers for this: channel and playlist feeds, and oEmbed. Prints; saves nothing.
   check_videos.py channels <file>     lines: name | channel_id, user:<name> or list:<playlist id>
-  check_videos.py ids <file>          lines: video id | anything"""
+  check_videos.py ids <file>          lines: video id | anything
+  check_videos.py entries <file>      as for channels, but prints every video in the feed; a leading * asks for the most watched"""
 import json, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProbableAtlas/1.0; +https://bsilva87921.github.io/probable-atlas/)', 'Accept-Language': 'en-US,en;q=0.9'}
@@ -47,6 +48,13 @@ if __name__ == '__main__':
             return f"{'OK ' if E else 'NO '} {n} | {q} | {s} | {c} | {name} | {len(E)} videos, {sh} shorts | long list {a[0]}, shorts list {a[1]} | newest {E[0]['d'] if E else ''} | {(E[0]['t'] if E else '')[:70]}"
         with ThreadPoolExecutor(2) as ex:
             for r in ex.map(one, L): print(r, flush=True)
+    elif mode == 'entries':
+        for l in L:
+            n, q = [x.strip() for x in l.split('|')[:2]]; top = q.startswith('*'); q = q.lstrip('*')
+            if top and q.startswith('user:'): q = feed(q)[1]; q = q if q.startswith('UC') else 'UC' + q; time.sleep(1)
+            s, cid, name, E = feed('list:UULP' + q[2:] if top else q); print(f'## {n} | {q} | {s} | {len(E)}', flush=True)
+            for e in E: print(f"{e['id']} | {e['t'][:84]} | {e['d'][:4]}", flush=True)
+            time.sleep(1.2)
     else:
         def one(l):
             i = l.split('|')[0].strip(); s, j = oembed(i); return f"{s} | {i} | {j.get('title', '')} | {j.get('author_name', '')} | {j.get('width', '')}x{j.get('height', '')} | {'|'.join(l.split('|')[1:]).strip()[:60]}"

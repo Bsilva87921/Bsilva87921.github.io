@@ -8,6 +8,10 @@ on:
         description: "Only these video ids (spaces between)"
         type: string
         default: ""
+      mode:
+        description: "channels, entries or ids"
+        type: string
+        default: "ids"
 
 permissions:
   contents: read
@@ -21,12 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Channels
-        if: ${{ inputs.ids == '' }}
-        run: python probable-atlas/pipeline/check_videos.py channels probable-atlas/source/learn/try-channels.txt
-      - name: Videos
+      - name: Check
         env:
           IDS: ${{ inputs.ids }}
+          MODE: ${{ inputs.mode }}
         run: |
-          if [ -n "$IDS" ]; then echo "$IDS" | tr ' ' '\n' > /tmp/ids.txt; else cp probable-atlas/source/learn/try-ids.txt /tmp/ids.txt; fi
-          python probable-atlas/pipeline/check_videos.py ids /tmp/ids.txt
+          L=probable-atlas/source/learn/try-channels.txt; [ "$MODE" = ids ] && L=probable-atlas/source/learn/try-ids.txt
+          if [ -n "$IDS" ]; then echo "$IDS" | tr ' ' '\n' > /tmp/list.txt; L=/tmp/list.txt; fi
+          python probable-atlas/pipeline/check_videos.py "$MODE" "$L"
