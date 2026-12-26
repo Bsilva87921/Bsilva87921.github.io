@@ -8,12 +8,13 @@ from concurrent.futures import ThreadPoolExecutor
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProbableAtlas/1.0; +https://bsilva87921.github.io/probable-atlas/)', 'Accept-Language': 'en-US,en;q=0.9'}
 
 
-def get(u, tries=2):
+def get(u, tries=4):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r: return r.status, r.read().decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
             if e.code in (400, 401, 403, 404) or i == tries - 1: return e.code, ''
+            time.sleep(6 * (i + 1))   # 503: asked too fast
         except Exception as e:
             if i == tries - 1: return 0, str(e)[:80]
         time.sleep(1.5)
@@ -42,9 +43,9 @@ if __name__ == '__main__':
     if mode == 'channels':
         def one(l):
             n, q = [x.strip() for x in l.split('|')[:2]]; s, cid, name, E = feed(q); sh = sum('/shorts/' in e['u'] for e in E)
-            c = (cid if cid.startswith('UC') else 'UC' + cid) if cid else ''; a = [len(feed('list:' + p + c[2:])[3]) for p in ('UULF', 'UUSH')] if c and E else ['', '']
+            c = (cid if cid.startswith('UC') else 'UC' + cid) if cid else ''; a = ['', '']; time.sleep(.8)
             return f"{'OK ' if E else 'NO '} {n} | {q} | {s} | {c} | {name} | {len(E)} videos, {sh} shorts | long list {a[0]}, shorts list {a[1]} | newest {E[0]['d'] if E else ''} | {(E[0]['t'] if E else '')[:70]}"
-        with ThreadPoolExecutor(6) as ex:
+        with ThreadPoolExecutor(2) as ex:
             for r in ex.map(one, L): print(r, flush=True)
     else:
         def one(l):

@@ -1,90 +1,47 @@
-PBS News | UC6ZFN9Tx6xh-skXCuRHCDpQ
-BBC News | UC16niRr50-MSBwiO3YDb3RA
-Reuters | UChqUTb7kYRX8-EiaN3XFrSQ
-AP | UC52X5wxOL_s5yw0dQk7NtgA
-DW News | UCknLrEdhRCp1aegoMqRaCZg
-Al Jazeera English | UCNye-wNBqNL5ZzHSJj3l8Bg
-CNBC | UCvJJ_dzjViJCoLf5uKUTwoA
-CNBC Television | UCrp_UI8XtuYfpiqluWLD7Lw
-CNBC International | user:CNBCInternational
-Bloomberg Television | UCIALMKvObZNtJ6AmdCLP7Lg
-Bloomberg Originals | UCUMZ7gohGI9HcU9VNsr2FJQ
-Bloomberg Podcasts | UChF5O40UBqAc82I7-i5ig6A
-Financial Times | UCoUxsWakJucWg46KW5RsvPw
-The Economist | UC0p5jTq6Xx_DosDFxVXnWaQ
-WSJ | UCK7tptUDHh-RYDsdxO1-5QQ
-WSJ News | UCMliswJ7oukCeW35GSayhRA
-NYT | UCqnbDFdCpuN8CMEg0VuEBqA
-Washington Post | UCHd62-u_v4DvJ8TCFtpi4GA
-Guardian News | UCIRYBXDze5krPDzAEOxFGVA
-The Guardian | UCHpw8xwDNhU9gdohEcJu4aA
-ABC News | UCBi2mrWuNuyYy4gbM6fU18Q
-NBC News | UCeY0bbntWzzVIaj2z3QigXg
-CBS News | UC8p1vwvWtl6T73JiExfWs1g
-CNN | UCupvZG-5ko_eiXAupbDfxWw
-Fox News | UCXIJgqnII2ZOINSWNOGFThA
-Fox Business | UCCXoCcu9Rp7NPbTzIvogpZg
-NewsNation | UCCjG8NtOig0USdrT5D1FpxQ
-Sky News | UCoMdktPbSTixAyNGwb-UYkQ
-France 24 English | UCQfwfsi5VrQ8yKZ-UWmAEFg
-C-SPAN | UCb--64Gl51jIEVE-GLDAVTg
-NPR | user:npr
-USA TODAY | UCP6HGa63sBC7-KHtkme-p-g
-Yahoo Finance | UCEAZeUIeJs0IjQiqTCdVSIg
-CBC News | UCuFFtHWoLl5fauMMD5Ww2jA
-ABC News Australia | UCVgO39Bk5sMo66-6o6Spn6Q
-Channel 4 News | UCTrQ7HXWRRxr7OsOtodr2_w
-euronews | UCSrZ3UV4jOidv8ppoVuvW9Q
-CNA | UC83jt4dlz1Gjl58fzQrrKZg
-NHK World | UCSPEjw8F2nQDtmUKPFNF7_A
-UN News | user:unitednations
-United Nations | UC5O114-PQNYkurlTg6hekZw
-WHO | UC07-dOwgza1IguKA86jqxNA
-World Bank | user:WorldBank
 IMF | user:imf
 OECD | user:OECD
 FAO | user:FAOoftheUN
 WFP | user:WorldFoodProgram
-UNHCR | user:unhcr
 UNICEF | user:unicef
-ICRC | user:icrcfilms
 ECB | user:ecbeuro
 Federal Reserve | user:FedReserveBoard
+Federal Reserve 2 | user:federalreserve
 St Louis Fed | user:stlouisfed
+St Louis Fed 2 | user:StlFedEcon
 Atlanta Fed | user:AtlantaFed
-New York Fed | user:nyfed
 Bank of England | user:bankofenglanduk
 NASA | UCLA_DiR1FfKNvjuUpBHmylQ
 NASA Goddard | UCAY-SMFNfynqz1bdoaV8BeQ
-NOAA | user:usoceangov
-NOAA main | user:noaa
-NOAA Satellites | user:NOAASatellites
+NOAA Ocean | user:usoceangov
+NOAA | user:noaa
+NOAA SciJinks | user:scijinks
 National Weather Service | user:usweathergov
+Met Office | user:themetoffice
 USGS | user:usgs
 USDA | user:usda
 CDC | user:CDCStreamingHealth
 FDA | user:USFoodandDrugAdmin
-NIH | user:NIHOD
-Census | user:uscensusbureau
 GAO | user:usgao
-IEA | user:ieaorg
-Khan Academy | UC4a-Gbdw7vOaccHmFo40b9g
-CrashCourse | UCX6b17PVsYBQ0ip5gyeme-Q
-TED-Ed | UCsooa4yRKGN_zEE8iknghZA
-MRU | user:MarginalRevolutionU
-Kurzgesagt | UCsXVk37bltHxD1rDPwtNM8Q
-3Blue1Brown | UCYO_jab_esuFRV4b17AJtAw
-StatQuest | UCtYLUTtgS3k1Fg4y5tAhLbw
-SciShow | UCZYTClx2T1of7BRZ86-8fow
 CFR | user:cfr
 CSIS | user:csisdc
 Brookings | user:BrookingsInstitution
-PIIE | user:PetersonInstitute
-World Economic Forum | user:WorldEconomicForum
 Carbon Brief | user:carbonbrief
 International IDEA | user:InternationalIDEA
-Nature | UC7c8mE90qCtu11z47U0KErg
-MIT OpenCourseWare | UCEBb1b_L6zDS3xTUrIALZOw
 Our World in Data | user:OurWorldInData
-CC Economics | list:PL8dPuuaLjXtPNZwz5_o_5uirJ8gQXnhEO
+Khan Academy | UC4a-Gbdw7vOaccHmFo40b9g
+CrashCourse | UCX6b17PVsYBQ0ip5gyeme-Q
+TED-Ed | UCsooa4yRKGN_zEE8iknghZA
+SciShow | UCZYTClx2T1of7BRZ86-8fow
+MRU | user:MRUniversity
+National Geographic | UCpVm7bg6pXKo1Pr6k5kxG9A
+MIT OCW | UCEBb1b_L6zDS3xTUrIALZOw
+Gapminder | user:Gapminder
+Yale Climate | user:yaleclimateforum
+PBS Terra | UCgAPu_lIFUdLoy7mE-3Uf9A
 CC AI | list:PL8dPuuaLjXtO65LeD2p4_Sb5XQ51par_b
+CC Climate | list:PL8dPuuaLjXtNppY8ZHMPDH5TKK2UpU8Ng
+IAEA | user:IAEAvideo
+WTO | user:WTO
+BIS | user:bisbribiz
+EU | user:eutube
+NATO | user:NATO
