@@ -1,0 +1,46 @@
+@ baseball
+# The basics
+Inning|innings|One of the nine parts of a baseball game. Each team bats once in it and stays at bat until three of its players are out.|If the score is level after nine, they play extra innings until someone leads at the end of one.|Out; Extra innings
+Out|outs|What the defense needs three of to end a team's turn at bat. A caught ball, a tag, a throw that beats the runner or a strikeout all count.|Outs are baseball's clock: a team has only 27 of them.|Strikeout; Double play
+Run|runs|One point, scored when a player gets all the way around the four bases.|An MLB team scores about four and a half in an average game.|Run batted in (RBI); Run differential
+Hit|hits|Reaching base by batting the ball where no fielder can stop it in time.|A single reaches first base, a double second, a triple third, and a home run goes all the way.|Batting average (AVG); Home run
+Home run|home runs,homer,HR|A hit that lets the batter run all the bases and score, almost always by hitting the ball over the fence.|It is the fastest way to score, and it brings in everyone on base too.|Grand slam; Run
+Grand slam|grand slams|A home run with runners on all three bases. It scores four.|Nothing in baseball scores more at once.|Home run
+Strikeout|strikeouts,K%,K/9|Three strikes and the batter is out without putting the ball in play.|Good for pitchers, bad for batters. More than one in five MLB turns at bat ends this way.|Strike; Whiff rate
+Strike|strikes|A pitch the batter swings at and misses, or one in the strike zone that he leaves alone. A foul ball counts too, up to two.|Three strikes and he is out.|Strike zone; Strikeout
+Strike zone||The space over home plate, roughly from the knees to the middle of the chest, where a pitch counts as a strike if the batter leaves it.|Pitchers live on its edges, where the ball is hardest to hit.|Strike; Walk
+Walk|walks,BB,base on balls,BB%|Four pitches outside the strike zone, and the batter goes to first base for free.|It does not count as a hit, but it helps nearly as much as a single.|On-base percentage (OBP)
+Stolen base|stolen bases,SB|Running to the next base while the pitcher throws.|It helps only if it works most of the time, about three in four.|Out
+Double play|double plays|Two outs on one play, usually on a ground ball.|It ends many innings that looked dangerous.|Out; Ground ball
+Ground ball|ground balls|A ball hit along the ground.|Pitchers who get many of them give up fewer home runs.|Double play
+Bullpen|relievers,relief pitchers|The pitchers who come in after the starter.|A tired bullpen loses leads late in a game.|Closer; Starting pitcher
+Closer|closers,save (baseball),SV|The pitcher trusted with the last outs of a close win. Finishing it earns him a save.|Saves depend on chances, so they say little about how good he is.|Bullpen
+Starting pitcher|starting pitchers,starter,probable pitcher|The pitcher who begins the game and usually stays in for five or six innings.|He is the biggest single reason one team is favored on a given day.|Earned run average (ERA); Quality start
+Quality start|quality starts,QS|At least six innings with no more than three earned runs.|It is a low bar, but teams win far more often when the starter clears it.|Starting pitcher
+Extra innings||What is played when the score is level after nine innings. In the regular season each half starts with a runner on second base.|That runner makes these games end sooner.|Inning
+Designated hitter|DH|A player who bats in place of the pitcher and does not play in the field.|Both leagues have used one since 2022.|Batting average (AVG)
+Wild card|wild cards,wild-card|A playoff place for a team that did not win its division but has one of the best records among the rest.|It keeps many teams in the race until the last week.|Playoffs
+World Series||The final of the MLB playoffs. The first team to win four games is the champion.|It has been played almost every year since 1903.|Playoffs
+Bunt|bunts,sacrifice bunt|Tapping the ball softly so it rolls a short way, usually to move a runner up.|It gives up an out, which costs more runs than it gains in most situations.|Out
+# Hitting numbers
+Batting average (AVG)|batting average|Hits divided by at-bats. A .300 hitter gets a hit in three of ten.|It leaves out walks and treats a single like a home run.|On-base percentage (OBP); Slugging percentage (SLG)
+On-base percentage (OBP)|on-base percentage|How often a batter gets on base by a hit, a walk or being hit by a pitch.|Not making an out is the most useful thing a hitter does. About .320 is average.|Walk; OPS (on-base plus slugging)
+Slugging percentage (SLG)|slugging|Bases gained for each at-bat: one for a single, up to four for a home run.|It measures power. About .400 is average.|OPS (on-base plus slugging); Isolated power (ISO)
+OPS (on-base plus slugging)|OPS,OPS+|On-base percentage added to slugging percentage. OPS+ puts it on a scale where 100 is the league average.|Around .720 is average and .900 is a star.|On-base percentage (OBP); Slugging percentage (SLG)
+wOBA (weighted on-base average)|wOBA|Like on-base percentage, but each way of reaching base counts for what it is really worth in runs.|It is a better single number than batting average or OPS. About .315 is average.|On-base percentage (OBP); wRC+ (weighted runs created plus)
+wRC+ (weighted runs created plus)|wRC+|How many runs a hitter creates compared with the average, which is set at 100. A score of 130 is 30% better.|It lets you compare hitters from different years and leagues.|wOBA (weighted on-base average)
+Isolated power (ISO)|ISO,isolated power|Slugging minus batting average, which leaves only the extra bases.|Above .200 is real power.|Slugging percentage (SLG)
+Run batted in (RBI)|RBI,RBIs,runs batted in|A run that scores because of what the batter did.|It depends a lot on whether teammates were on base.|Run
+BABIP|batting average on balls in play|Batting average on balls that stay in the park.|It sits near .300 for almost everyone, so a very high or low one usually drifts back.|Regression to the mean; Batting average (AVG)
+Whiff rate||The share of swings that miss.|It shows how hard a pitcher is to hit.|Strikeout
+# Pitching and team numbers
+Earned run average (ERA)|ERA,ERA+|Runs a pitcher gives up for every nine innings, leaving out those that came from fielding errors. Lower is better.|About 4.2 is average in MLB. Good fielders behind him make it look better.|FIP (fielding independent pitching); WHIP
+FIP (fielding independent pitching)|FIP|What a pitcher's ERA should look like from the things he controls alone: strikeouts, walks and home runs.|If it is far below his ERA, he has probably been unlucky.|Earned run average (ERA); BABIP
+WHIP||Walks and hits allowed for each inning.|About 1.30 is average and under 1.10 is excellent.|Walk; Hit
+K-BB%|K−BB%,strikeout minus walk|The share of batters a pitcher strikes out minus the share he walks.|Few numbers tell sooner whether a pitcher is truly good.|Strikeout; Walk
+Run differential||Runs scored minus runs allowed over a season.|It is a better guide to the rest of the season than wins and losses are.|Pythagorean expectation; Run
+BaseRuns||How many runs a team should have scored and allowed from its hits, walks and outs, whatever order they came in.|A team far above it has been lucky with timing.|Run differential; Sequencing
+Sequencing||The order in which hits and walks happen. Three hits in one inning bring runs. Spread over three innings, they often bring none.|It is mostly luck, so it tends not to last.|BaseRuns
+Left on base (LOB%)|LOB%,strand rate|Of the runners a pitcher lets on base, the share who do not score.|About 72% is normal. Far above that usually comes back down.|Regression to the mean
+Defensive efficiency||Of all balls hit into play, the share the fielders turn into outs.|It is the simplest number for team fielding. About 70% is average.|BABIP
+WAR (wins above replacement)|WAR,wins above replacement|About how many more games a team won because it had this player instead of one from the minor leagues.|Two is a solid regular, five an All-Star and eight or more the best in the league.|wRC+ (weighted runs created plus)

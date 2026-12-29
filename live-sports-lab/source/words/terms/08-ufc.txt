@@ -1,0 +1,25 @@
+@ ufc
+# The basics
+Mixed martial arts (MMA)|MMA,mixed martial arts|A sport that allows punches, kicks, throws and grappling. The UFC is its biggest league.|A fighter has to be good, or at least safe, in every part of a fight.|Striking; Grappling
+Round|rounds|Five minutes of fighting, with one minute of rest after it. Most fights have three, and title fights and main events have five.|A fight can end at any second before that.|Decision
+Knockout (KO)|KO,knockout,knockouts|A strike leaves a fighter unable to go on.|In the heavier divisions it is the most common ending.|Technical knockout (TKO); Striking
+Technical knockout (TKO)|TKO,KO/TKO|The referee, a doctor or the corner stops the fight because a fighter can no longer defend himself.|In the records it counts together with knockouts.|Knockout (KO)
+Submission|submissions,tap out|Forcing an opponent to give up with a choke or a joint lock.|About one UFC fight in five or six ends this way.|Grappling
+Decision|unanimous decision,split decision|When a fight goes all the way, three judges choose the winner.|Unanimous means all three agree. Split means one saw it the other way.|Round; Ten-point must system
+Ten-point must system|10-9|The winner of each round gets ten points and the loser nine or fewer.|A fighter can lose the last round badly and still win.|Decision
+Takedown|takedowns,TD avg,TD acc.,TD def.|Bringing an opponent to the ground.|It takes away a good striker's best weapon.|Grappling; Takedown defense
+Takedown defense||How often a fighter stays on his feet when the other tries to take him down.|A striker with a high number gets to keep the fight where he wants it.|Takedown
+Grappling||Fighting at close range or on the ground: holds, throws, chokes and locks.|Good grapplers win even when they are the worse boxers.|Submission; Takedown
+Striking||Punches, kicks, elbows and knees.|Compare strikes landed with strikes taken to see who gets the better of it.|Significant strikes
+Weight class|weight division,divisions|Fighters meet opponents of about the same weight.|A pound or two can decide who may fight whom.|Weigh-in
+Weigh-in|weight cut|The day before the fight, both must be at or under the limit.|Many lose a lot of water to make it, and a hard cut can leave a fighter weak.|Weight class
+Main event||The last and biggest fight of the night.|It is set for five rounds.|Fight card; Round
+Fight card|undercard,prelims|All the fights of one evening.|The best-known names come last.|Main event
+Title defense|defenses,title reign|A champion wins a fight for his belt and keeps it.|The number of defenses is the usual way to compare champions.|Interim title
+Interim title|interim champion|A temporary belt when the champion is hurt or away.|The two holders are expected to meet later.|Title defense
+Pound for pound|pound-for-pound|A ranking of the best fighters if everyone weighed the same.|It is opinion, not a table.|Weight class
+# The numbers
+Significant strikes|SLpM,SApM,strikes landed|Strikes that matter: everything landed at a distance, and hard ones up close. The numbers here are per minute.|Landing more than you take is the simplest sign of a good striker.|Striking accuracy
+Striking accuracy|str. acc.,str. def.|The share of strikes thrown that land.|About 45% is typical. Defense is the share of the other fighter's strikes that miss.|Significant strikes
+Finish rate|finish %|The share of wins that end before the judges decide.|It tells whether a fighter tends to end things early.|Decision
+Reach|*reach|The length from fingertip to fingertip with arms spread.|A longer one lets a fighter hit without being hit.|Striking

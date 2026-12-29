@@ -1,0 +1,9 @@
+! tab.board: Every game today: the score, the clock and each team's chance to win.
+! tab.standings: Who is on top of each league, and who is likely to finish there.
+! tab.stats: Teams, players, deeper numbers and past champions, in every league.
+! tab.lab: Change the score, the clock or a team, and see how the chances move.
+! tab.highlights: The best plays and full recaps, playing right here.
+! tab.news: The latest stories from ESPN and other sports outlets.
+! tab.learn: Every sport from zero, with lessons, short films and a quiz.
+! tab.hub: Every league, team and season in numbers, with charts and forecasts.
+! tab.method: How the chances are worked out, and how often they were right.

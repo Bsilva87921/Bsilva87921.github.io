@@ -1,0 +1,98 @@
+# id | sports | title | channel | glossary terms it teaches (the first is the main one). A + before the id puts it in that sport's course.
+# "hub" is Numbers and odds. Every name and maker was checked with YouTube on December 29, 2026, and each one is asked again by the video job.
+@ football
++Ddwp1HyEFRE|football|The rules of American football|NL|Touchdown;Down;Field goal
+uM9iLQJzMO0|football|A guide to American football|LL|Down;First down;Touchdown
++kyyyrX8aAvI|football|What the downs are|ZG|Down;First down;Fourth down
+Q-PYegkkfq8|football|Football in two and a half minutes|BD|Down;Snap;Touchdown
+LSYvuQyWGDU|football|How football actually works|AB|Line of scrimmage;First down;Drive
++vOtI3GWrhlQ|football|Every position explained|SS|Quarterback;Running back;Wide receiver
+bo1NmuzyYPY|football|A guide to the NFL|LL|Super Bowl;Playoffs
++9l5C8cGMueY|football|Every NFL score ever|SB|Field goal;Safety (football);Two-point conversion
++F9H9LwGmc-0|football|The search for the saddest punt|SB|Punt;Fourth down;Field position
+@ basketball
++wYjp2zoqQrs|basketball|The rules of basketball|NL|Field goal (basketball);Personal foul;Free throw
+nOUbxC4ACN8|basketball|Rules, positions and scoring|AB|Three-pointer;Free throw
++2cHrXR29dmQ|basketball|Every position explained|SS|Point guard;Center (basketball)
+4lRJepOnh1k|basketball|The five positions|SM|Point guard;Center (basketball)
+J5chOUIMRbk|basketball|Positions in today's NBA|HG|Point guard;Sixth man
++j_Fh_yx0XAY|basketball|A guide to the pick and roll|BB|Pick and roll
+PokTDor4jCQ|basketball|How to attack a zone defense|BB|Possession
+33KdBfCfnI0|basketball|Who is the most average player in the NBA?|BB|Efficiency (EFF);Usage rate
++oUvvfHkXyOA|basketball|How data transformed the NBA|EC|Three-pointer;Effective field goal percentage (eFG%)
++66ko_cWSHBU|basketball,hub|The math behind basketball's wildest moves|TT|Pick and roll;Expected score
+2OSrvzNW9FE|basketball|Why a spinning ball curves|VE|Rebound
+@ baseball
++skOsApsF0jQ|baseball|The rules of baseball|NL|Inning;Out;Run
+E160D9rEY0M|baseball|Baseball rules, animated|OS|Strike;Strike zone;Out
+MjI5_eEO6H0|baseball|The unwritten rules of baseball|NL|Walk
+w92D8PseSAk|baseball|What is a balk?|ML|Starting pitcher
++S-pnuoPpmbI|baseball|Baseball statistics explained|FG|OPS (on-base plus slugging);WAR (wins above replacement);FIP (fielding independent pitching)
+WB-xLyVqV14|baseball|What the hitting numbers mean|NB|Batting average (AVG);On-base percentage (OBP);Slugging percentage (SLG)
++jclRUhi1EV4|baseball|The five hitting stats teams care about|SI|wOBA (weighted on-base average);wRC+ (weighted runs created plus)
+ri-8snMCl1U|baseball|Weighted on-base average|SI|wOBA (weighted on-base average)
+i5D9_NP2qU0|baseball|Weighted runs created plus|SI|wRC+ (weighted runs created plus)
+CmeOwZONRi8|baseball|What a hit should have been|SI|wOBA (weighted on-base average);Expected score
++nYfJaj7qYrY|baseball|What is FIP?|LI|FIP (fielding independent pitching);Earned run average (ERA)
+@ hockey
++nv2FUnHceqU|hockey|The rules of ice hockey|NL|Goal (hockey);Period;Puck
+JFaPf7Kl6aU|hockey|Hockey rules, animated|OS|Offside (hockey);Icing
+5Mo-JRoWNKU|hockey|Nine basic rules|BH|Penalty (hockey);Offside (hockey)
++pz0zpgGqR9o|hockey|What is offside?|BH|Offside (hockey)
++NbRI-R_5Fxs|hockey|What is icing?|BH|Icing
+70_gXLIoQ4M|hockey|What is a shot on goal?|BH|Shot on goal
+wpwAsU2vv50|hockey|The basics from an NHL video coach|IC|Faceoff;Power play
++HAriFXCUMxk|hockey|How a power play works|DD|Power play;Penalty kill
++sjCihAUbhtY|hockey|What are expected goals?|MS|Shooting percentage;Goaltender
+G47lU3CSbkE|hockey|A first look at hockey analytics|WP|Shot share;PDO
+@ soccer
++qknP-E-vPQ4|soccer|How to play soccer|WH|Goal (soccer);Goalkeeper
++vffI6MjQG5I|soccer|How to understand offside|PS|Offside
+dlDHJxzb7nE|soccer|What are semi-automated offsides?|TI|Offside;Video assistant referee (VAR)
++zSaeaFcm1SY|soccer|What is xG?|TI|Expected goals (xG)
+w7zPZsLGK18|soccer|Expected goals, from the people who count them|OP|Expected goals (xG)
+H4kNa1cUvZM|soccer|Expected assists|OP|Expected goals (xG)
++5QRWryN3okY|soccer|What is gegenpressing?|TI|Ball possession
+t8jPSUQzyBE|soccer|What is a false nine?|TI|Goal (soccer)
+v30OKYiR-s0|soccer|What happened to teams with two strikers?|TI|Goal (soccer)
+x9myS_IyEYo|soccer|Playing styles explained|OP|Ball possession
++m57cimnJ7fc|soccer|The "impossible" free kick|TE|Set piece
+@ tennis
++1P_Das6OjAk|tennis|The rules of tennis|NL|Point (tennis);Game (tennis);Set
+jrhM3k84YJU|tennis|Scoring, terms and more|ET|Set;Tiebreak;Serve
++59VbaRtzid8|tennis|How to read a tennis scoreboard|TN|Set;Tiebreak
++H7TjRF8ShHI|tennis|The tournaments explained|SM|Grand Slam;Masters 1000;ATP and WTA
++wXzOZO5aib0|tennis|How the rankings work|SM|Ranking points;ATP and WTA
+QZS9mhAZ-Js|tennis|The race to the finals|BT|Ranking points
+m6AhzTxzDlw|tennis|The 52-week ranking, step by step|SC|Ranking points
+WgmzdLQ4hdQ|tennis|Forehand, backhand and serve in ten minutes|ET|Serve
+cJCyMldkGM8|tennis|How to hold the racket|ET|Winner (tennis)
+FKtqaKjZVPs|tennis|How to hit a serve|ET|Serve;Ace
+@ golf
++RM59xVNSArA|golf|Scoring for beginners|MG|Par;Birdie;Bogey
+2zYzPoh-i5U|golf|Every scoring word|GB|Eagle;Birdie;Par
++TsyKOhLRNNo|golf|The scorecard, explained simply|GX|Par;Stroke
+rcTMCRLYpTU|golf|Scorecards and handicaps|CS|Stroke;Par
++fcjaxC-e8oY|golf|Why golf balls have dimples|US|Driving distance
+L9_e1a9_OOQ|golf|How a putting green is built|US|Green;Putt
++me5gjIUe1Ks|golf|How to swing a golf club|RS|Fairway;Stroke
+BBbSwvV3bJI|golf|How to hit a driver long and straight|RS|Driving distance;Driving accuracy
+tGTLxIC66WE|golf|The shots every golfer needs|RS|Approach play;Bunker
+@ ufc
++YWRfZMgmOLo|ufc|Every UFC rule|XT|Mixed martial arts (MMA);Weight class;Submission
+a9ExbVmhPpc|ufc|The rules of mixed martial arts|MA|Round;Knockout (KO);Decision
++pxHxV4PbvJ8|ufc|How judging works, in five minutes|MW|Ten-point must system;Decision
++g23NNrDPgAU|ufc|How to read a scorecard|IM|Ten-point must system;Round
+@ hub
++GTaAWtuLHuo|hub|How Elo ratings are worked out|SL|Elo rating
+AsYfbmp0To0|hub,tennis|The Elo system for chess and beyond|SN|Elo rating
++w_rC8MHgdCM|hub|The moneyline and the spread|BS|Moneyline;Point spread
++OyddY7DlV58|hub|Probability: rules and patterns|CC|Win probability
+jL9en6NvQfk|hub|Randomness|CC|Sample size;Simulation
++uAxyI_XfqXk|hub|Z-scores and percentiles|CC|Percentile
+GtV-VYdNt_g|hub|Correlation doesn't equal causation|CC|Correlation
++xZ_z8KWkhXE|hub|Correlation, clearly explained|SQ|Correlation
+WWqE7YHR4Jc|hub|Regression|CC|Regression to the mean
++uJFdLKkuYc4|hub|When predictions succeed|CC|Calibration;Brier score;Backtest
+fSytzGwwBVw|hub|Cross-validation|SQ|Backtest
+hRAFPdDppzs|hub|Accuracy and precision|TE|Calibration

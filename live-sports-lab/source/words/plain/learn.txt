@@ -1,0 +1,24 @@
+! what: This is where you learn the games. Every word on the site is explained here, with video lessons, half-minute films, a course for each sport and a quiz.
+! why: Sports are more fun when you know what you are looking at. Nobody is born knowing what a third down is.
+! words: Win probability; Touchdown; Offside; Break of serve
+! tab.start: Something new every day, and the quickest way in.
+! tab.words: Every word and number, from A to Z.
+! tab.videos: Lessons and clips, sorted by sport.
+! tab.courses: Each sport from the first rule to the deep numbers.
+! tab.practice: A quiz, flash cards and a guessing game.
+? How does football work? | courses ~ Courses
+? What does offside mean? | word: Offside
+? Can I test myself? | practice ~ Practice
+@ *
+= Glossary
+Every word on the site, explained in plain language.
+= Videos
+Lessons, highlights and short films about each sport.
+= Courses
+Each sport from zero, one short lesson after another.
+= Practice
+Short games to check what you know.
+= Explainers
+One idea each, in half a minute.
+= Reels
+Short films to swipe through.

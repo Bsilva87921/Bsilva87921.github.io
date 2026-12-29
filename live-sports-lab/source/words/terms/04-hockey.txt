@@ -1,0 +1,31 @@
+@ hockey
+# The basics
+Goal (hockey)|*goal|Getting the puck over the line and into the net. It is worth one.|NHL teams score about three a game, so one lucky bounce can decide it.|Shot on goal; Assist (hockey)
+Puck||The flat rubber disc the game is played with.|Holding on to it is the surest way to stop the other team from scoring.|Faceoff
+Assist (hockey)|*assist|A pass that leads to a goal. Up to two players can get one on the same goal.|Goals and assists together are a player's points.|Points (hockey)
+Points (hockey)|*points|For a player, goals plus assists. For a team, two for a win and one for a loss after regular time.|A hundred points in a season is excellent for a player and very good for a team.|Goal (hockey); Overtime loss (OTL)
+Power play|power plays,man advantage,PP%|Playing with more skaters because an opponent is in the penalty box, usually for two minutes.|Teams score on about one in five.|Penalty (hockey); Penalty kill
+Penalty kill|short-handed,shorthanded,PK%|Defending with fewer players while a teammate is in the penalty box.|Good teams stop about eight in ten power plays.|Power play
+Penalty (hockey)|*penalty,penalty minutes,PIM|Breaking a rule sends a player off the ice for two minutes or more.|His team plays short until he returns or the other side scores.|Power play
+Goaltender|goalie,goalies,netminder|The player who guards the net.|He affects a single game more than anyone else on the ice.|Save percentage (SV%); Goals-against average (GAA)
+Empty net|pulled goalie,pulling the goalie|Taking the goaltender off for an extra attacker, usually when a team trails in the last minutes.|It makes a tying goal more likely, and also a goal for the other side.|Goaltender
+Faceoff|faceoffs,FO%|Dropping the puck between two players to start play.|Winning it means having the puck first. Most teams win close to half.|Puck
+Icing||Shooting the puck from your own half all the way down the ice past the goal line.|Play stops, the faceoff comes back to your end and you may not change tired players.|Faceoff
+Offside (hockey)|*offside|Entering the attacking zone before the puck does.|It stops the attack at the blue line.|Icing
+Period|periods|One of the three 20-minute parts of a hockey game.|A tied regular-season game goes to a short overtime and then a shootout.|Overtime (hockey)
+Overtime (hockey)|*OT hockey|Extra time when the score is level. In the regular season it is five minutes with three skaters a side, and the first goal wins.|In the playoffs they play full 20-minute periods until someone scores.|Shootout (hockey); Period
+Shootout (hockey)|*shootout hockey|One-on-one tries against the goaltender when overtime does not settle a regular-season game.|It is close to a coin toss.|Overtime (hockey)
+Overtime loss (OTL)|OTL,overtime loss|Losing after regular time. The team still gets one point.|That is why the standings show three numbers: wins, losses and overtime losses.|Points (hockey)
+Hat trick|hat tricks|Three goals by one player in a game.|Fans throw their hats on the ice.|Goal (hockey)
+Stanley Cup|stanley cups|The trophy for the NHL champion, won in the last of four playoff rounds.|It dates from 1893, longer ago than any other big trophy in North American team sports.|Playoffs
+# The numbers
+Shot on goal|shots on goal,SOG|A shot that goes in or that the goaltender has to save.|Teams take about 28 a game.|Save percentage (SV%)
+Save percentage (SV%)|SV%,save percentage,saves|Of the shots he faced, the share the goaltender stopped.|About .900 is average now. A difference of .010 is large over a season.|Goaltender; Goals saved above average (GSAA)
+Goals-against average (GAA)|GAA|Goals a goaltender lets in for every 60 minutes.|It depends on the team in front of him, so check save percentage too.|Save percentage (SV%)
+Goals saved above average (GSAA)|GSAA|How many more goals a goaltender stopped than an average one would have on the same number of shots.|Ten in a season is very good.|Save percentage (SV%)
+Shooting percentage|S%,SPCT|Goals divided by shots on goal.|About 10% is normal. A player far above that usually cools off.|Regression to the mean; Shot on goal
+PDO||A team's shooting percentage added to its save percentage. The average is always 100.|Far above 100 is mostly luck and tends to fall back.|Shooting percentage; Save percentage (SV%)
+Shot share|SF%|Of all the shots in a team's games, the share it took itself.|Above 50% means it had the puck more, which lasts better than goals do.|Shot on goal
+Points per 60|P/60,G/60,A/60,per 60 minutes|Goals, assists or points for every 60 minutes on the ice.|It compares a star who plays 22 minutes with someone who plays 12.|Points (hockey)
+Time on ice (TOI)|TOI,ice time|How long a player plays in a game.|It is a good sign of how much the coach trusts him.|Points per 60
+Plus-minus (hockey)|*plus-minus hockey|Goals scored minus goals allowed while a player is on the ice, leaving out power plays.|It says as much about his teammates as about him.|Shot share

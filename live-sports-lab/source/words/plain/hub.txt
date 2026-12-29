@@ -1,0 +1,3 @@
+! what: This is every number the Sports Lab keeps: how each league, team and season has done, with charts, statistics and tested forecasts.
+! why: One season can fool you. Twenty of them show what is normal, what is rare and what is likely to come next.
+! words: Correlation; Percentile; Regression to the mean; Backtest

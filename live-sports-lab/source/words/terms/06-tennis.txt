@@ -1,0 +1,22 @@
+@ tennis
+# The basics
+Point (tennis)|*tennis scoring,*love,*deuce|Points in tennis are called 15, 30 and 40, then game. Zero is called love, and 40 to 40 is deuce.|From deuce a player has to win two points in a row.|Game (tennis)
+Game (tennis)|*game|At least four points, won by two or more. One player serves the whole game.|Winning your own service games is called holding, and winning the other player's is a break.|Break of serve; Set
+Set|sets|Six games, won by two or more. At six games each, a tiebreak usually decides it.|Most matches go to whoever wins two sets. Men play up to five at the four majors.|Tiebreak; Game (tennis)
+Tiebreak|tiebreaks|A short game to settle a set at six games each. First to seven points, ahead by two.|It is close to a coin flip between even players, and slightly better for a big server.|Set
+Serve|serves,serving|The shot that starts each point. A player has two tries.|The server wins more points than he loses at almost every level.|Ace; Serve points won
+Ace|aces|A serve the other player cannot touch.|It is a free point, and more common on fast courts.|Serve
+Double fault|double faults|Missing both serves, which gives the point away.|It often comes from nerves or from a risky second serve.|Serve
+Break of serve|break point,break points,breaks|Winning a game that the other player served.|One break is often enough to win a set.|Game (tennis)
+Unforced error|unforced errors|A mistake made without pressure from the other player.|Whoever counts them has to judge, so compare them only within one match.|Winner (tennis)
+Winner (tennis)|*winners|A shot the other player cannot reach.|Compare it with unforced errors to see whether attacking paid off.|Unforced error
+Grand Slam|grand slams,slams|The four biggest tournaments: the Australian Open, Roland Garros, Wimbledon and the US Open.|They pay the most ranking points and prize money, and they decide how careers are remembered.|Ranking points
+Seeding|seeds,seeded|Placing the best-ranked players in the draw so they cannot meet early.|A good seed means easier first rounds.|Ranking points
+Masters 1000|masters,WTA 1000|The biggest events after the majors, with 1,000 ranking points for the winner.|Almost all the best players enter.|Ranking points; Grand Slam
+ATP and WTA|ATP,WTA|The ATP runs the men's tour and the WTA the women's.|Each keeps its own rankings.|Ranking points
+Ranking points||Points earned at tournaments over the last 52 weeks. They decide the world rankings.|A player has to earn last year's points again or drop.|Seeding; Surface Elo
+# The numbers
+Serve points won|serve-point,service points|The share of points a player wins when serving. On tour men win about 64% and women about 56%.|A point or two more turns an even match into a likely win.|Serve; Markov chain
+Surface|clay,grass court,hard court|What the court is made of: hard, clay or grass. Clay is slow and bounces high, grass is quick and low.|Some players are far better on one than on another.|Surface Elo
+Surface Elo|clay elo,grass elo,hard elo|A rating made only from matches on one surface.|It tells more about the next match than the world ranking does.|Elo rating; Surface
+Markov chain||A way to work out the chance of winning a match from the chance of winning each point, step by step: point, game, set, match.|Small edges on each point grow into large ones over a match.|Serve points won

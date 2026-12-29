@@ -1,0 +1,42 @@
+@ all
+# Chances and odds
+Win probability|chance to win,win chance,win prob|How often a team would win if the same game were played many times from this moment. At 70%, about seven times in ten.|A team at 30% still wins three times in ten, so an upset does not mean the number was wrong.|Calibration; Favorite
+Favorite|favorites,underdog,underdogs|The side more likely to win. The other is the underdog.|Favorites win about two games in three in the NFL and the NBA, and less in baseball and hockey.|Win probability; Upset
+Upset|upsets|A win by the side that was less likely to win.|Many of them are ordinary: a 35% side wins more than one time in three.|Favorite
+Moneyline|moneylines|A bet on who wins, whatever the score. Minus 150 means risking 150 to win 100, and plus 130 means risking 100 to win 130.|You can turn it into a chance: minus 150 is about 60%.|Implied probability; Point spread
+Implied probability||The chance a betting price stands for.|Bookmakers add their margin, so the chances for both sides add up to a little more than 100%.|Moneyline; Vig (bookmaker's margin)
+Vig (bookmaker's margin)|vig,juice|The bookmaker's cut, built into the prices.|It is the reason most bettors lose money over time.|Implied probability
+Over/under|total points line|A bet on whether both teams together score more or fewer points than a set number.|It shows what kind of game people expect: open or tight.|Point spread
+Home edge|home advantage,home-field advantage,home field|The extra chance of winning a team has at home. It is worth about two points in the NFL and the NBA.|Travel, the crowd and familiar surroundings all help. It has been shrinking for years.|Neutral site
+Neutral site||A game at a place that is home to neither team.|There is no home edge to add.|Home edge
+Rest advantage|bye week,short rest,days of rest|Having had more days off than the opponent.|It matters most for teams that played the night before.|Home edge
+# Ratings and models
+Power rating|power ratings,team rating,power index|How many points, runs or goals better than an average team this one is, on a neutral field.|Take one rating from another and you have the expected margin.|Strength of schedule; Regression to the mean
+Elo rating|elo,elo ratings|A score that goes up after each win and down after each loss, more when the result is a surprise.|It began in chess. The gap between two ratings gives the chance to win.|Power rating
+Pythagorean expectation|pythagorean,pythag|The share of games a team should have won, worked out from the points it scored and allowed.|Teams above it have usually won a lot of close games, and that tends not to last.|Regression to the mean
+SRS (Simple Rating System)|SRS,simple rating|A team's average margin, corrected for how good its opponents were.|A small win over a strong team can count for more than a big one over a weak team.|Strength of schedule; Power rating
+Strength of schedule|schedule strength,SOS|How good a team's opponents have been.|A 5 and 1 record against weak teams says less than it seems.|SRS (Simple Rating System)
+Regression to the mean|regressed,regress|Very good and very bad stretches tend to be followed by more ordinary ones, because luck was part of them.|It is why early-season numbers are pulled toward the average.|Sample size
+Sample size||How many games or tries a number is based on.|Three games say little and fifty say a lot.|Regression to the mean
+Brier score|brier|A mark for predictions: the average of how far each chance was from what happened, squared. Zero is perfect, and 0.25 is what you get by always saying 50%.|Lower is better. A good NFL model scores around 0.21.|Calibration
+Calibration|calibrated|Whether chances mean what they say: things given 70% should happen about 70% of the time.|A model can pick many winners and still be too sure of itself.|Brier score
+Backtest|backtesting|Trying a model on past games using only what was known before each one.|If it could not predict the past, do not trust it with the future.|Brier score
+Simulation|simulated,monte carlo|Playing a game or a season thousands of times in the computer and counting what happens.|That is how the season odds here are made.|Win probability
+Brownian-motion model|brownian|A way to turn a lead and the time left into a chance to win. The score is treated as wandering up and down, with less room to wander as time runs out.|It is simple, and it fits football and basketball well.|Win probability
+Poisson model|poisson|A formula for how often rare things happen in a given time, such as goals in a match.|It suits soccer and hockey, where scores are low.|Attack strength; Win probability
+80% range|80-percent range,likely range|The middle of the outcomes: four in five simulated results land inside it.|One in five should fall outside. That is what the number means.|Simulation
+Expected score||The average final score the model sees.|Real scores differ from it most of the time.|Win probability
+Correlation|correlation coefficient|How closely two numbers move together, from minus 1 to plus 1. Zero means no link.|A link does not prove that one causes the other.|Sample size
+Percentile|percentiles|How many out of a hundred are below. The 90th percentile beats ninety of them.|It puts very different numbers on the same scale.|Correlation
+Parity|noll-scully|How even a league is.|When it is high, any team can beat any other and seasons are harder to predict.|Regression to the mean
+# The season
+Record|records|Wins and losses, written wins first. In some sports ties or draws are added.|Early in a season it says less than the scoring margin does.|Win percentage
+Win percentage|win %,winning percentage|Wins divided by games played.|It lets you compare teams that have played a different number of games.|Record
+Playoffs|postseason,playoff,playoff odds|The knockout games after the regular season that decide the champion.|More teams reach them than used to.|Seed
+Seed|seeds,top seed|A team's place in the playoff order.|A higher one usually means easier opponents and more games at home.|Playoffs; Home edge
+Clinch|clinched|To make sure of a place or a title before the season is over.|From then on many teams rest their best players.|Playoffs
+Standings|the table,league table|The list of teams in order of their results.|Look at the games played too, because teams do not always have the same number.|Record
+Garbage time||The last part of a game that is already decided.|Numbers piled up here say little about how good a team is.|Win probability
+Clutch||Close games in their last minutes.|Teams differ less here than people think. Most of it is luck.|Regression to the mean
+Squad depth|bench,depth|How good the players are who do not start.|It counts in long seasons and when stars are hurt.|Rest advantage
+Momentum|hot hand,winning streak|The idea that success brings more success.|Studies find little of it in most sports once you know how good the teams are.|Regression to the mean; Sample size

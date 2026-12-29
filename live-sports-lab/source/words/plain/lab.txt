@@ -1,0 +1,382 @@
+! what: This is a live scoreboard with a brain. For every game it shows the score and works out each team's chance to win, and it lets you change things to see what would happen.
+! why: A score tells you who leads. The chance to win tells you how safe that lead is, and what could still turn the game.
+! head: Tap any game to open it. A bar shows who is more likely to win: the longer side is ahead.
+! words: Win probability; Favorite; Upset; Point spread; Power rating; Regression to the mean
+? Which games are on right now? | board ~ Today across the sports world
+? Who will finish first in the league? | standings ~ Standings, ratings & projections
+? What if my team scores next? | lab ~ Hypothesis lab
+? Which teams are really the best? | stats ~ Stats center
+? Where can I watch highlights? | highlights ~ Highlights
+? How often are these chances right? | method ~ Track record
+? What does "win probability" mean? | word: Win probability
+? What is a point spread? | word: Point spread
+? How does the lab work out a chance? | method ~ How it works
+@ board
+= Today across the sports world
+: Today's games
+All the games of the day in one place. Each card is one game.
+> The number beside a team is its chance to win. The bar shows the same thing: the longer part belongs to the team more likely to win.
+* You can see at a glance which games are close and which are nearly decided.
+= /^Games matching/
+Every game with that team in it.
+= /^(NFL|MLB|NBA|WNBA|NHL|MLS|College Football|Premier League|LaLiga|Serie A|Bundesliga|Ligue 1|Champions League|NCAAF|EPL|UCL)$/
+Only the games of this league. Tap "All sports" above to see everything again.
+= Every game at a glance
+: Swipe through the big games
+One large card for each game, with the score and both chances to win.
+> Drag sideways or tap the arrows to turn it. Tap a card to open the game.
+= Top-ranked matchups
+: The biggest games
+The games with the best teams, best first.
+> The small number beside a name is the team's rank in its league.
+= Live now
+Games being played at this moment. The chances change with every refresh.
+> The words under the teams say what is happening: the inning, the down or the minute.
+= In progress at capture
+Games that were being played when this copy was saved.
+= /^Upcoming/
+Games that have not started yet.
+> The chance comes from how good the two teams are, who is at home and, early in a season, the betting line.
+= Final
+Finished games. "Upset" means the team that was less likely to win won.
+> The chance shown is the one from before the game.
+= Tennis, UFC & golf
+Sports for single players. They have their own cards.
+= Tennis
+Matches being played now, with sets and games.
+> A line like 6-4 3-2 means the first set went 6 to 4 and the second stands at 3 to 2.
+= UFC
+The next fight night, or the last one, with who fights whom.
+= Golf
+Who is leading the tournament.
+> Scores are strokes against par, so a bigger minus is better. E means even with par.
+= Today by sport
+How many games each sport has today. Tap a picture to see only that sport.
+$ /^Live (now|at capture)/ | How many games are being played.
+$ /^Biggest swing/ | The team whose chance has moved most since the game began.
+$ /^Biggest recent upset/ | The least expected winner of the last days, with the chance it had before the game.
+$ /^Biggest model.line gap/ | Where this site and the betting market disagree most. A big gap often means one of them knows something the other does not.
+= /win chance for every lead and time left/
+: What every lead is worth
+How likely a win is for each lead at each moment of the game. The outlined square is where the game stands now.
+> Going right the clock runs down. Going up the lead grows. Stronger color means a more certain winner.
+* A ten-point lead means little early on and nearly everything at the end.
+= Model versus the pregame line
+: This site's guess next to the betting line
+Two forecasts of the same game: ours, and what betting prices say.
+= How the models saw it before the game
+What the two forecasts said before it started.
+= /win probability this session/
+: How the chance has moved
+The chance to win since you opened the page.
+= /^How it ends/
+The game was played out thousands of times from here. Taller bars are results that came up more often.
+@ standings
+= Standings, ratings & projections
+: The table, and where it is heading
+Who has won most so far, how good each team really is, and where it will probably finish.
+> Each row is a team. The last columns say how often it reached that place when the rest of the season was played 1,600 times in the computer.
+* A team can be lucky early on. The rating shows who is likely to keep winning.
+= Season what-if
+Change one team or decide some games yourself, and the whole table is worked out again.
+> Move the slider to the right to make the team better. Small numbers in the table show what changed.
+= Power ratings
+: Which teams are really strongest
+How much better or worse than an average team each one is. The highest bar is the strongest team.
+> Zero is an average team. A team at plus 5 should beat an average one by about 5.
+* Subtract two teams' numbers and you get the margin to expect.
+& Team | Pick the team you want to change.
+& Lock upcoming results | Decide who wins these games. "Model" leaves it to the computer.
+$ Lock upcoming results | Decide who wins these games. "Model" leaves it to the computer.
+$ Team | Pick the team you want to change.
+$ /^Rating shift for/ | Make the team better or worse, as if a star came back or got hurt.
+@ lab
+= Hypothesis lab
+: Try your own what-if
+Pick two teams, set the score and the clock, and see each side's chance to win.
+> Start with the teams, then change the score. Every change gives a new answer right away.
+* It is the quickest way to feel what a lead, a star or a minute is worth.
+= Scenario result
+The answer: each side's chance to win from the game you set up.
+> The change under each number compares it with where you started.
+= Conditional landscape
+: Every lead at every moment
+The chance to win for each lead and each time left, with the strengths you chose.
+> The outlined square is your game. Stronger color means a more certain winner.
+= Tennis match lab
+Set how well each player serves and what the score is. You get the chance to win the match.
+> On tour, men win about 64 of 100 points on their own serve and women about 56.
+= /^How much does A's serve matter/
+How the chance changes if player A serves better or worse.
+> Follow the line to the right: a few more points won on serve make a big difference.
+= /^Every scoreline/
+The chance to win at each score and each minute.
+@ *
+= What-if simulator
+: Change this game and see
+Set another score, clock or team strength, and the chances are worked out again.
+> Try a button first, such as "scores a touchdown". Reset brings the real game back.
+= Scenario result
+The answer: each side's chance to win from the game you set up.
+> The change under each number compares it with where you started.
+= Conditional landscape
+: Every lead at every moment
+The chance to win for each lead and each time left.
+> The outlined square is your game. Stronger color means a more certain winner.
+= /^Every scoreline/
+The chance to win at each score and each minute.
+= /^Win probability, play by play/
+: How the game turned
+Each team's chance to win after every play. Big jumps are the plays that decided it.
+> When the line is high the home team was ahead. When it is low the visitors were.
+= /^Win probability/
+: How the chance has moved
+Each team's chance to win over time.
+> When the line is high the home team is more likely to win. When it is low the visitors are.
+= In the news
+The latest stories about these two teams.
+$ /^Draw$/ | The chance that nobody wins.
+$ / win$/ | Out of 100 games like this one, about {n} go to this team.
+$ /^Player [AB]$/ | The chance to win the match.
+$ /rating shift$/ | Make the team better or worse, as if a star were out or back.
+$ /^Scoring pace/ | A faster game brings more points and more surprises.
+$ /^Time left in period/ | How much of this quarter or period is left.
+$ /^Minute$/ | The minute of the match.
+$ /^[AB] wins serve points/ | How many of 100 points the player wins when serving.
+$ Score | The score you want to start from.
+$ /^(Game|Match) clock/ | How much time is left.
+$ Inning | Which inning it is, and who is at bat.
+$ Possession | Who has the ball.
+$ Special teams | Whether one side has an extra skater.
+$ Red cards | Players sent off. A team with fewer players scores less.
+$ /^Team strength/ | Make either team better or worse than it is.
+$ /^Scenario library/ | Ready-made situations. Tap one and the game changes at once.
+$ /^Conditions/ | Things that last the whole match.
+$ Match scenarios | Ready-made scores to start from.
+$ Live score | The score to start from.
+$ League | Pick the league first.
+$ Home | The team playing in its own stadium. That helps a little.
+$ /^Away/ | The visiting team.
+@ stats
+= Stats center
+: Every number on teams and players
+Pick a league, then a section: teams, players, deeper numbers or history.
+> Tap a column heading to sort. "Chart" draws the table and "Heat" colors it.
+= Power index
+: The best teams in one number
+One score for each team, from its scoring margin, the wins it deserved and its record. 50 is average.
+> A team 15 points above 50 is much better than most. The columns beside it show what the score is made of.
+= /^Metric guide/
+: What each number means
+Every number on this page, what it tells you and how it is worked out.
+= /season by season$/
+: This team, year after year
+How the team did in each season.
+= /titles by franchise$|^(Super Bowls|Stanley Cups|MLS Cups|European Cups) by franchise$/
+: Who has won the most titles
+Every team that has been champion, with the most successful first.
+= Champions by season
+Who won it each year, newest first.
+= Champions by year
+Who won it each year, newest first.
+= Title timeline
+: Every title on one line
+One mark for each title, from the first to the latest. You can see when a team ruled.
+= Championships & postseason
+Titles, finals and playoff years, from the first season on.
+= League history analytics
+: How the league has changed
+Scoring, luck and how even the league was, season by season.
+= Parity by season
+: How even the league was
+A low number means any team could beat any other. A high one means the same teams kept winning.
+> At 1.0 the results are as spread out as coin flips would make them.
+= Does luck carry over?
+Whether teams that were lucky one year are lucky the next. Mostly they are not.
+> Each dot is a team. If the dots form no line, last year's luck says nothing about this year.
+* It is a good reason not to trust a team that keeps winning close games.
+= Record vs Pythagorean expectation
+: Wins, next to the wins they earned
+Who has won more or less often than their scoring deserves.
+> Teams above the line have been lucky in close games. Those below have been unlucky.
+= Points vs goal-based expectation
+: Points, next to the points they earned
+Who has more or fewer points than their goals deserve.
+> Teams above the line have been lucky in close matches. Those below have been unlucky.
+= Schedule-adjusted ratings
+: How good, once opponents are counted
+Each team's strength, corrected for how hard its games were.
+= Offense vs defense
+: Who attacks and who defends
+Each dot is a team. Up and to the right is best: it scores a lot and allows little.
+= Attack vs defense strength
+: Who attacks and who defends
+Each dot is a team. Up and to the right is best: it scores a lot and allows little.
+= Efficiency landscape
+: How good with the ball and without it
+Each dot is a team, measured for every 100 times it has the ball.
+> Up and to the right is best.
+= Scoring margin by season
+How much teams won or lost by, on average, each year.
+= Win % by season
+The share of games won each year.
+= Points per game by season
+Points taken from each game, year by year.
+= Turnover margin
+: Who keeps the ball
+How many more times a team wins the ball than loses it.
+= Luck vs control (PDO vs shot share)
+: Good, or just lucky?
+Teams on the right control the game. Teams at the top have had the bounces, which seldom lasts.
+= Sequencing and pitching luck
+: Luck with timing
+Whether hits and walks came at the right moments. Mostly that is chance and evens out.
+= Compare any two stats
+Pick two numbers and see each player as a dot. Dots that stand apart are unusual players.
+= Efficiency vs scoring
+Who scores a lot, and who does it without wasting shots.
+> Up and to the right is best: many points on good shots.
+= Stat explorer
+Pick any number and see every team in order.
+= Striker or grappler?
+How each fighter wins: standing up or on the ground.
+= How they win
+How often each fighter wins by knockout, by submission or on the judges' cards.
+= Defensive profile
+How well each fighter avoids strikes and takedowns.
+= Career fight statistics
+Strikes, takedowns and finishes over a whole career.
+= Longest title reigns
+Who held a belt longest.
+= Most UFC title-fight wins
+Who has won the most fights for a belt.
+= Championship careers
+Every champion, with reigns and defenses.
+= Current champions
+Who holds each belt today.
+= Title lineage
+Who took the belt from whom.
+= Title turnover by division
+How often each belt changes hands.
+= Form vs ranking
+: Playing better or worse than the ranking
+The ranking counts a whole year. Form counts recent matches more.
+> Players above the line are better right now than their rank says.
+= Head-to-head win probability
+: Who would beat whom
+The chance that the player in the row beats the player in the column.
+= Surface specialists
+: Better on one kind of court
+Who gets much better, or worse, on clay or grass.
+= Grand Slam titles, Open Era
+Who has won the four biggest tournaments most often since 1968.
+= Major champions
+Who has won the most majors.
+= Major champions by year
+Who won each major, newest first.
+= Strokes gained
+: Where the best players gain
+How many strokes a player gains on the others, with each kind of shot.
+> Plus is good. A player can be great off the tee and poor on the green.
+= What tracks scoring average
+: What good scores come from
+Which skills go together with low scores.
+= Ball-striking vs putting
+: Long game against putting
+Who wins with the long shots, and who with the putter.
+= Distance vs accuracy
+: Hit it far or hit it straight
+Long hitters on one side, straight hitters on the other. Few are both.
+= /PGA Tour winners$/
+Who won each tournament this season.
+= Men's professional golf
+The world's best golfers and this season's numbers.
+= Goals
+Who has scored most.
+$ Best season | The team's best year in these records.
+$ /^Best seasons$/ | The best single years of any team.
+$ /^Worst seasons$/ | The worst single years of any team.
+$ /^Best \d-season runs$/ | The best stretches of years in a row.
+$ Biggest turnarounds | Teams that improved most from one year to the next.
+$ Steepest collapses | Teams that fell most from one year to the next.
+$ /^Different (champions|major winners)/ | How many different winners there have been. More means a more open race.
+$ Effective contenders | About how many teams or players really had a chance.
+$ /^Longest wait/ | The past winner that has gone longest without another title.
+$ /^Most .*(titles|Bowls|Cups|majors|Slams|wins)/ | The record holder.
+$ /^Top 3 . top 10 share/ | How much of all the points the best few hold.
+$ /share of top-100 points$/ | How far the leader is ahead of everyone else.
+$ Biggest climber this week | Who gained the most places in the ranking.
+$ /^Better than the ranking says/ | Players in better form than their rank.
+$ Ranking ahead of form | Players whose rank is better than their form.
+$ Reigning champion | Who holds the title now.
+$ Champion | Who holds the title now.
+$ No. 1 contender | Who is next in line for the belt.
+$ World No. 1 | First in the official ranking.
+$ Elo No. 1 | The best player by recent form.
+$ /^Points (per game|above expectation)$/ | How the team does in an average match.
+$ /^Win %$/ | Of 100 games, about {n} are wins.
+$ /^Typical Pythagorean miss/ | How far real wins usually are from the wins the scoring deserves.
+$ /^Wins above Pythagorean/ | How many more games the team won than its scoring deserved.
+$ Nations in the top 100 | How many countries the hundred best players come from.
+$ Top-10 average age | How old the ten best players are, on average.
+$ Latest Slam champion | Who won the most recent of the four biggest tournaments.
+$ Majors held by the top 10 | How many of the big titles today's ten best players have won.
+$ /PGA Tour events$/ | How many tournaments have been played this season.
+$ Latest major | Who won the most recent of the four biggest tournaments.
+$ /^20\d\d majors$/ | Who won this year's four biggest tournaments.
+$ Average record of the ranked | The usual number of wins and losses among ranked fighters.
+$ /^Title changes since/ | How often a belt has moved to a new champion.
+$ Most defenses in one reign | The champion who kept the belt through the most fights.
+$ Title reigns on record | How many times someone has held a belt.
+$ Two-division champions | Fighters who have been champion at two weights.
+@ highlights
+= Highlights
+The best plays and recaps from each sport's own channel and from sports newsrooms. They play right here.
+> Pick a sport, then swipe the row or tap "Open Reels" to watch one after the other.
+= Your teams
+Clips about the teams you follow. Tap the star beside a team anywhere to follow it.
+= Learn the game
+: How the game works
+Short lessons, from the first rule to the numbers experts use.
+@ news
+= Sports news
+The newest stories. "Full article" means you can read all of it here.
+@ method
+= How it works
+What the lab does with the scores, in plain words first and in full below.
+= Data
+Scores, tables and statistics come from ESPN and are read again every 30 seconds while games are on.
+= Photography
+Who took the pictures on this site.
+= Featured games
+How the lab picks the big game at the top: the best-ranked teams come first.
+= Team ratings
+How good a team is, in points better than an average one. Short streaks count less until there are more games.
+= Live win probability
+How the score, the clock and the strength of both teams become one chance to win.
+= Conditional hypotheses
+What happens when you change the score, the clock or a team.
+= Stats center
+Where the numbers on teams and players come from, and how the deeper ones are worked out.
+= Championships and postseason
+Where the lists of champions come from.
+= Tennis, golf and UFC
+What the pages for single-player sports are made of.
+= Limits
+What the lab does not know. Read this before you trust a number too much.
+= Track record
+: How often the lab was right
+Every finished game checked against what the lab said before it. The numbers are kept, good or bad.
+> If things given a 70% chance happen about 70% of the time, the chances mean what they say.
+* Anyone can make a prediction. Few show how the old ones turned out.
+= Model parameters
+The settings behind the chances in each sport.
+= /^Live board vs the betting line/
+Our chances next to the betting line, for games since that day.
+= /^In-game checkpoints/
+How often the lab was right in the middle of a game.
+$ /^games graded/ | Finished games that were checked.
+$ /favorite won/ | How often the side with the better chance won.
+$ /^Brier score/ | A mark for the predictions. Lower is better, and 0.25 is a coin flip.
+$ /^skill vs home edge/ | How much better than just picking the home team.
+$ /^games logged before start/ | Games whose chance was written down before they began.

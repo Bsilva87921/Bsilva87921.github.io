@@ -1,0 +1,39 @@
+@ basketball
+# The basics
+Field goal (basketball)|*field goal|Any shot made during play: two points, or three from behind the arc. Free throws are counted apart.|Field-goal percentage is the share of these shots that go in.|Three-pointer; Free throw
+Three-pointer|three-pointers,3-pointer,threes|A shot from behind the arc, worth three points.|Making 36 in 100 threes brings as many points as making 54 in 100 twos.|Field goal (basketball); Effective field goal percentage (eFG%)
+Free throw|free throws,FT%|An open shot worth one point, given after certain fouls.|NBA players make close to eight in ten.|Personal foul; Free-throw rate
+Rebound|rebounds,REB|Catching the ball after a missed shot.|Offensive rebounds give a team another chance. Defensive ones end the other team's.|Offensive rebound rate
+Assist (basketball)|*assist|The pass that leads straight to a basket.|Many assists mean a team shares the ball well.|Turnover (basketball)
+Steal|steals,STL|Taking the ball from the other team.|It ends their attack and often starts a fast break.|Block (basketball); Fast break
+Block (basketball)|*block,BLK|Touching a shot on its way up so it does not go in.|Fear of a shot blocker changes far more shots than the ones he touches.|Steal
+Turnover (basketball)|*turnovers|Losing the ball without taking a shot.|Each one wastes a chance worth a bit more than one point.|Turnover percentage (TOV%); Possession
+Personal foul|personal fouls,foul trouble|Illegal contact with an opponent. Six in an NBA or WNBA game, or five in college, and the player is out.|A star in foul trouble has to sit or defend softly.|Free throw; Bonus (basketball)
+Bonus (basketball)|*the bonus|Once a team has committed enough fouls in a quarter, the other side shoots free throws for almost any further foul.|Reaching it early in a quarter is worth real points.|Personal foul; Free throw
+Possession||One turn with the ball, from getting it to shooting or losing it.|Counting points per possession instead of per game compares fast and slow teams fairly.|Pace; Offensive rating
+Shot clock||The time a team has to take a shot: 24 seconds in the NBA and WNBA, 30 in college.|Late in the clock, shots get worse.|Possession
+Fast break|fast breaks,transition|Attacking quickly before the defense is set.|These are among the most valuable plays in basketball.|Steal
+Pick and roll|screen|One player blocks a defender for a teammate, then runs to the basket.|It forces the defense to choose whom to leave open, and most NBA attacks begin with it.|Point guard
+Point guard|guard,guards|The player who usually brings the ball up and starts the attack.|Look at assists against turnovers to judge one.|Assist-to-turnover ratio; Assist (basketball)
+Center (basketball)|big man|Usually the tallest player, who works close to the basket.|He protects the rim and gathers rebounds. Many now shoot threes too.|Rebound; Block (basketball)
+Sixth man||The first player to come off the bench.|Some of the best scorers in the league start the game sitting down.|Usage rate
+Double-double|DD2,triple-double,TD3|Ten or more in two of points, rebounds, assists, steals or blocks in one game. Ten or more in three is a triple-double.|It shows a player who helps in more than one way.|Rebound; Assist (basketball)
+Play-in tournament|play-in|A few short games between the teams ranked seventh to tenth in each NBA conference for the last playoff places.|It keeps more teams chasing to the end of the season.|Playoffs
+Load management|back-to-back|Resting healthy players, often when a team plays two days in a row.|Check who is playing before trusting any forecast.|Rest advantage
+# The numbers
+Pace||How many possessions a team plays in a game.|A fast team scores more and also gives up more, so points alone can mislead.|Possession; Offensive rating
+Offensive rating|off. rating,offensive efficiency|Points scored for every 100 possessions.|It says how good an attack is whatever its speed.|Defensive rating; Net rating
+Defensive rating|def. rating,defensive efficiency|Points allowed for every 100 possessions. Lower is better.|It is mostly a team number: one player cannot defend alone.|Offensive rating; Net rating
+Net rating||Points scored minus points allowed for every 100 possessions.|It says more about how good a team is than wins and losses do early in a season.|Offensive rating; Defensive rating
+Effective field goal percentage (eFG%)|eFG%,effective field goal|Shooting percentage that counts a three as one and a half baskets, because it is worth half as much again.|It is the fairest quick look at how well a team shoots.|Three-pointer; True shooting percentage (TS%)
+True shooting percentage (TS%)|TS%,true shooting|Points for each shooting chance, counting twos, threes and free throws together.|About 58% is average in the NBA today.|Effective field goal percentage (eFG%); Free throw
+Usage rate|usage,USG%|The share of a team's plays that end with this player shooting, going to the line or losing the ball.|Twenty percent is an even share. Stars reach 30% or more.|Possession
+Free-throw rate|FT rate|Free throws tried for every shot from the field.|It shows who attacks the basket and draws fouls.|Free throw
+Turnover percentage (TOV%)|TOV%,turnover rate|Turnovers for every 100 plays.|About 13 is average for an NBA team. Lower is better.|Turnover (basketball)
+Offensive rebound rate|offensive rebounding|Of a team's own missed shots, the share it gets back.|Each one is an extra chance to score.|Rebound; Four factors
+Four factors||The four things that decide most games: shooting, turnovers, offensive rebounds and free throws, in about that order.|If a team wins the shooting battle it usually wins the game.|Effective field goal percentage (eFG%); Turnover percentage (TOV%)
+Assist-to-turnover ratio|AST/TO|Assists divided by turnovers.|Above two is good for someone who handles the ball a lot.|Assist (basketball); Turnover (basketball)
+Game Score|GmSc|One number for a player's whole game, from points, rebounds, assists, steals, blocks, misses, turnovers and fouls.|Ten is an ordinary game for a starter and 40 is one to remember.|Efficiency (EFF)
+Efficiency (EFF)|EFF|The NBA's simple count: good things minus misses and turnovers.|Easy to work out, but it likes big men who shoot from close in.|Game Score
+Plus-minus|plus/minus,+/-|How the score changed while a player was on the floor.|One game tells little, because it depends on who else was playing.|Net rating
+Per 36 minutes|per-36,per 36|A player's numbers as if he had played 36 minutes, about what a starter plays.|It lets you compare a bench player with a star.|Usage rate

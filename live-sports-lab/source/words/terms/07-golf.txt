@@ -1,0 +1,26 @@
+@ golf
+# The basics
+Par|under par,over par,to par|The number of strokes a good player should need for a hole or a round. Below it is good.|A score of minus 12 means twelve strokes fewer than par.|Birdie; Stroke
+Stroke|strokes|One swing at the ball. The fewest strokes wins.|Tournaments of four rounds are often won by one or two.|Par
+Birdie|birdies|One stroke under par on a hole.|The best players on the PGA Tour average more than four a round.|Eagle; Par
+Eagle|eagles|Two strokes under par on a hole.|Most come on par fives.|Birdie
+Bogey|bogeys|One stroke over par on a hole.|Avoiding them wins the hardest tournaments.|Par
+The cut|made the cut,missed cut|After two rounds of most tournaments only the better half or so play on.|Players who miss it earn nothing.|FedEx Cup points
+Fairway|fairways|The short grass between the tee and the green.|From there the next shot is easier to control.|Driving accuracy; Rough
+Rough||The long grass beside the fairway.|It takes control away and costs a fraction of a stroke each time.|Fairway
+Green|greens|The very short grass around the hole, where players putt.|Getting there quickly gives more chances for a birdie.|Greens in regulation (GIR); Putt
+Putt|putts,putting|Rolling the ball along the green toward the hole.|From eight feet even professionals miss half.|Strokes gained
+Bunker|sand trap,bunkers|A pit filled with sand.|Good players get out and into the hole in two strokes about half the time.|Sand save
+Major (golf)|majors|The four biggest events: the Masters, the PGA Championship, the U.S. Open and The Open.|Careers are measured by them.|Official World Golf Ranking (OWGR)
+Playoff (golf)|*playoff golf|Extra holes when two or more players finish level.|It is often sudden death: the first to win a hole takes the title.|Stroke
+FedEx Cup points|FedEx pts,FedEx cup|Points earned all season on the PGA Tour. They decide who reaches the last events.|Bigger tournaments pay more.|The cut
+Official World Golf Ranking (OWGR)|OWGR,world golf ranking|A ranking of all professionals, from results over two years, with recent ones counting more.|It decides who gets into the majors.|Major (golf)
+# The numbers
+Strokes gained|SG,strokes gained total|How many strokes a player gains on the average of the field in a round. Plus two is outstanding.|It can be split into driving, approach, around the green and putting, so it shows where a player is really better.|Approach play; Putt
+Approach play|strokes gained approach|Shots into the green.|It separates the best from the rest more than putting does.|Strokes gained; Greens in regulation (GIR)
+Greens in regulation (GIR)|GIR,GIR %|How often a player reaches the green with two putts left for par.|About 65% is average on tour.|Green
+Driving distance|drive yds|How far a player hits the ball from the tee on average.|Longer hitters have shorter next shots.|Driving accuracy
+Driving accuracy|drive acc %|How often the tee shot finishes on the fairway.|Players often trade it for distance.|Fairway; Driving distance
+Scrambling|up and down|Saving par after missing the green.|It keeps a round alive on a bad day.|Sand save; Par
+Sand save|sand save %|Getting the ball from a bunker into the hole in two strokes.|About half the time is average on tour.|Bunker
+Scoring average|scoring avg|Average strokes for a round.|Under 70 for a season is among the best in the world.|Stroke

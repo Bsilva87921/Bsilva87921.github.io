@@ -1,0 +1,54 @@
+@ football
+# The basics
+Touchdown|TD,touchdowns|Six points for getting the ball into the end zone, by running it in or catching it there.|It is the biggest score in football. The team then gets a free try for one or two extra points.|End zone; Extra point; Two-point conversion
+End zone||The painted area at each end of the field. Having the ball there, on the ground or in your hands, is a touchdown.|Everything in football is about moving toward the other team's end zone.|Touchdown; Safety (football)
+Down|downs|One play, from the snap until the ball is dead. A team gets four downs to gain ten yards.|Gain the ten yards and you get four new downs. Fail and the other team gets the ball.|First down; Fourth down; Snap
+First down|first downs,1st down|The first of a new set of four tries. A team earns it by gaining ten yards.|First downs keep a drive alive, so they are a good sign of a steady offense.|Down; Drive
+Third down|3rd down,third-down rate|The third of four tries. Teams usually punt or kick if it fails, so it often decides the drive.|An average NFL offense turns about four in ten third downs into a first down.|Down; Fourth down
+Fourth down|4th down,going for it|The last try. A team can punt, kick a field goal or go for it.|Going for it is riskier, but the numbers favor it more often than coaches once thought.|Punt; Field goal; Third down
+Field goal|field goals|Three points for kicking the ball through the uprights, usually on fourth down.|Short ones almost always go in. From 50 yards or more, about two in three do in the NFL.|Fourth down; Extra point
+Extra point|PAT,extra points|One point for kicking the ball through the uprights right after a touchdown.|NFL kickers make about 95 in 100.|Touchdown; Two-point conversion
+Two-point conversion|two-point try,2-point conversion|After a touchdown, one play from close range worth two points instead of kicking for one.|It works a little less than half the time in the NFL.|Touchdown; Extra point
+Safety (football)|*safety|Two points for the defense when it stops the ball carrier in his own end zone. The other team also has to kick the ball away.|It is rare, about one for every fifteen or so NFL games.|End zone
+Punt|punts,punting|Kicking the ball away on fourth down so the other team starts far from your end zone.|It gives up the ball to win field position.|Fourth down; Field position
+Kickoff|kickoffs|The kick that starts each half and follows every score.|A good return can hand a team points before its offense takes the field.|Field position
+Snap||The moment the center passes the ball back and the play begins.|Defenders may not cross the line before it.|Line of scrimmage; Down
+Line of scrimmage||The invisible line where the ball sits before a play. Neither team may cross it until the snap.|Yards are counted from here.|Snap; Sack
+Drive|drives,possession|All the plays a team runs from getting the ball until it scores or gives it up.|NFL teams get about ten or eleven drives a game, so wasting one matters.|First down; Red zone
+Red zone|red-zone,red-zone touchdown rate|The last 20 yards before the end zone.|Teams that turn these trips into touchdowns instead of field goals win more.|Touchdown; Field goal
+Field position||Where on the field a team starts its drive.|The closer to the other end zone, the more likely the drive ends in points.|Drive; Punt
+Overtime (football)|*OT football|Extra time when the score is level at the end. In the NFL regular season it lasts up to ten minutes, and both teams get a chance to have the ball.|A regular-season game can still end in a tie. A playoff game cannot.|Drive
+Play clock||The time a team has to start its next play, 40 seconds from the end of the last one in most cases.|Letting it run down is how a leading team uses up the game.|Two-minute drill
+Two-minute drill|two-minute warning|Hurrying down the field at the end of a half, with little time left.|Teams throw near the sidelines so the clock stops.|Play clock; Drive
+# Players and plays
+Quarterback|QB,quarterbacks|The player who takes the snap and throws, hands off or runs the ball.|No position moves the chance of winning more. Losing a star can swing a game by several points.|Passer rating; Completion percentage
+Running back|RB,running backs,rusher|The player who takes handoffs and runs with the ball. He also catches short passes and blocks.|Steady running keeps the clock moving and helps protect a lead.|Yards per carry
+Wide receiver|WR,wide receivers,receiver,receivers|A fast player who runs routes and catches passes.|Yards after the catch show who does more than just catch it.|Target (football); Yards after catch
+Tight end|TE,tight ends|A bigger player who blocks and also catches passes.|A good one is hard to cover: too fast for linebackers, too big for cornerbacks.|Wide receiver
+Offensive line|O-line,offensive lineman|The five big players in front of the quarterback who block for him and open gaps for runners.|They rarely show up in the numbers, but sacks and rushing yards depend on them.|Sack; Running back
+Linebacker|LB,linebackers|A defender who plays behind the front line and does a bit of everything: tackles runners, covers and rushes the quarterback.|They often lead a team in tackles.|Tackle; Sack
+Cornerback|CB,cornerbacks|A defender who covers wide receivers.|Quarterbacks avoid the best ones, so a quiet game can be a good one.|Interception; Wide receiver
+Interception|INT,interceptions,picked off|A pass caught by the defense.|It gives the ball away and is one of the costliest plays in football.|Turnover (football); Pick-six
+Pick-six||An interception run back for a touchdown.|It is a swing of up to fourteen points, because one team was driving and the other scored.|Interception; Touchdown
+Fumble|fumbles|Dropping the ball while running with it. Whoever falls on it keeps it.|Who recovers is close to a coin flip, so a lot of fumble luck does not last.|Turnover (football)
+Sack|sacks,sacked|Tackling the quarterback behind the line before he can throw.|It costs yards and a down, and drives with a sack score far less often.|Quarterback; Line of scrimmage
+Tackle|tackles,tackled|Bringing the ball carrier to the ground.|Many tackles can mean a good player, or a defense that is on the field too long.|Linebacker
+Blitz||Sending extra defenders after the quarterback.|It can force a mistake, but it leaves fewer players to cover receivers.|Sack; Quarterback
+Play action|play-action|Faking a handoff before throwing.|Defenders step up to stop the run, which opens space behind them.|Quarterback; Running back
+Target (football)|targets|A pass thrown toward a receiver, caught or not.|Targets show how much an offense trusts someone, and they are steadier than yards.|Wide receiver; Catch rate
+# The numbers
+Passer rating|passer rtg,quarterback rating|One number for how well a quarterback throws, from completions, yards, touchdowns and interceptions. It runs from 0 to 158.3 in the NFL.|Around 90 is average today. Above 100 for a season is very good.|Quarterback; ANY/A (adjusted net yards per attempt)
+QBR|total QBR|ESPN's 0 to 100 score for everything a quarterback does, including running and the state of the game. 50 is average.|It gives more credit for plays that matter to winning.|Passer rating
+Completion percentage|completion rate,CMP%|Of all the passes thrown, the share that were caught.|Short throws are easier to complete, so read it together with yards per throw.|Quarterback; Yards per attempt
+Yards per attempt|Y/A,AY/A|Passing yards divided by passes thrown. The adjusted version adds a bonus for touchdowns and a penalty for interceptions.|It goes with winning more closely than total yards do.|ANY/A (adjusted net yards per attempt)
+ANY/A (adjusted net yards per attempt)|ANY/A,adjusted net yards|Yards for each throw or sack, after a bonus for touchdowns, a penalty for interceptions and the yards lost on sacks.|Of the simple passing numbers it is one of the best at telling who wins. About 6 is average in the NFL.|Passer rating; Sack
+Yards per carry|yards per rush|Rushing yards divided by runs.|About 4.3 is average in the NFL. One long run can lift it a lot.|Running back
+Catch rate|catch %|Of the passes thrown to a player, the share he caught.|Deep threats have lower ones because long throws are harder.|Target (football)
+Yards after catch|YAC|Yards gained after catching the ball.|It shows speed, strength and good play calls.|Wide receiver
+Turnover (football)|*turnovers,turnover margin,takeaways,giveaways|Losing the ball to the other team by an interception or a fumble.|Teams that win the turnover count win most games, but the count swings with luck from year to year.|Interception; Fumble
+Havoc plays|havoc|Plays where the defense wrecks things: tackles behind the line, sacks, forced fumbles, interceptions and passes knocked down.|A high number means a defense that makes things happen instead of waiting for mistakes.|Sack; Interception
+Point spread|spread,the line,betting line|The number of points a bettor gives the weaker team to make the game even. A team at minus 3 is expected to win by about three.|It is one of the best forecasts there is, because so many people try to beat it.|Moneyline; Favorite
+Super Bowl|super bowls|The NFL's championship game, played in February between the winners of its two conferences.|It is the most watched broadcast in the United States almost every year.|Playoffs
+College Football Playoff|CFP|The tournament that decides the national champion in top-level college football, with 12 teams since the 2024 season.|Before it, polls and later a two-team game settled the title.|AP Top 25
+AP Top 25|AP poll|A weekly ranking of college teams voted on by sports writers.|It decided national champions for decades and still shapes opinion.|College Football Playoff
+FPI (Football Power Index)|FPI|ESPN's rating of how many points better or worse than average a team is.|It looks ahead: it is built to predict the next games, not to reward past ones.|Power rating; Elo rating

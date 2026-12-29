@@ -1,0 +1,32 @@
+@ soccer
+# The basics
+Goal (soccer)|*goal soccer|The whole ball over the line and into the net. It is worth one.|A match has only about three on average, so one goal matters a great deal.|Expected goals (xG)
+Draw|draws,tied match|A match that ends with the same score. In a league both teams get one point.|About one league match in four ends this way, more than in other big sports.|League points
+League points|table points|What decides a league table: three for a win, one for a draw and none for a loss.|The team with the most at the end is champion. There is usually no playoff.|Draw; Goal difference
+Goal difference|GD|Goals scored minus goals allowed.|It separates teams level on points in many leagues.|League points
+Offside|offside trap|Being closer to the goal than the ball and the second-last defender when the ball is played to you.|It stops attackers from waiting by the goal.|Video assistant referee (VAR)
+Penalty kick|penalty kicks,penalties|A free shot from 12 yards with only the goalkeeper to beat, given for a foul inside the penalty area.|About three in four go in.|Penalty shootout; Foul (soccer)
+Penalty shootout|penalties shootout|Five penalty kicks each, and then one at a time, to settle a knockout match that is still level.|Even the better team wins only a little more than half.|Penalty kick; Extra time
+Extra time||Thirty more minutes when a knockout match is level after 90.|If it is still level, penalties decide.|Penalty shootout; Knockout match
+Stoppage time|added time,injury time|The minutes added at the end of each half for time lost to injuries, substitutions and goals.|Many late goals come here.|Extra time
+Red card|red cards,sent off|A player is sent off and may not be replaced.|His team plays a man short, which cuts its scoring by about a third in the lab's model.|Yellow card
+Yellow card|yellow cards,booking,booked|A warning. Two in one match mean a red card.|A booked defender has to be careful for the rest of the match.|Red card
+Foul (soccer)|*foul|Breaking the rules, for instance by tripping or holding. The other side gets a free kick.|Inside the penalty area it brings a penalty kick.|Penalty kick
+Corner kick|corners,corner|A kick from the corner after a defender last touches the ball over his own goal line.|Only about three in a hundred lead straight to a goal.|Set piece
+Set piece|set pieces,free kick,free kicks|A kick taken after play stops: a free kick, a corner or a penalty.|Around a quarter to a third of goals begin this way.|Corner kick; Penalty kick
+Clean sheet|clean sheets|A match in which a team lets in no goals.|It is the simplest measure of a good defense and a good goalkeeper.|Goalkeeper
+Goalkeeper|keeper|The one player who may use his hands, inside his own penalty area.|Good ones save about seven in ten shots on target.|Clean sheet
+Video assistant referee (VAR)|VAR|Officials who check goals, penalties and red cards on video.|A goal can be taken back minutes after it was celebrated.|Offside
+# Leagues and cups
+Relegation|relegated,relegation zone|Dropping to the league below for finishing near the bottom. Usually the last three go down.|It costs a club a great deal of money, so the bottom of the table is as tense as the top.|Promotion
+Promotion|promoted|Moving up to the league above for finishing near the top.|Newly promoted teams are often among the first to go back down.|Relegation
+Champions League||Europe's top club competition, for the best teams from each country's league.|Finishing high enough in your own league to get in brings money and players.|Knockout match; League phase
+League phase|group stage|The first part of the Champions League. Since 2024, 36 teams share one table and each plays eight matches.|The top eight go straight to the last sixteen.|Champions League
+Knockout match|knockout,two legs,aggregate|A match, or a pair of matches at home and away, after which the loser is out.|Teams play more carefully when one mistake can end their season.|Extra time; Penalty shootout
+Transfer|transfer window,transfers|Buying a player from another club, possible only during certain weeks of the year.|A club's strength can change overnight.|Squad depth
+# The numbers
+Expected goals (xG)|xG,expected goals|How many goals a team's chances were worth, from how often shots like them go in.|It tells who made the better chances, whoever won.|Expected points (xPts); Shots on target
+Expected points (xPts)|xPts|The points a team should have from its goals scored and conceded, on average luck.|A team well above its expected points has been winning the close ones.|Expected goals (xG); League points
+Shots on target|shots on goal soccer|Shots that would go in if the goalkeeper did not stop them.|About one in three goes in.|Goalkeeper; Expected goals (xG)
+Ball possession|possession percentage|The share of the match in which a team has the ball.|It shows control, not necessarily danger.|Expected goals (xG)
+Attack strength|attack str,defense strength|Goals scored compared with the league average, which is 1.00. For defense it is goals allowed, and lower is better.|The lab uses both to work out each side's chance in a match.|Poisson model

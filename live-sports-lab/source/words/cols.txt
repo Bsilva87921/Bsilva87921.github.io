@@ -1,0 +1,336 @@
+# What the columns of the lab's tables mean. "LABEL | same meaning ~ sentence". Under "@ sport" only for that sport, under "@ *" for all.
+@ *
+Clinch ~ The team is already sure of its place.
+# ~ Place in this list, best first.
+Rank ~ Place in the official ranking.
+Team ~ The team's name.
+Player ~ The player's name.
+League ~ Which league the row is about.
+Season | Year ~ The season the numbers belong to.
+Record ~ Wins and losses, wins first.
+GP | G ~ Games played.
+GS ~ Games started.
+W | Wins ~ Games won.
+L | Losses ~ Games lost.
+Win % | Final win % ~ Of the games played, the share that were won.
+MIN ~ Minutes played in an average game.
+Rating ~ How much better than an average team this one is, on a neutral field. A plus is better than average.
+80% range ~ Four in five simulated seasons finish between these two numbers.
+Proj W ~ How many games the team wins in the average of 1,600 simulated seasons.
+Proj pts ~ How many league points the team ends with in the average of 1,600 simulated seasons.
+Title ~ How often the team finishes first in the simulated seasons.
+Top seed ~ How often the team ends up first in its half of the league in the simulated seasons.
+Top 3 ~ How often the team finishes in the first three in the simulated seasons.
+Top 4 ~ How often the team finishes in the first four, which usually means the Champions League.
+Relegation ~ How often the team finishes in the places that drop to the league below.
+Playoffs (top 6) | Playoffs (top 7) | Playoffs (top 8) | Playoffs (top 9) ~ How often the team finishes high enough for the playoffs in the simulated seasons.
+Power idx ~ One number for how good a team is, from its scoring margin, expected wins and record. 50 is average.
+Pythag % | Pythag ~ The share of games the team should have won, going by the points it scored and allowed.
+W − Pythag | Luck ~ Real wins next to the wins its scoring deserved. A plus means it has been winning the close ones.
+xW ~ How many games the scoring says the team should have won.
+SRS ~ Average margin, corrected for how good the opponents were.
+Elo ~ A score that rises with every win and drops with every loss, more after a surprise.
+SOS ~ How good the opponents have been. A plus means a harder schedule than average.
+Margin/G | Diff ~ Points scored minus points allowed in an average game.
+Age ~ The player's age.
+Nation ~ The country the player represents.
+Move ~ Places gained or lost since the last ranking.
+Points | Avg points ~ Ranking points.
+Points pace ~ How many points the team would finish with if it kept going like this.
+Titles ~ Championships won.
+Champion | Winner | Champions ~ Who won it.
+Runner-up ~ Who lost the final.
+Result ~ The final score, or how it was won.
+Finals ~ How often the team reached the final.
+Finals W-L ~ Finals won and finals lost.
+Finals win % ~ Of the finals it reached, the share it won.
+Last | Last title ~ The most recent one.
+First ~ The first one.
+Since 2000 ~ How many of them came in this century.
+Playoff berths ~ How many times the team reached the playoffs in the seasons loaded here.
+Super Bowls | WS titles | Cups | European Cups | MLS Cups | PL titles | Natl titles ~ Championships won.
+Metric ~ The name of the number.
+What it tells you ~ Why you would look at this number.
+How it is computed | How it's computed ~ The exact way the number is worked out.
+Games ~ How many games were graded.
+Favorite won | Right ~ How often the side the model favored won.
+Brier ~ A mark for predictions. Zero is perfect and 0.25 is a coin flip, so lower is better.
+Home edge ~ How much playing at home is worth in points, runs or goals.
+Skill ~ How much better the model did than just backing the home team.
+Margin SD ~ How far final margins usually spread around the expected one.
+k ~ How many average games are mixed in, so that a short streak does not count for too much.
+K line ~ How many games it takes before the lab trusts its own rating as much as the betting line.
+Moment ~ The point in the game at which the model was checked.
+"Leader wins" ~ How often you would be right by always picking the team that is ahead.
+Event | Events ~ Tournaments or fight nights.
+Where ~ The place it was held.
+Type ~ The kind of event.
+vs Avg ~ How far the row is from the average of the table.
+@ football
+Scoring share ~ The team's part of all the points scored in its games. Above 50% is good.
+CAR ~ Carries: how many times the player ran with the ball.
+PF-PA | Pts–Opp ~ Points scored and points allowed.
+Pts/G | PTS ~ Points scored in an average game.
+Opp/G ~ Points allowed in an average game.
+Yds/G ~ Yards gained in an average game.
+Pass yds/G ~ Passing yards in an average game.
+Rush yds/G ~ Rushing yards in an average game.
+Yds/play ~ Yards gained each time the team runs a play.
+Pts/play ~ Points for each play the team runs.
+Yds/rush | Y/C | AVG ~ Yards for each run or catch.
+Net Y/A | NY/A ~ Yards for each throw, after taking off the yards lost on sacks.
+AY/A ~ Yards for each throw, with a bonus for touchdowns and a penalty for interceptions.
+ANY/A ~ Yards for each throw or sack, with touchdowns, interceptions and sacks all counted.
+Pass rate ~ Of all plays, the share that were throws.
+3rd down ~ How often the team turned a third down into a new first down.
+Red-zone TD ~ How often a trip inside the last 20 yards ended in a touchdown.
+1st-down % | 1D/Tgt ~ How often a play brought a first down.
+Poss time ~ How long the team had the ball in an average game.
+Pen yds/G ~ Yards lost to penalties in an average game.
+Takeaways ~ Times the defense won the ball back.
+Giveaways | Giveaways/G ~ Times the team lost the ball.
+TO | TO diff ~ Takeaways minus giveaways. A plus is good.
+CMP ~ Passes caught.
+ATT ~ Passes thrown, or runs for a runner.
+CMP% | Cmp % ~ Of the passes thrown, the share that were caught.
+YDS ~ Yards gained.
+YDS/G ~ Yards in an average game.
+TD ~ Touchdowns.
+TD% | TD rate ~ How often a throw or run is a touchdown.
+INT ~ Interceptions: throws caught by the other team, or caught by this defender.
+INT% ~ How often a throw is intercepted.
+TD:INT ~ Touchdowns for every interception.
+RTG | Passer rtg ~ One number for how well a quarterback throws. About 90 is average.
+QBR ~ ESPN's 0 to 100 score for a quarterback. 50 is average.
+SACK | Sacks | Sacked ~ Times the quarterback was brought down before throwing.
+Sack% | Sack % ~ How often a throwing play ended in a sack.
+LNG ~ The longest single play.
+20+ yd % | Big-play % ~ How often a play gained 20 yards or more.
+Fum/100 ~ Fumbles for every 100 times he had the ball.
+REC ~ Passes caught.
+TGTS ~ Passes thrown to him.
+Catch% ~ Of the passes thrown to him, the share he caught.
+Y/Tgt ~ Yards for each pass thrown to him.
+TD/Tgt ~ How often a pass to him was a touchdown.
+YAC/Rec ~ Yards gained after each catch.
+TOT ~ Tackles, alone or with help.
+SOLO ~ Tackles made alone.
+AST ~ Tackles made with a teammate.
+TFL ~ Tackles behind the line, which cost the offense yards.
+PD ~ Passes knocked down.
+FF ~ Fumbles forced.
+Havoc | Havoc/G ~ Plays where the defender wrecked things: sacks, tackles for a loss, forced fumbles and passes broken up.
+FPI ~ ESPN's rating: how many points better than average the team is.
+AP ~ The team's place in the weekly writers' poll.
+@ basketball
+PF-PA | Pts–Opp ~ Points scored and points allowed.
+Pts/G | PTS ~ Points scored in an average game.
+Opp/G ~ Points allowed in an average game.
+REB ~ Rebounds in an average game: missed shots caught.
+AST ~ Passes that led straight to a basket, in an average game.
+STL ~ Times he took the ball away.
+BLK ~ Shots he blocked.
+TO | TOV ~ Times the ball was lost.
+FG% ~ Of all shots, the share that went in.
+3P% ~ Of the three-point shots, the share that went in.
+FT% ~ Of the free throws, the share that went in.
+3PA rate ~ Of all shots, the share taken from three-point range.
+FT rate ~ Free throws tried for every shot from the field.
+eFG% ~ Shooting percentage that gives a three its extra value.
+TS% ~ Points for each shooting chance, with twos, threes and free throws together. About 58% is average in the NBA.
+USG% est ~ The share of the team's plays that end with this player, estimated.
+TOV% ~ Times the ball was lost for every 100 plays.
+AST/TO ~ Assists for every turnover. Above two is good.
+GmSc ~ One number for a whole game. Ten is ordinary and 40 is one to remember.
+EFF ~ Good things minus misses and turnovers, in an average game.
+PTS/36 ~ Points he would score in 36 minutes.
+REB/36 ~ Rebounds he would get in 36 minutes.
+AST/36 ~ Assists he would have in 36 minutes.
+STK/36 ~ Steals and blocks he would have in 36 minutes.
+STL+BLK ~ Steals and blocks together.
+P+R+A ~ Points, rebounds and assists added up.
+DD2 ~ Games with ten or more in two of the main numbers.
+TD3 ~ Games with ten or more in three of them.
+Off rtg ~ Points scored for every 100 times the team has the ball.
+Def rtg ~ Points allowed for every 100 times the other team has the ball.
+Net rtg ~ The difference between the two. A plus is good.
+Pace ~ How many times each team has the ball in a game.
+OREB% ~ Of its own misses, the share the team got back.
+Scoring share ~ Of the team's points, the share he scored.
+@ baseball
+RS-RA | RS–RA ~ Runs scored and runs allowed.
+RS/G ~ Runs scored in an average game.
+RA/G ~ Runs allowed in an average game.
+AB ~ Times at bat, leaving out walks.
+R ~ Runs scored.
+H ~ Hits.
+2B ~ Doubles.
+3B ~ Triples.
+HR ~ Home runs.
+RBI ~ Runs that scored because of what he did at bat.
+SB ~ Bases stolen.
+BB ~ Walks.
+SO | K ~ Strikeouts.
+AVG ~ Hits for each time at bat. Three in ten, or .300, is very good.
+OBP ~ How often he gets on base. About .320 is average.
+SLG ~ Bases for each time at bat. It measures power, and about .400 is average.
+OPS ~ On-base plus slugging. About .720 is average and .900 is a star.
+OPS+ ~ OPS on a scale where 100 is average.
+ISO ~ Extra bases for each time at bat. Above .200 is real power.
+BABIP ~ How often a ball he hits, or a pitcher allows, in the park falls in. Near .300 is normal.
+wOBA ~ Like on-base percentage, but a home run counts for more than a walk. About .315 is average.
+wRC+ est ~ Runs created, on a scale where 100 is average. This is the lab's estimate.
+RC ~ How many runs his hitting was worth.
+WAR ~ About how many more wins he is worth than a player from the minor leagues.
+BB% ~ How often it ends in a walk.
+K% ~ How often it ends in a strikeout.
+BB/K ~ Walks for every strikeout. Higher is better.
+HR% ~ How often he hits a home run.
+IP ~ Innings pitched.
+ERA ~ Runs a pitcher gives up in nine innings. Lower is better, and about 4.2 is average.
+ERA+ ~ ERA on a scale where 100 is average. Higher is better here.
+ERA−FIP ~ His ERA next to what his strikeouts, walks and home runs deserve. A plus means bad luck or poor fielding.
+FIP ~ What his ERA should be, going by strikeouts, walks and home runs alone.
+FIP− ~ FIP on a scale where 100 is average. Lower is better.
+WHIP ~ Walks and hits for each inning. About 1.30 is average.
+K/9 ~ Strikeouts in nine innings.
+BB/9 ~ Walks in nine innings.
+HR/9 ~ Home runs allowed in nine innings.
+K/BB ~ Strikeouts for every walk. Above three is good.
+K−BB% ~ Strikeout rate minus walk rate. One of the quickest ways to spot a good pitcher.
+QS% ~ How often he goes six innings with three runs or fewer.
+IP/GS ~ Innings in an average start.
+SV ~ Close wins he finished.
+LOB% ~ Of the runners who got on, the share who did not score. About 72% is normal.
+BaseRuns ~ How many runs the team's hits and walks should have brought.
+Def eff ~ Of the balls hit into play, the share the fielders turned into outs.
+Run share ~ Of the team's runs, the share he drove in or scored.
+@ hockey
+GF-GA | GF–GA ~ Goals scored and goals allowed.
+GF/G ~ Goals scored in an average game.
+GA/G ~ Goals allowed in an average game.
+OTL ~ Losses after regular time, which still bring one point.
+PTS | Pts ~ Points: goals plus assists for a player, league points for a team.
+P/GP ~ Points in an average game.
+A ~ Assists: passes that led to a goal.
++/- ~ Goals scored minus goals allowed while he was on the ice.
+PIM ~ Minutes in the penalty box.
+PPP ~ Points scored with an extra man on the ice.
+GWG ~ Goals that won a game.
+S ~ Shots on goal.
+S/60 ~ Shots in 60 minutes on the ice.
+SPCT | S% ~ Of his shots on goal, the share that went in. About 10% is normal.
+G/60 ~ Goals in 60 minutes on the ice.
+A/60 ~ Assists in 60 minutes on the ice.
+P/60 ~ Points in 60 minutes on the ice.
+TOI/GP ~ Minutes on the ice in an average game.
+FO% ~ Of the faceoffs he took, the share he won.
+SV% ~ Of the shots he faced, the share he stopped. About .900 is average.
+GAA ~ Goals allowed in 60 minutes. Lower is better.
+SO ~ Games in which he let in nothing.
+SO rate ~ How often he let in nothing.
+SA ~ Shots faced.
+GSAA ~ Goals he stopped that an average goaltender would have let in.
+GSAA/60 ~ The same, for every 60 minutes.
+GF% ~ Of all goals in its games, the share the team scored.
+PP% ~ How often a power play brings a goal. One in five is average.
+PK% ~ How often the team stops the other side's power play. Eight in ten is average.
+PDO ~ Shooting plus save percentage. Far above 100 is mostly luck.
+SF% ~ Of all shots in its games, the share the team took.
+Goal share ~ Of the team's goals, the share he scored.
+@ soccer
+Bundesliga ~ Titles won since the Bundesliga began in 1963.
+PL titles ~ Titles won since the Premier League began in 1992.
+GF-GA | GF–GA ~ Goals scored and goals allowed.
+W-D-L ~ Wins, draws and losses.
+Pts ~ League points: three for a win, one for a draw.
+GD ~ Goals scored minus goals allowed.
+GF/G ~ Goals scored in an average match.
+GA/G ~ Goals allowed in an average match.
+Pts/G ~ League points in an average match.
+Pts share ~ Of the points it could have won, the share it did win.
+Attack str ~ Goals scored next to the league average, which is 1.00.
+Defense str ~ Goals allowed next to the league average, which is 1.00. Lower is better.
+xPts ~ The points its goals scored and allowed usually bring.
+xPts/G ~ The same, for each match.
+Pts − xPts ~ Real points next to the points its goals deserve. A plus means it has been winning the close ones.
+Draw % ~ How often it draws.
+A ~ Assists: passes that led to a goal.
+Goal share ~ Of all goals in the league, the share this player scored.
+P+R+A ~ Goals and assists together.
+@ tennis
+2026 titles | 2026 wins ~ This season's results.
+Hard Elo ~ A rating from matches on hard courts only.
+Clay Elo ~ A rating from matches on clay only.
+Grass Elo ~ A rating from matches on grass only.
+Hard | Clay | Grass ~ How strong the player is on this surface.
+Clay − hard | Grass − hard ~ How much better or worse the player is on this surface than on hard courts.
+Best surface ~ Where the player's rating is highest.
+Slams | Career Slams | Slams 2026 | Majors ~ Titles at the four biggest tournaments.
+Slam finals ~ Finals reached at the four biggest tournaments.
+Masters | WTA 1000 ~ Titles at the biggest events after the majors.
+500s | 250s ~ Titles at smaller tour events, named after the points they pay.
+Avg vs top 8 ~ The average chance to beat the eight best players.
+Australian Open | AO ~ Titles at the Australian Open.
+Roland Garros | RG ~ Titles at Roland Garros in Paris.
+Wimbledon ~ Titles at Wimbledon.
+US Open | USO ~ Titles at the US Open.
+@ golf
+Majors ~ How many of the four biggest tournaments the player has won.
+Scoring avg ~ Average strokes for a round. Lower is better.
+SG: Total ~ Strokes gained on the field in an average round.
+Off the tee ~ Strokes gained with the first shot on long holes.
+Approach ~ Strokes gained with shots into the green.
+Around green ~ Strokes gained close to the green.
+Putting ~ Strokes gained on the green.
+Tee to green ~ Strokes gained with everything except putting.
+Drive yds ~ How far the first shot goes on average.
+Drive acc % ~ How often the first shot lands on the short grass.
+GIR % ~ How often the player is on the green with two putts left for par.
+Putts/hole ~ Putts needed on a hole after reaching the green in time.
+Birdies/rd ~ Holes a round finished one under par.
+Sand save % ~ How often he gets from a bunker into the hole in two.
+Cuts ~ Tournaments in which he got to play the weekend.
+Cut % ~ How often he got to play the weekend.
+Top 10 ~ Finishes in the first ten.
+Top-10 % ~ How often he finished in the first ten.
+Won ~ Tournaments won.
+Rounds ~ Rounds played.
+Earnings ~ Prize money.
+FedEx pts ~ Season points that decide who reaches the last events.
+Total points ~ All ranking points over two years.
+LST ~ Place at the end of last year.
+Masters ~ Wins at the Masters.
+PGA | PGA Championship ~ Wins at the PGA Championship.
+U.S. Open | US Open | USO ~ Wins at the U.S. Open.
+The Open ~ Wins at The Open.
+Final round ~ The score on the last day.
+@ ufc
+Won ~ The day the belt was won.
+Division ~ The weight class.
+Divisions ~ How many weight classes he held a belt in.
+Fighter ~ The fighter's name.
+Current champion ~ Who holds the belt now.
+Reigns | Title reigns | Undisputed reigns ~ How many times he became champion.
+Defenses | Total defenses ~ Fights won with the belt on the line.
+Avg defenses ~ Title defenses in an average reign.
+Days | Days as champion ~ How long he held the belt.
+Longest (days) ~ The longest single reign.
+Avg reign (days) ~ How long a champion keeps the belt on average.
+Title-fight wins ~ Wins in fights for a belt.
+Ended ~ When the reign ended.
+How it ended ~ How he lost the belt or gave it up.
+KO/TKO ~ Wins by knockout or because the referee stopped it.
+Sub ~ Wins by making the other give up.
+Dec ~ Wins on the judges' cards.
+Finish % ~ Of the wins, the share that ended early.
+SLpM ~ Strikes landed a minute.
+SApM ~ Strikes taken a minute. Lower is better.
+Strike diff ~ Landed minus taken, a minute. A plus is good.
+Str. acc. ~ Of the strikes thrown, the share that landed.
+Str. def. ~ Of the strikes thrown at him, the share that missed.
+TD avg ~ Takedowns in 15 minutes.
+TD acc. ~ Of the takedowns tried, the share that worked.
+TD def. ~ Of the takedowns tried against him, the share he stopped.
+Sub avg ~ Submissions tried in 15 minutes.
+Reach (in) ~ Fingertip to fingertip, in inches.
