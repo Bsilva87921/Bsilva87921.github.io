@@ -33,7 +33,8 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (/\/data\/news-full-gu-/.test(u.pathname)) return;   // Guardian articles are never kept on the device: their terms allow a copy for a day at most
-  if (u.origin === location.origin && u.pathname.startsWith('/probable-atlas/') && /\/data\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 20000)); return; }
+  if (/\.m4a$/.test(u.pathname)) return;   // the narrator's clips are streamed in pieces, which only the browser itself can do
+  if (u.origin === location.origin && u.pathname.startsWith('/probable-atlas/') && /\/(data|lang|voice)\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 20000)); return; }
   // pictures and the 3D engine rarely change: keep them apart so a new version does not download them again
   if (u.origin === location.origin && (u.pathname.startsWith('/probable-atlas/pics/') || u.pathname.startsWith('/assets/'))) { e.respondWith(staleWhileRevalidate(req, PICS)); return; }
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, V, 6000)); return; }

@@ -88,7 +88,7 @@ const REEL = (() => {
     document.addEventListener('visibilitychange', tick); addEventListener('resize', () => { if (host && track()) where(); });
   }
   let sig = ''; function chips(h) { O.chips = h; const c = host && host.querySelector('.rl-chips'); if (c) c.outerHTML = h; }
-  function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; at = 0; paint(); if (vis) { tick(); teach(); } }
+  function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; VOICE.note('insight', n.flatMap(x => [`${x.title}.`, x.sub])); at = 0; paint(); if (vis) { tick(); teach(); } }
   function save(s, b) { const on = SAVED.toggle(s); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } if (window.HAPTIC) HAPTIC[on ? 'success' : 'tick'](); if (window.ALERT && ALERT.toast) ALERT.toast({ title: on ? 'Saved' : 'Removed from saved', body: on ? 'Find it on the Atlas home.' : '' }); }
 
   /* ---------- full screen ---------- */
@@ -106,8 +106,8 @@ const REEL = (() => {
     if (a === 'ask') { DECK.close(); setTimeout(() => { if (typeof CH !== 'undefined' && (s.mod === SUITE.cur || SUITE.cur === 'home')) CH.open(s.ask); else SUITE.go(s.mod, { ask: s.ask }); }, 80); return; }
     if (a === 'go') { DECK.close(); if (typeof s.go === 'function') setTimeout(s.go, 60); else if (s.href) location.href = s.href; else if (s.mod !== SUITE.cur) SUITE.go(s.mod); }
   }
-  let said = null; function hush() { if (said) { said = null; try { speechSynthesis.cancel(); } catch (e) { /* none */ } } }
-  function say(s) { if (!('speechSynthesis' in window)) return; if (said) { hush(); DECK.pause(false); return; } DECK.pause(true); const u = said = new SpeechSynthesisUtterance([s.kicker, s.title, s.value, s.sub].filter(Boolean).join('. ')); u.onend = () => { if (said === u) { said = null; if (DECK.isOpen) DECK.next(); setTimeout(() => DECK.pause(false), 500); } }; speechSynthesis.speak(u); }
+  let said = null; function hush() { if (said) { said = null; VOICE.stop(); } }
+  function say(s) { if (!VOICE.ok) return; if (said) { hush(); DECK.pause(false); return; } DECK.pause(true); VOICE.unlock(); const u = said = {}; VOICE.say([`${s.title}.`, s.sub], { end: fin => { if (said !== u) return; said = null; if (!fin) return; if (DECK.isOpen) DECK.next(); setTimeout(() => DECK.pause(false), 500); } }); }
   function paintSaved() { host.querySelectorAll('[data-sv]').forEach(b => { const v = SAVED.has(L[+b.dataset.sv]); b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }); }
   return { mount, set, chips, open, close: () => DECK.close(), norm, rail, get items() { return L; }, get isOpen() { return DECK.isOpen; } };
 })();

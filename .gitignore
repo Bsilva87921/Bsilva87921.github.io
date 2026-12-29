@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 probable-atlas/lang/
 live-sports-lab/lang/
+probable-atlas/voice/
+live-sports-lab/voice/

@@ -49,14 +49,14 @@ const PLAIN = (() => {
     const b = document.createElement('div'); b.className = 'pl' + (sec ? ' sec' : ''); const more = how || why || full || act;
     b.innerHTML = `${nice ? `<p class="pl-n">${esc(was)}</p>` : ''}<p class="pl-s">${esc(what)}</p>${more ? `<button type="button" class="pl-b" data-plb="${id}" aria-expanded="${on}" aria-controls="${id}">${SUITE.ui('book')}<span>${how || act ? 'How to read this' : 'More about this'}</span>${SUITE.ui('chev', 'c')}</button>` : ''}`;
     const host = sec ? h.closest('.sec-h') || h.parentElement : (innerWidth > 760 && h.closest('.head')) || b,   /* on a phone the panel opens right under its button */
-      x = more ? document.createElement('div') : null, st = { h, was, note, note0: note && note.parentNode, next: note && note.nextSibling, b, x };
+      x = more ? document.createElement('div') : null, st = { h, was, en: [what, how, why].filter(Boolean), note, note0: note && note.parentNode, next: note && note.nextSibling, b, x };
     if (nice) { h.dataset.was = was; const t = [...h.childNodes].find(n => n.nodeType === 3 && squeeze(n.nodeValue)); if (t) t.nodeValue = nice + (h.childNodes.length > 1 ? ' ' : ''); }
     h.after(b); if (x) {
       x.className = 'pl-x' + (sec ? ' sec' : ''); x.id = id; x.hidden = !on; x.dataset.k = k;
       x.innerHTML = part('How to read it', how || act ? `<p>${esc(how)}${how && act ? ' ' : ''}${esc(act)}</p>` : '') + part('Why it matters', why ? `<p>${esc(why)}</p>` : '') + (full ? '<div class="pl-e"><h4>The exact details</h4></div>' : '') + `<div class="pl-f">${say.ok ? `<button type="button" class="pl-l" data-plsay>${SUITE.ui('sound')}<span>Listen</span></button>` : ''}<button type="button" class="pl-l" data-ask="${esc(`Explain "${nice || was}" in simple words`)}">${SUITE.ui('ask')}<span>Ask ${esc(GUIDE.name)}</span></button></div>`;
       if (full) x.querySelector('.pl-e').append(note); (host === b ? b : host).after(x); if (h.tagName === 'H4') b.classList.add('h4');
     }
-    h.dataset.pl = '1'; back.set(h, st);
+    VOICE.note('panel', st.en); h.dataset.pl = '1'; back.set(h, st);
   }
   function undress() { back.forEach(s => { if (!s.h.isConnected) return; if (s.note) { if (s.next && s.next.parentNode === s.note0) s.note0.insertBefore(s.note, s.next); else s.h.after(s.note); } s.b.remove(); if (s.x) s.x.remove(); if (s.h.dataset.was) { const t = [...s.h.childNodes].find(n => n.nodeType === 3 && squeeze(n.nodeValue)); if (t) t.nodeValue = s.was + ' '; delete s.h.dataset.was; } }); back.clear(); document.querySelectorAll('.pl-t').forEach(e => e.remove()); document.querySelectorAll('.pl-on').forEach(e => e.classList.remove('pl-on')); document.querySelectorAll('[data-pl]').forEach(e => { delete e.dataset.pl; }); }
 
@@ -88,14 +88,14 @@ const PLAIN = (() => {
   function set(m) { if (!['simple', 'all', 'off'].includes(m) || m === mode) return mode; const old = mode; mode = m; put(KEY, m); flag(); opened.clear(); if (m === 'off') { undress(); const b = document.getElementById('plStart'); if (b) b.remove(); } else if (old === 'off') { run(); apply(document.getElementById('drawer')); } document.querySelectorAll('.pl-x').forEach(x => toggle(x.id, m === 'all')); document.dispatchEvent(new CustomEvent('atlas:plain', { detail: m })); return m; }
 
   /* ---------- reading aloud, where the device can ---------- */
-  const say = { ok: typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined', on: null, stop() { try { speechSynthesis.cancel(); } catch (e) { /* none */ } if (say.on) { say.on.classList.remove('on'); const s = say.on.querySelector('span'); if (s) s.textContent = 'Listen'; } say.on = null; } };
-  function speak(b, text) { if (!say.ok) return; const same = say.on === b; say.stop(); if (same || !text) return; say.on = b; b.classList.add('on'); const s = b.querySelector('span'); if (s) s.textContent = 'Stop'; text.split(/(?<=[.!?])\s+/).filter(Boolean).forEach((t, i, L) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.96; if (i === L.length - 1) u.onend = () => { if (say.on === b) say.stop(); }; speechSynthesis.speak(u); }); }
+  const say = { ok: VOICE.ok, on: null, stop() { VOICE.stop(); if (say.on) { say.on.classList.remove('on'); const s = say.on.querySelector('span'); if (s) s.textContent = 'Listen'; } say.on = null; } };
+  function speak(b, parts) { if (!say.ok) return; const same = say.on === b; say.stop(); if (same || !parts || !parts.length) return; VOICE.unlock(); say.on = b; b.classList.add('on'); const s = b.querySelector('span'); if (s) s.textContent = 'Stop'; VOICE.say(parts, { end: () => { if (say.on === b) say.stop(); } }); }
 
   /* ---------- the start box: a subject in one minute ---------- */
   const SHORT = { 'Integrated Food Security Phase Classification': 'Hunger scale', 'Internally displaced person': 'Displaced person', 'Stocks-to-use ratio': 'Stocks in store', 'Composite index': 'Blended score', 'Training compute': 'Computing power' };
   const seenKey = () => 'atlas-start-' + SUITE.cur, links = (q, i, k) => `<button type="button" data-plq="${i}" data-m="${k}"><span>${esc(q[0])}</span>${SUITE.ui('right')}</button>`;
   function box(k = SUITE.cur) {
-    const s = P && P.s; if (!s || !s.what) return ''; const nm = SUITE.get(k).name, shut = get(seenKey()) === 'shut', Q = s.q || [], full = k === 'pulse' ? 'The World Pulse' : k === 'hub' ? 'The data hub' : nm, n = 5;
+    const s = P && P.s; if (!s || !s.what) return ''; VOICE.note('start', [s.what, s.why]); const nm = SUITE.get(k).name, shut = get(seenKey()) === 'shut', Q = s.q || [], full = k === 'pulse' ? 'The World Pulse' : k === 'hub' ? 'The data hub' : nm, n = 5;
     if (shut) return `<section class="st0 shut" id="plStart"><button type="button" data-plst="open">${SUITE.ui('book')}<span><b>${esc(full)} in one minute</b><small>What this is, why it matters and what people ask</small></span>${SUITE.ui('chev')}</button></section>`;
     return `<section class="st0" id="plStart" aria-label="${esc(full)} in one minute"><div class="st-a"><h2>${esc(full)} in one minute</h2><p class="st-w">${esc(s.what)}</p><p class="st-y">${esc(s.why || '')}</p>
       ${s.words ? `<div class="st-k"><h3>Words worth knowing</h3><div class="gl-cs">${s.words.map(w => `<button type="button" class="gl-c" data-word="${esc(w)}">${esc(SHORT[w] || w.replace(/^.*\(([A-Z]{2,})\)$/, '$1'))}</button>`).join('')}</div></div>` : ''}
@@ -128,7 +128,7 @@ const PLAIN = (() => {
     document.addEventListener('click', e => {
       const t = e.target; if (!t.closest) return; const b = t.closest('[data-plb]'); if (b) { e.preventDefault(); e.stopPropagation(); toggle(b.dataset.plb); return; }
       const q = t.closest('[data-plq]'); if (q) { e.preventDefault(); e.stopPropagation(); ask(q.dataset.m, +q.dataset.plq); return; } const w = t.closest('[data-word]'); if (w) { e.preventDefault(); e.stopPropagation(); LEARN.load().then(() => LEARN.open(w.dataset.word, w)); return; }
-      const s = t.closest('[data-plsay]'); if (s) { e.preventDefault(); e.stopPropagation(); const x = s.closest('.pl-x'), c = x && [...back.values()].find(o => o.x === x), L = c ? [own(c.h) + '.', c.b.querySelector('.pl-s').textContent, ...[...x.querySelectorAll(':scope > div:not(.pl-e):not(.pl-f) p')].map(p => p.textContent)] : P ? [P.s.what, P.s.why] : []; speak(s, L.join(' ')); return; }
+      const s = t.closest('[data-plsay]'); if (s) { e.preventDefault(); e.stopPropagation(); const x = s.closest('.pl-x'), c = x && [...back.values()].find(o => o.x === x), L = c ? c.en : P ? [P.s.what, P.s.why] : []; speak(s, L); return; }
       const a = t.closest('[data-plst]'); if (a) { e.preventDefault(); const v = a.dataset.plst, el = document.getElementById('plStart'); if (v === 'more') { document.querySelectorAll('#plQs [hidden]').forEach(x => { x.hidden = false; }); a.remove(); return; } put(seenKey(), v === 'shut' ? 'shut' : ''); say.stop(); if (el) { const y = el.getBoundingClientRect().height; el.outerHTML = box(); const n = document.getElementById('plStart'), f = n && n.querySelector('button'); if (f) f.focus({ preventScroll: true }); if (n && n.getBoundingClientRect().top < 0) scrollBy(0, n.getBoundingClientRect().height - y); } }
     }, true); addEventListener('pagehide', () => say.stop());
   }

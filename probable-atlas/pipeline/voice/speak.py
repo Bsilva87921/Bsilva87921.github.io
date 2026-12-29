@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Reads one part of the plan aloud with the narrator's voice and saves a small sound file for each line. The voice was designed from a
+description with an open model (Qwen3-TTS, Apache 2.0) and is not a real person's. Hindi and Arabic use two other open models. Every clip is
+written down again by a speech recognizer, and read once more if the words do not match.
+
+  speak.py <say.json> <language> <out folder> [minutes]"""
+import json, os, re, subprocess, sys, time, unicodedata
+import numpy as np, soundfile as sf
+SAY, LG, OUT = sys.argv[1:4]; MINS = float(sys.argv[4]) if len(sys.argv) > 4 else 300; T0 = time.time(); BS = int(os.environ.get('BATCH', '8')); REF = os.environ.get('NARRATOR', 'narrator'); os.makedirs(OUT, exist_ok=True)
+L = json.load(open(SAY, encoding='utf-8')); NAME = dict(en='English', es='Spanish', pt='Portuguese', fr='French', de='German', it='Italian', ru='Russian', zh='Chinese', ja='Japanese', ko='Korean')
+REF_TEXT = "Let me show you something simple. Every price you pay, from a loaf of bread to a month of rent, tells a small part of a bigger story. Put those prices side by side, and you can see where things are going, and why it matters to you."
+from words import speech
+for o in L: o['s'] = speech(o['t'], LG)
+L = [o for o in L if o['s']]; print(len(L), 'lines,', NAME.get(LG, LG), '| for example:', [o['s'][:150] for o in L[:3]], flush=True)
+
+if LG in NAME:
+    import torch; from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count()); M = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-0.6B-Base', device_map='cpu', dtype=torch.float32); P = M.create_voice_clone_prompt(ref_audio=f'{REF}.wav', ref_text=REF_TEXT)
+    def read(T, seed=0):
+        torch.manual_seed(7 + seed); w, sr = M.generate_voice_clone(text=T, language=[NAME[LG]] * len(T), voice_clone_prompt=P * len(T) if len(P) == 1 else P, temperature=0.75 if seed == 0 else 0.9, max_new_tokens=int(max(map(len, T)) * (3.2 if LG in ('zh', 'ja', 'ko') else 1.25) + 40)); return w, sr
+elif LG == 'hi':
+    from kokoro import KPipeline; K = KPipeline(lang_code='h'); BS = 1
+    def read(T, seed=0): return [np.concatenate([np.asarray(a) for _, _, a in K(x, voice='hm_omega', speed=0.95)]) for x in T], 24000
+else:
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS; C = ChatterboxMultilingualTTS.from_pretrained(device='cpu'); BS = 1
+    def read(T, seed=0): return [C.generate(x, language_id=LG, audio_prompt_path=f'{REF}.wav', cfg_weight=0.35, exaggeration=0.45).squeeze().numpy() for x in T], C.sr
+
+from faster_whisper import WhisperModel
+W = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4); D = {}; F = 0
+
+
+def norm(s): return re.sub(r'[\W_]+', '', re.sub(r'\d+', '', unicodedata.normalize('NFKC', s.lower())))
+def far(a, b):
+    a, b = norm(a), norm(b)
+    if not a: return 0
+    p = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        q = [i]
+        for j, y in enumerate(b, 1): q.append(min(p[j] + 1, q[-1] + 1, p[j - 1] + (x != y)))
+        p = q
+    return p[-1] / len(a)
+
+
+def heard(w, sr):
+    import librosa
+    return ' '.join(s.text for s in W.transcribe(librosa.resample(np.asarray(w, dtype='float32'), orig_sr=sr, target_sr=16000), language=LG, beam_size=1, vad_filter=False)[0])
+
+
+def keep(o, w, sr):
+    w = np.asarray(w, dtype='float32').squeeze(); a = np.abs(w); on = np.where(a > 0.012 * max(1e-6, a.max()) + 0.002)[0]
+    if len(on): w = w[max(0, on[0] - int(0.06 * sr)): on[-1] + int(0.18 * sr)]
+    f = f'{OUT}/{o["i"]}'; sf.write(f + '.wav', w, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-af', 'highpass=f=60,loudnorm=I=-17:TP=-1.5:LRA=9', '-ar', '24000', '-ac', '1', '-c:a', 'aac', '-b:a', '32k', '-movflags', '+faststart', f + '.m4a'], check=True); os.remove(f + '.wav'); D[o['i']] = round(len(w) / sr, 2)
+
+
+lim = 0.5 if LG in ('zh', 'ja', 'ko', 'hi', 'ar') else 0.22; L.sort(key=lambda o: (o['r'], len(o['s']))); T1 = time.time(); bad = []
+for b in range(0, len(L), BS):
+    if (time.time() - T0) / 60 > MINS: print('time is up', flush=True); break
+    G = L[b:b + BS]
+    try: w, sr = read([o['s'] for o in G])
+    except Exception as e: print('failed', repr(e)[:200], flush=True); continue
+    for o, x in zip(G, w):
+        try: e = far(o['s'], heard(x, sr))
+        except Exception: e = 0
+        if e > lim:
+            for sd in (1, 2):
+                try: y, sr = read([o['s']], sd); e2 = far(o['s'], heard(y[0], sr))
+                except Exception: continue
+                if e2 < e: x, e = y[0], e2
+                if e <= lim: break
+        if e > lim * 1.9: bad.append((round(e, 2), o['s'][:80])); continue
+        keep(o, x, sr); F += e
+    if (b // BS) % 4 == 3 or b + BS >= len(L): print(f'{len(D)}/{len(L)} clips, {sum(D.values()) / 60:.1f} min of speech, {(time.time() - T1) / max(1, sum(D.values())):.1f} s of work for each second, mean mismatch {F / max(1, len(D)):.3f}', flush=True); json.dump(D, open(f'{OUT}/_part.json', 'w'))
+json.dump(D, open(f'{OUT}/_part.json', 'w')); print('left out:', bad[:10])

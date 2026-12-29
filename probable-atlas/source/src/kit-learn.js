@@ -75,6 +75,7 @@ const LEARN = (() => {
 
   /* ================= the definition ================= */
   let pop = null, trail = [];
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-glsay]'); if (!b || !G) return; e.preventDefault(); e.stopPropagation(); const t = G.t[+b.dataset.glsay]; PLAIN.speak(b, [t.d, t.w]); }, true);
   /* the live figures that show a word best */
   function best(i, n = 2) { if (!H || !G) return []; const p = (G.p[i] || []).map(([m, q]) => H.find(e => e.m === m && e.n === q)).filter(Boolean); if (p.length) return p.slice(0, n); const m = cur(); return H.filter(e => { const q = metric(e.m, e.n); return q && !q.any && q.t[0] === i; }).sort((a, b) => ((b.m === m) - (a.m === m)) || (a.y - b.y)).slice(0, n); }
   const since = e => `${e.c ? (/^world/.test(e.c) ? 'World' : 'The country in the middle') : ''}${e.c && e.d ? ', ' : ''}${e.d ? `${/^[+−-]?0(\.0\d*)?( ?(pts|%))?$/.test(e.d) ? 'little changed' : e.d} ${e.c ? 'in ten years' : 'in a year'}` : ''}`;
@@ -86,7 +87,7 @@ const LEARN = (() => {
     const t = G.t[i], L = V ? (V.byT.get(i) || []).slice(0, o.full ? 3 : 1) : [], k = known(t.n), f = window.REELS && REELS.has && REELS.has(t.n);
     return `<div class="gl-d" style="${SUITE.vars(modOf(t.m))}">${trail.length > 1 ? `<button type="button" class="gl-b" data-gla="back">${SUITE.ui('left')}${esc(G.t[trail[trail.length - 2]].n)}</button>` : ''}
       <div class="gl-h"><h3>${esc(t.n)}</h3><a class="gl-m" href="${esc(SUITE.url('learn', { at: 'term-' + i }))}"${SUITE.ext()}>${SUITE.icon(modOf(t.m))}${esc(NAMES[t.m] || SUITE.get(t.m).name)}</a></div>
-      <p class="gl-p">${esc(t.d)}</p>${t.w ? `<p class="gl-w">${esc(t.w)}</p>` : ''}${liveRow(i)}
+      <p class="gl-p">${esc(t.d)}</p>${t.w ? `<p class="gl-w">${esc(t.w)}</p>` : ''}<button type="button" class="pl-l gl-s" data-glsay="${i}">${SUITE.ui('sound')}<span>Listen</span></button>${liveRow(i)}
       ${L.length || f ? `<div class="gl-l"><h4>Watch</h4>${f ? `<button type="button" class="vd-r" data-gla="film" data-i="${i}"><span class="vd-t film" style="${SUITE.vars(modOf(t.m))}">${SUITE.pic(modOf(t.m), { sizes: '130px' })}${SUITE.ui('play')}</span><span class="vd-x"><b>${esc(t.n)} in half a minute</b><small>Atlas explainer</small></span></button>` : ''}${window.VID ? L.map(x => VID.row(x)).join('') : ''}</div>` : ''}
       ${t.r.length ? `<div class="gl-rl"><h4>Related</h4><div class="gl-cs">${t.r.map(chip).join('')}</div></div>` : ''}
       <div class="gl-f"><button type="button" class="ag-btn sm" data-ask="${esc(`What is ${/^[A-Z]{2,}|^(The|Moore|Sen|Bayes|Mann|Alz)/.test(t.n) ? t.n : t.n.toLowerCase()}, and what does it say right now?`)}" data-shut>${SUITE.face('sm')}${esc(GUIDE.ask)}</button><button type="button" class="ag-btn sm${k ? ' on' : ''}" data-gla="know" data-i="${i}" aria-pressed="${k}">${SUITE.ui('check')}${k ? 'You know this' : 'I know this'}</button><button type="button" class="ag-btn sm" data-gla="off">${on ? 'Stop underlining terms' : 'Underline terms on pages'}</button></div></div>`;

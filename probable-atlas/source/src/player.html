@@ -24,6 +24,7 @@ a{color:#b1c6e2}
   if (!/^[\w-]{11}$/.test(id)) { document.body.innerHTML = '<p>No video was asked for.<br><a href="../learn/#videos">See the Atlas videos</a></p>'; return; }
   var p = new URLSearchParams({ playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin }), n = function (k, max) { var v = parseInt(q.get(k), 10); return v > 0 && v <= max ? v : 0; };
   p.set('autoplay', q.get('autoplay') === '0' ? '0' : '1'); if (n('mute', 1)) p.set('mute', '1'); if (n('loop', 1)) { p.set('loop', '1'); p.set('playlist', id); } if (n('start', 86400)) p.set('start', String(n('start', 86400)));
+  var l = q.get('hl'); if (/^[a-z]{2}$/.test(l || '')) { p.set('hl', l); p.set('cc_lang_pref', l); p.set('cc_load_policy', '1'); }
   var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + p; f.title = 'Video player'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; document.body.appendChild(f);
   var YT = /^https:\/\/www\.youtube(-nocookie)?\.com$/, OK = { playVideo: 1, pauseVideo: 1, mute: 1, unMute: 1, setVolume: 1, seekTo: 1, addEventListener: 1 }, up = window.parent !== window ? window.parent : null;
   addEventListener('message', function (e) {

@@ -9,7 +9,7 @@ const CH = (() => {
     if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; b.classList.add('on'); const t = document.getElementById('chatIn');
     rec.onresult = e => { t.value = [...e.results].map(r => r[0].transcript).join(' '); grow(t); }; rec.onend = () => { rec = null; b.classList.remove('on'); if (t.value.trim()) document.getElementById('chatForm').requestSubmit(); }; rec.onerror = () => { b.classList.remove('on'); }; rec.start();
   }
-  function say(b) { if (!('speechSynthesis' in window)) return; if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } const m = b.closest('.msg').cloneNode(true); m.querySelectorAll('.meta,.sugg,.src,.stat,svg,table,.chart,.hbars,.pill-row,button,.tiles').forEach(x => x.remove()); speechSynthesis.speak(new SpeechSynthesisUtterance(m.textContent.replace(/\s+/g, ' ').trim())); }
+  function say(b) { if (VOICE.on) { VOICE.stop(); return; } const m = b.closest('.msg').cloneNode(true); m.querySelectorAll('.meta,.sugg,.src,.stat,svg,table,.chart,.hbars,.pill-row,button,.tiles').forEach(x => x.remove()); VOICE.unlock(); VOICE.say(m.textContent); }
   let A = null, ST = null, built = false, opened = false, busy = false, ctl = null;
   let engine = 'analyst', sample = null, sampleTools = false, sampleChecked = false;
   const turns = []; // LLM conversation (role/content strings)

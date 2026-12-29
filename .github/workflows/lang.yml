@@ -47,8 +47,15 @@ jobs:
       - name: Read every sentence
         run: |
           (python3 -m http.server 8123 >/dev/null 2>&1 &); sleep 1; mkdir -p inv-atlas inv-sports; C="python3 probable-atlas/pipeline/lang/crawl.py http://127.0.0.1:8123"; W="${{ github.event.inputs.app || 'both' }}"
-          if [ "$W" != sports ]; then ($C atlas inv-atlas/inv-a.json econ learn hub &) ; ($C atlas inv-atlas/inv-b.json fin comm wx ag home &) ; ($C atlas inv-atlas/inv-c.json hunger wealth tech conflict &) ; $C atlas inv-atlas/inv-d.json pol health pulse; for i in $(seq 120); do [ "$(ls inv-atlas | wc -l)" -ge 4 ] && break; sleep 10; done; fi
+          if [ "$W" != sports ]; then ($C atlas inv-atlas/inv-a.json econ learn hub &) ; ($C atlas inv-atlas/inv-b.json fin comm wx ag home &) ; ($C atlas inv-atlas/inv-c.json hunger wealth tech conflict &) ; $C atlas inv-atlas/inv-d.json pol health pulse; for i in $(seq 120); do [ "$(ls inv-atlas/narr-*.json 2>/dev/null | wc -l)" -ge 4 ] && break; sleep 10; done; fi
           if [ "$W" != atlas ] && [ -f live-sports-lab/kit/sports.js ]; then $C sports inv-sports/inv-a.json || true; fi; ls -la inv-atlas inv-sports
+      # the lines the narrator reads aloud: the Narrator job picks them up from the branch
+      - name: Save the narrator's lines
+        run: |
+          git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for a in atlas sports; do ls inv-$a/narr-*.json >/dev/null 2>&1 && node -e "const fs=require('fs'),d='inv-$a/',m=new Map();for(const f of fs.readdirSync(d))if(/^narr-/.test(f))for(const [k,s] of JSON.parse(fs.readFileSync(d+f)))if(!m.has(s))m.set(s,k);fs.writeFileSync('narr-$a.json',JSON.stringify([...m].map(([s,k])=>[k,s]),null,0));console.log('$a',m.size,'lines')" || true; done
+          for i in 1 2 3 4 5; do rm -rf nd; git clone -q --depth 1 --branch lang-data "$U" nd 2>/dev/null || { mkdir nd; git -C nd init -q -b lang-data; git -C nd remote add origin "$U"; }
+            for a in atlas sports; do [ -s narr-$a.json ] && mkdir -p nd/$a && cp narr-$a.json nd/$a/narr.json; done; git -C nd add -A; git -C nd commit -qm "The narrator's lines" || break; git -C nd push -q origin lang-data && break; sleep $((i * 7)); done
       - name: Plan the work
         id: plan
         run: |

@@ -1,0 +1,82 @@
+# The narrator. Every night: read aloud the lines that are new since the last run (films, start boxes, lessons, explanations), in each language,
+# with an open speech model on GitHub's machines. The clips go to the branch voice-data, which each deploy copies into the sites.
+name: Narrator
+
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: 'most parts to make in this run', default: '120' }
+  schedule:
+    - cron: "7 7 * * *"
+  push:
+    branches: [main]
+    paths: ['probable-atlas/pipeline/voice/run.txt', '.github/workflows/voice.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: narrator
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      plan: ${{ steps.p.outputs.plan }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is new
+        id: p
+        env: { GH_TOKEN: '${{ github.token }}', MAX_PARTS: '${{ github.event.inputs.parts || 120 }}' }
+        run: |
+          mkdir -p ld vd plan; git fetch -q --depth=1 origin lang-data && git archive FETCH_HEAD | tar -x -C ld || true
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; git config --global user.name Claude; git config --global user.email noreply@anthropic.com
+          git clone -q --depth 1 --branch voice-data "$U" vd
+          # the narrator himself: the clip that won the listening test, kept without compression from then on
+          if [ ! -f vd/narrator/A.wav ]; then gh run download 52599525364 -n clips-design -D nd && mkdir -p vd/narrator && cp nd/ds-n42-en.wav vd/narrator/A.wav && cp nd/ds-n11-en.wav vd/narrator/B.wav && cp nd/ds-n31-en.wav vd/narrator/C.wav && rm -rf vd/lab && git -C vd add -A && git -C vd commit -qm "The narrator" && git -C vd push -q origin voice-data; fi
+          if ls probable-atlas/recordings/*/*/* >/dev/null 2>&1; then (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; python3 probable-atlas/pipeline/voice/own.py probable-atlas/recordings vd; fi
+          for a in atlas sports; do node probable-atlas/pipeline/voice/plan.cjs $a ld vd plan/$a; done
+          # one commit holds the whole branch, so that old clips do not pile up in its history
+          cd vd && git checkout -q --orphan fresh && git add -A && git commit -qm "Narrator: clips up to $(date -u +%F)" && git push -q -f origin fresh:voice-data; du -sh --exclude=.git .; cd ..
+          node -e "const fs=require('fs');let L=[];for(const a of ['atlas','sports']){try{L=L.concat(JSON.parse(fs.readFileSync('plan/'+a+'/plan.json')))}catch(e){}}L.sort((a,b)=>a.r-b.r||a.n-b.n);L=L.slice(0,+process.env.MAX_PARTS);fs.appendFileSync(process.env.GITHUB_OUTPUT,'plan='+JSON.stringify({include:L})+'\nn='+L.length+'\n');console.log(L.length)"
+      - uses: actions/upload-artifact@v4
+        with: { name: say, path: plan, retention-days: 3 }
+
+  speak:
+    needs: plan
+    if: needs.plan.outputs.n != '0'
+    name: ${{ matrix.app }} ${{ matrix.id }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.plan.outputs.plan) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: say, path: plan }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsndfile1 espeak-ng >/dev/null; pip install -q uv
+          case "${{ matrix.lang }}" in hi) P='kokoro>=0.9.4 misaki[en]';; ar) P='chatterbox-tts';; *) P='qwen-tts';; esac
+          uv pip install --system -q --torch-backend cpu $P soundfile librosa faster-whisper num2words
+          git fetch -q --depth=1 origin voice-data && git archive FETCH_HEAD narrator | tar -x
+      - name: Read aloud
+        env: { NARRATOR: narrator/A, HF_HUB_DISABLE_PROGRESS_BARS: '1', TOKENIZERS_PARALLELISM: 'false', DNNL_DEFAULT_FPMATH_MODE: BF16, OMP_NUM_THREADS: '4', BATCH: '8' }
+        run: python probable-atlas/pipeline/voice/speak.py plan/${{ matrix.app }}/say-${{ matrix.id }}.json ${{ matrix.lang }} clips 300
+      - name: Keep the clips
+        if: always()
+        run: |
+          [ -s clips/_part.json ] || exit 0; git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; A=${{ matrix.app }}; L=${{ matrix.lang }}
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf vd; git clone -q --depth 1 --filter=blob:none --sparse --branch voice-data "$U" vd && git -C vd sparse-checkout set --no-cone "/$A/*.json" >/dev/null; mkdir -p vd/$A/$L; cp clips/*.m4a vd/$A/$L/
+            node -e "const fs=require('fs'),f='vd/$A/$L.json';let j={c:{}};try{j=JSON.parse(fs.readFileSync(f))}catch(e){}Object.assign(j.c,JSON.parse(fs.readFileSync('clips/_part.json')));fs.writeFileSync(f,JSON.stringify(j));console.log(Object.keys(j.c).length,'clips in $L')"
+            git -C vd add --sparse -A; git -C vd commit -qm "$A ${{ matrix.id }}"; git -C vd push -q origin voice-data && break; sleep $((RANDOM % 20 + i * 5))
+          done

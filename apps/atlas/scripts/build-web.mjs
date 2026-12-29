@@ -1,11 +1,11 @@
 // Copies the whole Probable Atlas (the home screen, all twelve modules, the data hub and Learn) into www/ for the native app, keeping the site's
-// folder layout so every link works. Data files are read from the live site, which refreshes them on a schedule.
+// folder layout so every link works. Data files, translations and the narrator's clips are read from the live site, which refreshes them on a schedule.
 import fs from 'node:fs';
 import path from 'node:path';
 const HERE = path.dirname(new URL(import.meta.url).pathname), APPDIR = path.resolve(HERE, '..'), SITE = path.resolve(APPDIR, '../..');
 const WWW = path.join(APPDIR, 'www'), ATLAS = 'probable-atlas', LIVE = 'https://bsilva87921.github.io/probable-atlas/';
 fs.rmSync(WWW, { recursive: true, force: true }); fs.mkdirSync(path.join(WWW, 'assets/probable-3d'), { recursive: true });
-const boot = `<script>window.PROBABLE_NATIVE = true; window.ATLAS_DATA_BASE = "${LIVE}data/";</script>`;
+const boot = `<script>window.PROBABLE_NATIVE = true; window.ATLAS_DATA_BASE = "${LIVE}data/"; window.LANG_BASE = "${LIVE}lang/"; window.VOICE_BASE = "${LIVE}voice/";</script>`;
 // every folder of the suite that holds a page: the module list lives in one place, source/src/kit-suite.js
 const slugs = [...fs.readFileSync(path.join(SITE, ATLAS, 'source/src/kit-suite.js'), 'utf8').matchAll(/\{ k: '\w+', slug: '([^']*)', name:/g)].map(m => m[1]);
 let n = 0;
