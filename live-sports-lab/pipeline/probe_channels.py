@@ -50,4 +50,4 @@ for l in open(sys.argv[1], encoding='utf-8').read().split('\n'):
         if star:
             s, n, _, P = feed('playlist_id=UULP' + c[2:])
             for i, t, d in P: print(f'   * {i} | {d} | {t[:140]}', flush=True)
-json.dump(test, open('/tmp/test.json', 'w'))
+if test: json.dump(test, open('/tmp/test.json', 'w'))
