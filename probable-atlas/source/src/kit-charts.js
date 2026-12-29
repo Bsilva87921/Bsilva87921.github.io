@@ -44,7 +44,7 @@ const C = (() => {
     return it;
   }
   function drawLine(o, W) {
-    const H = o.h || 240, endW = o.endLabels ? Math.min(120, Math.max(70, W * 0.16)) : 0;
+    const H = o.h || 240, ends = o.endLabels && !(W < 460 && (o.series || []).filter(s => s.name && !s.noLegend).length > 1), endW = ends ? Math.min(120, Math.max(70, W * 0.16)) : 0;   /* a phone has no room for names at the end of the lines; the legend has them */
     const m = { l: o.ml || 44, r: 12 + endW, t: 12, b: 24 };
     const iw = Math.max(40, W - m.l - m.r), ih = H - m.t - m.b;
     const LG = !!o.logY, ty = v => LG ? Math.log10(v) : v;
@@ -102,7 +102,7 @@ const C = (() => {
     for (const p of o.marks || []) { if (!ok(p.x) || !ok(p.y)) continue; const py = sy(ty(p.y)); mk += `<circle cx="${sx(p.x)}" cy="${py}" r="${p.r || 4.5}" class="dotring" style="fill:${p.color || 'var(--ink)'}"/>`; if (p.label) mk += `<text x="${sx(p.x) + (p.dx || 7)}" y="${py + (p.dy || -7)}" class="lbl" text-anchor="${p.anchor || 'start'}">${esc(p.label)}</text>`; }
     for (const v of o.vlines || []) { if (v.x < x0 || v.x > x1) continue; mk += `<line x1="${sx(v.x)}" x2="${sx(v.x)}" y1="${m.t}" y2="${m.t + ih}" style="stroke:var(--ink-2);stroke-dasharray:2 3"/>${v.label ? `<text x="${sx(v.x) + 4}" y="${m.t + 22}" class="lbl" style="font-size:10.5px">${esc(v.label)}</text>` : ''}`; }
     let el = '';
-    if (o.endLabels) {
+    if (ends) {
       const labs = ser.filter(s => s.pts.length && s.name).map(s => ({ y: sy(s.pts[s.pts.length - 1][1]), s }));
       labs.sort((a, b) => a.y - b.y);
       for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 13) labs[i].y = labs[i - 1].y + 13;
@@ -160,7 +160,7 @@ const C = (() => {
         b += `<path d="${path}" style="fill:${col};${d.proj ? 'opacity:.45' : ''}"/>`;
         if (d.proj) b += `<path d="${path}" style="fill:none;stroke:${col};stroke-width:1;stroke-dasharray:3 2"/>`;
         if (d.lo != null && d.hi != null) b += `<line x1="${x + w / 2}" x2="${x + w / 2}" y1="${sy(d.lo)}" y2="${sy(d.hi)}" style="stroke:var(--ink-2);stroke-width:1.2"/>`;
-        if (o.valueLabels) b += `<text x="${x + w / 2}" y="${d.y >= 0 ? y - 4 : sy(d.y) + 12}" text-anchor="middle" class="lbl" style="font-size:10.5px">${esc(yF(d.y))}</text>`;
+        if (o.valueLabels) { let t = String(yF(d.y)); if (t.length * 6.2 > bw) t = t.replace(/[%°]$/, ''); if (t.length * 5.2 <= bw + 2) b += `<text x="${x + w / 2}" y="${d.y >= 0 ? y - 4 : sy(d.y) + 12}" text-anchor="middle" class="lbl" style="font-size:10.5px">${esc(t)}</text>`; }   /* narrow bars drop the sign, so their numbers never run together */
         if (ok(d.mark)) b += `<circle cx="${x + w / 2}" cy="${sy(d.mark)}" r="${Math.max(1.8, Math.min(3.2, w / 2.4))}" style="fill:${o.markColor || 'var(--crit)'}"/>`;
       }
       if (i % every === 0 || i === n - 1 && o.lastLabel) {

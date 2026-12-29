@@ -1,0 +1,85 @@
+! what: This page shows where people do not have enough to eat, why that is, and what helps.
+! why: Hunger harms children for life and drives families from their homes. When it is seen early, it can be stopped.
+! head: In a food crisis, families skip meals or sell what they own to eat.
+! words: Food security; Undernourishment; Famine; Stunting; Integrated Food Security Phase Classification
+? How many people are going hungry? | live ~ Food crises now
+? Where is hunger worst? | live ~ Where
+? Which country needs watching next? | live ~ Your early-warning map
+? Where is food getting dearer? | live ~ Where food costs are rising fastest
+? Will hunger end by 2030? | models ~ Will hunger end by 2030?
+? What works against hunger? | recs ~ What works
+? How far does a donation go? | whatif ~ Where should the next dollar go?
+@ live
+= Food crises now
+How many people do not have enough to eat right now, on the scale that governments and the United Nations share.
+> The scale has five steps. Step 3 is a crisis, step 4 is an emergency and step 5 is starvation.
+$ In crisis or worse | People who skip meals, or sell what they own to eat.
+$ In emergency | People with very little food. Many are badly thin.
+$ In catastrophe | People who are starving.
+$ Older reports left out | Countries whose last count is too old to use.
+= Where
+Where people are going hungry. Tap a country for details.
+> The color shows how many of every 100 people are in crisis. The key under the map says what each color means.
+= How many
+The countries with the most people in a food crisis.
+= Your early-warning map
+Six warning signs blended into one score, so help can come before people starve.
+= Who to watch
+Use the sliders to decide which signs matter most. The map and the list change as you do.
+> A higher score means more warning signs at the same time.
+= Where food costs are rising fastest
+When food prices jump, poor families are the first to skip meals.
+= Food inflation
+: How much more food costs than a year ago
+Food prices in each country, compared with twelve months before.
+= Children and diets
+How children are growing, and who can afford healthy food.
+@ models
+= Will hunger end by 2030?
+Every country promised that in 2015. This shows where the world is heading if nothing changes.
+= People undernourished
+How many people do not get enough food over a whole year.
+> The dashed part is what happens if the last eight years simply continue.
+= /^In 2030$/
+Our best guess for 2030, and the range it should fall in 8 times out of 10.
+= Stunted children
+Stunted means too short for their age, because of long hunger. It harms the body and the mind for life.
+= Share of children under five
+How many of every 100 small children are stunted.
+= More hunger than income explains
+Richer countries have less hunger. But some do much better, or much worse, than their income suggests.
+= Income and hunger
+: Do richer countries have less hunger?
+Each dot is a country. Further right is richer. Higher up is hungrier.
+> A country that sits high up for its income has more hunger than you would expect. One that sits low has less.
+= Doing better or worse
+Countries with less hunger than expected, and countries with more.
+> −18 means 18 fewer hungry people in every 100 than expected.
+@ whatif
+= Where should the next dollar go?
+You have a budget. Decide how to share it, and see how many people you can help.
+= Spend it
+Move the sliders to split the money between food, treatment and school meals.
+$ Fed for a year | People who would have enough to eat for a year.
+$ Children treated | Badly thin children who would get the treatment that saves lives.
+$ Children with school meals | Children who would eat at school every day for a year.
+= When food prices jump
+When food gets dearer, the poorest fall first.
+= Pushed into poverty
+Choose how much food prices rise, and see how many more people become very poor.
+@ history
+= Famine was once ordinary
+Famine means that many people die of hunger. It used to come often. Now it is rare, and almost always caused by people.
+= Deaths from famine, by decade
+How many million people died of hunger in each ten years.
+@ how
+= Food crises
+Who counts hungry people, and how they agree on the number.
+= Undernourishment
+How the yearly number is worked out, and why it differs from the crisis count.
+= Early-warning score
+How the six signs become one score.
+= Trends to 2030
+How we carry the past eight years forward.
+@ panel
+$ /^Under-5 deaths/ | Out of 1,000 babies, how many die before they turn five.

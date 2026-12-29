@@ -103,7 +103,7 @@ const E = (() => {
     add({ id: 'life', grp: 'Structure & capability', lab: 'Life expectancy (years)', short: 'Life exp.', unit: 'y', d: 1, good: 1, get: iso => wbLatest('SP.DYN.LE00.IN', iso).v, src: 'World Bank' });
   }
   const indById = id => IND.find(i => i.id === id);
-  const fmtInd = (ind, v) => !ok(v) ? '–' : ind.fmt ? ind.fmt(v) : K.num(v, ind.d) + (ind.unit === '%' ? '%' : ind.unit === 'pp' ? ' pp' : ind.unit === 'mo' ? ' mo' : ind.unit === 'y' ? ' y' : ind.unit === 'm' ? 'm' : '');
+  const fmtInd = (ind, v) => !ok(v) ? '–' : ind.fmt ? ind.fmt(v) : K.num(v, ind.d) + (ind.unit === '%' ? '%' : ind.unit === 'pp' ? ' points' : ind.unit === 'mo' ? ' mo' : ind.unit === 'y' ? ' y' : ind.unit === 'm' ? 'm' : '');
   const CACHE = new Map();
   function column(id) { if (CACHE.has(id)) return CACHE.get(id); const ind = indById(id), out = {}; for (const c of COUNTRIES) { const v = ind.get(c.iso); if (ok(v)) out[c.iso] = v; } CACHE.set(id, out); return out; }
   function peers(iso) { const c = BYISO[iso]; return c ? COUNTRIES.filter(x => x.iid === c.iid) : COUNTRIES; }

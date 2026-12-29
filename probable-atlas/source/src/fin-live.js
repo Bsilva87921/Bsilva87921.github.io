@@ -11,7 +11,7 @@ const FV = (() => {
     return s;
   }
   const P = (v, d = 1) => ok(v) ? sgn(v, d, '%') : '–';
-  const pp = (v, d = 2) => ok(v) ? sgn(v, d, ' pp') : '–';
+  const pp = (v, d = 2) => ok(v) ? sgn(v, d, ' points') : '–';
   const chgTxt = (id, v, d) => F.ser(id).log ? P(v, d) : pp(v, d);
   const heatBg = (v, scale) => ok(v) ? `background:${C.div(K.clamp(v / scale, -1, 1) * 0.62)}` : '';
   const cell = (v, scale, d = 1, tip, unit) => `<div class="c"${ok(v) ? ` style="${heatBg(v, scale)}"` : ''}${tip ? ` data-tip="${esc(tip)}"` : ''}>${ok(v) ? (unit === 'pp' ? sgn(v, 2, '') : sgn(v, d, '')) : '–'}</div>`;
@@ -29,7 +29,7 @@ const FV = (() => {
     const yrs = []; const y1 = +F.CAL[F.N - 1].slice(0, 4);
     if (s.log) for (let y = Math.max(+F.CAL[s.s].slice(0, 4) + 1, y1 - 11); y <= y1; y++) { const a = F.idx(`${y - 1}-12-31`), b = y === y1 ? s.e : F.idx(`${y}-12-31`); if (a >= s.s) yrs.push({ label: String(y), y: (s.v[b] / s.v[a] - 1) * 100, color: s.v[b] >= s.v[a] ? 'var(--s1)' : 'var(--s2)' }); }
     const tiles = [
-      U.tile({ lab: 'Last', val: esc(F.money(id, q.last)), sub: `${K.isoLab(q.date)} ${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' pp')}` }),
+      U.tile({ lab: 'Last', val: esc(F.money(id, q.last)), sub: `${K.isoLab(q.date)} ${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' points')}` }),
       U.tile({ lab: 'Year to date', val: esc(chgTxt(id, F.ytd(id))) }),
       U.tile({ lab: '1 year', val: esc(chgTxt(id, F.chg(id, 252))) }),
       s.log ? U.tile({ lab: 'Volatility (1 year)', val: esc(pct(F.vol(id), 1)), sub: 'annualized' }) : U.tile({ lab: '1 month', val: esc(pp(F.chg(id, 21))) }),
@@ -74,7 +74,7 @@ const FV = (() => {
     const n = { d1: 1, w1: 5, m1: 21, ytd: null, y1: 252 }[per];
     const items = FM.SECT.filter(F.has).map(id => ({ id, v: per === 'ytd' ? F.ytd(id) : per === 'd1' ? F.quote(id).pct : F.chg(id, n) })).sort((a, b) => b.v - a.v);
     const sc = Math.max(0.6, ...items.map(d => Math.abs(d.v))), spy = per === 'ytd' ? F.ytd('SPY') : per === 'd1' ? F.quote('SPY').pct : F.chg('SPY', n);
-    return `<div class="sectors">${items.map(d => `<button type="button" class="sect" data-asset="${d.id}" style="${heatBg(d.v, sc)}" data-tip="${esc(`<b>${F.ser(d.id).name} (${d.id})</b>${K.tipRow(null, 'Return', P(d.v, 2))}${K.tipRow(null, 'vs S&P 500', sgn(d.v - spy, 2, ' pp'))}`)}"><span>${esc(F.ser(d.id).name)}</span><b>${P(d.v)}</b></button>`).join('')}</div>${U.src(`S&P 500 (SPY): ${P(spy)}. Sector funds from State Street SPDR; tap a sector for its chart.`)}`;
+    return `<div class="sectors">${items.map(d => `<button type="button" class="sect" data-asset="${d.id}" style="${heatBg(d.v, sc)}" data-tip="${esc(`<b>${F.ser(d.id).name} (${d.id})</b>${K.tipRow(null, 'Return', P(d.v, 2))}${K.tipRow(null, 'vs S&P 500', sgn(d.v - spy, 2, ' points'))}`)}"><span>${esc(F.ser(d.id).name)}</span><b>${P(d.v)}</b></button>`).join('')}</div>${U.src(`S&P 500 (SPY): ${P(spy)}. Sector funds from State Street SPDR; tap a sector for its chart.`)}`;
   }
   function worldBoard() {
     const ids = ['^GSPC', '^GSPTSE', '^BVSP', '^MXX', '^FTSE', '^GDAXI', '^FCHI', '^STOXX50E', '^N225', '^HSI', '000001.SS', '^KS11', '^NSEI', '^AXJO'].filter(F.has);
@@ -91,7 +91,9 @@ const FV = (() => {
   function movers() {
     const ids = Object.keys(F.P.s).filter(id => F.ser(id).log && F.ser(id).cls !== 'vol' && F.quote(id).date === F.CAL[F.N - 1]);
     const r = ids.map(id => ({ id, v: F.quote(id).pct })).filter(d => ok(d.v)).sort((a, b) => b.v - a.v);
-    const li = arr => `<ul class="movers">${arr.map(d => `<li><a href="#" data-asset="${d.id}">${esc(F.short(d.id))}</a>${U.upDown(d.v, 2)}</li>`).join('')}</ul>`;
+    /* gold is here twice, as a price and as a fund that holds it: say which is which */
+    const nm = id => { const n = F.short(id); return !/=F$/.test(id) && ids.some(x => x !== id && F.short(x) === n) ? `${n} fund (${id})` : n; };
+    const li = arr => `<ul class="movers">${arr.map(d => `<li><a href="#" data-asset="${d.id}">${esc(nm(d.id))}</a>${U.upDown(d.v, 2)}</li>`).join('')}</ul>`;
     return `<div class="g2 grid" style="gap:10px"><div><div class="kicker">Up most</div>${li(r.slice(0, 5))}</div><div><div class="kicker">Down most</div>${li(r.slice(-5).reverse())}</div></div>`;
   }
   function signals() {
@@ -109,11 +111,11 @@ const FV = (() => {
   function live(st) {
     const sp = F.quote('^GSPC'), ytd = F.ytd('^GSPC'), dd = F.drawdown('^GSPC');
     const hero = U.tile({ hero: true, asset: '^GSPC', lab: 'S&P 500', val: num(sp.last, 0), sub: `${U.upDown(sp.pct, 2)} today, ${U.upDown(ytd, 1)} this year, ${dd.dd > -0.5 ? 'at a record' : num(-dd.dd, 1) + '% below record'}`, spark: sparkFor('^GSPC', 126, { w: 260, h: 34 }) });
-    const tiles = HERO.map(id => { const q = F.quote(id), s = F.ser(id); return U.tile({ asset: id, lab: F.short(id), val: esc(s.log ? F.fmtLevel(id, q.last) : num(q.last, 2) + '%'), sub: `${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' pp')} <span class="muted">1D</span>, ${s.log ? U.upDown(F.chg(id, 21), 1) : U.upDown(F.chg(id, 21), 2, ' pp')} <span class="muted">1M</span>`, spark: sparkFor(id, 63) }); }).join('');
+    const tiles = HERO.map(id => { const q = F.quote(id), s = F.ser(id); return U.tile({ asset: id, lab: F.short(id), val: esc(s.log ? F.fmtLevel(id, q.last) : num(q.last, 2) + '%'), sub: `${s.log ? U.upDown(q.pct, 2) : U.upDown(q.chg, 2, ' points')} <span class="muted">1D</span>, ${s.log ? U.upDown(F.chg(id, 21), 1) : U.upDown(F.chg(id, 21), 2, ' points')} <span class="muted">1M</span>`, spark: sparkFor(id, 63) }); }).join('');
     const narr = FM.narrative();
     const per = st.sectPer || 'm1';
     const c3 = F.lastVal('DGS10') - F.lastVal('DGS3MO'), c2 = F.lastVal('DGS10') - F.lastVal('DGS2');
-    const rates = `<dl class="kv">${[['10-year minus 3-month', pp(c3)], ['10-year minus 2-year', pp(c2)], ['Fed funds (effective)', num(F.lastVal('DFF'), 2) + '%'], ['10-year real yield (TIPS)', num(F.lastVal('DFII10'), 2) + '%'], ['10-year breakeven inflation', num(F.lastVal('T10YIE'), 2) + '%'], ['Baa corporate spread', num(F.lastVal('BAA10Y'), 2) + ' pp'], ['High-yield spread', num(F.lastVal('BAMLH0A0HYM2'), 2) + ' pp'], ['30-year mortgage', num(F.lastVal('MORTGAGE30US'), 2) + '%']].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+    const rates = `<dl class="kv">${[['10-year minus 3-month', pp(c3)], ['10-year minus 2-year', pp(c2)], ['Fed funds (effective)', num(F.lastVal('DFF'), 2) + '%'], ['10-year real yield (TIPS)', num(F.lastVal('DFII10'), 2) + '%'], ['10-year breakeven inflation', num(F.lastVal('T10YIE'), 2) + '%'], ['Baa corporate spread', num(F.lastVal('BAA10Y'), 2) + ' points'], ['High-yield spread', num(F.lastVal('BAMLH0A0HYM2'), 2) + ' points'], ['30-year mortgage', num(F.lastVal('MORTGAGE30US'), 2) + '%']].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
     const N = F.N - 1;
     return `${U.sec('Market pulse', asOf())}
       <div class="tiles pulse">${hero}${tiles}</div>

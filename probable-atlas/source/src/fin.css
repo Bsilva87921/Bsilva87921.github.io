@@ -36,7 +36,7 @@
 .heat.quilt{gap:2px}
 .heat.quilt .n{cursor:pointer;font-size:12.5px}
 .heat.quilt .n:hover{color:var(--ink);text-decoration:underline}
-@media (max-width:640px){.heat.quilt{grid-template-columns:minmax(84px,1.2fr) repeat(6,minmax(36px,1fr))!important;gap:2px}.heat.quilt .c{padding:4px 3px;font-size:10.5px}.heat.quilt .n{font-size:11.5px;padding:4px 3px}.mast.fin .grat{opacity:.22}}
+@media (max-width:640px){.heat.quilt{grid-template-columns:minmax(84px,1.2fr) repeat(6,minmax(36px,1fr))!important;gap:2px}.heat.quilt .c{padding:5px 2px;font-size:11.5px;letter-spacing:-.02em}.heat.quilt .n{font-size:12.5px;padding:4px 3px}.mast.fin .grat{opacity:.22}}
 @media (max-width:760px){.tiles.t5>.tile:last-child:nth-child(odd),.tiles.t3>.tile:last-child:nth-child(odd){grid-column:1/-1}}
 .heat{display:grid;font-size:12px;overflow-x:auto}
 .heat .c{padding:5px 6px;border-radius:4px;text-align:right;font:12px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--sunk);white-space:nowrap}

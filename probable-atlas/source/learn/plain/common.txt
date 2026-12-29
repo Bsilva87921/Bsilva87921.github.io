@@ -1,0 +1,66 @@
+# Plain words for every page. One file for each subject, plus this one for what they share.
+# @ tab            the tab the lines below belong to (* for any tab)
+# = heading        the heading on the page (or /pattern/). The next lines explain it:
+#                  a plain line says what it shows, "> " how to read it, "* " why it matters
+# $ label | text   one line under a number tile. {n} is the number, {100+n} and the like are worked out, {?n<0:a|b} chooses
+! tab.live: Today's numbers, and what each one means.
+! tab.news: The newest stories, to read right here.
+! tab.explore: Every number for every country. Pick one and compare.
+! tab.indicators: Every number for every country. Pick one and compare.
+! tab.markets: The full price history of any market.
+! tab.models: Where things may go next, and how sure we can be.
+! tab.whatif: Move the sliders and see what would change.
+! tab.recs: Ideas that have been tried, with the evidence.
+! tab.learn: The key words, short lessons and quizzes.
+! tab.history: How we got here.
+! tab.how: Where the numbers come from, and their limits.
+@ explore
+= Explore the data
+Every number for every country. Pick one from the menu, then tap a country on the map or in the list.
+= Highest
+The countries with the highest number right now. Tap one to open its page.
+= Every country
+The full list. Type a country's name to find it, or tap a column heading to sort.
+= Compare countries over time
+Pick a few countries and see how each one has changed over the years.
+> Each line is one country. Lines that climb are going up, lines that fall are going down.
+= One indicator against another
+Is there a link between two things? Each dot is a country.
+> If the dots form a slope, the two things tend to go together. If they look like a cloud, there is no clear link. A link does not prove that one causes the other.
+@ recs
+= What works
+Ideas that have been tried, with the evidence behind them.
+> Each card says what the idea does, how sure we can be that it works, and what it costs.
+@ *
+% Typical miss | How far off the forecast usually is.
+% Past accuracy | How much closer it came than saying that nothing will change.
+% /^Tests?$/ | How many times we tried it on the past.
+% 80% range | In 8 of 10 cases, the real number should land this close.
+= Full history
+Every number we have, from the first one to the newest.
+= Closest in the ranking
+The countries just above and just below this one in the list. Tap one to open it.
+$ In a year | How much it has changed in twelve months.
+$ In five years | How much it has changed in five years.
+$ Record high | The highest it has ever been.
+$ Higher than | How much of its own past was lower than today.
+= /^(On the map|Country by country|Emissions and warming by country)$/
+Pick a number from the menu and see it for every country. A stronger color means a higher number. Tap a country to open its page.
+> Drag the year slider to go back in time. Grey means there is no number for that country.
+= In the news
+= Reels
+= Watch
+= Mercator
+Mercator is the guide who answers your questions. This says where the answers come from.
+= Sources
+Every place our numbers come from. Tap a name to check it yourself.
+= Photography
+Who took the photograph on this page.
+@ how
+= How it works
+Where the numbers come from, how the forecasts are made, and how far you can trust them.
+@ history
+= /^Voter turnout$/
+Out of 100 people old enough to vote, how many did.
+@ news
+= News

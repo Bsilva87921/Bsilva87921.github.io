@@ -43,12 +43,12 @@ const LEARN = (() => {
 
   /* ================= underlining ================= */
   let on = true; try { on = localStorage.getItem('atlas-gl') !== 'off'; } catch (e) { /* storage blocked */ }
-  const SKIP = 'a,button,svg,input,select,textarea,label,summary,h1,h2,h3,h4,h5,th,td,nav,.gl-t,[data-nogl],.kx-news,.kx-n-list,.chart,.legend,.map,.tile,.ag-rd,.src,.rl,.dk,.vt,.ag-hero,.ag-top,.ag-dock,.foot,.hm,.rgs,[role="button"],[data-act],[data-asset],[data-country],[data-series],.kx-search,.ag-reads,.loading,.meta,.sugg,.eng,.hb-bar,output,.gl-d';
+  const SKIP = 'a,button,svg,input,select,textarea,label,summary,h1,h2,h3,h4,h5,th,td,nav,.gl-t,[data-nogl],.kx-news,.kx-n-list,.chart,.legend,.map,.tile,.ag-rd,.src,.rl,.dk,.vt,.ag-hero,.ag-top,.ag-dock,.foot,.hm,.rgs,[role="button"],[data-act],[data-asset],[data-country],[data-series],.kx-search,.ag-reads,.loading,.meta,.sugg,.eng,.hb-bar,output,.gl-d,.px3d,.pl-b,.pl-f,.st-l,.nx';
   const CARD = '.card,.callout,.sec-h,.msg,.pcard,.gl-ok,section,article', done = new WeakSet();
   function hits(s, m) {   // every term in a stretch of text: [start, end, term]
     const out = []; if (!G) return out; WORD.lastIndex = 0; let q, end = 0; const lo = s.toLowerCase();
     while ((q = WORD.exec(s))) { if (q.index < end) continue; const L = G.F.get(q[0].toLowerCase()) || (q[0].length > 3 && /s$/i.test(q[0]) ? G.F.get(q[0].slice(0, -1).toLowerCase()) : null); if (!L) continue; const at = q.index;
-      for (const c of L) { if (c.own && c.own !== 'all' && c.own !== m) continue; if (!(c.ac ? s.startsWith(c.w, at) : lo.startsWith(c.w, at))) continue; let e = at + c.l; if (!c.ac && /[a-z]$/.test(c.w) && s[e] === 's' && !/[A-Za-z0-9]/.test(s[e + 1] || '')) e++; if (/[A-Za-z0-9]/.test(s[e] || '') || (s[e] === '-' && /[a-z]/i.test(s[e + 1] || ''))) continue; if (at && /[\w$€£.\-]/.test(s[at - 1]) && s[at - 1] !== '.') continue; out.push([at, e, c.i]); end = e; break; } }
+      for (const c of L) { if (c.own && c.own !== 'all' && c.own !== m) continue; if (!(c.ac ? s.startsWith(c.w, at) : lo.startsWith(c.w, at))) continue; let e = at + c.l; if (!c.ac && /[a-z]$/.test(c.w) && s[e] === 's' && !/[A-Za-z0-9]/.test(s[e + 1] || '')) e++; if (/[A-Za-z0-9]/.test(s[e] || '') || (s[e] === '-' && /[a-z]/i.test(s[e + 1] || ''))) continue; if (at && /[\w$€£.,\-]/.test(s[at - 1]) && s[at - 1] !== '.') continue; out.push([at, e, c.i]); end = e; break; } }
     return out;
   }
   function scan(root, m) {
@@ -148,6 +148,6 @@ const LEARN = (() => {
   if (typeof document !== 'undefined' && document.addEventListener && typeof window !== 'undefined' && window.fetch) bind();
   /* terms used in a longer text, most used first: for the end of a news article, whose own text is never changed */
   function inText(s, n = 6) { const c = new Map(); hits(s, '').forEach(h => c.set(h[2], (c.get(h[2]) || 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
-  return { load, lessons, live, metric, best, since, what, whatId, open, find, search, entries, answer, tools, chip, toggle, paint, inText, known, level, grade, saw, watched, seen, score, streak, norm, get on() { return on; }, get G() { return G; }, get V() { return V; }, get H() { return H; }, get state() { return st(); }, NAMES, modOf, shut };
+  return { load, lessons, live, metric, best, since, what, whatId, open, find, search, entries, answer, tools, chip, toggle, paint, hits, inText, known, level, grade, saw, watched, seen, score, streak, norm, get on() { return on; }, get G() { return G; }, get V() { return V; }, get H() { return H; }, get state() { return st(); }, NAMES, modOf, shut };
 })();
 window.LEARN = LEARN;

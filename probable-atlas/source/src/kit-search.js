@@ -24,17 +24,17 @@ const SRCH = (() => {
     return s ? s + (it.boost || 0) : 0;
   }
   function results(q) {
-    const items = O.source ? O.source() : [];
+    const items = (O.source ? O.source() : []).concat(window.PLAIN ? PLAIN.entries() : [], q && window.NAV ? NAV.entries() : []);
     const nq = norm(q);
     if (!nq) {
       const byId = new Map(items.map(i => [i.id, i]));
       const rec = recents().map(id => byId.get(id)).filter(Boolean).map(i => Object.assign({}, i, { group: 'Recent' }));
-      const sug = (O.suggest ? O.suggest() : []).filter(i => !rec.some(r => r.id === i.id)).map(i => Object.assign({}, i, { group: i.group || 'Suggested' }));
-      return rec.concat(sug).slice(0, 14);
+      const sug = (window.PLAIN ? PLAIN.entries().filter(i => i.boost > 2).slice(0, 5).map(i => Object.assign({}, i, { group: 'What people ask' })) : []).concat(O.suggest ? O.suggest() : []).filter(i => !rec.some(r => r.id === i.id)).map(i => Object.assign({}, i, { group: i.group || 'Suggested' }));
+      return rec.slice(0, 4).concat(sug).slice(0, 18);
     }
     const toks = nq.split(' ');
     const hit = items.map(i => ({ i, s: score(i, nq, toks) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 40).map(x => x.i);
-    const order = O.groups || [], gi = k => { const n = order.indexOf(k); return n < 0 ? 99 : n; };
+    const order = ['On this page', 'Question'].concat(O.groups || []), gi = k => { const n = order.indexOf(k); return n < 0 ? 99 : n; };
     // keep the best match first, then group the rest by kind
     const top = hit.slice(0, 1).map(i => Object.assign({}, i, { group: 'Top result' }));
     const rest = hit.slice(1).sort((a, b) => gi(a.kind) - gi(b.kind)).slice(0, 24).map(i => Object.assign({}, i, { group: i.kind }));

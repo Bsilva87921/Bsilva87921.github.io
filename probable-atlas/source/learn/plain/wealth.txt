@@ -1,0 +1,91 @@
+! what: Income is the money that comes in. Wealth is what you own minus what you owe. This page shows who has how much, and how the gap has changed.
+! why: It shows where your own home stands, and how hard or easy it is to get ahead.
+! head: Wealth is what people own, such as homes and savings, minus what they owe.
+! words: Income; Wealth; Inequality; Gini index; Poverty line
+? Where does my income stand in the world? | live ~ Your place in the world
+? Who owns America's wealth? | live ~ US wealth
+? Is the gap between rich and poor growing? | live ~ Since 1989
+? How are American homes doing? | live ~ American households
+? How many people live on almost nothing? | models ~ People on less than $3 a day
+? What if the richest paid more tax? | whatif ~ Tax the top, pay the rest
+? Are people better off than long ago? | history ~ Two hundred years of getting by
+@ live
+= Where do you fall?
+See how your home compares with the rest of the world, and with your own country.
+= Your place in the world
+Type in what your household earns. Nothing you type leaves this page.
+> The hill shows how many people live on each income. Left is poor and right is rich. The dotted line is you.
+$ You have more than | Out of 100 people on Earth, you have more than about {n} of them.
+$ /^In / | Out of 100 people in this country, you have more than about {n} of them.
+$ A person a day | Your household's money, shared out for each person and each day.
+$ Against the world median | You have {n1} times as much as the person in the very middle of the world.
+= US wealth
+Wealth is what people own, minus what they owe: homes, savings and companies, less their debts.
+= /^Of every \$100/
+If all American wealth were just $100, this is who would hold it.
+> Each dot is one dollar. The bottom half is about 170 million people.
+= Since 1989
+How each group's share of the wealth has changed.
+> Lines that climb took a bigger share. Lines that fall got a smaller one.
+= Who owns what
+Rich and poor own different things. The top owns companies and stocks. The middle owns homes.
+> A stronger color means that the group holds more of that thing.
+= Inequality inside countries
+Inequality is the gap between what the rich have and what the poor have.
+= Lorenz curve
+: How evenly money is shared
+If everyone earned the same, the line would be straight. The more it sags, the bigger the gap between rich and poor.
+$ Poorest half gets | Out of every $100 earned, half of all people share about ${n}.
+$ Richest 10% gets | Out of every $100 earned, the top tenth takes about ${n}.
+$ Gini index | One number for the gap. At 0 everyone has the same. At 100 one person has it all.
+= American households
+Five numbers that show how ordinary American homes are doing.
+$ /median household income/ | The home in the very middle. Half earn more and half earn less.
+$ /official poverty rate/ | About {n} of every 100 Americans live below the poverty line.
+$ /median weekly earnings/ | The middle worker's weekly pay, in the money of 1982 to 1984 so that years can be compared fairly.
+$ /personal saving rate/ | Out of every $100 people have after tax, they save about ${n}.
+$ /household debt payments/ | Out of every $100 people have after tax, about ${n} goes to paying off debts.
+@ models
+= /^Extreme poverty in/
+Extreme poverty means living on less than $3 a day.
+= People on less than $3 a day
+How many people live on less than $3 a day, and where that is heading.
+= /^In 2030$/
+Our best guess for 2030, and the range it should fall in 8 times out of 10.
+= Where it would be
+Which parts of the world would have the most very poor people.
+= US wealth at the top
+How much of all American wealth the richest 1% hold, now and three years from now.
+@ whatif
+& /^Lost to avoidance/ | Some of a tax is never paid, and some is spent on collecting it.
+& /^Gap between incomes/ | Does the gap between rich and poor grow or shrink?
+= Tax the top, pay the rest
+Take some money from the top and give it to others. See what it does to poverty.
+= Tax and transfer
+: Take from the top, give to others
+Choose who pays, how much, and who gets it.
+> This is simple math. In real life people may work, earn or move differently after a new tax.
+$ Poverty | How many of every 100 people would be poor.
+$ Gini index | The gap between rich and poor. Lower means more equal.
+$ Paid to each | What each person who gets help would receive.
+$ Raised | How much money the tax brings in.
+= Grow out of poverty
+A growing economy can lift people out of poverty, if they get their share.
+= Growth and inequality
+Choose how fast the country grows, and how fairly it shares. See how long extreme poverty would last.
+@ history
+= Two hundred years of getting by
+For most of history nearly everyone was poor. That has changed, mostly in the last seventy years.
+= Share of the world in extreme poverty
+How many of every 100 people could not pay for their basic needs.
+= Income share of the richest 1%
+Out of every $100 earned, how much went to the richest one person in a hundred.
+@ how
+= Your place in the world
+How your income is compared with other people's.
+= US wealth
+Where the numbers on who owns what come from.
+= Tax lab
+What the tax sliders do, and what they leave out.
+= /^Poverty in/
+How we look ahead.

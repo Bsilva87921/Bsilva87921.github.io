@@ -1,0 +1,20 @@
+! what: Hard words, made easy. Every word the Atlas uses is explained here, with short lessons, half-minute explainers and quizzes.
+! why: Once you know a few words, the rest of the Atlas is easy to read.
+! head: Look up a word, watch a short lesson or test yourself.
+! words: Gross domestic product (GDP); Inflation; Interest rate; Forecast; Median
+! tab.start: Where to begin, and what you have learned so far.
+! tab.words: Every word, explained in plain language.
+! tab.videos: Lessons and news clips to watch.
+! tab.courses: The lessons of each subject, in order.
+! tab.practice: Quizzes and flash cards.
+? What is inflation? | word: Inflation
+? What is a recession? | word: Recession
+? What is a stock? | word: Stock
+? What is climate change? | word: Climate change
+? What is artificial intelligence? | word: Artificial intelligence
+? Where do I start? | courses ~ Courses
+? Can I test myself? | practice ~ Quiz
+@ start
+= A quick check
+Test yourself. Read the question and tap the answer that fits best.
+@ words

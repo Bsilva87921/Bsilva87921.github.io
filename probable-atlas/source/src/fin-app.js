@@ -1,5 +1,5 @@
 /* Probable Atlas, Finance: app shell (tabs, module nav, asset drawer, events, theme, chat hookup). */
-const TABS = [['live', 'Now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
+const TABS = [['live', 'Now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Forecasts'], ['whatif', 'What if'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-fin-v1', { tab: 'live', focus: '^GSPC', cmp: [], range: '5Y', mview: 'price', logY: true, sectPer: 'm1', cwin: '156', cback: 0, rHorizon: 'long', rRisk: 'med', hFrom: '1980', mAll: '0', lab: null }, ['tab', 'focus', 'cmp', 'range', 'mview', 'logY', 'sectPer', 'cwin', 'rHorizon', 'rRisk', 'hFrom', 'lab']);
 
 const HAS_CH = () => typeof CH !== 'undefined';
@@ -31,7 +31,7 @@ const APP = (() => {
     const tabChange = patch.tab && patch.tab !== STATE.tab;
     Object.assign(STATE, patch);
     // cross-fade between tabs where view transitions exist (skipped for reduced motion)
-    if (tabChange && document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.startViewTransition(() => render(keepScroll)); else render(keepScroll);
+    if (tabChange) SUITE.swap(() => render(keepScroll)); else render(keepScroll);
   }
   function scrollToId(id) { const el = document.getElementById(id); if (el) (el.closest('.card') || el).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   let playT = null;

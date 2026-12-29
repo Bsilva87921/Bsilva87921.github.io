@@ -45,7 +45,7 @@ const VI = (() => {
     if (raw) { const a = raw[raw.length - 1]; v = id === 'ICSA' ? a[1] / 1000 : a[1]; prev = id === 'ICSA' ? raw[raw.length - 2][1] / 1000 : raw[raw.length - 2][1]; date = K.dLab(a[0]); }
     return { pts: E.mPts(ms), v, prev, ya: E.mAt(ms, t - 12), date, hist: ms.v.slice(Math.max(0, 1990 * 12 - ms.t0)), spark: ms.v.slice(-36), raw };
   }
-  const fmtU = (sp, v) => !ok(v) ? '–' : sp.unit === '%' ? num(v, sp.d) + '%' : sp.unit === 'K' ? num(v, 0) + 'K' : sp.unit === '$' ? (sp.tr === 'bn' ? K.MINUS.repeat(v < 0 ? 1 : 0) + '$' + num(Math.abs(v), 1) + 'bn' : '$' + num(v, sp.d)) : sp.unit === 'pp' ? num(v, sp.d) + ' pp' : num(v, sp.d);
+  const fmtU = (sp, v) => !ok(v) ? '–' : sp.unit === '%' ? num(v, sp.d) + '%' : sp.unit === 'K' ? num(v, 0) + 'K' : sp.unit === '$' ? (sp.tr === 'bn' ? K.MINUS.repeat(v < 0 ? 1 : 0) + '$' + num(Math.abs(v), 1) + 'bn' : '$' + num(v, sp.d)) : sp.unit === 'pp' ? num(v, sp.d) + ' points' : num(v, sp.d);
   function usExplorer(st) {
     const sp = SPEC[st.usSeries] || SPEC.UNRATE, tr = usTransform(sp);
     const now = new Date(E.U.fetched_at), x1 = now.getUTCFullYear() + now.getUTCMonth() / 12 + 0.05;

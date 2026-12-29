@@ -38,15 +38,15 @@ const VW = (() => {
     const s = Object.assign({}, sc, { y3m: sc.y3m }), r = M.usScenario(s), r0 = M.usScenario(Object.assign({}, b));
     const inf = M.inflation(), hist = E.mPts(E.mYoY(E.mSeries('CPIAUCSL')), inf.tLast - 36);
     const chart = C.line({ series: [{ name: 'CPI inflation', pts: hist, color: 'var(--ink-2)', width: 2 }, { name: 'Baseline forecast', pts: r0.path.map(p => [p[0] / 12, p[1]]), color: 'var(--s1)', width: 2, dash: '5 4' }, { name: 'Scenario forecast', pts: r.path.map(p => [p[0] / 12, p[1]]), color: 'var(--s2)', width: 2.4 }], h: 250, hlines: [{ y: 2, label: '2% goal', color: 'var(--s3)' }], yFmt: v => num(v, 1) + '%', tipX: x => K.mLab(Math.round(x * 12)), aria: 'Scenario inflation path' });
-    const d = (a, c, dd = 1, u = ' pp') => ok(a) && ok(c) ? V.upDown(a - c, dd, u) : '';
+    const d = (a, c, dd = 1, u = ' points') => ok(a) && ok(c) ? V.upDown(a - c, dd, u) : '';
     const p12 = r.path[12] ? r.path[12][1] : null, p12b = r0.path[12] ? r0.path[12][1] : null;
     const tyGap = r.taylor ? sc.ff - r.taylor.classic : null;
     return `<div class="out">
         <div class="tile"><span class="lab">Recession odds (yield curve)</span><div class="gauge">${C.gauge(r.pC || 0)}</div><span class="sub">${d(r.pC * 100, r0.pC * 100, 0)} vs baseline ${pct(r0.pC * 100, 0)}</span></div>
         <div class="tile"><span class="lab">Recession odds (curve + conditions)</span><div class="gauge">${C.gauge(r.pE || 0)}</div><span class="sub">${d(r.pE * 100, r0.pE * 100, 0)} vs baseline ${pct(r0.pE * 100, 0)}</span></div>
         ${V.tile({ lab: '12-month CPI forecast', val: pct(p12, 1), sub: `${d(p12, p12b, 2)} vs baseline ${pct(p12b, 1)}` })}
-        ${V.tile({ lab: 'Taylor rule rate', val: pct(r.taylor && r.taylor.classic, 2), sub: ok(tyGap) ? `Your fed funds rate is ${num(Math.abs(tyGap), 2)} pp ${tyGap < 0 ? 'below (looser than)' : 'above (tighter than)'} the rule` : '' })}
-        ${V.tile({ lab: 'Yield curve (10y − 3m)', val: sgn(r.spread, 2), unit: 'pp', sub: r.spread < 0 ? 'Inverted' : 'Positive' })}
+        ${V.tile({ lab: 'Taylor rule rate', val: pct(r.taylor && r.taylor.classic, 2), sub: ok(tyGap) ? `Your fed funds rate is ${num(Math.abs(tyGap), 2)} points ${tyGap < 0 ? 'below (looser than)' : 'above (tighter than)'} the rule` : '' })}
+        ${V.tile({ lab: 'Yield curve (10y − 3m)', val: sgn(r.spread, 2), unit: 'points', sub: r.spread < 0 ? 'Inverted' : 'Positive' })}
         ${V.tile({ lab: 'Real fed funds rate', val: sgn(r.rff, 2), unit: '%', sub: 'Fed funds minus core CPI inflation' })}
       </div>${V.card('Inflation path: baseline vs your scenario', 'Same regression models as the forecast tab, re-run with your inputs. Oil, expectations and slack feed through; the fed funds rate works through the recession models, not this equation.', chart)}`;
   }
@@ -89,7 +89,7 @@ const VW = (() => {
     const se = Math.sqrt(Math.max(vv, 0)), lo = dg - 1.645 * se, hi = dg + 1.645 * se;
     const items = lv.coef.map((L, j) => L.lever && ok(s.cur[j]) ? { name: LV_UI[L.k].lab, v: lv.fit.b[j + 1] * dx[j + 1], color: lv.fit.b[j + 1] * dx[j + 1] >= 0 ? 'var(--s1)' : 'var(--s2)' } : null).filter(Boolean);
     const inc10 = (Math.pow(1 + dg / 100, 10) - 1) * 100;
-    return `<div class="grid"><div class="out two">${V.tile({ hero: true, lab: 'Change in growth per person, per year', val: sgn(dg, 2), unit: 'pp', sub: `90% interval ${sgn(lo, 2)} to ${sgn(hi, 2)} pp` })}${V.tile({ lab: 'Income per person after 10 years', val: sgn(inc10, 1), unit: '%', sub: 'Versus the current path' })}${V.tile({ lab: 'Evidence base', val: String(lv.n), unit: 'obs.', sub: `${lv.countries} economies × 3 decades, R² ${num(lv.fit.r2, 2)}` })}</div>${V.card('Contribution by lever', 'Percentage points of yearly growth per person over a decade.', C.hbars(items, { fmt: v => sgn(v, 2) + ' pp' }))}</div>`;
+    return `<div class="grid"><div class="out two">${V.tile({ hero: true, lab: 'Change in growth per person, per year', val: sgn(dg, 2), unit: 'points', sub: `90% interval ${sgn(lo, 2)} to ${sgn(hi, 2)} points` })}${V.tile({ lab: 'Income per person after 10 years', val: sgn(inc10, 1), unit: '%', sub: 'Versus the current path' })}${V.tile({ lab: 'Evidence base', val: String(lv.n), unit: 'obs.', sub: `${lv.countries} economies × 3 decades, R² ${num(lv.fit.r2, 2)}` })}</div>${V.card('Contribution by lever', 'Percentage points of yearly growth per person over a decade.', C.hbars(items, { fmt: v => sgn(v, 2) + ' points' }))}</div>`;
   }
   function levLab(iso) {
     if (!W.lev || W.lev.iso !== iso) W.lev = levState(iso);
@@ -105,20 +105,20 @@ const VW = (() => {
     const chart = C.line({ series: [{ name: 'IMF path', pts: base.yrs.map(y => [y, E.imf('GGXWDG_NGDP', s.iso, y)]).filter(p => ok(p[1])), color: 'var(--ink-2)', width: 1.6, dots: true }, { name: 'Baseline', pts: base.yrs.map((y, k) => [y, b0.central[k]]), color: 'var(--s1)', width: 1.8, dash: '5 4' }, { name: 'Your scenario', pts: base.yrs.map((y, k) => [y, sim.central[k]]), color: 'var(--s2)', width: 2.4 }], bands: [{ lo: base.yrs.map((y, k) => [y, sim.p10[k]]), hi: base.yrs.map((y, k) => [y, sim.p90[k]]), name: 'Scenario, 80% of simulations', color: 'var(--s2)', op: 0.14 }], h: 260, yFmt: v => num(v, 0) + '%', tipX: x => String(Math.round(x)), aria: 'Debt scenario' });
     const end = sim.central[sim.central.length - 1], y1 = base.yrs[base.yrs.length - 1];
     if (part === 'chart') return V.card('Debt path', 'Debt next year = debt × (1 + interest) ÷ (1 + nominal growth) − primary balance (+ IMF stock-flow adjustments).', chart);
-    return `<div class="out two">${V.tile({ hero: true, lab: `Debt in ${y1} (% of GDP)`, val: pct(end, 0), sub: `${V.upDown(end - b0.central[b0.central.length - 1], 0, ' pp')} vs baseline ${pct(b0.central[b0.central.length - 1], 0)}` })}${V.tile({ lab: 'Chance debt is 10+ pp higher', val: pct(sim.pUp * 100, 0), sub: `Baseline ${pct(b0.pUp * 100, 0)}` })}${V.tile({ lab: 'Primary balance to stabilize', val: sgn(sim.stabPB, 1), unit: '% GDP', sub: `Scenario plan ${sgn(sim.pbEnd, 1)}%` })}${V.tile({ lab: 'Interest minus growth (r − g)', val: sgn(sim.rg, 1), unit: 'pp', sub: `Effective rate ${pct(sim.i, 1)}` })}${V.tile({ lab: 'Chance debt tops 100% of GDP', val: pct(sim.p100 * 100, 0), sub: base.d0 >= 100 ? 'Already above 100%: chance it ends higher' : `Baseline ${pct(b0.p100 * 100, 0)}` })}</div>`;
+    return `<div class="out two">${V.tile({ hero: true, lab: `Debt in ${y1} (% of GDP)`, val: pct(end, 0), sub: `${V.upDown(end - b0.central[b0.central.length - 1], 0, ' points')} vs baseline ${pct(b0.central[b0.central.length - 1], 0)}` })}${V.tile({ lab: 'Chance debt is 10 or more points higher', val: pct(sim.pUp * 100, 0), sub: `Baseline ${pct(b0.pUp * 100, 0)}` })}${V.tile({ lab: 'Primary balance to stabilize', val: sgn(sim.stabPB, 1), unit: '% GDP', sub: `Scenario plan ${sgn(sim.pbEnd, 1)}%` })}${V.tile({ lab: 'Interest minus growth (r − g)', val: sgn(sim.rg, 1), unit: 'points', sub: `Effective rate ${pct(sim.i, 1)}` })}${V.tile({ lab: 'Chance debt tops 100% of GDP', val: pct(sim.p100 * 100, 0), sub: base.d0 >= 100 ? 'Already above 100%: chance it ends higher' : `Baseline ${pct(b0.p100 * 100, 0)}` })}</div>`;
   }
   function debtLab(iso) {
     if (!W.debt || W.debt.iso !== iso) W.debt = { iso, sc: { di: 0, dg: 0, dpb: 0, dpi: 0 } };
     const base = M.debtBase(iso); if (!base) return '';
-    const f = v => sgn(v, 1) + ' pp';
+    const f = v => sgn(v, 1) + ' points';
     return V.sec(`Public debt simulator: ${E.name(iso)}`, `Start from the IMF path (${pct(base.d0, 0)} of GDP in ${E.CY}) and apply shocks; 1,500 simulations add random growth and inflation surprises of the size this economy has seen.`) +
       `<div class="grid g-7-5"><section class="card" id="wiDebtCtl"><div class="ctrls">${slider('debt', 'di', 'Interest rate on debt', 0, -3, 5, 0.1, f, `Effective rate today about ${pct(base.i0, 1)}`)}${slider('debt', 'dg', 'Real growth, every year', 0, -3, 3, 0.1, f)}${slider('debt', 'dpi', 'Inflation, every year', 0, -3, 8, 0.1, f, 'Surprise inflation erodes debt')}${slider('debt', 'dpb', 'Primary balance (tax minus non-interest spending)', 0, -4, 6, 0.1, v => sgn(v, 1) + '% GDP', 'Positive = fiscal tightening')}</div><div class="src">Shocks apply from ${E.CY + 1}. The model does not feed tighter budgets back into growth; see Recommendations for that trade-off.</div></section><div id="wiDebtOut">${debtOutputs()}</div></div><div id="wiDebtChart" style="margin-top:14px">${debtOutputs('chart')}</div>`;
   }
 
   function view(st) {
     const iso = st.scope === 'WLD' ? st.wiIso : st.scope;
-    const pick = st.scope === 'WLD' ? `<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Economy for the growth and debt simulators:</b>${V.countrySel('wiiso', iso, 'Economy to simulate')}<span class="muted" style="font-size:13px">Pick United States in the scope bar for the US macro scenario.</span></div>` : '';
-    return (st.scope === 'USA' ? usLab() : '') + (pick ? V.sec('What-if lab', 'Change the inputs and re-run the models. Pick any economy.') + pick : '') + levLab(iso) + debtLab(iso);
+    const pick = st.scope === 'WLD' ? `<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Which country do you want to try?</b>${V.countrySel('wiiso', iso, 'Economy to simulate')}<span class="muted" style="font-size:13px">For ideas about interest rates, oil and jobs in the United States, tap "United States" at the top of this section.</span></div>` : '';
+    return (st.scope === 'USA' ? usLab() : '') + (pick ? V.sec('What if?', 'Change the inputs and re-run the models. Pick any economy.') + pick : '') + levLab(iso) + debtLab(iso);
   }
 
   /* events */
@@ -138,7 +138,7 @@ const VW = (() => {
       paint('wiLevOut', levOutputs());
     } else if (grp === 'debt') {
       W.debt.sc[k] = v;
-      const o = document.getElementById('wo-debt-' + k); if (o) o.textContent = k === 'dpb' ? sgn(v, 1) + '% GDP' : sgn(v, 1) + ' pp';
+      const o = document.getElementById('wo-debt-' + k); if (o) o.textContent = k === 'dpb' ? sgn(v, 1) + '% GDP' : sgn(v, 1) + ' points';
       paint('wiDebtOut', debtOutputs()); paint2('wiDebtChart', debtOutputs('chart'));
     }
   }

@@ -1,0 +1,100 @@
+! what: The World Pulse is one number, from 0 to 100, for how strained the world is. It blends twelve kinds of trouble, such as war, hunger, markets and weather.
+! why: Troubles spread. A war can raise the price of food, and a crash can cost jobs. Here you see them all together.
+! head: This one number blends twelve kinds of trouble. 50 is a normal month. Near 100 is a very hard one.
+! words: Risk; Composite index; Percentile; Contagion; Supply chain
+? Is the world in trouble right now? | live ~ Twelve risks, one ring
+? Has the world been in worse trouble before? | live ~ The Pulse since 1990
+? What got worse in the world lately? | live ~ Moving most
+? Which countries face the most trouble? | live ~ Where risks pile up
+? What if oil prices jump? | whatif ~ Start a chain reaction
+? Will the world calm down? | models ~ The World Pulse in three months
+@ live
+= Twelve risks, one ring
+Twelve things that can go wrong in the world, each with a score. A longer bar means more trouble than usual.
+> 50 is a normal month. 90 means it has been calmer in nine months out of ten. The big number in the middle is the average.
+= The Pulse since 1990
+One number for how strained the whole world is, month by month.
+> The dashed line is a normal month. The peaks are named, so you can see what caused them.
+= Moving most
+Which worries grew, and which eased, in the last three months.
+= Where risks pile up
+Some countries face many troubles at the same time.
+= Your risk map
+The stronger the color, the more trouble a country faces. You decide which kinds count the most.
+= Weights
+: What matters most to you?
+Slide to the right to make a risk count more. Slide to zero to leave it out.
+= Highest with your weights
+The countries with the most trouble, by your choices.
+= Several risks at once
+Countries that are among the worst in the world for three or more kinds of trouble.
+= Across the Atlas
+The main finding from every other subject today. Tap one to open it.
+@ models
+% Chance it eases | How likely it is that things get calmer.
+= /^The World Pulse in three months/
+Will the world be calmer or more strained three months from now?
+= Three months on
+Where the number has been, and where it may go.
+= /^[A-Z][a-z]{2} \d{4}$/
+Our best guess, and the range it should fall in 8 times out of 10.
+= Each risk in three months
+Where each of the twelve risks may be.
+= Where war is expected to go on
+Countries where researchers expect the most deaths from war in the next year.
+@ whatif
+= Start a chain reaction
+Troubles spread. When oil jumps, food and shipping often follow.
+= If this jumps
+Pick a risk and choose how hard it jumps. See what rose along with it in the past.
+= What rose with it
+> This is what happened in the past after jumps like this. It does not prove that one causes the other.
+@ history
+= Shocks that spread
+Times when one bad thing set off others.
+= Highest readings since 1990
+The worst month of each crisis.
+= Every risk, every year
+Each row is a kind of risk, and each column is a year. Look for the years when many rows have a strong color at once.
+@ how
+= The ring
+How each risk gets its score.
+= What a score is not
+What these numbers cannot tell you.
+= Country risk
+How we score countries.
+= Chain reactions
+How we know what tends to rise together.
+= Forecasts
+How we look three months ahead, and how well it works.
+@ panel
+= Score over time
+How strained this part of life has been. 50 is normal and 100 is the worst it has ever been.
+= What goes into it
+The measures behind the score.
+% In three months | Our best guess for three months from now.
+= Risk by risk
+How this country does on each kind of trouble. 0 is the calmest country and 100 the most strained.
+$ Stock-market fear (VIX) | The market's fear gauge. Under 20 is calm, over 30 is fear.
+$ US financial conditions (Chicago Fed) | How hard it is to borrow money in the US. Above zero is harder than normal.
+$ /^Corporate credit spread/ | The extra interest that companies pay compared with the government.
+$ St. Louis Fed financial stress | How strained banks and lenders are. Above zero is more strained than normal.
+$ US new jobless claims | How many Americans a week ask for unemployment pay for the first time.
+$ US consumer prices | How much more things cost than a year ago.
+$ Brent crude oil | The price of one barrel of oil that most of the world pays.
+$ Natural gas, Europe | What Europe pays for the gas that heats homes and runs factories.
+$ World Bank index: energy | One number for the price of oil, gas and coal together.
+$ FAO Food Price Index | One number for the price of the main foods. 100 is the average from 2014 to 2016.
+$ /^Global temperature/ | How much warmer the world is than it was around 1951 to 1980.
+$ /^El Niño index/ | How warm the Pacific is compared with normal. Above 0.5 is El Niño, which shifts weather around the world.
+$ /^US area in drought/ | How much of the United States is too dry.
+$ Geopolitical risk index | How often newspapers write about war and threats. 100 is the average from 1985 to 2019.
+$ Global economic policy uncertainty | How unsure people are about what governments will do. 100 is the long-run average.
+$ /^Flu, COVID-19 and RSV/ | Out of 100 emergency visits, how many are for these three illnesses.
+$ /^US household debt payments/ | Out of $100 of income after tax, how much goes to paying loans.
+$ US personal saving rate | Out of $100 of income after tax, how much people save.
+$ Killed in conflict this year | People killed in fighting in this country this year.
+$ In food crisis | People who cannot get enough food and need help now.
+$ Food prices | How much more food costs than a year ago.
+$ /^Temperature vs/ | How much warmer or colder it has been than normal here.
+$ Political stability | How calm politics is here. Zero is the world average, and above zero is calmer.

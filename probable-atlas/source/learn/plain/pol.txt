@@ -1,0 +1,108 @@
+! what: Politics is how people decide who makes the rules. This page shows the US Congress, elections around the world and how free each country is. It takes no side.
+! why: The people in charge set your taxes, your rights and your schools.
+! head: In a democracy, people choose who runs the country, and can vote them out again.
+! words: Democracy; Congress; Midterm election; Gerrymandering; Polarization
+? Who controls Congress? | live ~ Who holds the seats
+? Which countries vote next? | live ~ Who votes next
+? Are the two parties further apart now? | live ~ How far apart the parties vote
+? How free is each country? | live ~ Country by country
+? Do free countries stay free? | models ~ Where governments go in ten years
+? Can redrawing districts change who wins? | whatif ~ Draw the districts
+? Do people still vote? | history ~ Voter turnout
+@ live
+= The US Congress
+Congress writes the laws of the United States. It has two parts: the House and the Senate.
+= Who holds the seats
+Each dot is one member, colored by party. The party with more than half decides what gets a vote.
+= The next national votes
+Which countries hold elections next, and what they are choosing.
+= How far apart the parties vote
+When two parties often vote the same way, their lines sit close. When they never agree, the lines drift apart.
+= Since 1879
+: The two parties since 1879
+How far apart Democrats and Republicans have voted since 1879.
+> 0 is the middle. The wider the gap between the lines, the less the two parties agree.
+= Watch them separate
+Blue is the Democrats in the House and red is the Republicans. Drag through time and watch them pull apart.
+> The hills show how members voted. Where they overlap, some members of the two parties voted alike.
+= Democracy around the world
+In a democracy, the people choose who is in charge, and can choose someone else next time.
+= Kinds of government
+How many countries are run by people their voters chose, and how many are not.
+> Closed autocracy: no real elections. Electoral autocracy: elections that are not fair. Electoral democracy: fair elections. Liberal democracy: fair elections, plus strong courts and rights.
+= Who votes next
+= The year ahead
+Countries that hold a national vote soon. The stronger the color, the sooner the vote.
+= Rules, orders and uncertainty
+Much of what a government does never goes through Congress.
+= Final rules from US agencies
+Agencies such as the one for clean air write rules that have the force of law. This is how many they finished each year.
+= Executive orders
+Orders a president signs without a vote in Congress.
+= Policy uncertainty
+: How unsure people are about the rules
+How often newspapers write that nobody knows what the government will do next.
+> Higher means less certain. When it is high, companies wait to hire and build.
+@ models
+% Against the average | How much closer it came than guessing the average result.
+% Chance it falls | How likely it is to go down.
+= Midterms and the president's approval
+Midterms are the elections halfway through a president's term. The president's party usually loses seats.
+= /midterms, 1946/
+Each dot is one midterm election.
+> Dots further left had a less popular president. Dots lower down lost more seats.
+= /^Tested on \d{4}/
+What this method expected, beside what really happened.
+= Where governments go in ten years
+Do countries become freer or less free? This looks at every country since 1975.
+= From row to column
+: Where countries like this ended up
+Find a kind of government on the left. Read across to see where countries like that stood ten years later.
+> 92% in the last box means that 92 of 100 liberal democracies were still liberal democracies ten years on.
+= /^Democracies in \d{4}/
+How many countries may be democracies by then.
+= Policy uncertainty in six months
+Will it be clearer what governments will do half a year from now?
+= World
+Where the world's number may be in six months.
+= United States
+Where the US number may be in six months.
+@ whatif
+% Smallest majorities | Parties that could reach more than half together.
+% Mismatch | How far the seats are from the votes. 0 is a perfect match.
+= Draw the districts
+A district is the area that elects one member. Whoever draws the lines can change who wins.
+= /precincts, five districts/
+You draw the lines. See how the same voters can give a different winner.
+= Turn votes into seats
+Countries count votes in different ways, and it changes who gets into power.
+= Pick a voting system
+The same votes, counted three ways. See who would win under each one.
+= /^What the economy says about/
+An old idea says that voters reward the party in charge when money is good, and tire of it after two terms.
+= The party in the White House
+Move the slider for growth and see what the old idea would predict. It knows nothing about the candidates.
+@ history
+= How people came to choose their leaders
+From kings who answered to no one, to almost a hundred countries where people vote.
+= Voter turnout
+Out of 100 people old enough to vote, how many did.
+= Women in parliament
+Out of 100 seats, how many are held by women.
+@ how
+= Neutral by design
+This page takes no side.
+= Democracy scores
+Who scores how free each country is, and how.
+= Voting scores
+How two members of Congress can be compared by their votes.
+= Seats
+Where the list of members comes from.
+= Elections calendar
+Where the dates come from.
+= Forecasts
+How the forecasts are made and tested.
+@ panel
+% Turnout | How many of every 100 adults voted last time.
+= Coming up
+The next votes in this country.

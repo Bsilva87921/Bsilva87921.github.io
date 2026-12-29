@@ -1,0 +1,433 @@
+! what: An economy is everything that people make, buy and sell. This page shows how the world and 214 countries are doing: who is growing, who is not, and what life costs.
+! why: The economy decides how easy it is to find work, how far your pay goes and what a loan costs you.
+! head: Growing means the world makes and earns more than the year before. That usually brings more jobs.
+! words: Gross domestic product (GDP); Inflation; Unemployment rate; Interest rate; Recession
+? Is the world economy growing? | live ~ The world economy right now
+? Is a US recession coming? | models ~ Will the US be in recession a year from now? ~ usa
+? Are US prices still rising fast? | models ~ Where is inflation heading? ~ usa
+? Which big countries are growing fastest? | live ~ Fastest and slowest of the 40 largest economies
+? How are American jobs doing? | live ~ United States: the latest read ~ usa
+? Which countries could shrink next year? | models ~ Which economies could shrink in
+? What if interest rates go up? | whatif ~ US macro scenario ~ usa
+? Can I look up my country? | indicators ~ Every economy, every indicator
+? Does the US owe too much? | models ~ Government debt path ~ usa
+? What did past recessions look like? | history ~ Every recession since 1948 ~ usa
+@ live
+~ /^World growth/ | In a normal year the world grows by about 3%. Under 2.5%, most countries are struggling.
+~ /are forecast to shrink/ | These countries will probably make less than last year, so work may be harder to find there.
+~ /have inflation of 20%/ | In these places, what cost $100 last year costs $120 or more now.
+~ /have debt above 90% of GDP/ | These governments owe about as much as their country makes in a year, or more, and it keeps climbing.
+~ /current-account deficit with thin reserves/ | These countries spend more abroad than they earn there, and have little foreign money saved up. A shock could hit them hard.
+~ /^Biggest breaks from recent history/ | Numbers that are far from what is normal for that country.
+~ /^Recession odds within 12 months: (\d+)%/ | Out of 100 years that began like this one, about $1 would bring a recession.
+~ /^The yield curve is inverted/ | Short loans cost more than long ones. That is rare, and a recession has often followed.
+~ /^The yield curve is positive/ | Long loans cost more than short ones. That is normal.
+~ /^Sahm rule/ | This checks if joblessness is climbing fast. At 0.50 or more, a recession has usually begun.
+~ /^Core PCE inflation/ | The Federal Reserve wants prices to rise about 2% a year. This is how fast they really rise, leaving out food and energy.
+~ /^Policy rate/ | The Federal Reserve's interest rate, beside what a common rule of thumb would pick.
+~ /^Jobless claims/ | How many people a week ask for unemployment pay for the first time. A fast climb is a bad sign.
+~ /^Credit spread/ | The extra interest companies pay to borrow. When it jumps, lenders are worried.
+~ /^Government deficit/ | How much more the government spends than it takes in, beside what the country makes in a year.
+~ /^Growth [−-]/ | This economy is getting smaller, which often means lost jobs.
+~ /^Growth / | How much more this country makes than last year.
+~ /^Inflation [−-]/ | Prices are falling here. That sounds nice, but it makes debts harder to pay back.
+~ /^Inflation / | How fast prices rise here in a year. Around 2% or 3% is normal.
+~ /^Government debt/ | What the government owes, beside what the country makes in a year.
+~ /^Current account/ | Does the country earn more abroad than it spends there? A minus means it spends more.
+~ /^Unusual / | This number is far from what is normal for this country.
+= The world economy right now
+The big numbers for the whole world: how fast it is growing, how fast prices are rising, and how much governments owe.
+$ /^World real GDP growth/ | For every $100 the world made last year, it is making about ${100+n} this year.
+$ Advanced economies | Rich countries as a group. They usually grow slowly.
+$ Emerging & developing | Poorer and fast-changing countries as a group. They usually grow faster, because they have more catching up to do.
+$ /^World inflation/ | What cost $100 a year ago costs about ${100+n} now.
+$ /^Economies shrinking/ | Countries that are making less than last year. That usually means fewer jobs.
+$ /^US recession odds/ | Out of 100 years that began like this one, about {n} would bring a recession.
+$ /^US GDP nowcast/ | An early guess at how fast the US is growing right now, before the official number comes out.
+$ /^World government debt/ | What all governments owe, next to what the whole world makes in one year.
+$ /^Median economy/ | The country in the middle of the list. Half grow faster, half grow slower.
+$ /^Double-digit inflation/ | Countries where prices rise 10% or more in a year. Pay and savings lose value fast there.
+$ /^Oil price/ | One barrel holds 42 gallons. When oil gets dearer, so do gas, heating and shipping.
+= /^Real GDP growth, (\d{4})$/
+: How fast each country is growing in $1
+Each country is colored by how fast its economy is growing. Blue countries are growing. Red ones are shrinking.
+> The stronger the color, the bigger the change. Tap a country to open its page, or use the menu to color the map by prices, jobs or debt.
+* When an economy grows there is usually more work and better pay. When it shrinks, people lose jobs.
+= /^Fastest and slowest/
+: The fastest and the slowest
+The big economies growing fastest this year, and the ones growing slowest.
+> A longer bar is a bigger change. Bars that point left are economies that are shrinking.
+= Alerts
+The Atlas checks the newest numbers for anything unusual and lists it here.
+> Watch means keep an eye on it. Serious means it is already a problem.
+= Markets and US data
+Prices that change every day, and the newest official numbers for the United States.
+= Market pulse
+: How people with money feel today
+Eight prices and interest rates that show how people with money feel today.
+> The small line in each box is the last six months. The change under each number is over one month.
+$ 10-year Treasury | What the US government pays a year to borrow for ten years. Home loans follow it.
+$ 2-year Treasury | The same for two years. It follows what people expect the Federal Reserve to do next.
+$ /^Yield curve/ | Long loans minus short loans. Below zero is an old warning sign of a recession.
+$ Corporate credit spread | The extra interest companies pay compared with the government. It rises when lenders get nervous.
+$ Oil (WTI) | The price of one barrel of US oil. Gas prices follow it.
+$ Dollar index | How strong the dollar is. Higher makes foreign goods and trips cheaper for Americans.
+$ Stock volatility (VIX) | The market's fear gauge. Under 20 is calm, over 30 is fear. {?n<20:It is calm now.|}{?n>30:People are worried now.|}
+$ S&P 500 | The value of 500 large US companies together.
+= What changed
+The newest official US numbers, with the old number beside each one.
+> "Typical" means a normal change. "Big move" means it changed much more than it usually does. The number with "sd" says how unusual it was: 1 is normal, 2 or more is rare. Tap one to see its chart.
+= /^(United States|[A-Z][\w' ().-]+): the latest read$/
+The newest numbers on growth, jobs, prices and borrowing here.
+$ /^GDP nowcast/ | An early guess at how fast the economy is growing right now, before the official number.
+$ /^Recession odds/ | Out of 100 years that began like this one, about {n} would bring a recession.
+$ /^Unemployment/ | About {n} of every 100 people who want a job do not have one.
+$ /^Payroll jobs/ | How many jobs employers added in the month. {?n<0:Below zero means jobs were lost.|More jobs means more paychecks.}
+$ /^CPI inflation, / | What cost $100 a year ago costs about ${100+n} now.
+$ /^Fed funds rate/ | The rate the Federal Reserve sets for banks. Credit cards, car loans and business loans follow it.
+$ /^10-year Treasury/ | What the government pays to borrow for ten years. Home loans follow it.
+$ /^Job openings/ | Jobs that employers are trying to fill.
+$ /^Consumer sentiment/ | How people say they feel about their money. Lower means gloomier.
+$ /^30-year mortgage/ | The yearly interest on a typical home loan. On a $300,000 loan that is about ${mort} a month.
+$ /^Home prices/ | A $300,000 home {?n<0:lost|gained} about ${300000%n} in a year.
+@ indicators
+= Every economy, every indicator
+A big table of every country. Choose what you want to see, then tap a country to open its page.
+> Table shows the numbers. Chart shows them as bars. Heat map colors them so the high and low ones stand out.
+= United States indicators
+Every official US number we follow, as a chart. Pick one from the list.
+@ models
+% /^Model error/ | How far off the forecast usually is. Smaller is better.
+% /^Naive: same as last year/ | How far off you would be by saying it will be like last year.
+% /^Naive: 20-year median/ | How far off you would be by saying it will be a normal year.
+% Median absolute error | The usual miss. Half were smaller and half were bigger.
+% /^Ranking skill/ | Can it tell risky months from safe ones? 1 is perfect.
+% /^Brier score/ | How wrong the chances were. 0 is perfect.
+% /^Brier of always/ | The same score for someone who always says the usual chance.
+% /^False alarms/ | Times it warned and no recession came.
+% Months evaluated | How many months we checked.
+% /^Nowcast error/ | How far off our guess usually is.
+% /^Naive guess/ | How far off a simple guess would be.
+% /^Same quarters as GDPNow/ | Our miss in the quarters that the Atlanta Fed also guessed.
+% Atlanta Fed GDPNow | The Atlanta Fed's miss in those same quarters.
+% Random walk | How far off you would be by saying that nothing will change.
+% Household expectations | How far off families' own guesses were.
+% Forecasts scored | How many forecasts we checked.
+% Fed funds rate | What the Federal Reserve charges today.
+% /^Taylor/ | What the best known rule of thumb would pick.
+% Balanced-approach rule | The same rule, with more weight on jobs.
+% Core PCE inflation | How fast prices rise, leaving out food and energy.
+% /^Output gap/ | Is the economy running hot (plus) or cold (minus)?
+% /^Debt, / | What the government owes now, beside what the country makes in a year.
+% /^Baseline, / | Where the debt is heading by then.
+% Effective interest rate | What the government really pays on its debt.
+% /^Interest minus growth/ | Below zero, growth helps to pay the debt.
+% /^Primary balance needed/ | What it must save each year to stop the debt from growing.
+% Planned primary balance | What it plans to save. A minus means it spends more than it takes in.
+% /^Chance debt is/ | How likely it is that the debt ends up clearly higher.
+= The global outlook
+What the International Monetary Fund (IMF) expects for the next few years, and which countries look at risk.
+= /^Real GDP growth: world/
+: World growth since 1980
+How fast the world has grown each year since 1980, and what the IMF expects next.
+> The shaded part on the right is a forecast, not a fact. The two deepest dips are the banking crisis of 2009 and the pandemic of 2020.
+= /^Which economies could shrink/
+: Which countries could shrink next year?
+For each country, the chance that it will make less next year than it makes this year.
+> IMF and "Our model" are two guesses for next year. Typical error is how far off such guesses usually are. The last column is the chance that the economy shrinks.
+= Highest odds of contraction
+: Most likely to shrink
+The countries most likely to shrink next year.
+> 73% means that in about 73 of 100 cases like this one, the economy would get smaller.
+= Economic archetypes
+: Countries that are alike
+The computer sorted countries into five groups with similar economies, the way you might sort people by how they live.
+= Archetype map
+: Five kinds of economies
+Each dot is a country. Dots that sit close together have similar economies.
+> The color shows the group. Left to right is mostly how rich a country is and how well it is run. Up and down is mostly prices and growth.
+= Where the archetypes are
+: The five kinds on a map
+The same five groups on a world map.
+= /^Anomalies: this year/
+: What is unusual this year
+Countries where this year's number is far from what has been normal for them.
+= Biggest breaks from trend
+: The biggest surprises
+This year's number beside the country's own ten-year average.
+> The last column (z) says how unusual it is. Around 1 is normal. Above 3 is very rare. Plus is above the average, minus is below it.
+= How accurate is the growth model?
+We tested our forecast on every year since 2000, using only what was known at the time.
+> The lines show the size of the mistakes, so lower is better.
+* Growth is hard to predict. Treat every forecast, ours included, as a rough guide.
+= /^Will the US be in recession/
+A recession is a time when the economy shrinks and people lose jobs. This looks at interest rates to judge the chance of one.
+= /^Probability of recession/
+: The chance of a recession a year ahead
+The chance of a recession one year ahead, worked out for every month since the 1950s.
+> Grey bands are real recessions. A useful model climbs before a grey band starts.
+= Today's reading
+: The answer today
+Today's chance of a recession, and how well this method has done in the past.
+> For ranking skill, 0.5 is no better than tossing a coin and 1 is perfect.
+= Model coefficients
+: What goes into the answer
+The exact numbers inside the forecast, for readers who like to check the math.
+> The minus sign matters most. When short loans cost more than long ones, the chance of a recession goes up.
+= How to read it
+Borrowing for a long time normally costs more than borrowing for a short time. When that flips, a recession has often followed.
+= /^What will Q\d/
+The official number comes out weeks after the quarter ends. This is our best guess until then.
+$ /^Nowcast/ | Our guess at growth this quarter, as a yearly pace.
+$ Atlanta Fed GDPNow | The same guess, made by the Federal Reserve Bank of Atlanta.
+$ /^Last quarter/ | The newest official number.
+$ /^Average quarter/ | What is normal.
+= What is moving the nowcast
+: What pushed our guess up or down
+The news that pushed our guess up, and the news that pushed it down.
+> Bars to the right help growth. Bars to the left hurt it.
+= Inputs and coverage
+: What we know so far
+What has been published so far for this quarter.
+> 2/3 means two of the three months are already in.
+= /^Backtest: nowcast/
+: Our guess against what really happened
+Our past guesses beside what really happened.
+> The closer the lines are, the better the guess was.
+= Accuracy
+: How close the guesses were
+How far off the guesses have been, beside simpler ways of guessing. Smaller is better.
+= Where is inflation heading?
+Inflation is how fast prices rise. This is where it may go over the next two years.
+$ /^CPI inflation in/ | Where we expect yearly price rises to be.
+$ /^Core CPI/ | Price rises without food and energy, because those two jump around a lot.
+$ /^Household expectations/ | How much families think prices will rise. It matters, because people ask for pay to match.
+$ Unemployment gap | Joblessness compared with normal. {?n<0:Below zero means workers are hard to find.|Above zero means jobs are hard to find.}
+= Inflation forecast
+: Where prices may go
+One line is what really happened. The other is what we expect.
+> The shaded area shows how wrong we could be. In 8 of 10 cases the real number should land inside it.
+= /^What pushes the 12-month forecast/
+: What pushes prices up or down
+What is pushing prices up, and what is holding them down.
+> Orange pushes prices up. Blue holds them down.
+= /^Backtest: 12-month-ahead/
+: Did past forecasts come true?
+What the forecast said a year earlier, beside what really happened.
+> When the lines are close, the forecast was good. Look at 2021 and 2022, when almost everyone was wrong.
+= Accuracy, 12 months ahead
+: How close the guesses were, a year ahead
+How far off the forecast has been a year ahead. Smaller is better.
+= Is monetary policy tight or loose?
+: Is borrowing hard or easy right now?
+The Federal Reserve raises its interest rate to slow prices, and cuts it to help jobs. Is today's rate high or low for the times?
+= Fed funds rate vs policy rules
+: The Fed's rate against two rules of thumb
+The real rate beside what two well-known rules of thumb would have picked.
+> When the Fed's line is below the rules, borrowing is cheaper than the rules suggest.
+= Today
+Today's interest rate beside what each rule says it should be.
+= The US in the global models
+The tools we use for every country, applied to the United States.
+= /in the global models$/
+The tools we use for every country, applied to this one.
+= Growth outlook with uncertainty
+: How fast it may grow
+The IMF's forecast for this economy, with the range of what could really happen.
+> We played out 2,000 possible futures. 8 of 10 of them fall in the shaded area.
+= Year by year
+The same forecast as numbers. The last column is the chance that the economy shrinks that year.
+= /^Government debt path/
+: Where the government's debt is heading
+What the government owes compared with what the country makes in a year, and where that is heading.
+> 100% means it owes as much as the whole country makes in one year.
+= Debt arithmetic
+: Why the debt grows or shrinks
+The few numbers that decide if the debt grows or shrinks.
+> If interest costs more than the economy grows, debt climbs unless the government saves. The primary balance is taxes minus spending, leaving out interest.
+= /^Archetype: /
+: What kind of economy this is
+Countries come in types, and this is the type it belongs to. The countries named here are the most like it.
+> 0 is the world average. Plus is above it, minus is below it.
+= Anomalies this year
+: What is unusual here this year
+Numbers that are far from normal for this country.
+> The last column (z) says how unusual. Around 1 is normal, 2 or more is unusual.
+@ whatif
+& /^Investment/ | How much the country spends on building things, such as roads, homes and machines.
+& /^Trade/ | How much it buys from other countries and sells to them.
+& /^Inflation, every year/ | How much faster or slower prices rise each year.
+& /^Inflation/ | How fast prices rise in a year.
+& Government effectiveness | How well the government does its job, from −2.5 (badly) to 2.5 (very well).
+& /^Women's participation/ | How many of every 100 women work or look for work.
+& /^Government debt/ | What the government owes, beside what the country makes in a year.
+& /^Interest rate on debt/ | What the government pays to borrow.
+& /^Real growth/ | How much faster or slower the economy grows each year.
+& /^Primary balance/ | Taxes minus spending, leaving out interest. To the right, the government saves more.
+& Fed funds rate | The interest rate the Federal Reserve sets for banks.
+& 10-year Treasury yield | What the US government pays to borrow for ten years.
+& /^Financial conditions/ | How hard it is to borrow money. To the right is harder.
+& Unemployment rate | How many of every 100 people who want a job do not have one.
+& /^Expected inflation/ | How much families think prices will rise in a year.
+& /^Oil price/ | The price of one barrel of oil.
+& /^Core PCE/ | How fast prices rise, leaving out food and energy.
+& /^Neutral real rate/ | The interest rate that neither speeds the economy up nor slows it down. Nobody knows it for sure.
+= What if?
+Move a slider to change something. The page works out what would follow.
+= US macro scenario
+: Change the US economy
+Change interest rates, jobs or oil, and see what happens to prices and to the chance of a recession.
+= Scenario vs today
+: Your version against today
+What you changed, beside today's real numbers.
+$ Recession odds (yield curve) | The chance of a recession in the next year with your settings.
+$ Recession odds (curve + conditions) | The same, also counting how easy it is to borrow.
+$ 12-month CPI forecast | How fast prices would be rising in a year.
+$ Taylor rule rate | The interest rate a common rule of thumb would pick.
+$ /^Yield curve/ | Long loans minus short loans. Below zero is an old warning sign of a recession.
+$ Real fed funds rate | The Fed's rate after taking off price rises. The higher it is, the more it slows the economy.
+= /^Inflation path/
+: Prices in your version
+Price rises in our normal forecast, beside your version.
+= /^Growth levers: (.+)$/
+: What could help $1 grow?
+What if the country built more, traded more or was better run? See how much faster incomes have grown in countries like that.
+$ /^Change in growth per person/ | Extra growth each year from your changes.
+$ /^Income per person after/ | How much more the average person would earn in ten years.
+$ Evidence base | How much past data stands behind this.
+= Contribution by lever
+: What each change adds
+How much each of your changes adds.
+= /^Public debt simulator: (.+)$/
+: Where could the debt of $1 go?
+Change interest, growth or the budget, and watch the government's debt over ten years.
+$ /^Debt in \d{4}/ | What the government would owe, next to what the country makes in a year.
+$ /^Chance debt is/ | The chance that the debt ends up clearly bigger than today.
+$ Primary balance to stabilize | What the government must save each year to stop the debt from growing.
+$ /^Interest minus growth/ | {?n<0:Below zero, growth helps pay the debt.|Above zero, interest grows faster than the country can pay.}
+$ /^Chance debt tops/ | The chance that it owes more than the country makes in a year.
+= Debt path
+The government's debt in our normal forecast, and with your changes.
+> 8 of 10 possible futures end up in the shaded area.
+@ recs
+~ /^Raise investment/ | Build more of what makes work easier: roads, machines, homes and schools.
+~ /^Lower trade barriers/ | Make it cheaper and simpler to buy from other countries and to sell to them.
+~ /^Strengthen government effectiveness/ | Help the government do its everyday job better, from permits to schools.
+~ /^Bring inflation down/ | Stop prices from rising so fast, so that pay and savings keep their value.
+~ /^Raise women's participation/ | Make it easier for women who want a paid job to take one.
+~ /^Bring public debt down/ | Owe less, so that less tax money goes to interest.
+~ /^Put public debt on a stable path/ | Stop the government's debt from growing faster than the country.
+~ /^Rebuild external buffers/ | Save up more foreign money for bad times.
+~ /^Get more young people into work/ | Help young people find a first job.
+~ /^Keep policy firm/ | Keep interest rates high until prices rise only about 2% a year.
+~ /^Prepare counter-cyclical options/ | Plan now for a recession, so that help arrives fast if one comes.
+= Where improvement pays most
+For each country, which change has gone along with faster growth elsewhere? These countries have the most to gain.
+> Growth upside is how much faster the country could grow each year. Biggest lever is the one change that would help most.
+$ /^Economies with a growth upside/ | Countries that could grow clearly faster by catching up with similar ones.
+$ /^Debt rising by/ | Countries where the government's debt is climbing fast.
+$ /^Inflation at 5%/ | Countries where prices rise 5% or more a year.
+= Largest associated growth upside
+: Who has the most room to grow
+How much faster incomes could grow if each country caught up with countries like it.
+> +4.4 means 4.4 points of extra growth a year. This is a link seen in past numbers, not a promise.
+= /^Recommendations: /
+Ideas for this country, picked by comparing it with similar ones.
+= Evidence behind the levers
+: How we know
+The test results behind the ideas, for readers who want to check.
+> "Used" means the link was strong enough to trust. A p-value under 0.05 means it is unlikely to be luck.
+= What the engine will not do
+: What these ideas leave out
+No list like this is complete. Here is what is missing, and why.
+@ history
+$ Best year | The year when the economy grew the most.
+$ Worst year | The year when it shrank the most, or grew the least.
+$ Peak inflation | The year when prices rose the fastest.
+$ Peak unemployment | The year when the most people were out of work.
+$ Peak government debt | The year when the government owed the most, next to what the country makes.
+$ /^Years of contraction/ | How many years the economy got smaller.
+$ /^Highest inflation since/ | The fastest that prices have risen in a year.
+$ Highest unemployment | The hardest time to find a job.
+$ /^Lowest unemployment/ | The easiest time to find a job.
+$ Highest fed funds rate | When borrowing cost the most.
+$ Worst quarter for GDP | The three months when the economy shrank the fastest, counted at a yearly pace.
+$ Best quarter for GDP | The three months when it grew the fastest, counted at a yearly pace.
+$ Longest expansion | The longest time without a recession.
+$ Current expansion so far | How long it has been since the last recession ended.
+= /^.+: history$/
+The best and the worst years for this country since 1980.
+= Half a century of the world economy
+The good years and the bad ones since 1980.
+= World real GDP growth
+: World growth, year by year
+How much the world economy grew each year.
+> Orange bars are years when the average person got poorer.
+= Global recessions
+: When the whole world got poorer
+The years when the world as a whole got poorer, and what caused it.
+= Inflation around the world
+How fast prices have risen since 1980.
+> Follow the middle country. A few countries with wild prices pull the average up.
+= Economies with double-digit inflation
+: Countries where prices jumped 10% or more
+Out of every 100 countries, how many had prices rising 10% or more in a year.
+= The ten largest economies
+Who had the biggest economies, from 1980 to today.
+= US economic history
+The best and worst moments for American jobs, prices and growth.
+= Rates, inflation and jobs since 1955
+Three lines tell most of the story: the Fed's interest rate, how fast prices rose, and how many people had no work.
+> Grey bands are recessions. Notice how joblessness jumps in each one.
+= Every recession since 1948
+When the US economy shrank, for how long, and how deep it went.
+= Decade by decade
+What was normal in each ten years.
+= Decade averages
+The average for each ten years, so you can compare one time with another.
+= World rank by GDP
+: Its place among the biggest economies
+Where this country stood in the list of the biggest economies.
+= Real GDP growth
+How much the economy grew each year. Orange bars are years it shrank.
+= Inflation
+How much prices rose each year.
+@ how
+= Part of Probable Atlas
+This is one of twelve subjects that work the same way. Tap another to open it.
+= Refresh
+New numbers are collected automatically, twice a day.
+= Sources
+We use official numbers and well-known public sources only. They are all listed here.
+= Recession probability
+It watches the gap between long and short interest rates, because that gap has warned of most US recessions.
+= GDP nowcast
+It adds up monthly news on jobs, shops and factories to guess growth before the official number is out.
+= Inflation forecast
+: Where prices may go
+It looks at today's prices, oil, jobs and what families expect, then looks a year or two ahead.
+= Country growth and contraction risk
+It learns from how far each country's growth has swung since 1980.
+= Archetypes and anomalies
+It groups countries that look alike, and points out numbers that are far from normal.
+= Growth levers and recommendations
+It compares countries over thirty years to see what went along with faster growth.
+= Limits
+What these tools cannot do. Please read this before you rely on them.
+= Glossary
+Short meanings of the technical words on this page. The Learn page has the full list.
+= Part of Probable Atlas
+@ panel
+$ /^Growth \d{4}$/ | For every $100 the country made last year, it is making about ${100+n} this year.
+$ /^Inflation \d{4}$/ | What cost $100 a year ago costs about ${100+n} now.
+$ Government debt | What the government owes, next to what the whole country makes in a year.
+$ GDP per person | What the country makes in a year, shared out equally among its people.
+$ /^Contraction risk/ | About {n} chances in 100 that the economy gets smaller next year.
+= Growth since 2000 and outlook
+: How fast it has grown
+How much the economy grew each year since 2000, beside the whole world, and what may come next.
+> The gray part is the future. The real number should land inside the colored band 8 times out of 10.
+= /^Versus .+ peers$/
+: Beside countries with similar incomes
+How it does next to other countries that earn about as much.
+> Each bar shows how many of those countries it beats. A longer bar is always better.

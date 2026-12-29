@@ -194,7 +194,7 @@ const F = (() => {
   /* ---- formatting ---- */
   function fmtLevel(id, v) {
     const s = ser(id); if (!ok(v)) return '–';
-    if (!s.log) return s.unit === '%' || s.unit === 'pp' ? K.num(v, 2) + (s.unit === '%' ? '%' : ' pp') : K.num(v, Math.abs(v) < 10 ? 4 : 2);
+    if (!s.log) return s.unit === '%' || s.unit === 'pp' ? K.num(v, 2) + (s.unit === '%' ? '%' : ' points') : K.num(v, Math.abs(v) < 10 ? 4 : 2);
     if (s.cls === 'vol') return K.num(v, 2);
     const a = Math.abs(v);
     return a >= 10000 ? K.num(v, 0) : a >= 1000 ? K.num(v, 1) : a >= 10 ? K.num(v, 2) : K.num(v, a >= 1 ? 3 : 4);

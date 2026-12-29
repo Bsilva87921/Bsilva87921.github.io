@@ -125,8 +125,8 @@ const FINX = (() => {
     out.push({ id: 'act:alerts', kind: 'Action', title: ALERT.status() === 'on' ? 'Alerts are on' : 'Turn on alerts', sub: 'Big moves and 52-week highs or lows in the markets you follow', kw: 'notifications notify', icon: '🔔', go: () => ALERT.enable() });
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
-    SUITE.MODS.forEach(m => { if (m.k !== 'fin') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
-out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'fin' }) }, { id: 'm:learn', kind: 'Module', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
+    SUITE.MODS.forEach(m => { if (m.k !== 'fin') out.push({ id: 'm:' + m.k, kind: 'Subject', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
+out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'fin' }) }, { id: 'm:learn', kind: 'Subject', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
     return out.concat(LEARN.entries());
   }
   function suggest() {
@@ -153,8 +153,8 @@ out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos sho
 
   /* ---------- start ---------- */
   function init(st) {
-    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, words, lessons, charts', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Term', 'Lesson', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
-    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
+    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, words, lessons, charts', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Term', 'Lesson', 'Subject', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Choose a subject', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
     UX.key('a', GUIDE.ask, () => ask(''));
     UX.key('t', 'Switch light or dark theme', () => { const b = document.getElementById('themeBtn'); if (b) b.click(); });

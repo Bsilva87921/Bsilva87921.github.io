@@ -96,9 +96,9 @@ const FP = (() => {
     const usReal = cp ? 0.5 * cp.fc + 0.5 * hist : hist;
     const rows = {
       US: [usReal + be, `Half the CAPE model (${K.num(cp ? cp.fc : NaN, 1)}% real) and half the 1871-today average (${hist}% real), plus ${K.num(be, 1)}% expected inflation`],
-      INTL: [4.5 + be, 'Long-run real return of world ex-US stocks (about 4.5% since 1900) plus expected inflation; no valuation data in this module'],
+      INTL: [4.5 + be, 'Long-run real return of world ex-US stocks (about 4.5% since 1900) plus expected inflation; no valuation data here'],
       EM: [5.0 + be, 'Assumption: a little above developed ex-US for extra risk, plus expected inflation'],
-      BND: [y('DGS5') + 0.4, `Approximate index yield: 5-year Treasury (${K.num(y('DGS5'), 2)}%) plus 0.4 pp for mortgages and corporates`],
+      BND: [y('DGS5') + 0.4, `Approximate index yield: 5-year Treasury (${K.num(y('DGS5'), 2)}%) plus 0.4 points for mortgages and corporates`],
       LTT: [y('DGS20'), `Today's 20-year Treasury yield (${K.num(y('DGS20'), 2)}%); the starting yield is the best guide to a bond's 10-year return`],
       TIPS: [y('DFII10') + be, `10-year real yield (${K.num(y('DFII10'), 2)}%) plus expected inflation`],
       CASH: [y('DGS2'), `2-year Treasury yield (${K.num(y('DGS2'), 2)}%) as the market's guess at average cash rates`],

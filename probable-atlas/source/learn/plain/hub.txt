@@ -1,0 +1,288 @@
+! what: Every number in the Atlas lives here, nearly 900 of them. Look one up, see its chart, and see where it may go next.
+! why: Come here to check a number, compare two of them or take the data with you.
+! head: A metric is a number we follow over time, such as the price of gas.
+! words: Median; Trend; Percentile; Correlation; Forecast
+! tab.over: The whole collection at a glance.
+! tab.metrics: Every number in one list. Search for a word.
+! tab.charts: Every number as a small picture.
+! tab.stats: What is normal for each number.
+! tab.analytics: What moved, and what is unusual today.
+! tab.adv: Which numbers move together.
+! tab.pred: Where each number may go next.
+! tab.places: Everything we know about one country.
+! tab.data: Where it all comes from, and downloads.
+? What is unusual today? | over ~ What stands out today
+? Can I look up one number? | metrics ~ Every metric
+? Can I see one country on one page? | places ~ One country, every metric
+? Which things rise and fall together? | adv ~ Study a pair
+? What may happen next? | pred ~ The forecast board
+? What is at a record? | analytics ~ Records
+? Can I download the numbers? | data ~ Downloads
+@ over
+= Every metric at once
+A metric is a number we follow over time, such as the price of gas. Each small square here is one of them.
+> Blue is high for that number. Red is low for that number. Tap a square to open it.
+= By subject
+The numbers, sorted by subject.
+= By topic
+The numbers, sorted into smaller topics.
+= What stands out today
+The most unusual things in all of these numbers.
+= Far outside the usual
+Numbers that just made a much bigger jump than they normally do.
+= At a record
+Numbers that have never been higher, or never lower, since we have records.
+= Biggest moves of the year
+What changed the most in a year, compared with how much it usually changes.
+= Forecasts with the best record
+The numbers we are best at predicting.
+= One tends to move first
+Pairs where one number has tended to move before the other, the way lightning comes before thunder.
+@ metrics
+= Every metric
+A metric is a number we follow over time. Pick a subject, or type a word such as "rent" or "rain".
+$ Latest | The newest reading we have.
+$ Latest change | How much it moved since the reading before.
+$ In five years | How much it has changed in five years.
+$ In ten years | How much it has changed in ten years.
+$ Middle country | Half of all countries are above this, and half are below.
+$ World | The number for the whole world.
+$ Highest | The country with the highest number.
+$ Lowest | The country with the lowest number.
+$ Rose in | How many of every 100 countries went up in ten years.
+= Forecast
+: What may come next
+Our best guess for the time ahead, beside the range that it should stay in.
+> The orange line is the guess. The real number should land in the colored band 4 times out of 5. We tried eight simple methods on the past and kept the one that worked best.
+= Every method, tested
+Eight ways to guess the future, all tried on the past.
+> Plus means closer than saying that nothing will change. Minus means further off.
+= Statistics
+: This number in detail
+What is normal for it, and how it behaves.
+> You do not need all of these. Start with the average and the records.
+= How often each level
+: Where it usually sits
+How often it has been at each level. A tall bar means that it was there a lot.
+= Season
+: Does it repeat every year?
+How far above or below normal it usually is at each time of the year.
+= Memory
+: Does one move lead to another?
+Whether a change now says anything about the changes that follow.
+> Bars close to zero mean that it does not.
+= Changes of pace
+: When it sped up or slowed down
+Its history in parts. In each part it moved at its own speed.
+= Calm and wild spells
+How much it was swinging at each time. High means wild and low means calm.
+= Largest moves on record
+: Its biggest jumps ever
+The times when it moved the most.
+> "Standard deviations" say how unusual a jump was. Above 3 is very rare.
+= Moves with
+: What moves together with it
+Other numbers that tend to rise and fall with this one, or do the opposite.
+> 1 means they always move together. Minus 1 means they always go opposite ways. A link does not prove that one causes the other.
+= Where it comes from
+Who publishes this number, and how far back it goes.
+= Every reading
+All the numbers in one list, newest first.
+= Over time
+How it has changed over the years. The colored band holds the middle half of all countries.
+= By region
+The country in the middle, for each part of the world.
+= By income
+The country in the middle, among rich, middling and poor ones.
+= Every country
+The full list. Type a country's name to find it, or tap a column heading to sort.
+= Rose the most in ten years
+The countries where it went up the most.
+= Fell the most in ten years
+The countries where it went down the most.
+= Against income
+: Is it different in rich countries?
+Each dot is a country. The further right, the richer it is.
+> The dashed line is what you would expect at each income. Orange dots are countries far away from it.
+= How countries are spread
+How many countries sit at each level.
+= Is the world more equal on this?
+Whether countries have become more alike or further apart. When the line falls, they are more alike.
+= Are the ones behind catching up?
+Each dot is a country. On the left are those that started low.
+> If the dots on the left sit higher, the ones behind have been catching up.
+= Goes with
+: What goes together with it
+Other numbers that are high, or low, in the same countries.
+> 1 means the two always go together. Minus 1 means that when one is high, the other is low.
+= /^(World forecast|Forecast for the middle country)$/
+: What may come next
+Our best guess for the years ahead, beside the range that it should stay in.
+> The real number should land in the colored band 4 times out of 5.
+% Average | The usual level, if every reading counted the same.
+% Middle reading | Half of all readings were higher than this, and half were lower.
+% Spread | How far readings usually sit from the average.
+% Record low | The lowest it has ever been.
+% Record high | The highest it has ever been.
+% Yearly swing | How much it normally moves in a year, up or down.
+% Trend, ten years | Which way it has been heading for ten years.
+% Trend, whole record | Which way it has been heading since the records begin.
+% Fit of the trend | How steady the climb or fall has been. 100% is a perfectly straight line.
+% Rises | How often the next reading was higher than the one before.
+% Lean | Whether its biggest jumps go up or down. Zero means both ways the same.
+% Shocks | How often it makes a sudden, very big jump. Above 3 means that it does.
+% Memory | Whether one change says anything about the next one. Zero means it does not.
+% Returns to normal | Whether it always drifts back to its usual level.
+% Half-life of a gap | When it strays from normal, how long it takes to get halfway back.
+% Momentum | Whether moves keep going the same way. Above 1 they build up. Below 1 they fade.
+% Deepest fall | The biggest drop it ever had from a high point.
+% Season | Whether it goes up and down at the same time every year.
+@ charts
+= Every chart
+Every number as a small picture. The dashed end is where it may go next.
+> Tap a picture to open that number.
+@ stats
+= Statistics
+: What is normal
+For each number: its average, how much it jumps around and which way it is heading.
+= Where today's readings sit
+How today compares with each number's own past.
+> The bar on the far right counts numbers that are close to their highest ever. The one on the far left counts numbers close to their lowest.
+= Growth against bumpiness
+: Fast growers and bumpy rides
+Each dot is a number. Higher up grows faster. Further right jumps around more.
+= Rare, very large jumps
+Numbers that are quiet most of the time, and then jump a lot.
+= Always comes back
+Numbers that wander off, but always return to their usual level.
+= Subject by subject
+What is normal in each subject.
+= Every statistic
+The full table. Tap a heading to sort it, or a row to open that number.
+@ analytics
+= Analytics
+: What is unusual
+What moved, what is unusual, and what has started going a new way.
+= Movers
+: What moved the most
+What rose and fell the most, compared with how much it usually moves.
+> A small change in something calm can mean more than a big change in something wild.
+= Far outside the usual
+Numbers that just made a jump at least four times bigger than normal.
+= Long runs
+Numbers that have kept going the same way, again and again.
+= Records
+Numbers that have never been higher, or never lower, since we have records.
+= Changes of direction
+The year when a number started going a new way.
+= Steady trends
+Numbers that have climbed or fallen in an almost straight line for ten years.
+= Far below the peak
+Numbers that are much lower than their highest point.
+= Seasons
+Numbers that go up and down at the same time every year, such as heating gas.
+= Few hold most
+Things where only five countries hold most of the world's total.
+= Countries on the move
+The country that rose the most and the country that fell the most, for each number.
+@ adv
+= The map of everything
+Every tiny square compares two numbers. Blue means they tend to move together. Red means they go opposite ways.
+> White means there is no clear link. The line from corner to corner is each number beside itself. A link does not prove that one causes the other.
+= Study a pair
+Pick any two numbers and see if they move together.
+> The first sentence says how closely the two are tied. 1 means they always move together, 0 means there is no link, and minus 1 means they always go opposite ways.
+= /^Change in a year, on the same scale/
+Both numbers on one chart. When the lines rise and fall together, they are tied.
+= Sooner or later
+Which of the two tends to move first, and by how many months.
+= Year against year
+Each dot is one moment. If the dots form a slope, the two go together.
+= Is the tie stable?
+: Do they always move together?
+Whether the two have always moved together, or only at times.
+= Links that stand out
+The strongest links we found.
+> We compared more than a hundred thousand pairs, so some of these are luck.
+= Between subjects
+Strong links between two different subjects.
+= Which topics are tied?
+A stronger color means that the two topics move together more.
+= Hidden patterns
+: The biggest shared moves
+Many numbers rise and fall together because something bigger is moving them. These are the biggest shared moves.
+= Groups of countries
+Countries sorted by how alike they are, without telling the computer where they are on the map.
+= Countries that look alike
+Each dot is a country. Dots that sit close together are alike in many ways.
+= Where the groups are
+The same groups on a world map.
+= Explain one metric with others
+Pick something to explain, such as how long people live, and up to three things that might go with it.
+= What a high reading goes with
+How strongly each thing goes with the one you picked.
+= Higher than expected
+Countries that do better or worse than their other numbers suggest. Here, the reading is higher.
+= Lower than expected
+Here, the reading is lower than the other numbers suggest.
+@ pred
+= Predictive analytics
+: What may happen next
+Where each number may go next. We try eight ways of guessing on the past and keep the one that did best.
+$ Forecasts tested | How many numbers we tried to predict.
+$ /^Beat/ | How often our guess was closer than simply saying "no change".
+$ Clearly better | How often it was closer by more than a tenth.
+$ Ranges that held | How often the real number landed inside the range we gave.
+= The forecast board
+: Every forecast in one list
+What we expect for each number, and how good that forecast has been in the past.
+> The black mark is today and the dot is what we expect. The real number should land inside the colored band 4 times out of 5. "Closer" says how much better the forecast has been than saying that nothing will change.
+= Models made for one question
+Special forecasts made for one question each, such as a recession or a bad harvest.
+= How the methods compare
+: Which way of guessing works best
+= The eight methods
+The eight ways of guessing, and how each did on numbers it had not seen.
+= Where forecasting works
+Some topics are easier to predict than others.
+@ places
+= One country, every metric
+Everything we know about one country, on one page.
+> On each bar, the left end is the lowest country in the world and the right end is the highest. The mark shows where this one stands.
+$ Metrics on file | How many numbers we have for this country.
+$ Output per person | What the country makes in a year, shared out for each person.
+= Highest in the world rankings
+Where this country is close to the top of the world.
+= Lowest in the world rankings
+Where it is close to the bottom.
+= Most alike
+The countries whose numbers look most like this one's.
+@ data
+= The data
+How many numbers there are, where they come from and how fresh they are.
+$ Values | Every single number on file.
+$ Metrics | How many different things we follow.
+$ Sources | How many places the numbers come from.
+$ Up to date | How many of them have had a recent update.
+= Downloads
+Take the numbers with you, to use in a spreadsheet.
+= How it is worked out
+How the numbers on these pages are made.
+= Where the numbers come from
+We read the same files that every subject uses, and give each number a plain name.
+= Statistics
+Days and weeks become months first, so that everything can be compared fairly.
+= Forecasts
+For each number we go back in time up to 72 times, guess what comes next and check the guess. We only use what worked.
+= Links
+We compare every number with every other. We keep a link only if it is strong and shows up in both halves of the past.
+= Countries
+We rank countries on each measure and look for groups that are alike.
+= What this cannot tell you
+Please read this before you rely on any number here.
+= Every source
+Every place the numbers come from, with a link.
+= No recent update
+Numbers whose source has not published anything new for a while.
+= Gaps in the record
+Numbers with missing months or years.

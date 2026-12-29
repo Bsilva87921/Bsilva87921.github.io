@@ -131,8 +131,8 @@ const EX = (() => {
     out.push({ id: 'act:alerts', kind: 'Action', title: ALERT.status() === 'on' ? 'Alerts are on' : 'Turn on alerts', sub: 'News and forecast changes for the countries you follow', kw: 'notifications notify', icon: '🔔', go: () => ALERT.enable() });
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
-    SUITE.MODS.forEach(m => { if (m.k !== 'econ') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
-out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'econ' }) }, { id: 'm:learn', kind: 'Module', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
+    SUITE.MODS.forEach(m => { if (m.k !== 'econ') out.push({ id: 'm:' + m.k, kind: 'Subject', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
+out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'econ' }) }, { id: 'm:learn', kind: 'Subject', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
     return out.concat(LEARN.entries());
   }
   function suggest() {
@@ -166,8 +166,8 @@ out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos sho
 
   /* ---------- start ---------- */
   function init(st) {
-    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, data, words, lessons', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'Term', 'Lesson', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
-    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
+    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, data, words, lessons', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'Term', 'Lesson', 'Subject', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Choose a subject', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
     UX.key('a', GUIDE.ask, () => ask(''));
     UX.key('t', 'Switch light or dark theme', () => { const b = document.getElementById('themeBtn'); if (b) b.click(); });

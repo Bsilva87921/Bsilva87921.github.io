@@ -9,15 +9,15 @@ Economics and Finance keep their own engines (build lists below); modules 3 to 1
 the shared engine (src/atlas-engine.js). Names, colours and web addresses come from src/kit-suite.js."""
 import hashlib, html, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn'))
-import build_learn
+import build_learn, build_plain
 R = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(R, 'src'); SITE = os.path.dirname(R); KIT = os.path.join(SITE, 'kit')
 read = lambda f: open(f if os.path.isabs(f) else os.path.join(SRC, f), encoding='utf-8').read()
 PX3D = os.path.join(R, '..', '..', 'assets', 'probable-3d', 'source', 'src', 'px3d.css')
 ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/npm-tools/node_modules/.bin/esbuild', shutil.which('esbuild') or '') if p and os.path.exists(p)), None)
 LIVE = 'https://bsilva87921.github.io/probable-atlas/'
 
-CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css', 'learn.css']
-JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'kit-video.js', 'kit-learn.js', 'kit-learnui.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
+CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css', 'learn.css', 'plain.css']
+JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'kit-video.js', 'kit-learn.js', 'kit-learnui.js', 'kit-plain.js', 'kit-nav.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
@@ -28,12 +28,12 @@ DESC = {
     'econ': 'Live economics for 214 economies: growth, inflation, jobs and debt, with tested forecasts, a what-if lab and an AI guide.', 'fin': 'Live markets since 1990: stocks, bonds, rates and crypto, with tested forecasts, a portfolio lab and an AI guide.',
     'comm': 'Prices for 60 raw materials, supply risk for 37 minerals, energy and water by country, and a lab for supply shocks.', 'wx': 'Forecasts for any city, warming, carbon dioxide, sea ice and storms, and a lab for the path of emissions.', 'ag': 'Harvests, stocks and prices for ten crops, weather in 16 farm regions, and a lab for a failed harvest.',
     'hunger': 'Who goes hungry, where it is rising, an early-warning map you can adjust, and what works.', 'wealth': 'Who owns what, poverty in 172 economies, and where your own income falls in the world.', 'tech': 'AI models, patents, research and how fast technology spreads, with forecasts you can check.', 'conflict': 'Wars, displacement, forecasts of violence and where humanitarian money falls short.',
-    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'learn': 'Nearly 800 words from economics, markets, climate, health and politics explained in plain language, with video lessons, half-minute explainers, courses and quizzes.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
+    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One number for how strained the world is, drawn from twelve subjects, and how a shock in one spreads to the rest.', 'learn': 'Nearly 800 words from economics, markets, climate, health and politics explained in plain language, with video lessons, half-minute explainers, courses and quizzes.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
 FOOT = {
     'econ': 'Data: World Bank, IMF World Economic Outlook, FRED (Federal Reserve Bank of St. Louis). Analytical and educational, not investment or policy advice.', 'fin': 'Data: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Robert Shiller (Yale), Kenneth French (Dartmouth). Educational analytics, not investment advice.',
     'comm': 'Data: World Bank, USGS, EIA, Yahoo Finance, Our World in Data. Educational, not investment advice.', 'wx': 'Data: NOAA, NASA, Open-Meteo, Our World in Data, EM-DAT. For safety decisions, follow your national weather service.', 'ag': 'Data: USDA, FAO, World Bank, Open-Meteo. Educational, not trading advice.', 'hunger': 'Data: FAO, World Bank, UNICEF, WHO, IPC, Our World in Data. If you need food in the United States, call 211.',
     'wealth': 'Data: World Bank, Federal Reserve, US Census Bureau, World Inequality Database. Educational, not financial advice.', 'tech': 'Data: Epoch AI, World Bank, OECD, GitHub, Our World in Data. Educational, not investment advice.', 'conflict': 'Data: Uppsala Conflict Data Program, UNHCR, IDMC, VIEWS, SIPRI, UN OCHA. Analytical and educational.', 'pol': 'Data: V-Dem, Voteview, World Bank, International IDEA, US Government. Every party is measured the same way.',
-    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'hub': 'Data: more than 80 public sources, named beside each metric. Educational, not investment, medical or policy advice.', 'learn': 'Definitions written for this site. Lessons belong to their makers and play in YouTube\'s player. Educational, not investment, medical or policy advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
+    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas subject, FRED and the New York Fed. Educational, not investment advice.', 'hub': 'Data: more than 80 public sources, named beside each metric. Educational, not investment, medical or policy advice.', 'learn': 'Definitions written for this site. Lessons belong to their makers and play in YouTube\'s player. Educational, not investment, medical or policy advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
 
 
 def mods():
@@ -53,12 +53,15 @@ def bundle():
     os.makedirs(os.path.join(KIT, 'fonts'), exist_ok=True)
     sha = lambda t: hashlib.sha1(t.encode()).hexdigest()[:8]; gloss, less, _ = build_learn.build(); reels = minify('\n'.join(read(f) for f in REELS), 'js'); learn = sha(gloss + less)
     names = re.findall(r"^    '([^']+)': \{ q:", read('kit-concepts.js'), re.M); fill = lambda t: t.replace('__LEARN_VER__', learn).replace('__REELS_VER__', sha(reels)).replace('__CONCEPTS__', json.dumps(names, ensure_ascii=False))
-    css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify(fill('\n'.join(read(f) for f in JS)) + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
-    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify('\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify('\n'.join(read(f) for f in FIN), 'js'), 'reels.js': reels, 'glossary.json': gloss, 'lessons.json': less}
-    if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify('\n'.join(read(f) for f in HOME), 'js')
+    # the plain words: each page's own set goes at the top of that page's script; the questions of every page go into the shared bundle
+    terms = {t['n'] for t in build_learn.terms()[0]}; plain, _ = build_plain.build(terms); book = json.dumps({k: {'q': P['s']['q'], 'what': P['s'].get('what', ''), 'tab': P['s']['tab']} for k, P in plain.items()}, ensure_ascii=False, separators=(',', ':'))
+    pre = lambda k: f'PLAIN.data({json.dumps(plain[k], ensure_ascii=False, separators=(",", ":"))});\n' if k in plain else ''
+    css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify(fill('\n'.join(read(f) for f in JS)) + f'\nPLAIN.book({book});' + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
+    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify(pre('econ') + '\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify(pre('fin') + '\n'.join(read(f) for f in FIN), 'js'), 'reels.js': reels, 'glossary.json': gloss, 'lessons.json': less}
+    if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify(pre('home') + '\n'.join(read(f) for f in HOME), 'js')
     for m in mods():
         p = os.path.join(SRC, f"mod-{m['k']}.js")
-        if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify('\n'.join(read(f) for f in HUB) if m['k'] == 'hub' else read(p), 'js')
+        if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify(pre(m['k']) + ('\n'.join(read(f) for f in HUB) if m['k'] == 'hub' else read(p)), 'js')
     ver = {}
     for n, t in files.items():
         ver[n] = learn if n.endswith('.json') else sha(t)
@@ -112,6 +115,7 @@ window.ATLAS_HOSTED = true; window.ATLAS_ROOT = ''; window.ATLAS_DATA_BASE = 'da
   if (m) history.replaceState(null, '', m[2] === 'tab' ? '#' + m[3] : m[2] === 'at' ? '#' + encodeURIComponent(words(m[3])) : location.pathname + location.search);
   window.ATLAS_GO = u => { const q = take(u); if (!q) return; if (q[1] === k && !q[2]) { scrollTo({ top: 0, behavior: 'smooth' }); return; } ss.set('atlas-next', u); if (ss.get('atlas-next') !== u) try { history.replaceState(null, '', u); } catch (e) { /* storage and address both blocked */ } location.reload(); };
   addEventListener('hashchange', e => { if (take(location.hash)) { e.stopImmediatePropagation(); ATLAS_GO(location.hash); } });
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* sandboxed */ }   /* a new subject opens at its top, not where the last one was left */
   const r = document.documentElement; r.dataset.mod = k; ['--t1', '--t2', '--ad', '--al'].forEach((n, i) => r.style.setProperty(n, p.c[i]));
   document.write(p.h + '<script src="kit/atlas.js"><\/script><script src="kit/' + p.r + '"><\/script>' + p.s);
 })();
@@ -147,7 +151,7 @@ def hosted(files, data, out, first):
     for k, ids in wanted.items(): json.dump({'a': {i: full[k][i] for i in ids}}, open(os.path.join(out, 'data', f'news-full-{k}.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     P = {m['k']: {'h': body(m), 'r': script(m['k']), 's': starter(m['k']), 'c': [m['t1'], m['t2'], m['ad'], m['al']]} for m in mods() if script(m['k']) in files}
     one = next(m for m in mods() if m['k'] == first); e = html.escape
-    about = f"{DESC[first]} This page also holds the rest of Probable Atlas: twelve modules on the economy, markets, weather, food, health, politics and more, an insights reel, and Mercator, an AI guide that answers from the data."
+    about = f"{DESC[first]} This page also holds the rest of Probable Atlas: twelve subjects from the economy, markets, weather, food, health, politics and more, an insights reel, and Mercator, an AI guide that answers from the data."
     js = HOSTED.replace('/*PAGES*/', json.dumps(P, ensure_ascii=False).replace('</', '<\\/')).replace('/*FIRST*/', first)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title_of(one))}</title>\n'

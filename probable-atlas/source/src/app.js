@@ -1,5 +1,5 @@
 /* Probable Atlas, Economics: app shell (routing, scope, module nav, country drawer, events). */
-const TABS = [['live', 'Now'], ['news', 'News'], ['indicators', 'Explore'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
+const TABS = [['live', 'Now'], ['news', 'News'], ['indicators', 'Explore'], ['models', 'Forecasts'], ['whatif', 'What if'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-econ-v1', { scope: 'WLD', tab: 'live', mapInd: 'g', indGrp: 'Growth & size', indFilter: 'top40', usSeries: 'UNRATE', usRange: '10', cSeries: 'imf:NGDP_RPCH', recModel: 'classic', wiIso: 'CHN' }, ['tab', 'scope', 'mapInd', 'indGrp', 'indFilter', 'usRange', 'recModel', 'usSeries', 'cSeries', 'wiIso']);
 
 const APP = (() => {
@@ -66,7 +66,7 @@ const APP = (() => {
   function go(patch, keepScroll) {
     const tabChange = (patch.tab && patch.tab !== STATE.tab) || (patch.scope && patch.scope !== STATE.scope);
     Object.assign(STATE, patch);
-    if (tabChange && document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.startViewTransition(() => render(keepScroll)); else render(keepScroll);
+    if (tabChange) SUITE.swap(() => render(keepScroll)); else render(keepScroll);
   }
   function bind() {
     document.addEventListener('click', ev => {
@@ -101,13 +101,14 @@ const APP = (() => {
     $('#scrim').addEventListener('click', () => K.drawer.close());
   }
   function hashRoute() {
+    if (NAV.want) { STATE.tab = NAV.want.tab; STATE.scope = NAV.want.scope ? NAV.want.scope.toUpperCase() : 'WLD'; return; }   /* a link to one card */
     const h = (location.hash || '').replace('#', '').trim();
     if (!h) return;
     const tab = TABS.find(t => t[0] === h.toLowerCase()); if (tab) { STATE.tab = tab[0]; return; }
     const up = h.toUpperCase(); if (up === 'WLD' || up === 'WORLD') STATE.scope = 'WLD'; else if (E.BYISO[up]) STATE.scope = up;
   }
   async function start() {
-    SUITE.mount('econ', { tabs: TABS, onTab: t => go({ tab: t }) }); U.theme(); C.init(); T.init(); bind();
+    SUITE.mount('econ', { tabs: TABS, onTab: (t, x) => go(Object.assign({ tab: t }, x || {})), state: () => ({ scope: STATE.scope }), onPlace: w => { const scope = w.scope ? w.scope.toUpperCase() : 'WLD'; if (w.tab !== STATE.tab || scope !== STATE.scope) go({ tab: w.tab, scope }); } }); U.theme(); C.init(); T.init(); bind();
     REEL.mount('#agReel', { title: 'Insights', lede: 'What stands out in the data today.' });
     try { await E.load(); } catch (e) { console.error(e); $('#main').innerHTML = `<div class="card empty">The data did not load. Check your connection, then <button type="button" class="lk" onclick="location.reload()">try again</button>.</div>`; $('#fresh').textContent = 'Data did not load'; $('#agReads').hidden = true; return; }
     E.buildCatalog(); header(); hashRoute();

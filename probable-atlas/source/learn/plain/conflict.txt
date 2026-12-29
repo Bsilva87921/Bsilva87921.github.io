@@ -1,0 +1,110 @@
+! what: This page shows where there is war, how many people it kills and where families flee to.
+! why: War costs lives and homes. It also raises the price of food and fuel for people far away.
+! head: In these wars a government is fighting, and at least a thousand people died in one year.
+! words: Civil war; Refugee; Internally displaced person; Ceasefire; Sanctions
+? Where are there wars right now? | live ~ World map
+? Is the world getting more violent? | live ~ Every year since 1989
+? How many people had to leave home? | live ~ Displaced people
+? Which countries take refugees in? | whatif ~ Who shelters refugees?
+? How long do wars last? | models ~ How long does fighting last?
+? Where could wars get worse? | models ~ The next twelve months
+? Is there enough money to help people in wars? | live ~ What it would take to help
+? How many nuclear weapons are there? | live ~ Nuclear warheads
+@ live
+= Where people are being killed
+Where there is fighting this year, and how many people it has killed.
+= World map
+Where the color is stronger, more people have been killed in fighting this year. Tap one for details.
+> Use the buttons to see who had to leave home, where they fled from and who took them in.
+= Most affected
+The countries where the most people have been killed this year.
+= This year, month by month
+How many people were killed in each month.
+= Every year since 1989
+How many people were killed in fighting each year, and by what kind of violence.
+> "Wars involving a state" means a government is one of the sides. "Between groups" means armed groups fighting each other.
+= Where people flee to
+Most people who run from war go to the country next door.
+= The largest movements
+Each line joins the country people left with the country they live in now.
+> A thicker line means more people. Tap one to see how many.
+= Displaced people
+How many people had to leave home because of war or danger.
+> Refugees crossed a border. Displaced people are still inside their own country. Asylum-seekers are waiting to be allowed to stay.
+= What it would take to help
+Each year the United Nations works out what helpers need, and asks countries to pay for it.
+= Asked for and received
+How much money was asked for in each place, and how much has come in.
+> A full bar would mean that every dollar arrived.
+= Arms and tension
+Who has the weapons, and how worried the world is.
+= Nuclear warheads
+How many nuclear bombs exist, and who has them.
+@ models
+% War goes on | After a year of war, this is how often the next year had war too.
+% Fighting goes on | The same, for smaller fighting.
+% Fighting starts | How often fighting breaks out in a calm country.
+= The next twelve months
+Where researchers expect the most deaths from war in the coming year.
+= Expected deaths in wars involving a state
+: Where more deaths are expected
+Where the color is stronger, more people are expected to be killed.
+> These are the researchers' own numbers. They are a best guess, not a certainty.
+= Highest
+The countries with the highest forecast, beside this year so far.
+= How long does fighting last?
+What happened in every war since 1989.
+= Still going after so many years
+Out of 100 wars, how many are still going after each year.
+> The line falls fast at first, then slowly. A war that has already lasted long tends to go on.
+= What one year says about the next
+If there was fighting this year, how likely is fighting next year?
+= /^Displaced people a year from now/
+How many people may be away from home because of war a year from now.
+@ whatif
+& /^Output lost/ | How much less the country makes for each year the war goes on.
+& /^Weight on the size/ | To the right, rich countries take more. To the left, countries with many people do.
+= What a war costs
+War destroys jobs and homes too, and it takes years to get them back.
+= Output a person
+: What the average person can earn
+How much each person can make and earn, before, during and after a war.
+$ Output a person at its lowest | How much poorer the average person is at the worst moment.
+$ Back to the start | The year people would be as well off as before the war.
+$ Output lost | How many years of the country's work the war would cost.
+= Who shelters refugees?
+A few countries take in most of the people who flee.
+= A different way to share
+What if countries shared refugees by how many people and how much money they have?
+= Host more than their share
+Countries that take in more people than that rule would give them.
+= Host fewer
+Countries that take in fewer.
+@ history
+= War since 1945
+Wars between countries became rare. Wars inside countries became common.
+= Deaths in wars involving a state
+: People killed in wars, year by year
+How many people were killed in battle each year since 1946.
+= Active conflicts
+: How many wars there were each year
+How many wars and smaller conflicts were going on each year.
+@ how
+= Counting deaths
+How researchers count people killed in wars, and why the real number is higher.
+= Kinds of violence
+What the three kinds of violence mean.
+= Forecasts
+Who makes the forecasts.
+= Displaced people
+Who counts the people who had to flee.
+= Neutrality
+This page takes no side.
+@ panel
+% /^Displaced/ | People who had to leave home but are still in their own country.
+% Refugees who left | People who fled this country to another one.
+% Refugees taken in | People from other countries who are safe here now.
+= Where they went
+The countries that took in the most people from here.
+= Who it shelters
+The countries that the refugees living here came from.

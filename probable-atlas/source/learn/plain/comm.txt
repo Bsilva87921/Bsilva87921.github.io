@@ -1,0 +1,96 @@
+! what: Commodities are raw materials such as oil, copper, coffee and wheat. Nearly everything you buy starts as one of them.
+! why: When oil gets dearer, so do gas, heating and shipping. When a metal runs short, phones and cars cost more.
+! head: Raw materials go into nearly everything you buy, so their prices reach your store in time.
+! words: Commodity; Supply and demand; Barrel; Critical mineral; Stockpile
+? What does oil cost today? | live ~ Prices now
+? Which raw materials got dearer? | live ~ What moved
+? Which materials could run short? | live ~ What is running short
+? Is there enough natural gas for winter? | models ~ Will gas last the winter?
+? Where could prices be in a year? | models ~ Where prices could be in a year
+? What if a supply is cut off? | whatif ~ What if supply is lost?
+? How long will our minerals last? | whatif ~ Reserve life
+? Which countries need energy from others? | live ~ Energy, water and dependence
+@ live
+= Prices now
+What raw materials cost today. Tap a box to see its history.
+= What moved
+Which raw materials got dearer, and which got cheaper. Choose how far back to look.
+> Each box is one raw material. Blue boxes got dearer and red boxes got cheaper. The stronger the color, the bigger the change.
+= What is running short
+Some minerals come from only one or two countries. If supply stops there, everyone runs short.
+= Minerals at risk
+Minerals ranked by how easily the supply could break.
+> A score of 100 is the most at risk. "Reserves last" is how many years the known supply would cover at today's pace.
+* These go into phones, cars, medicines and weapons.
+= In the tanks
+How much oil and gas is in storage. Full tanks keep prices calm. Empty ones make prices jump.
+= US energy stocks
+: US oil and gas in store
+How much oil, gasoline, diesel and gas the US has in store.
+> The colored part of each bar is what is normal for this week of the year, and the dot is now. A dot to the right means plenty. A dot to the left means little.
+= Seasonality wheel
+: Good months and bad months for prices
+The months when a price usually rises or falls.
+> Each slice is one month. A longer slice is a bigger move. It is an average, so any one year can differ.
+= Energy, water and dependence
+Which countries have their own energy and water, and which must buy it from others.
+= Prices since 1960
+How prices for energy, metals and grain have moved in more than sixty years.
+> 100 is the price in 2010. So 200 would be twice as much, and 50 would be half.
+@ models
+% Median gain over no change | How much closer our forecast was than saying that prices stay the same.
+% Beat no change | How many of our forecasts did better than that.
+% Test months | How many months we tried it on.
+= Twelve months ahead
+Where each price may be in a year.
+> Prices of raw materials are very hard to guess, so look at the range and not only at the middle number.
+= Where prices could be in a year
+Today's price, and where it could be in twelve months.
+> Low and High are the range. In 8 of 10 cases the real price should land between them. "Same" in the last column means we did no better than guessing no change.
+= How good is it?
+We tested these forecasts on the past. For most raw materials, nothing beats guessing that the price stays where it is.
+= Chance of a 20% rise in a year
+How likely each price is to climb by a fifth within a year.
+= Will gas last the winter?
+American homes burn a lot of gas in winter. This shows if there is enough in storage to reach spring.
+= Storage path
+: Gas in store, from now to spring
+How much gas is stored now, and where it goes if this winter is like past ones.
+> Each thin line is a past winter.
+= End of March
+What should be left in storage when the cold ends.
+@ whatif
+& /^Replaced from stocks/ | How much of the hole is filled from storage, or by others who can make more.
+& Met by recycling | How much comes from old products instead of from new mines.
+= Supply shock
+Take some supply away, and see how far the price has to rise before people use less.
+= What if supply is lost?
+Choose a raw material and take some of it away. The chart shows how far its price would jump.
+= How long will it last?
+How many years of a mineral are left, if people keep using more of it.
+= Reserve life
+: How many years are left
+Known supplies beside growing demand. Move the sliders to recycle more or find more.
+> This is not a countdown. When prices rise, people dig more, find more and use less.
+@ history
+= Shortage and glut since 1960
+Every price jump has the same shape: too little supply, a higher price, then people use less and dig more.
+= The price of everything
+Sixty years of prices for energy, metals and food.
+> 100 is the price in 2010. Equal steps up the side are equal percentage changes.
+@ how
+= Prices
+Where the prices come from, and why two prices for the same thing can differ.
+= Supply risk
+How we score which minerals could run short.
+= Price forecasts
+How we guess next year's prices, and how we test the guess.
+@ panel
+$ /^Mined in / | How much came out of the ground in the whole world.
+$ Largest producer | How much of the world's supply comes from one country.
+$ Reserves last | How long the known supply would last if we keep digging at today's pace.
+$ Supply risk | How easily the world could run short. 100 is the most at risk.
+= Who mines it
+The countries that dig up the most, and how much of the world's total each one has.
+= Who holds the reserves
+The countries with the most still in the ground.

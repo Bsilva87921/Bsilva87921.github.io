@@ -14,7 +14,7 @@ WTI crude|WTI,West Texas Intermediate|The US benchmark for oil, priced at Cushin
 Barrel|barrels,*bbl|The unit oil is sold in: 42 US gallons, or 159 liters.||Crude oil
 OPEC|OPEC+|A group of oil-exporting countries that agree how much to pump. With Russia and others it is called OPEC+ and controls about half of world supply.||Crude oil; Spare capacity
 Spare capacity||Oil output that could be switched on within weeks. When there is little of it, any outage sends prices up.||OPEC
-Natural gas|gas price,Henry Hub|A fuel for heating, power and industry. It is hard to ship, so its price can differ several times over between regions.||Liquefied natural gas
+Natural gas|natural gas price,Henry Hub|A fuel for heating, power and industry. It is hard to ship, so its price can differ several times over between regions.||Liquefied natural gas
 Liquefied natural gas|LNG|Natural gas cooled to about minus 162 °C until it turns liquid, so ships can carry it.||Natural gas
 Million British thermal units|MMBtu|The unit natural gas is priced in. A typical US home uses about one every five or six days.||Natural gas
 Coal||The most carbon-heavy fuel. It still makes about a third of the world's electricity.||Fossil fuel

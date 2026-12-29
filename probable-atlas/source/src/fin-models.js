@@ -450,11 +450,11 @@ const FM = (() => {
     else if (dd.dd <= -5) add('warn', `S&P 500 pullback: ${K.pct(dd.dd, 1)} from its high`, `Peak on ${K.isoLab(dd.highDate)}.`);
     else if (dd.dd > -0.5) add('good', 'S&P 500 at or near a record high', `Within ${K.num(-dd.dd, 1)}% of the ${K.isoLab(dd.highDate)} close.`);
     const c3 = F.lastVal('DGS10') - F.lastVal('DGS3MO'), c2 = F.lastVal('DGS10') - F.lastVal('DGS2');
-    if (c3 < 0) add('warn', `Yield curve inverted: 10-year minus 3-month ${K.sgn(c3, 2)} pp`, 'Inversions preceded every US recession since 1970, with a lag of 6 to 24 months and some false alarms.');
+    if (c3 < 0) add('warn', `Yield curve inverted: 10-year minus 3-month ${K.sgn(c3, 2)} points`, 'Inversions preceded every US recession since 1970, with a lag of 6 to 24 months and some false alarms.');
     const cr = F.chg('BAA10Y', 21);
-    if (cr != null && cr >= 0.4) add('serious', `Credit spreads widening fast: ${K.sgn(cr, 2)} pp in a month`, `Baa spread now ${K.num(F.lastVal('BAA10Y'), 2)} pp. Fast widening often accompanies equity stress.`);
+    if (cr != null && cr >= 0.4) add('serious', `Credit spreads widening fast: ${K.sgn(cr, 2)} points in a month`, `Baa spread now ${K.num(F.lastVal('BAA10Y'), 2)} points. Fast widening often accompanies equity stress.`);
     const t10 = F.chg('DGS10', 21);
-    if (t10 != null && Math.abs(t10) >= 0.4) add('warn', `10-year yield moved ${K.sgn(t10, 2)} pp in a month`, `Now ${K.num(F.lastVal('DGS10'), 2)}%. Long-bond prices move about 8 times the yield change in the opposite direction.`);
+    if (t10 != null && Math.abs(t10) >= 0.4) add('warn', `10-year yield moved ${K.sgn(t10, 2)} points in a month`, `Now ${K.num(F.lastVal('DGS10'), 2)}%. Long-bond prices move about 8 times the yield change in the opposite direction.`);
     const dx = F.chg('DX-Y.NYB', 21); if (dx != null && Math.abs(dx) >= 3) add('warn', `Dollar ${dx > 0 ? 'surged' : 'slid'} ${K.sgn(dx, 1)}% in a month`, 'Big dollar moves shift returns on foreign assets and commodities for US investors.');
     const oil = F.chg('CL=F', 21); if (oil != null && Math.abs(oil) >= 15) add('warn', `Oil ${oil > 0 ? 'jumped' : 'fell'} ${K.sgn(oil, 0)}% in a month`, `WTI near $${K.num(F.lastVal('CL=F'), 0)} a barrel.`);
     const btc = F.drawdown('BTC-USD'); if (btc && btc.dd <= -30) { const ep = episodes('BTC-USD', 0.5); add('info', `Bitcoin ${K.pct(btc.dd, 0)} from its high`, `High on ${K.isoLab(btc.highDate)}. Since ${F.CAL[F.ser('BTC-USD').s].slice(0, 4)} it has fallen more than 50% from a record ${ep.length} times, by as much as ${K.pct(Math.min(...ep.map(e => e.depth)), 0)}.`); }
@@ -532,13 +532,12 @@ const FM = (() => {
   /* ---------------- 12) Plain-language read of current conditions ---------------- */
   function narrative() {
     const q = F.quote('^GSPC'), dd = F.drawdown('^GSPC'), v = F.lastVal('^VIX'), rg = regime(), d10 = dd10(), ap = appetite(), vm = volModel(), cp = cape();
-    const day = q.pct, dir = day > 0.05 ? 'rose' : day < -0.05 ? 'fell' : 'was flat';
-    const s = [];
-    s.push(`The S&P 500 ${dir}${Math.abs(day) > 0.05 ? ' ' + K.num(Math.abs(day), 1) + '%' : ''} on ${K.isoLab(q.date)} to ${K.num(q.last, 0)}, ${dd.dd > -0.5 ? 'at a record high' : K.num(-dd.dd, 1) + '% below its ' + K.isoLab(dd.highDate) + ' record'} and ${F.ytd('^GSPC') >= 0 ? 'up' : 'down'} ${K.num(Math.abs(F.ytd('^GSPC')), 1)}% this year.`);
-    s.push(`Volatility is ${v >= 30 ? 'high' : v >= 22 ? 'elevated' : v >= 15 ? 'normal' : 'low'} (VIX ${K.num(v, 1)}); the GARCH model expects about ${K.num(vm.sdDay, 1)}% daily swings, and the regime model reads ${rg.names[rg.state].toLowerCase()} (${K.num(rg.now[rg.state] * 100, 0)}% probability).`);
-    if (d10.now) s.push(`The correction model puts the chance of a 10% fall within six months at ${K.num(d10.now.p * 100, 0)}%, against a ${K.num(d10.baseRate * 100, 0)}% base rate; its track record is modest and the reading mostly reflects ${d10.contrib[0] && d10.contrib[0].k === 'cape' ? 'high valuations' : 'current market stress'}.`);
-    if (ok(ap.now)) s.push(`The risk appetite gauge reads ${K.num(ap.now, 0)} of 100, which it calls ${ap.label.toLowerCase()}.`);
-    if (cp) s.push(`Valuations are ${cp.pctile > 90 ? 'very high' : cp.pctile > 70 ? 'high' : cp.pctile > 30 ? 'middling' : 'low'} (CAPE ${K.num(cp.last.cape, 1)}, ${K.ord(Math.round(cp.pctile))} percentile since 1881), which historically pointed to ${K.num(cp.fc, 1)}% a year real returns over the next decade.`);
+    const day = q.pct, y = F.ytd('^GSPC'), s = [], mood = { cape: 'stocks are expensive' }[d10.contrib[0] && d10.contrib[0].k] || 'the market is under stress now';
+    s.push(`US stocks (the S&P 500) ${day > 0.05 ? `rose ${K.num(day, 1)}%` : day < -0.05 ? `fell ${K.num(-day, 1)}%` : 'barely moved'} on ${K.isoLab(q.date)}, to ${K.num(q.last, 0)}. That is ${dd.dd > -0.5 ? 'a record high' : `${K.num(-dd.dd, 1)}% below the record of ${K.isoLab(dd.highDate)}`}, and ${K.num(Math.abs(y), 1)}% ${y >= 0 ? 'more' : 'less'} than at the start of the year.`);
+    s.push(`Prices are ${v >= 30 ? 'jumping around a lot' : v >= 22 ? 'swinging more than usual' : v >= 15 ? 'swinging about as much as usual' : 'unusually calm'} (the fear gauge, VIX, is at ${K.num(v, 1)}). Expect moves of about ${K.num(vm.sdDay, 1)}% a day (GARCH model). The market's mood looks ${rg.names[rg.state].toLowerCase()}: the regime model is ${K.num(rg.now[rg.state] * 100, 0)}% sure.`);
+    if (d10.now) s.push(`The chance that stocks fall 10% within six months is ${K.num(d10.now.p * 100, 0)}%. The usual chance is ${K.num(d10.baseRate * 100, 0)}%. The main reason is that ${mood}. This forecast has been only a little better than guessing the usual chance.`);
+    if (ok(ap.now)) s.push(`Investors' mood: ${ap.label.toLowerCase()}, at ${K.num(ap.now, 0)} on a scale from 0 (fear) to 100 (greed).`);
+    if (cp) s.push(`Beside company profits, stocks are ${cp.pctile > 90 ? 'very expensive' : cp.pctile > 70 ? 'expensive' : cp.pctile > 30 ? 'neither cheap nor expensive' : 'cheap'} (CAPE ${K.num(cp.last.cape, 1)}, higher than ${Math.round(cp.pctile)}% of months since 1881). Prices like these point to about ${K.num(cp.fc, 1)}% a year over the next ten years, after inflation.`);
     return s;
   }
 

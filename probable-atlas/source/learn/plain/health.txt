@@ -1,0 +1,114 @@
+! what: This page shows what makes people sick, what keeps them well and how long they live, in the United States and in every country.
+! why: It tells you if the flu is going around, which illnesses take the most lives and what has helped people live longer.
+! head: These three illnesses spread through the air. When this number climbs, more people are sick.
+! words: Life expectancy; Vaccine; Epidemic; Clinical trial; Herd immunity
+? Is the flu going around? | live ~ Flu, COVID-19 and RSV
+? Are there new outbreaks? | live ~ Outbreaks the WHO is reporting
+? What do most Americans die of? | live ~ What Americans die of
+? Where do people live longest? | live ~ Spending and long life
+? Is my medicine in short supply? | live ~ Medicines in short supply
+? What does a positive test really mean? | whatif ~ What does a positive test mean?
+? How does an outbreak stop? | whatif ~ How an outbreak ends
+? How long will a baby born today live? | history ~ Life expectancy at birth
+@ live
+= Flu, COVID-19 and RSV
+Three illnesses that spread through the air, and how many people they send to US emergency rooms.
+= Share of emergency visits
+Out of every 100 visits to a US emergency room, how many are for each illness.
+> When a line climbs, more people are getting sick enough to go to a hospital.
+= State by state
+The same number for every state. A stronger color means more sick people.
+= Outbreaks the WHO is reporting
+New outbreaks that the World Health Organization (WHO) is warning about.
+= Where
+Countries named in a warning during the past six months.
+= Latest reports
+The newest warnings. Tap one to read it.
+= What health care buys
+Do countries that spend more on health live longer? Up to a point, yes.
+= Spending and long life
+Each bubble is a country. Further right spends more. Higher up lives longer.
+> A bigger bubble has more people. Drag the year and watch almost every country climb.
+= What Americans die of
+The main causes of death in the United States.
+= Leading causes
+: The main causes of death
+Out of every 100,000 people, how many die of each cause in a year.
+> The numbers are adjusted for age, so that older and younger groups can be compared fairly.
+= Drug overdoses
+How many Americans died of an overdose, counted over twelve months at a time.
+= New medicines
+What is being tested, and what is hard to get.
+= Clinical trials looking for volunteers
+A clinical trial tests a new treatment on people who agree to take part.
+= By phase
+: How far along the tests are
+Every new medicine is tested in steps. First if it is safe, then if it seems to work, then if it works in large groups.
+= Medicines in short supply
+Medicines that US pharmacies and hospitals are having trouble getting.
+= Country by country
+How healthy people are in every country, and what care they get.
+@ models
+= Emergency visits in two weeks
+Will more or fewer people be sick two weeks from now?
+= Flu
+Out of 100 emergency visits, how many may be for flu in two weeks.
+= COVID-19
+Out of 100 emergency visits, how many may be for COVID-19 in two weeks.
+= RSV
+Out of 100 emergency visits, how many may be for RSV in two weeks. RSV is a virus that is hardest on babies and older people.
+= Overdose deaths in six months
+Whether overdose deaths are likely to rise or fall.
+= Twelve months ending
+: Overdose deaths, twelve months at a time
+How many people died in each twelve months, and where the line points next.
+= Six months on
+Our best guess, and the range it should fall in 8 times out of 10.
+= Will the world reach its goal for children?
+Every country agreed on a goal for how many children should live past their fifth birthday.
+= World
+How many of every 1,000 babies die before they turn five.
+> The line should get under the goal by 2030. It is falling, but too slowly.
+= On course to miss
+Countries that will not reach the goal if nothing changes. The number is deaths for every 1,000 births.
+@ whatif
+& /^People each case infects/ | For measles it is about 15. For the flu it is between 1 and 2.
+& /^Protection from the vaccine/ | How many of every 100 vaccinated people are safe from it.
+& /^Risk the treatment removes/ | 20% means that one in five people who would have got sick stays well.
+= What does a positive test mean?
+Even a good test is wrong for some people. This shows how often.
+= One thousand people take a test
+Each dot is a person. See how many who test positive are really sick.
+> When an illness is rare, most positive tests can be false alarms. That is why doctors test again.
+= How an outbreak ends
+An outbreak fades when the sick have too few people left to infect.
+= One year in a town
+Change how easily the illness spreads and how many people are vaccinated. Watch it grow or fade.
+$ Catch it within a year | How many people in the town would get sick.
+$ Each case infects | How many others each sick person infects. Under 1, the outbreak dies out.
+$ Vaccination that stops it | How many people need the vaccine to stop the outbreak.
+= Can the trial tell?
+A trial that is too small can miss a medicine that works.
+= One trial, run a hundred times
+See how often a trial of this size would find that the treatment works.
+@ history
+= How we came to live twice as long
+Clean water, vaccines, medicines and better food. In that order, more or less.
+= Life expectancy at birth
+How long a newborn can expect to live, if nothing changed during their life.
+= US measles cases
+How many Americans caught measles each year.
+@ how
+= Not medical advice
+This page is about large groups of people. For your own health, ask a doctor or nurse.
+= Emergency visits
+Where the weekly numbers come from.
+= Causes of death
+Where the numbers on causes of death come from.
+= Outbreaks
+Who reports outbreaks.
+= Forecasts
+How the forecasts are made and tested.
+@ panel
+= In WHO outbreak reports
+Outbreaks in this country that the World Health Organization has warned about.

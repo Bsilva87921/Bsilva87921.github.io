@@ -25,7 +25,7 @@ const V = (() => {
   function worldMap(indId, hl) {
     const ind = E.indById(indId), vals = E.column(indId), mc = mapColor(ind);
     const opts = E.IND.filter(i => i.map).map(i => [i.id, i.short]);
-    const scaleNote = ind.div != null ? (ind.id === 'inf' ? `Centered on a ${E.INFL_TARGET}% inflation target: red is further above it.` : ind.good ? 'Blue is stronger, red is weaker; gray is near zero.' : 'Blue is a surplus, red a deficit.') : 'Darker means higher.';
+    const scaleNote = ind.div != null ? (ind.id === 'inf' ? `Centered on a ${E.INFL_TARGET}% inflation target: red is further above it.` : ind.good ? 'Blue is stronger, red is weaker; gray is near zero.' : 'Blue is a surplus, red a deficit.') : 'A stronger color means a higher number.';
     return card(`${ind.lab}`, `${esc(ind.src)} data for ${Object.keys(vals).length} economies. ${scaleNote} Click a country for its profile.`,
       `<div class="map">${C.map({ vals, color: mc.fn, hl, aria: ind.lab + ' world map', tip: (iso, v) => `<b>${esc(E.name(iso))}</b>${K.tipRow(null, ind.short, esc(E.fmtInd(ind, v)))}${E.BYISO[iso] && E.BYISO[iso].rank ? K.tipRow(null, 'GDP rank', '#' + E.BYISO[iso].rank) : ''}` })}</div>${C.rampHTML(mc.kind, mc.lo, mc.hi, v => E.fmtInd(ind, v))}`,
       sel('mapind', opts, indId, 'Map indicator'));
@@ -46,7 +46,7 @@ const V = (() => {
       const pctCh = id === 'SP500' || id === 'DCOILWTICO' || id === 'DTWEXBGS';
       const recent = r.slice(-days).map(x => x[1]);
       const val = unit === '$' ? '$' + num(last[1], d) : num(last[1], d) + (unit === '%' ? '%' : '');
-      return tile({ lab: lab, val, unit: unit === 'pp' ? 'pp' : '', sub: `${good ? deltaBad(ch, pctCh ? 1 : 2, pctCh ? '%' : '', good) : `<span>${sgn(ch, pctCh ? 1 : 2, pctCh ? '%' : '')}</span>`} over a month, ${K.dLab(last[0])}`, spark: C.spark(recent, { w: 160, h: 30, color: 'var(--s1)', zero: id === 'T10Y3M' }) });
+      return tile({ lab: lab, val, unit: unit === 'pp' ? 'points' : '', sub: `${good ? deltaBad(ch, pctCh ? 1 : 2, pctCh ? '%' : '', good) : `<span>${sgn(ch, pctCh ? 1 : 2, pctCh ? '%' : '')}</span>`} over a month, ${K.dLab(last[0])}`, spark: C.spark(recent, { w: 160, h: 30, color: 'var(--s1)', zero: id === 'T10Y3M' }) });
     }).join('')}</div>`;
   }
 
@@ -81,7 +81,7 @@ const V = (() => {
     return `<div class="feed">${feedItems().slice(0, n).map(it => {
       const size = ok(it.z) ? (Math.abs(it.z) >= 2 ? 'Big move' : Math.abs(it.z) >= 1 ? 'Notable' : 'Typical') : '';
       const dir = !ok(it.chg) || it.good === 0 ? 'flat' : (it.chg > 0) === (it.good > 0) ? 'up' : 'down';
-      return `<div class="it" data-series="${it.id}" role="button" tabindex="0" style="cursor:pointer"><div><div class="nm">${esc(it.lab)}</div><div class="dt">${esc(it.date)}${size ? ', ' + size + ' (' + sgn(it.z, 1) + ' sd)' : ''}</div></div><div><div class="vv">${fmtFeed(it, it.v)}</div><div class="ch"><span class="delta ${dir}">${it.id === 'PAYEMS' ? '' : sgn(it.chg, it.d)}${it.id === 'PAYEMS' ? 'prior ' + fmtFeed(it, it.prev) : ' vs prior'}</span></div></div></div>`;
+      return `<div class="it" data-series="${it.id}" role="button" tabindex="0" style="cursor:pointer"><div><div class="nm">${esc(it.lab)}</div><div class="dt">${esc(it.date)}${size ? ', ' + size + ' (' + sgn(it.z, 1) + ' sd)' : ''}</div></div><div><div class="vv">${fmtFeed(it, it.v)}</div><div class="ch"><span class="delta ${dir}">${!ok(it.prev) ? 'no number last month' : it.id === 'PAYEMS' || !ok(it.chg) ? 'was ' + fmtFeed(it, it.prev) : Math.abs(it.chg) < 0.5 / Math.pow(10, it.d) ? 'no change' : sgn(it.chg, it.d) + ' from last time'}</span></div></div></div>`;
     }).join('')}</div>`;
   }
 
@@ -90,16 +90,16 @@ const V = (() => {
     const a = [];
     const rec = M.recession(), cm = rec.models.classic, em = rec.models.extended;
     const sp = rec.spread(rec.tNow);
-    if (cm) { const p = cm.pNow; a.push({ lvl: p >= 0.5 ? 'crit' : p >= 0.3 ? 'serious' : p >= 0.15 ? 'warn' : 'good', title: `Recession odds within 12 months: ${pct(p * 100, 0)}`, why: `Yield-curve model (term spread ${sgn(sp, 2)} pp). The model with financial conditions says ${em ? pct(em.pNow * 100, 0) : '–'}.` }); }
-    if (ok(sp)) a.push(sp < 0 ? { lvl: 'serious', title: 'The yield curve is inverted', why: `10-year yield below the 3-month rate by ${num(-sp, 2)} pp; inversions preceded every US recession since 1969.` } : { lvl: 'good', title: 'The yield curve is positive', why: `10-year minus 3-month is ${sgn(sp, 2)} pp. It un-inverted after the 2022–24 inversion.` });
+    if (cm) { const p = cm.pNow; a.push({ lvl: p >= 0.5 ? 'crit' : p >= 0.3 ? 'serious' : p >= 0.15 ? 'warn' : 'good', title: `Recession odds within 12 months: ${pct(p * 100, 0)}`, why: `Yield-curve model (term spread ${sgn(sp, 2)} points). The model with financial conditions says ${em ? pct(em.pNow * 100, 0) : '–'}.` }); }
+    if (ok(sp)) a.push(sp < 0 ? { lvl: 'serious', title: 'The yield curve is inverted', why: `10-year yield below the 3-month rate by ${num(-sp, 2)} points; inversions preceded every US recession since 1969.` } : { lvl: 'good', title: 'The yield curve is positive', why: `10-year minus 3-month is ${sgn(sp, 2)} points. It un-inverted after the 2022–24 inversion.` });
     const sahm = E.mSeries('SAHMREALTIME'), st = E.mLast(sahm), sv = E.mAt(sahm, st);
-    if (ok(sv)) a.push({ lvl: sv >= 0.5 ? 'crit' : sv >= 0.3 ? 'warn' : 'good', title: `Sahm rule: ${num(sv, 2)} pp`, why: `Triggers at 0.50: the 3-month average jobless rate has risen that far above its 12-month low (${K.mLab(st)}).` });
+    if (ok(sv)) a.push({ lvl: sv >= 0.5 ? 'crit' : sv >= 0.3 ? 'warn' : 'good', title: `Sahm rule: ${num(sv, 2)} points`, why: `Triggers at 0.50: the 3-month average jobless rate has risen that far above its 12-month low (${K.mLab(st)}).` });
     const inf = M.inflation(), core = M.latestCorePCE();
     if (ok(core)) a.push({ lvl: core >= 3 ? 'serious' : core >= 2.5 ? 'warn' : 'good', title: `Core PCE inflation ${pct(core, 1)} vs the Fed's 2% goal`, why: `CPI inflation is ${pct(inf.now, 1)}; the model sees ${pct(inf.path[12] ? inf.path[12][1] : null, 1)} in 12 months.` });
     const ty = M.taylor(), ff = E.mAt(E.mSeries('DFF'), E.mLast(E.mSeries('DFF')));
-    if (ty && ok(ff)) { const g = ff - ty.classic; a.push({ lvl: Math.abs(g) >= 1.5 ? 'warn' : 'info', title: `Policy rate ${pct(ff, 2)} vs Taylor rule ${pct(ty.classic, 2)}`, why: `The rule (r* ${num(ty.rstar, 1)}%, core PCE ${pct(ty.core, 1)}, output gap ${sgn(ty.gap, 1)}%) implies policy is ${g < 0 ? 'looser' : 'tighter'} than the rule by ${num(Math.abs(g), 1)} pp.` }); }
+    if (ty && ok(ff)) { const g = ff - ty.classic; a.push({ lvl: Math.abs(g) >= 1.5 ? 'warn' : 'info', title: `Policy rate ${pct(ff, 2)} vs Taylor rule ${pct(ty.classic, 2)}`, why: `The rule (r* ${num(ty.rstar, 1)}%, core PCE ${pct(ty.core, 1)}, output gap ${sgn(ty.gap, 1)}%) implies policy is ${g < 0 ? 'looser' : 'tighter'} than the rule by ${num(Math.abs(g), 1)} points.` }); }
     const cl = E.raw('ICSA'); if (cl && cl.length > 60) { const avg4 = S.mean(cl.slice(-4).map(x => x[1])), low = Math.min(...cl.slice(-52).map(x => x[1])); const up = (avg4 / low - 1) * 100; a.push({ lvl: up >= 25 ? 'serious' : up >= 15 ? 'warn' : 'good', title: `Jobless claims ${num(avg4 / 1000, 0)}K (4-week average)`, why: `${num(up, 0)}% above the 52-week low; rises above 20–25% have historically signaled a weakening job market.` }); }
-    const bs = E.mSeries('BAA10Y'), bt = E.mLast(bs), bv = E.mAt(bs, bt); if (ok(bv)) { const p = S.pctRank(bs.v, bv); a.push({ lvl: p >= 0.8 ? 'serious' : p >= 0.6 ? 'warn' : 'good', title: `Credit spread ${num(bv, 2)} pp`, why: `Higher than ${num(p * 100, 0)}% of months since 1986; wide spreads signal credit stress.` }); }
+    const bs = E.mSeries('BAA10Y'), bt = E.mLast(bs), bv = E.mAt(bs, bt); if (ok(bv)) { const p = S.pctRank(bs.v, bv); a.push({ lvl: p >= 0.8 ? 'serious' : p >= 0.6 ? 'warn' : 'good', title: `Credit spread ${num(bv, 2)} points`, why: `Higher than ${num(p * 100, 0)}% of months since 1986; wide spreads signal credit stress.` }); }
     const def = E.imf('GGXCNL_NGDP', 'USA', E.CY); if (ok(def)) a.push({ lvl: def <= -6 ? 'serious' : def <= -3 ? 'warn' : 'good', title: `Government deficit ${pct(-def, 1)} of GDP in ${E.CY}`, why: `IMF projects general government debt at ${pct(E.imf('GGXWDG_NGDP', 'USA', E.CY), 0)} of GDP, rising to ${pct(E.imf('GGXWDG_NGDP', 'USA', E.CY + 5), 0)} by ${E.CY + 5}.` });
     const order = { crit: 0, serious: 1, warn: 2, info: 3, good: 4 };
     return a.sort((x, y) => order[x.lvl] - order[y.lvl]);
@@ -125,7 +125,7 @@ const V = (() => {
     const rk = M.growth().risk(iso);
     if (ok(g)) a.push({ lvl: g < 0 ? 'crit' : g < 1 ? 'warn' : 'good', title: `Growth ${pct(g, 1)} in ${E.CY}`, why: `IMF forecast; ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', iso, E.CY + 1), 1)}.${rk && ok(rk.pN) ? ` Chance of a contraction in ${E.CY + 1}: ${pct(rk.pN * 100, 0)}.` : ''}` });
     if (ok(inf)) a.push({ lvl: inf >= 20 ? 'crit' : inf >= 8 ? 'serious' : inf >= 4 ? 'warn' : inf < 0 ? 'warn' : 'good', title: `Inflation ${pct(inf, 1)}`, why: inf < 0 ? 'Falling prices can deepen debt burdens and delay spending.' : `Versus a typical ${E.INFL_TARGET}–3% target.` });
-    if (ok(d)) a.push({ lvl: d >= 100 && d5 > d ? 'serious' : d >= 70 && d5 > d + 3 ? 'warn' : 'good', title: `Government debt ${pct(d, 0)} of GDP`, why: ok(d5) ? `IMF path: ${pct(d5, 0)} by ${E.CY + 5} (${sgn(d5 - d, 0)} pp).` : '' });
+    if (ok(d)) a.push({ lvl: d >= 100 && d5 > d ? 'serious' : d >= 70 && d5 > d + 3 ? 'warn' : 'good', title: `Government debt ${pct(d, 0)} of GDP`, why: ok(d5) ? `IMF path: ${pct(d5, 0)} by ${E.CY + 5} (${sgn(d5 - d, 0)} points).` : '' });
     if (ok(ca)) { const r = E.wbLatest('FI.RES.TOTL.MO', iso).v; a.push({ lvl: ca <= -4 && ok(r) && r < 3 ? 'serious' : ca <= -4 ? 'warn' : 'good', title: `Current account ${sgn(ca, 1)}% of GDP`, why: ok(r) ? `Reserves cover ${num(r, 1)} months of imports (3 is a common minimum).` : '' }); }
     for (const x of M.anomalies(iso).filter(x => Math.abs(x.z) >= 2).slice(0, 2)) a.push({ lvl: 'info', title: `Unusual ${x.ind.lab.toLowerCase()}`, why: `${num(x.v, 1)} this year vs ${num(x.m, 1)} on average over the previous decade (${sgn(x.z, 1)} sd).` });
     const order = { crit: 0, serious: 1, warn: 2, info: 3, good: 4 };
@@ -140,10 +140,10 @@ const V = (() => {
     const wS = E.imfS('NGDP_RPCH', 'WEOWORLD', 2000, E.CY + 5).map(p => p[1]);
     return sec('The world economy right now', `Headline numbers from the ${esc(E.VINT)} and daily US market data. Every figure links to its source in How it works.`) +
       `<div class="tiles t6">
-        ${tile({ hero: true, lab: `World real GDP growth, ${E.CY}`, val: pct(wg, 1), sub: `${upDown(wg - wg0, 1, ' pp')} vs ${E.CY - 1} (${pct(wg0, 1)}). IMF projects ${pct(E.imf('NGDP_RPCH', 'WEOWORLD', E.CY + 1), 1)} in ${E.CY + 1}.`, spark: C.spark(wS, { w: 220, h: 34, color: 'var(--band-accent)', zero: true }) })}
+        ${tile({ hero: true, lab: `World real GDP growth, ${E.CY}`, val: pct(wg, 1), sub: `${upDown(wg - wg0, 1, ' points')} vs ${E.CY - 1} (${pct(wg0, 1)}). IMF projects ${pct(E.imf('NGDP_RPCH', 'WEOWORLD', E.CY + 1), 1)} in ${E.CY + 1}.`, spark: C.spark(wS, { w: 220, h: 34, color: 'var(--band-accent)', zero: true }) })}
         ${tile({ lab: 'Advanced economies', val: pct(ae, 1), sub: `${E.CY} growth, ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'ADVEC', E.CY + 1), 1)}` })}
         ${tile({ lab: 'Emerging & developing', val: pct(em, 1), sub: `${E.CY} growth, ${E.CY + 1}: ${pct(E.imf('NGDP_RPCH', 'OEMDC', E.CY + 1), 1)}` })}
-        ${tile({ lab: `World inflation, ${E.CY}`, val: pct(wi, 1), sub: `${deltaBad(wi - E.imf('PCPIPCH', 'WEOWORLD', E.CY - 1), 1, ' pp', -1)} vs ${E.CY - 1}` })}
+        ${tile({ lab: `World inflation, ${E.CY}`, val: pct(wi, 1), sub: `${deltaBad(wi - E.imf('PCPIPCH', 'WEOWORLD', E.CY - 1), 1, ' points', -1)} vs ${E.CY - 1}` })}
         ${tile({ lab: `Economies shrinking in ${E.CY}`, val: String(shrink), unit: `of ${withData}`, sub: `${pct(shrink / withData * 100, 0)} of economies with an IMF forecast` })}
         ${tile({ lab: 'US recession odds, next 12 months', val: rec ? pct(rec.pNow * 100, 0) : '–', sub: 'Yield-curve probit model, <a href="#" data-goto="models">see the model</a>' })}
         ${tile({ lab: `US GDP nowcast, ${now ? K.qLab(now.qNow) : ''}`, val: now ? pct(now.est, 1) : '–', sub: now ? `annualized, 80% range ${num(now.lo, 1)} to ${num(now.hi, 1)}, Atlanta Fed GDPNow ${pct(now.gdpnow, 1)}` : '' })}
@@ -171,11 +171,11 @@ const V = (() => {
       `<div class="tiles t6">
         ${tile({ hero: true, lab: `GDP nowcast, ${now ? K.qLab(now.qNow) : ''} (annualized)`, val: now ? pct(now.est, 1) : '–', sub: now ? `80% range ${num(now.lo, 1)} to ${num(now.hi, 1)}%. Atlanta Fed GDPNow: ${pct(now.gdpnow, 1)}. Last quarter (${K.qLab(now.qLast)}): ${pct(now.lastActual, 1)}.` : '' })}
         <div class="tile"><span class="lab">Recession odds, next 12 months</span><div class="gauge">${C.gauge(cm ? cm.pNow : 0)}</div><span class="sub">Yield-curve model, with financial conditions: ${rec.models.extended ? pct(rec.models.extended.pNow * 100, 0) : '–'}</span></div>
-        ${tile({ lab: `Unemployment, ${K.mLab(ut)}`, val: pct(E.mAt(un, ut), 1), sub: `${deltaBad(E.mAt(un, ut) - E.mAt(un, ut - 12), 1, ' pp', -1)} over a year`, spark: C.spark(un.v.slice(-36), { w: 150, h: 26 }) })}
+        ${tile({ lab: `Unemployment, ${K.mLab(ut)}`, val: pct(E.mAt(un, ut), 1), sub: `${deltaBad(E.mAt(un, ut) - E.mAt(un, ut - 12), 1, ' points', -1)} over a year`, spark: C.spark(un.v.slice(-36), { w: 150, h: 26 }) })}
         ${tile({ lab: `Payroll jobs added, ${K.mLab(pt)}`, val: num(E.mAt(pay, pt), 0), unit: 'K', sub: `3-month average ${num(S.mean([0, 1, 2].map(k => E.mAt(pay, pt - k))), 0)}K`, spark: C.spark(pay.v.slice(-36), { w: 150, h: 26, zero: true }) })}
         ${tile({ lab: `CPI inflation, ${K.mLab(ct)}`, val: pct(E.mAt(cpi, ct), 1), sub: `Core PCE ${pct(core, 1)}, model: ${pct(inf.path[12] ? inf.path[12][1] : null, 1)} in 12 months`, spark: C.spark(cpi.v.slice(-36), { w: 150, h: 26 }) })}
         ${tile({ lab: 'Fed funds rate', val: pct(lastRaw(ffr) && lastRaw(ffr)[1], 2), sub: `as of ${lastRaw(ffr) ? K.dLab(lastRaw(ffr)[0]) : ''}` })}
-        ${tile({ lab: '10-year Treasury yield', val: pct(lastRaw(y10) && lastRaw(y10)[1], 2), sub: `Curve (10y − 3m): ${sgn(lastRaw(sp) && lastRaw(sp)[1], 2)} pp` })}
+        ${tile({ lab: '10-year Treasury yield', val: pct(lastRaw(y10) && lastRaw(y10)[1], 2), sub: `Curve (10y − 3m): ${sgn(lastRaw(sp) && lastRaw(sp)[1], 2)} points` })}
         ${(() => { const j = E.mSeries('JTSJOL'), t = E.mLast(j); const v = E.mAt(j, t); return tile({ lab: `Job openings, ${K.mLab(t)}`, val: num(v / 1000, 2), unit: 'million', sub: `${upDown((v - E.mAt(j, t - 12)) / 1000, 2, 'M')} over a year` }); })()}
         ${(() => { const s = E.mSeries('UMCSENT'), t = E.mLast(s); return tile({ lab: `Consumer sentiment, ${K.mLab(t)}`, val: num(E.mAt(s, t), 1), sub: `Long-run average ${num(S.mean(s.v), 0)} (U. Michigan)` }); })()}
         ${(() => { const r = E.raw('MORTGAGE30US'); const a = r && r[r.length - 1]; return tile({ lab: '30-year mortgage rate', val: a ? pct(a[1], 2) : '–', sub: a ? `week of ${K.dLab(a[0])}` : '' }); })()}

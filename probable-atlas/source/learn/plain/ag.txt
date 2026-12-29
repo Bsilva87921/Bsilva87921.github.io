@@ -1,0 +1,93 @@
+! what: This page follows the world's food: how much farmers grow, how much people eat and how much is left in store.
+! why: A bad harvest far away can make bread, meat and coffee cost more in your store.
+! head: If farms stopped today, the food in store would last this long. A big store keeps prices calm.
+! words: Crop yield; Stocks-to-use ratio; Metric ton; FAO Food Price Index; Drought
+? Is there enough grain in store? | live ~ Harvest, use and stocks
+? Are food prices going up? | live ~ FAO food price indexes
+? Which countries feed the world? | live ~ Who feeds whom
+? Is it too dry for farmers? | live ~ US drought
+? What if a big harvest fails? | whatif ~ When a harvest fails
+? Why do prices jump when food runs low? | models ~ Where prices go when stores shrink
+? Could farms grow more on the same land? | whatif ~ Close the yield gap
+@ live
+% /^Rain, 90 days/ | How much rain fell in the last 90 days.
+% Temperature | How much warmer or colder it was than normal.
+% Hot days | Days that are too hot for many crops.
+= The world's harvest
+How much the world grows, how much it eats, and how much is left in store.
+= Harvest, use and stocks
+Pick a crop and see how much was grown, how much was used and how much is left in store.
+> When people use more than farms grow, stores shrink and prices tend to rise.
+$ /^Harvest, / | What the world should grow this season. One tonne is about 2,200 pounds.
+$ Used in a year | What people, animals and factories use up.
+$ Stocks would last | If farms stopped today, what is in store would last this many days.
+$ Price | What it sells for on world markets.
+= Who feeds whom
+The countries that sell the most, buy the most and grow the most.
+= Weather in the breadbaskets
+A breadbasket is a place that grows food for much of the world. This is the weather over sixteen of them.
+= Rain against normal
+: Too wet or too dry?
+Is it too wet or too dry where the world's food grows? Tap a region to look closer.
+= One region
+A closer look at the region you tapped.
+= Prices
+What food and crops cost on world markets.
+= FAO food price indexes
+: What food costs around the world
+The price of the main foods, tracked every month by the United Nations food agency (FAO).
+> 100 is the average price from 2014 to 2016. So 130 means 30% dearer than then.
+= Farming country by country
+How much each country grows, and how it farms.
+= US drought
+How much of the United States is too dry.
+@ models
+% /^Against last season/ | How much closer it came than saying that the price stays the same.
+% /^Expected in/ | Our best guess for what each field will give.
+% Chance of a poor harvest | How likely it is that fields give far less than usual.
+= Where prices go when stores shrink
+When less food is in store, prices go up. This uses fifty years of harvests to show by how much.
+= Stocks and price
+: Less in store, higher prices
+Each dot is one year.
+> Dots on the left are years when the stores shrank. Most of them sit higher up, which means that prices rose.
+= /^US corn in/
+How much corn US fields may give next year.
+= Yield against trend
+: How much corn each field gave
+How much each field gave, year by year. The straight line is the usual climb.
+> Yield means how much grows on one hectare, which is about two and a half acres.
+= July drought and the harvest
+Does a dry July ruin the corn? Only a very bad one.
+@ whatif
+= When a harvest fails
+Pick a crop, a country and how bad it gets. See what happens to prices.
+= Harvest shock
+What the world loses, what the price does, and who goes short.
+$ Price | How much dearer it would get.
+$ World harvest lost | How much of the whole world's crop would be missing.
+$ Stocks would last | How many days the food in store would last after the loss.
+$ Food for | The missing food would have fed this many people for a year.
+= Who buys the most
+The countries that would feel it first, because they buy from there.
+= Close the yield gap
+Many farms grow far less than their land could give. Better seed, fertilizer and advice can change that.
+= Corn on the same land
+How much more food the world could have without clearing a single new field.
+= Where it would come from
+The countries whose farms could gain the most.
+@ history
+= How the world learned to feed itself
+More people, almost the same land, and far more food.
+= Since 1961
+How much more food, people and farmland there is than in 1961.
+> 100 is the year 1961. So 300 means three times as much.
+@ how
+= Harvests
+Where the harvest numbers come from.
+= Farm weather
+How we know the rain and heat over the fields.
+= Price model
+How we work out a price from what is left in store.
+= Corn yield
+How we guess next year's corn.

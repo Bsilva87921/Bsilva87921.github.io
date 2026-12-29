@@ -1,0 +1,111 @@
+! what: Weather is what it is like outside today. Climate is what is normal over many years. This page shows both, for any city and for the whole planet.
+! why: Weather shapes your plans for the week. Climate shapes where floods, fires and heat hit hardest, and what food and insurance cost.
+! head: Each month is compared with the same month long ago, before most factories were built.
+! words: Weather forecast; Climate change; Greenhouse gas; El Niño; Sea level rise
+? What is the weather in my city? | live ~ Weather anywhere
+? Is the planet really getting warmer? | live ~ Warming stripes
+? Will next year be the hottest ever? | models ~ Will 2027 set a record?
+? Are there storms or fires right now? | live ~ Natural events open now
+? Can I trust a weather forecast? | models ~ Can you trust the forecast?
+? How much do my own habits matter? | whatif ~ Your own footprint
+? What if the world cut its emissions? | whatif ~ Choose the path of emissions
+? What does El Niño do? | models ~ After a strong El Niño
+@ live
+= Weather anywhere
+Type any city to see its weather now and for the week ahead.
+= Around the world now
+The temperature at this moment in cities around the world.
+= 92 cities
+Each dot is a city. Blue is cold and red is hot. Tap one to open it above.
+= The planet's vital signs
+Six numbers that show how the Earth is changing, like a check-up at the doctor.
+$ Global temperature | How much warmer the world is than it was around 1951 to 1980.
+$ Carbon dioxide | Parts of CO₂ in every million parts of air. It was about 280 before factories.
+$ Methane | A gas from farms, leaks and waste. It traps far more heat than CO₂, but it fades sooner.
+$ Sea level | How much higher the sea is than when satellites began measuring in 1993.
+$ Antarctic sea ice | How much of the sea around Antarctica is frozen.
+$ Arctic sea ice | How much of the sea around the North Pole is frozen.
+$ El Niño index | How warm the Pacific is compared with normal. {?n>0.5:Above 0.5 is El Niño, which shifts weather around the world.|}{?n<-0.5:Below −0.5 is La Niña, the cool side.|}
+= Warming stripes
+One stripe for each year. Blue years were cool and red years were hot.
+> Read it left to right, like a book. The colors tell the story without any numbers.
+= Sea ice this year
+How much ice floats on the sea near the poles, day by day.
+> The gray band is what was normal from 1981 to 2010. When this year's line runs under it, there is less ice than there used to be.
+= Hot days, then and now
+How the weather in one city has changed since the 1950s.
+= The curve has moved
+: Hot days are more common now
+How often each temperature came in the past, beside the last fifteen years.
+> When the hill moves to the right, hot days become more common.
+$ /^Days at 95/ | Very hot days in a year now, beside what used to be normal.
+$ Nights with frost | Nights cold enough to freeze, beside what used to be normal.
+= Natural events open now
+Fires, storms, volcanoes and earthquakes that are happening now.
+= Event map
+Tap a mark to read about it.
+@ models
+% /^Chance above 1.5/ | The chance that next year passes the lower limit countries set in Paris.
+% /^Average next/ | What usually came next. Below zero is the cool side.
+= /^Will \d{4} set a record/
+Will next year be the hottest ever measured? Two clues help: the long climb, and how warm the Pacific Ocean is.
+= Yearly temperature
+How much warmer each year was than the late 1800s, before most factories.
+> The last bar is a forecast. Its thin line shows how far off it could be.
+= The odds
+The chance of a new record, and our best guess.
+= After a strong El Niño
+El Niño is a warm spell in the Pacific that changes weather around the world. This is what followed the strong ones.
+= What happened next
+What the Pacific did after each strong El Niño since 1965. The thick line is this one.
+> Above the middle is warm (El Niño). Below it is cool (La Niña).
+= By next winter
+How often it had flipped to the cool side within a year.
+= Carbon dioxide next year
+Carbon dioxide (CO₂) is the main gas that warms the planet. It comes from burning coal, oil and gas.
+= The breathing planet
+: The gas that warms the planet
+How much CO₂ is in the air, month by month.
+> The small wiggle is the seasons: plants breathe it in every summer. The steady climb is us.
+= Next peak
+The highest level we expect next spring.
+= Can you trust the forecast?
+We check every weather forecast against what really happened.
+= Average miss by days ahead
+How many degrees the forecast is off, from one day ahead to seven.
+> Shorter bars are better. The line is what you would get by just guessing the average for the date.
+= Rain: caught and missed
+When it did rain, this is how often the forecast had warned you.
+@ whatif
+& Emissions peak in | The year the world makes the most CO₂. After it, the number falls.
+& /^CO₂ removed/ | Taking CO₂ back out of the air, with trees or machines.
+& /^Methane cut/ | Methane leaks from gas pipes, farms and dumps. It fades faster than CO₂.
+= Choose the path of emissions
+Emissions are the gases we add to the air. Choose how fast the world cuts them.
+= Path to 2100
+See how hot it gets by 2100 with the choices you make.
+$ Warming in 2100 | How much hotter the world would be than in the late 1800s.
+$ Passes 1.5 °C | The year the world would pass the limit countries set in Paris.
+$ Passes 2 °C | The year it would pass the higher limit.
+$ Net zero | The year people stop adding CO₂ to the air.
+= Your own footprint
+Everyday habits, and how much CO₂ each one makes.
+= What adds up
+Move the sliders to match your life and see which habit counts the most.
+@ history
+= How we came to know
+How scientists found out that the planet is warming.
+= Deaths from weather disasters, by decade
+How many people storms, floods, droughts and heat killed in an average year.
+> Deaths fell because of warnings, better homes and faster help. The weather did not get kinder.
+= Carbon dioxide since 1958
+The longest record of CO₂ in the air. It has gone up every year.
+@ how
+= Weather
+Where the city forecasts come from, and what happens to the city you type.
+= Temperature
+Who measures the planet's temperature, and how.
+= Next year's forecast
+How we guess next year's temperature.
+= Emissions lab
+The simple rule behind the path to 2100.

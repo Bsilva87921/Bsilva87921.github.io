@@ -1,0 +1,96 @@
+! what: This page follows new inventions: artificial intelligence (AI), computer chips, solar power, electric cars and the internet.
+! why: New technology changes which jobs there are, what things cost and how you spend your day.
+! head: New AI models learn on more and more computing power. This is how fast that is growing.
+! words: Artificial intelligence; Training compute; Adoption curve; Learning curve; Patent
+? How fast is AI growing? | live ~ Bigger every year
+? What are the newest AI models? | live ~ Just released
+? How many new cars are electric? | models ~ Electric cars
+? Why does solar power get cheaper? | models ~ Learning by building
+? How long until a new invention reaches everyone? | whatif ~ How long until everyone has one?
+? Where does the AI money go? | live ~ Private investment in AI
+? What got cheaper over the years? | history ~ What got cheap
+@ live
+= The race to build AI
+AI learns by practicing on huge amounts of text and pictures. Each new model uses more computing power than the last.
+= Bigger every year
+Each dot is an AI model. Higher up means more computing power was used to train it.
+> Each step up the side is a hundred times more. 10²⁴ means a 1 followed by 24 zeros.
+= Just released
+The newest AI models. Parameters are the settings a model learns, a bit like connections in a brain.
+= Where the money and the papers go
+Two early signs of what comes next: where people put their money, and what scientists study.
+= Private investment in AI
+How much money investors put into AI companies each year.
+= New papers by field
+How many research papers scientists posted on each subject. More papers means more people working on it.
+= How fast things spread
+How long new inventions took to reach American homes.
+= Adoption
+: How fast each invention spread
+Each line is an invention. A steeper line means people took to it faster.
+= What builders are looking at
+What programmers are making and talking about today.
+= New on GitHub
+GitHub is a website where programmers share their work. Stars are like likes.
+= On Hacker News
+Hacker News is a website where people in technology share links and argue about them.
+= Research and connection by country
+Who does the research, and who is online.
+@ models
+% Doubles every | How long it takes to become twice as big.
+% /^Against last year/ | How much closer it came than saying it will be like last year.
+= /^The largest training run of/
+How much computing power the biggest AI model may use next year.
+= Largest of each year
+The biggest AI model of each year, and where the line points next.
+> Each step up the side is a hundred times more, so a straight line here is very fast growth.
+= /^\d{4}$/
+Our best guess, and the range it should fall in 8 times out of 10.
+= Learning by building
+The more people build of something, the cheaper and better it gets.
+= Solar: price against everything installed
+Each time the world doubles the solar panels it has built, the price drops by about the same share.
+= /^Moore's law/
+A chip is full of tiny switches. Their number doubled about every two years for half a century.
+= Electric cars
+Most inventions spread slowly at first, then very fast, then slowly again.
+= Share of new cars sold
+Out of every 100 new cars sold in the world, how many are electric.
+@ whatif
+& /^Growth in compute/ | How many times more computing power the biggest model uses each year.
+& /^More computing for each dollar/ | Computers get cheaper. This is by how much.
+& /^Cost drop at each doubling/ | How much cheaper it gets each time the total ever built doubles.
+= How big can AI training get?
+Computing power costs money. See when the biggest AI models get too costly.
+= Compute and cost
+: Bigger models, bigger bills
+Move the sliders to make AI grow faster, or computers get cheaper.
+$ /^Largest run in/ | How much computing power the biggest model would use.
+$ Cost of that run | What it would cost to train that one model.
+$ Costs 1% of US output | The year a single model would cost one hundredth of what the whole US makes.
+= Learning curves
+Things get cheaper as we learn to make them.
+= Cheaper by building
+Choose how fast something is built and how fast people learn. See its price fall.
+= How long until everyone has one?
+Some inventions reach everyone in ten years, others in fifty.
+= Spread it like
+Pick an older invention, and see how long a new one would take if it caught on as fast.
+@ history
+= Seventy years of getting smaller, faster and cheaper
+From the first tiny switch to AI that can talk.
+= What got cheap
+How far prices have fallen for computing, reading a genome, solar power and more.
+> Each step down the side is ten times cheaper.
+= Objects launched into space
+How many satellites and spacecraft went up each year, from every country.
+@ how
+= AI models
+Where the list of AI models comes from, and what is missing from it.
+= The compute forecast
+How we guess next year's biggest model.
+= Adoption
+: How fast each invention spread
+How we know how many homes had each invention.
+= GitHub and Hacker News
+Where those two lists come from.

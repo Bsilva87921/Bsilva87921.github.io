@@ -1,0 +1,336 @@
+! what: This page follows the prices of stocks, bonds, currencies and crypto. A stock is a small piece of a company. A bond is a loan that pays you interest.
+! why: If you have a 401(k), a pension or savings, these prices change what they are worth. Interest rates also set what a home or car loan costs.
+! head: Stocks are small pieces of companies. When people expect good times, their prices go up.
+! words: Stock; Bond; Stock market index; Volatility; Diversification
+? How is the stock market doing? | live ~ Market pulse
+? Could the market fall soon? | models ~ Correction and bear-market risk
+? Which prices moved the most today? | live ~ Biggest movers today
+? Are US stocks expensive right now? | models ~ Long-run expected returns
+? How bad were past stock market crashes? | history ~ S&P 500 since 1928
+? What if I save a little every month? | whatif ~ Project your plan
+? How risky is a mix of investments? | whatif ~ Your mix
+? Does it help to stay invested? | history ~ Time in the market narrows the range
+? What do interest rates tell us? | markets ~ The curve, decoded
+@ live
+% 10-year minus 3-month | Long loans minus short ones. Below zero is a warning sign.
+% 10-year minus 2-year | The same, with a two-year loan.
+% /^Fed funds/ | The rate the Federal Reserve sets.
+% /^10-year real yield/ | What a safe loan earns after price rises.
+% 10-year breakeven inflation | How fast investors think prices will rise.
+% Baa corporate spread | The extra interest that solid companies pay.
+% High-yield spread | The extra interest that shaky companies pay.
+% 30-year mortgage | The yearly interest on a typical home loan.
+~ /^Volatility is high/ | Prices are jumping around a lot. People are afraid.
+~ /^Volatility is elevated/ | Prices are swinging more than usual.
+~ /in a bear market/ | US stocks have lost more than a fifth of their value since their last high.
+~ /in a correction/ | US stocks have lost more than a tenth of their value since their last high. That happens every year or two.
+~ /pullback/ | US stocks are a little below their last high. This happens in most years.
+~ /at or near a record high/ | US stocks are worth about as much as they have ever been.
+~ /^Yield curve inverted/ | Short loans cost more than long ones. A recession has often followed, months later.
+~ /^Credit spreads widening/ | Lenders suddenly want more for lending to companies. That is a sign of worry.
+~ /^10-year yield moved/ | The cost of long loans, such as mortgages, changed fast this month.
+~ /^Dollar (surged|slid)/ | The dollar changed a lot against other money. That moves the price of imports and of trips abroad.
+~ /^Oil jumped/ | Oil got much dearer this month. Gas prices may follow.
+~ /^Oil fell/ | Oil got much cheaper this month. Gas prices may follow.
+~ /^Bitcoin/ | Bitcoin has lost a large part of its value since its last high. It has done that many times before.
+~ /^Risk appetite is euphoric/ | Investors feel very brave right now. The months after such times have often been weaker.
+~ /^Risk appetite is fearful/ | Investors are scared right now. The months after such times have often been better.
+~ /^Regime model: stress/ | The market is behaving the way it did in past crises.
+~ /^Correction risk above normal/ | A fall of 10% is more likely than usual. It is still not certain.
+= Market pulse
+: The prices everyone watches
+The prices people watch most, and how they moved in the last trading day.
+> 1D means one day and 1M means one month. Green or blue is up, red is down.
+$ S&P 500 | 500 large US companies together. The most watched number in the US stock market.
+$ Nasdaq | Thousands of companies, many of them in technology.
+$ Russell 2000 | About 2,000 smaller US companies.
+$ 10-year yield | What the US government pays a year to borrow for ten years. Home loans follow it.
+$ VIX | The fear gauge. Under 20 is calm, over 30 is fear. {?n<20:It is calm now.|}{?n>30:People are worried now.|}
+$ Dollar (DXY) | How strong the dollar is against six other currencies.
+$ Gold | The price of one ounce. People often buy gold when they are worried.
+$ WTI oil | The price of one barrel of US oil. Gas prices follow it.
+$ Bitcoin | One bitcoin in dollars. It swings far more than stocks do.
+$ Ether | One ether in dollars. After bitcoin, the best known crypto coin.
+= Signals
+: Four quick health checks
+Four quick checks on the health of the stock market. Each one comes from a tested model.
+$ Market regime | Is the market calm, choppy or under stress? The computer judges it from how wild the last weeks have been.
+$ Expected volatility | How much prices may swing over a year. A higher number means a bumpier ride.
+$ /^Correction risk/ | The chance that stocks fall 10% or more in the next six months.
+$ Risk appetite | How brave investors feel, from 0 (fear) to 100 (greed).
+= Alerts
+: Unusual today
+Things that are unusual in the markets today.
+= Cross-asset scoreboard
+: How every investment is doing
+How each kind of investment has done, from one day to one year.
+> Read across a row to follow one investment. Blue is up, red is down. YTD means since January 1.
+= US sectors
+: Which kinds of companies are winning
+Parts of the US stock market, such as technology or energy, and which ones are winning.
+= World markets
+: Stock markets around the world
+The main stock market of each country, in its own money.
+= Treasury yield curve
+: What the US government pays to borrow
+The interest on its loans, from one month on the left to thirty years on the right.
+> The line usually climbs, because longer loans pay more. When it slopes down, investors expect trouble.
+= Rates and credit
+: What it costs to borrow
+The interest paid by the government, by companies and by people buying a home.
+= Biggest movers today
+: What moved the most today
+What rose the most and fell the most in the last trading day.
+@ markets
+% Average day | What it does on a usual day.
+% /^Typical swing/ | About two of every three days stay inside this.
+% /^Days beyond 3/ | The wild days. There are more of them than a normal curve expects.
+% /^Kurtosis/ | How often wild days come. Above 3 means more often than you would think.
+% Skew | Below zero means that the worst days are bigger than the best ones.
+= Market explorer
+: Look up any market
+Look up the price history of any market. Add others to compare them on one chart.
+$ Total return | What you would have gained over this whole time, with dividends where we have them.
+$ Volatility | How far it usually swings in a year. A bank account is 0.
+$ Worst drawdown | The biggest fall from a high point before it recovered.
+$ Best day | The biggest rise in a single day.
+$ Worst day | The biggest fall in a single day.
+$ Up days | About {n} of every 100 days ended higher than they began.
+$ Latest | The newest reading.
+$ Change over range | How much it changed over the time shown.
+$ Range high | The highest point in the time shown.
+$ Range low | The lowest point in the time shown.
+= How it moves day to day
+How often the price moves a little, and how often it moves a lot.
+> The tall bars in the middle are quiet days. The short bars far left and right are the wild ones.
+= Seasonality
+: Good months and bad months
+Which months have been good or bad on average.
+> Do not trade on this. It is the average of very different years.
+= Every market, side by side
+All the markets in one table. Tap a column heading to sort by it, or a row to open it.
+> Vol is how much it swings in a year. Sharpe is the reward for each bit of risk, so higher is better. Max DD is its worst fall ever. A beta of 1 means that it moves like US stocks do. The last column is the price beside its average of the last 200 days.
+= Rates and credit
+: What it costs to borrow
+Interest rates today, and how they have moved over the years.
+= Yield curve time machine
+: Interest rates on any day since 1990
+What the US government paid to borrow on any day since 1990. Drag the slider to travel back.
+> Left is a short loan, right is a long one.
+= The curve, decoded
+: What that line is telling us
+What the shape of that line tells you.
+= Is the curve inverted?
+: An old warning sign
+When this line drops below zero, short loans cost more than long ones. That came before every US recession since the late 1960s.
+= Credit spreads
+: How worried lenders are
+The extra interest companies pay to borrow. It jumps when lenders fear that they will not be paid back.
+= Real yields and expected inflation
+: What you really earn after price rises
+Interest split in two: what you really earn, and the part that only makes up for rising prices.
+= Why stock-bond correlation matters
+: Do bonds protect you when stocks fall?
+When this line is below zero, bonds have been a cushion for stocks.
+> Below zero, bonds tended to rise when stocks fell. Above zero, both fell together, as in 2022.
+= Correlations
+: Do they all fall together?
+If all your investments fall at the same time, spreading your money around does not help you.
+= What moves together
+Each square compares two investments.
+> Blue means they usually rise and fall together. Red means they go opposite ways. A faint square means there is no link.
+@ models
+- /^Real-time probabilities/ | How sure the computer was about each mood, week by week. The tallest color is its best guess.
+- /^Volatility forecast by horizon/ | How bumpy it expects the next day, week, month and year to be.
+- /^Out-of-sample backtest/ | Each dot is one real day. A dot under the lines was worse than the forecast allowed. There should be only a few.
+- /^5% pullback/ | The chance of a small dip.
+- /^10% correction/ | The chance of losing a tenth.
+- /^20% bear market/ | The chance of losing a fifth.
+- /^What is driving/ | What makes the chance higher today, and what makes it lower.
+- /^Calibration/ | When the forecast said 40%, did it happen about 40% of the time? On the dotted line it was exactly right.
+- /^Track record of/ | What it said in the past. The shaded times are when stocks really did fall.
+- /^CAPE since 1881/ | How expensive stocks have been since 1881. The dotted line is the middle.
+- /^Out-of-sample record/ | What it expected, beside what stocks really earned in the ten years that followed.
+- /^Trend today/ | Up means the price is above its average of the last 200 days. Down means it is below.
+- /^Was fear a buying signal/ | What stocks did in the three months after people were scared, and after they were greedy.
+- Leading | Doing better than the market, and getting stronger.
+- Weakening | Still ahead, but losing steam.
+- Lagging | Behind the market, and getting weaker.
+- Improving | Behind the market, but catching up.
+= Models & forecasts
+: Where markets may go
+Seven tools that look ahead. Each one shows its answer today, and how often it has been right.
+= Market regimes
+: What mood is the market in?
+The computer sorts every week since 1990 into three moods: calm, choppy or stress.
+> The color behind the line shows the mood at the time. The stress weeks are the crashes.
+= Volatility and value-at-risk
+: How rough could it get?
+How bumpy the next days may be, and how bad a very bad day could get.
+> A one-day value-at-risk (VaR) of 3% at 99% means that on 99 of 100 days you should lose less than 3%. The table checks if that came true. Passes means it did.
+$ Expected volatility | How far stocks may swing over a year.
+$ 1-day VaR, 99% | On 99 of 100 days, US stocks should fall less than this.
+$ 1-day VaR, 95% | On 95 of 100 days, US stocks should fall less than this.
+$ 1-month VaR, 95% | In 95 of 100 months, US stocks should fall less than this.
+= Correction and bear-market risk
+: Could stocks fall?
+The chance of a fall. 5% is a dip, 10% is called a correction and 20% is a bear market.
+> The usual chance is shown beside each one, so you can see if today is riskier than normal. In the table, an AUC of 0.5 is a coin toss and 1 is perfect. Brier skill above zero means better than always guessing the usual chance.
+= Long-run expected returns
+: What stocks may earn over ten years
+When stocks are expensive, the ten years that follow have usually been weaker. This is what today's price suggests.
+> It says a lot about ten years and very little about next year.
+$ Shiller CAPE | The price of stocks beside ten years of company profits. Higher means more expensive.
+$ Implied 10-year real return | What stocks may earn a year over the next ten years, after price rises.
+$ Excess CAPE yield | How much more stocks may pay than safe bonds. Small means little reward for the risk.
+$ Stock market value / GDP | All US stocks together, beside what the country makes in one year.
+= Trend following
+: A simple rule: follow the trend
+A simple rule: own stocks while they are above their ten-month average, and hold cash when they fall below it.
+> The point is a smoother ride. It has avoided the worst of the long crashes and missed some of the gains.
+= Risk appetite gauge
+: Fear or greed?
+Six clues about how brave investors feel, blended into one number from 0 (fear) to 100 (greed).
+= Sector rotation map
+: Who is winning and who is catching up
+Which parts of the market are winning, and which are catching up.
+> Right side: doing better than the market. Top half: getting stronger. The tail shows where each one came from.
+@ whatif
+& US stocks | How far US stocks jump or fall.
+& 10-year yield | How much the cost of a ten-year loan changes.
+& /^Credit spread/ | How much more companies must pay to borrow.
+& /^US dollar/ | How much stronger or weaker the dollar gets.
+& /^Oil/ | How much the price of oil changes.
+& /^Inflation expectations/ | How much faster or slower people think prices will rise.
+& Return assumptions | What we expect each investment to earn in a year. You can change any of them.
+= What if?
+Build a pretend mix of investments and see what could happen to it. No real money is involved.
+= Your mix
+Drag the sliders to choose how much goes where, or tap a ready-made mix.
+$ Expected return | What this mix may earn in a usual year. $100 would become about ${100+n}.
+$ Volatility | How far it may swing up or down in a usual year.
+$ /^A bad year/ | One year in twenty could be this bad, or worse.
+$ Sharpe ratio | How much reward you get for each bit of risk. Higher is better.
+$ Diversification | How much the mix softens the bumps. Above 1 means the parts help each other.
+= Risk and return map
+: Where your mix sits on the map
+Every dot is a possible mix. Higher up earns more. Further right is bumpier.
+> The curved line is the most you could expect for each level of risk. See how close your mix is to it.
+= Where the risk comes from
+Where your money sits, beside where your risk comes from. The two are often very different.
+= Project your plan
+Type in what you have and what you save. We play out 1,500 possible futures.
+$ Median outcome | Half of the futures end above this, and half below.
+$ /^Range/ | 8 of 10 futures land in this range.
+$ Chance of reaching goal | About {n} of 100 futures reach your goal.
+$ Chance of running out | About {n} of 100 futures run out of money before the end.
+$ Typical worst drop on the way | How far it may fall along the way. Could you sit through that without selling?
+= Stress test: past sell-offs
+: Your mix in the big crashes
+What this mix would have lost in the big crashes of the past.
+= Shock scenarios
+: What if something breaks tomorrow?
+What would happen to your mix if something broke tomorrow, such as a crash or an oil shock.
+$ Your portfolio | The estimated hit to your whole mix.
+$ Biggest driver | The part of your mix that does most of the damage.
+= /^Backtest/
+: How your mix did in the past
+How $10,000 in this mix would have grown in the past. The future will be different.
+@ recs
+~ /^Plan on lower US stock returns/ | US stocks are expensive now. Do not count on the big gains of the last ten years.
+~ /^Bonds pay a real return/ | Safe bonds now pay more than prices rise. For years they did not.
+~ /^Know what your bonds can earn/ | What a safe bond pays today is close to what it will earn you over the years.
+~ /^Cash is a reasonable home/ | Money you need soon can wait in savings. It earns more than prices rise right now.
+~ /^Cash is losing/ | Savings earn less than prices rise right now, so cash slowly buys less.
+~ /^Bonds are a weaker hedge/ | When stocks fell lately, bonds often fell too. Do not count on them alone.
+~ /^Bonds are cushioning stocks/ | Lately bonds have tended to rise when stocks fell. That softens the blow.
+~ /^The S&P 500 is unusually top-heavy/ | A few giant companies drive most of the S&P 500. If they stumble, the whole index does.
+~ /^Market leadership has broadened/ | Many companies are rising now, and not only a few giants.
+~ /^Keep international stocks/ | Own some companies outside the US too, so that you do not depend on one country.
+~ /^Rebalance on a schedule/ | Once or twice a year, bring your mix back to what you first chose.
+~ /^If drawdowns are your main fear/ | If big losses scare you most, one simple rule has made them smaller in the past.
+~ /^Prepare for a correction/ | A fall will come one day, and nobody knows when. Decide now what you would do.
+~ /^Size crypto by its risk/ | Crypto swings far more than stocks do. Even a small amount can hurt.
+= Recommendations
+Ideas to think about, based on the numbers on this page. This is for learning. It is not advice for you personally.
+= A starting mix for this profile
+A sensible starting point for the kind of saver you picked above.
+= More ideas
+@ history
+= History
+Almost a hundred years of the US stock market: the crashes, the recoveries and what was normal.
+= S&P 500 since 1928
+What 500 large US companies have been worth together since 1928.
+> Shaded parts are falls of 20% or more. So far, every one of them was followed by a recovery. Equal steps up the side are equal percentage gains.
+= Declines inside the year are normal
+: Falls are normal, even in good years
+Even in good years, stocks usually fall 10% or more at some point.
+> Each year has two marks: the worst fall inside the year, and how the year ended.
+= Time in the market narrows the range
+Hold stocks for one year and almost anything can happen. Hold them for twenty, and results have been much closer together.
+> The thick bar holds 8 of 10 past results. The dot is the middle one.
+= The biggest days
+The best and worst days often sit close together. That is why jumping in and out is risky.
+= Asset-class returns by year, best to worst
+: Winners and losers, year by year
+Each column is a year, with the best investment on top. See how the order changes almost every year.
+= Every month since 1926
+One square for each month. Blue months rose, red months fell.
+= Factor premiums since 1963
+: Kinds of stocks that did better
+Some kinds of stocks have beaten others over time, such as cheap ones or recent winners. This shows by how much.
+> Each line is what $1 grew to. Long flat stretches are normal.
+@ how
+= Limits and glossary
+What this page cannot do, and what the hard words mean.
+= Data
+Where the prices come from and how often they are refreshed.
+= Validation at a glance
+: How right has it been?
+How each forecast did on data it had not seen. This is the honest test.
+= Methods
+How each tool works, for readers who want the detail.
+= Regimes
+: How we spot the market's mood
+The computer looks for three hidden moods that best explain how the market moved each week.
+= Volatility and VaR
+: How we judge how rough it could get
+Wild days tend to follow wild days, and this model uses that to guess how rough tomorrow may be.
+= Correction risk
+: How we judge the chance of a fall
+It learns from four clues, such as price swings and how expensive stocks are, and is only tested on years it had not seen.
+= Expected returns
+: How we look ten years ahead
+It compares today's price with ten years of profits, and looks at what happened after similar moments.
+= Portfolio lab
+: How the lab works
+It mixes past swings and links between investments to play out many possible futures.
+= Risk appetite
+It ranks six market clues against the last two years and takes the average.
+= Limits and glossary
+= What this cannot do
+Please read this before you rely on any number here.
+= Glossary
+Short meanings of the technical words on this page. The Learn page has the full list.
+@ panel
+$ Last | The newest price.
+$ Year to date | The change since January 1.
+$ 1 year | The change over twelve months.
+$ 1 month | The change over one month.
+$ 5 years ago | What it was five years ago.
+$ 10 years ago | What it was ten years ago.
+$ /^Volatility/ | How much it swings in a year. The higher the number, the bumpier the ride.
+$ From its high | How far it is below the highest it has ever been.
+$ Trend | Up means that the price is above its own average of the last 200 days.
+% /^3-year return/ | What it earned each year, on average, over three years.
+% /^5-year return/ | The same over five years.
+% /^10-year return/ | The same over ten years.
+% /^Worst drawdown/ | Its biggest fall ever, from a high to the next low.
+% /^12-month momentum/ | How it did over the last year, leaving out the last month. What rose often keeps rising for a while.
+= Calendar-year returns
+: Each year, up or down
+How much it gained or lost in each year.
+= Last five years
+The price over five years. The dashed line is its own average of the last 200 days.
+= Risk and return
+What it has earned over the long run, and how rough the ride was.

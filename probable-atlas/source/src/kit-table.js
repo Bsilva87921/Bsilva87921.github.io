@@ -60,7 +60,7 @@ const T = (() => {
       }).join('')}</tr>`;
     }).join('');
     const more = rows.length > o.shown ? `<button type="button" class="more" data-tmore>Show ${Math.min(o.limit, rows.length - o.shown)} more of ${rows.length - o.shown}</button>` : '';
-    const hn = heat ? `<div class="src">Heat map: each column is shaded against the other rows. ${o.cols.some(c => c.good) ? 'Blue is better than the median and red is worse, where better has a clear direction; otherwise darker means higher.' : 'Darker means higher.'}</div>` : '';
+    const hn = heat ? `<div class="src">Heat map: each column is shaded against the other rows. ${o.cols.some(c => c.good) ? 'Blue is better than the median and red is worse, where better has a clear direction; otherwise a stronger color means a higher number.' : 'A stronger color means a higher number.'}</div>` : '';
     return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>${more}${hn}`;
   }
   function refresh(host) { const o = REG.get(host.dataset.tid); host.querySelector('.tbody-host').innerHTML = body(o); }
@@ -99,11 +99,11 @@ const R = (() => {
     return `<article class="reco" style="border-left-color:${tone}">
       <div class="top"><h3><span class="rank">${String(i + 1).padStart(2, '0')}</span>${esc(r.title)}</h3>${conf(r.confidence)}</div>
       <dl>
-        <dt>Problem</dt><dd>${r.problem}</dd>
-        <dt>Evidence</dt><dd>${r.evidence}</dd>
-        <dt>Expected impact</dt><dd>${r.impact}</dd>
-        <dt>Trade-offs</dt><dd>${r.tradeoffs}</dd>
-        ${r.how ? `<dt>How</dt><dd>${r.how}</dd>` : ''}
+        <dt>The problem</dt><dd>${r.problem}</dd>
+        <dt>How we know</dt><dd>${r.evidence}</dd>
+        <dt>What it could do</dt><dd>${r.impact}</dd>
+        <dt>The downside</dt><dd>${r.tradeoffs}</dd>
+        ${r.how ? `<dt>How to do it</dt><dd>${r.how}</dd>` : ''}
       </dl>
     </article>`;
   }

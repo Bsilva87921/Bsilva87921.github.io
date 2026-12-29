@@ -1,0 +1,19 @@
+! what: The Atlas shows how the world is doing: money, weather, food, health, war and more. Pick a subject, or start with a question. Every number is explained in plain words.
+! why: You do not need to know anything before you start.
+! head: The World Pulse blends twelve kinds of trouble into one number. 50 is a normal month. Near 100 is a very hard one.
+= Choose a subject
+Each picture is a subject. Tap one to open it.
+= The data hub
+Every number we follow, as a small square. Blue is high for that number, and red is low.
+> Slide over the squares to see what each one is. Tap Open to see its chart.
+= Learn
+Hard words, made easy. Tap any underlined word on the site to see what it means.
+= One country, every subject
+: One country at a glance
+Pick a country and see how it is doing, from money to health.
+> On each line, the dot shows where the country stands in the world. Further right is better, where better is clear.
+= The daily five
+A quick game: which of two countries has more? Five questions, new every day.
+= Following and saved
+= Reels
+= Watch

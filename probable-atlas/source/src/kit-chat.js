@@ -176,7 +176,8 @@ const CH = (() => {
     const attach = h => { const w = document.createElement('div'); w.innerHTML = h; att.appendChild(w); mountCharts(w); scrollEnd(); };
     const tools = toolList(attach), looked = [];
     const wrap = tools.map(t => Object.assign({}, t, { execute: async (inp, cx) => { looked.push(t.name.replace(/_/g, ' ')); stat.textContent = 'Looked up: ' + Array.from(new Set(looked)).join(', '); return t.execute(inp || {}, cx); } }));
-    const system = A.system(ST);
+    /* the guide writes the way the page does: plainly, unless the reader has chosen the original wording */
+    const system = A.system(ST) + (window.PLAIN && PLAIN.mode !== 'off' ? '\nWrite for someone with no background in this subject: the answer first, short sentences, everyday words. Keep the numbers, and say in a few words what a technical term means the first time you use it. Never talk down to the reader. If the user asks what the page or a chart shows, or seems lost, call plain_words first.' : '');
     turns.push({ role: 'user', content: q });
     while (turns.length > 12) turns.shift();
     if (turns[0].role !== 'user') turns.shift();
@@ -305,7 +306,7 @@ const CH = (() => {
     retireAge(q) { const m = q.match(/retire (?:at|by)\s?(?:age\s)?(\d{2})/); return m ? +m[1] : null; }
   };
 
-  function init(adapter, state) { A = adapter; if (window.LEARN && A.face) A = Object.assign({}, adapter, { answer: async (q, s) => (await LEARN.answer(q).catch(() => null)) || adapter.answer(q, s), tools: s => (adapter.tools ? adapter.tools(s) : []).concat(LEARN.tools()) }); ST = state; if (A.snapshot != null) SNAP = !!A.snapshot; initEngine(); build(); checkSample(); }
+  function init(adapter, state) { A = adapter; if (window.LEARN && A.face) A = Object.assign({}, adapter, { answer: async (q, s) => (window.PLAIN && PLAIN.answer(q)) || (await LEARN.answer(q).catch(() => null)) || adapter.answer(q, s), tools: s => (adapter.tools ? adapter.tools(s) : []).concat(LEARN.tools(), window.PLAIN ? PLAIN.tools() : []) }); ST = state; if (A.snapshot != null) SNAP = !!A.snapshot; initEngine(); build(); checkSample(); }
   function context(state) { ST = state; }
   return { init, open, close, isOpen, context, send, md, NLU, adapter: () => A, state: () => ST };
 })();

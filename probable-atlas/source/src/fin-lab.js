@@ -37,7 +37,7 @@ const VL = (() => {
     const presets = FP.PRESETS.map(([n, o]) => { const st = FP.stats(FP.vec(o).map(v => v / 100), e); return { x: st.vol, y: st.er, r: 3.2, color: 'var(--s4)', name: n }; });
     const pts = assets.concat(presets, [{ x: fr.maxSharpe.vol, y: fr.maxSharpe.er, r: 6, color: 'var(--s3)', lab: 'Best Sharpe', name: 'Highest Sharpe on the frontier (max 60% per asset, no Bitcoin)', w: fr.maxSharpe.w }, { x: rps.vol, y: rps.er, r: 6, color: 'var(--s7)', lab: 'Risk parity', name: 'Risk parity (equal risk from each asset, excl. cash and Bitcoin)', w: rp }, { x: s.vol, y: s.er, r: 8, color: 'var(--s2)', lab: 'You', name: 'Your portfolio', w }]);
     const mix = ww => ww ? FP.LAB.map((a, i) => ww[i] > 0.005 ? `${a.short} ${num(ww[i] * 100, 0)}%` : '').filter(Boolean).join(', ') : '';
-    const ch = C.scatter({ pts, cloud, paths: [{ pts: fr.pts.map(p => [p.vol, p.er]), color: 'var(--s3)', width: 2.2 }], h: 330, x0: 0, x1: 26, xLab: 'Volatility (% a year)', yLab: 'Expected return (% a year)', xFmt: v => num(v, 0), yFmt: v => num(v, 1), tip: p => `<b>${esc(p.name)}</b>${K.tipRow(null, 'Expected return', esc(num(p.y, 2) + '%'))}${K.tipRow(null, 'Volatility', esc(num(p.x, 1) + '%'))}${p.w ? `<div class="mix">${esc(mix(p.w))}</div>` : ''}`, legendItems: [{ name: 'Efficient frontier', color: 'var(--s3)' }, { name: 'Your portfolio', color: 'var(--s2)' }, { name: 'Risk parity', color: 'var(--s7)' }, { name: 'Presets', color: 'var(--s4)' }, { name: 'Random portfolios (darker = better Sharpe)', color: C.seq(0.8) }] });
+    const ch = C.scatter({ pts, cloud, paths: [{ pts: fr.pts.map(p => [p.vol, p.er]), color: 'var(--s3)', width: 2.2 }], h: 330, x0: 0, x1: 26, xLab: 'Volatility (% a year)', yLab: 'Expected return (% a year)', xFmt: v => num(v, 0), yFmt: v => num(v, 1), tip: p => `<b>${esc(p.name)}</b>${K.tipRow(null, 'Expected return', esc(num(p.y, 2) + '%'))}${K.tipRow(null, 'Volatility', esc(num(p.x, 1) + '%'))}${p.w ? `<div class="mix">${esc(mix(p.w))}</div>` : ''}`, legendItems: [{ name: 'Efficient frontier', color: 'var(--s3)' }, { name: 'Your portfolio', color: 'var(--s2)' }, { name: 'Risk parity', color: 'var(--s7)' }, { name: 'Presets', color: 'var(--s4)' }, { name: 'Random portfolios (stronger color = better Sharpe)', color: C.seq(0.8) }] });
     return ch + U.src(`Bitcoin (volatility ${num(rm.vol[10] * 100, 0)}%) sits off the chart. The frontier is the best return for each level of risk under these assumptions; small changes to assumptions can swing it a lot, which is why most investors hold something simpler near it.`);
   }
   function riskBars(s, w) {
@@ -63,7 +63,7 @@ const VL = (() => {
   }
   function shockPanel(w) {
     const r = FP.shock(w, L.sh);
-    const sl = FP.FACTORS.map(f => `<div class="ctrl"><label for="sh-${f.k}"><span>${esc(f.name)}</span><output id="so-${f.k}">${sgn(+L.sh[f.k] || 0, f.unit === 'pp' ? 2 : 0, f.unit === 'pp' ? ' pp' : '%')}</output></label><input id="sh-${f.k}" type="range" min="${f.lo}" max="${f.hi}" step="${f.step}" value="${L.sh[f.k] || 0}" data-shock="${f.k}"></div>`).join('');
+    const sl = FP.FACTORS.map(f => `<div class="ctrl"><label for="sh-${f.k}"><span>${esc(f.name)}</span><output id="so-${f.k}">${sgn(+L.sh[f.k] || 0, f.unit === 'pp' ? 2 : 0, f.unit === 'pp' ? ' points' : '%')}</output></label><input id="sh-${f.k}" type="range" min="${f.lo}" max="${f.hi}" step="${f.step}" value="${L.sh[f.k] || 0}" data-shock="${f.k}"></div>`).join('');
     const items = r.per.map((p, i) => ({ name: FP.LAB[i].short + (w[i] > 0 ? ` (${num(w[i] * 100, 0)}%)` : ''), v: p.r, color: p.r >= 0 ? 'var(--s1)' : 'var(--s2)', tip: `<b>${esc(FP.LAB[i].name)}</b>${K.tipRow(null, 'Estimated move', esc(FV.P(p.r, 1)))}${K.tipRow(null, 'Fit of the factor model (R²)', esc(ok(p.r2) ? num(p.r2, 2) : '–'))}` }));
     return U.card('Shock scenarios', `Pick a scenario or set the shocks yourself. Each asset's sensitivity comes from a regression of its weekly returns on the six factors over the last five years.`,
       `<div class="presets">${FP.SCEN.map(([n]) => `<button type="button" class="chip" data-scen="${esc(n)}" aria-pressed="${L.scen === n}">${esc(n)}</button>`).join('')}</div><div class="grid g-5-7" style="margin-top:10px"><div class="ctrls one">${sl}</div><div><div class="tiles t2 mini">${U.tile({ lab: 'Your portfolio', val: esc(FV.P(r.port, 1)), sub: 'estimated immediate move' })}${U.tile({ lab: 'Biggest driver', val: esc(r.parts.slice().sort((a, b) => Math.abs(b.c) - Math.abs(a.c))[0].name), sub: esc(FV.P(r.parts.slice().sort((a, b) => Math.abs(b.c) - Math.abs(a.c))[0].c, 1)) + ' of the move' })}</div>${C.hbars(items, { fmt: v => FV.P(v, 1) })}</div></div>` + U.src('Linear sensitivities are a first approximation; large shocks are rarely linear, and correlations shift in a crisis.'));
@@ -83,7 +83,7 @@ const VL = (() => {
     lab(st);
     if (total() <= 0) L.w = Object.assign({}, DEF.w);
     const R = results();
-    return `${U.sec('What-if lab', 'Build a portfolio from 11 asset classes and see its expected return, risk, worst cases and odds of reaching a goal. Educational, not investment advice.')}
+    return `${U.sec('What if?', 'Build a portfolio from 11 asset classes and see its expected return, risk, worst cases and odds of reaching a goal. Educational, not investment advice.')}
       <div class="grid lab">
         <section class="card labmix"><div class="head"><div><h3>Your mix</h3><div class="note">Drag the sliders or start from a preset.</div></div></div>${sliders()}</section>
         <div class="labout">
@@ -118,7 +118,7 @@ const VL = (() => {
       paint(['stats', 'risk']); slow(); st.save(); return true;
     }
     if (el.matches('[data-mc]')) { const k = el.dataset.mc; L.mc[k] = k === 'real' ? el.checked : el.value; mcSlow(); st.save(); return true; }
-    if (el.matches('[data-shock]')) { const k = el.dataset.shock; L.sh[k] = +el.value; L.scen = ''; const f = FP.FACTORS.find(x => x.k === k), o = document.getElementById('so-' + k); if (o) o.textContent = sgn(+el.value, f.unit === 'pp' ? 2 : 0, f.unit === 'pp' ? ' pp' : '%'); shockSlow(); st.save(); return true; }
+    if (el.matches('[data-shock]')) { const k = el.dataset.shock; L.sh[k] = +el.value; L.scen = ''; const f = FP.FACTORS.find(x => x.k === k), o = document.getElementById('so-' + k); if (o) o.textContent = sgn(+el.value, f.unit === 'pp' ? 2 : 0, f.unit === 'pp' ? ' points' : '%'); shockSlow(); st.save(); return true; }
     if (el.matches('[data-er]')) { const v = parseFloat(el.value); if (isFinite(v)) { L.er[el.dataset.er] = v; paint(['stats', 'risk']); slow(); st.save(); } return true; }
     return false;
   }

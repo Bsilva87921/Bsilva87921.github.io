@@ -17,10 +17,10 @@ const VRF = (() => {
   }
   function suggested(p, c) {
     const w = Object.assign({}, BASE[p.horizon][p.risk]), notes = [];
-    const move = (from, to, amt, why) => { const a = Math.min(amt, w[from] || 0); if (a <= 0) return; w[from] -= a; w[to] = (w[to] || 0) + a; notes.push(`${a} pp from ${FP.LAB.find(x => x.id === from).short} to ${FP.LAB.find(x => x.id === to).short}: ${why}`); };
+    const move = (from, to, amt, why) => { const a = Math.min(amt, w[from] || 0); if (a <= 0) return; w[from] -= a; w[to] = (w[to] || 0) + a; notes.push(`${a} points from ${FP.LAB.find(x => x.id === from).short} to ${FP.LAB.find(x => x.id === to).short}: ${why}`); };
     if (c.cp && c.cp.pctile > 90 && (w.US || 0) >= 20) move('US', 'INTL', 5, `US valuations are in the ${K.ord(Math.round(c.cp.pctile))} percentile`);
     if (c.sb.now > 0.15 && (w.BND || 0) >= 15) move('BND', 'TIPS', 5, `stocks and bonds have been moving together (correlation ${num(c.sb.now, 2)}), so add inflation protection`);
-    if (c.cashReal > 1.5 && p.horizon === 'short' && (w.BND || 0) >= 10) move('BND', 'CASH', 5, `cash pays ${num(c.cashReal, 1)} pp above expected inflation with no price risk`);
+    if (c.cashReal > 1.5 && p.horizon === 'short' && (w.BND || 0) >= 10) move('BND', 'CASH', 5, `cash pays ${num(c.cashReal, 1)} points above expected inflation with no price risk`);
     for (const k in w) if (!w[k]) delete w[k];
     return { w, notes };
   }
@@ -42,13 +42,13 @@ const VRF = (() => {
       problem: `The 10-year Treasury yields <b>${num(F.lastVal('DGS10'), 2)}%</b> (${K.ord(Math.round(c.y10pct))} percentile since 2008) and the 10-year TIPS real yield is <b>${num(c.real10, 2)}%</b>.`,
       evidence: 'For high-quality bonds, the starting yield has historically been a close guide to the return earned over the following 5-10 years, because coupons dominate and price changes wash out over the bonds\' life. The lab uses today\'s yields as forward returns for that reason.',
       impact: `A 60/40 mix now expects about ${sgn(FP.stats(FP.vec({ US: 0.6, BND: 0.4 }), FP.assumptions('forward').map(a => a.er)).er, 1, '%')} a year by these assumptions, with the bond half doing more of the work than at any time since 2008.`,
-      tradeoffs: 'Longer bonds fall when yields rise: a 1 pp rise costs a 20-year Treasury fund about 16% (the lab\'s rate shock). Shorter bonds give up some yield for stability.',
+      tradeoffs: 'Longer bonds fall when yields rise: a one-point rise costs a 20-year Treasury fund about 16% (the lab\'s rate shock). Shorter bonds give up some yield for stability.',
       how: 'Match bond duration to when you need the money; TIPS lock in a real return if inflation is your main worry.'
     });
     // 3. cash
     add(c.cashReal > 1 ? (p.horizon === 'short' ? 95 : 55) : 20, {
       title: c.cashReal > 0 ? 'Cash is a reasonable home for short-term money' : 'Cash is losing to inflation', confidence: 'High', tone: 'var(--s1)',
-      problem: `Three-month Treasury bills yield <b>${num(F.lastVal('DGS3MO'), 2)}%</b> against expected inflation of ${num(c.be, 2)}% (10-year breakeven), a real return of about ${sgn(c.cashReal, 1, ' pp')}.`,
+      problem: `Three-month Treasury bills yield <b>${num(F.lastVal('DGS3MO'), 2)}%</b> against expected inflation of ${num(c.be, 2)}% (10-year breakeven), a real return of about ${sgn(c.cashReal, 1, ' points')}.`,
       evidence: `Since 1871, US stocks lost money after inflation in ${num(100 - FM.rolling().rows[0].pos, 0)}% of 1-year periods and ${num(100 - FM.rolling().rows[2].pos, 0)}% of 5-year periods (Shiller data); the worst 1-year real loss was ${num(FM.rolling().rows[0].min, 0)}%.`,
       impact: 'Money needed within about three years is safer in T-bills or short Treasuries than in stocks, at little cost while real cash yields are positive.',
       tradeoffs: 'Cash yields can fall quickly when the Fed cuts; over long horizons cash has trailed stocks and bonds.',
@@ -66,7 +66,7 @@ const VRF = (() => {
     // 5. concentration
     if (ok(c.conc)) add(Math.abs(c.conc) > 3 ? 70 : 30, {
       title: c.conc > 0 ? 'The S&P 500 is unusually top-heavy' : 'Market leadership has broadened', confidence: 'Medium', tone: 'var(--s5)',
-      problem: `Over three years, the cap-weighted S&P 500 (SPY) returned ${FV.P(F.annRet('SPY', 3))} a year vs ${FV.P(F.annRet('RSP', 3))} for the equal-weight version (RSP), a gap of ${sgn(c.conc, 1, ' pp')} a year.`,
+      problem: `Over three years, the cap-weighted S&P 500 (SPY) returned ${FV.P(F.annRet('SPY', 3))} a year vs ${FV.P(F.annRet('RSP', 3))} for the equal-weight version (RSP), a gap of ${sgn(c.conc, 1, ' points')} a year.`,
       evidence: 'A wide gap means returns came from a handful of the largest companies. Concentration raises the index\'s exposure to those few stocks\' fortunes.',
       impact: 'Adding equal-weight, small-cap or international stocks spreads company-specific risk without leaving the stock market.',
       tradeoffs: 'Equal-weight and small caps have lagged badly when mega-caps keep winning, and they cost a little more to hold.',
@@ -89,7 +89,7 @@ const VRF = (() => {
       evidence: `Monthly-rebalanced 60/40 since ${FP.backtest(FP.vec({ US: 0.6, BND: 0.4 })).from}: worst drawdown ${pct(FP.backtest(FP.vec({ US: 0.6, BND: 0.4 })).p.mdd, 0)} vs ${pct(FP.backtest(FP.vec({ US: 1 })).p.mdd, 0)} for all stocks. Rebalancing is what keeps the risk where you set it.`,
       impact: 'Keeps drawdowns close to what you planned for, and mechanically sells high and buys low.',
       tradeoffs: 'In long bull markets, rebalancing trims winners and lowers returns a little. Taxes and costs matter: use new contributions and tax-advantaged accounts first.',
-      how: 'Rebalance once or twice a year, or when any holding drifts more than 5 pp from target.'
+      how: 'Rebalance once or twice a year, or when any holding drifts more than 5 points from target.'
     });
     // 8. trend overlay
     if (c.tr) add(p.risk === 'low' ? 55 : 35, {
@@ -130,7 +130,7 @@ const VRF = (() => {
     return `${U.sec('Recommendations', 'Evidence-based ideas ranked for your situation. Each card shows the data behind it, the expected effect and the trade-offs. Educational, not investment advice.')}
       <section class="card prof"><div class="profrow"><div class="ctrl"><label><span>When will you need the money?</span></label>${U.seg('rhorizon', PROF.horizon, p.horizon, 'Horizon')}</div><div class="ctrl"><label><span>How much decline can you sit through?</span></label>${U.seg('rrisk', PROF.risk, p.risk, 'Risk tolerance')}</div></div></section>
       <div class="grid g-5-7" style="margin-top:14px">
-        ${U.card('A starting mix for this profile', `Expected ${sgn(s.er, 1, '%')} a year, volatility ${num(s.vol, 1)}%, a bad year ${sgn(s.p5, 0, '%')}.`, `<div class="mixlist">${rows}</div>${mix.notes.length ? `<div class="callout" style="margin-top:10px"><b>Adjusted for today's conditions:</b><ul>${mix.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}<div class="pill-row" style="margin-top:10px"><button type="button" class="btn pri" data-labload="${esc(JSON.stringify(mix.w))}">Open in What-if lab</button><button type="button" class="btn" data-ask="Explain the suggested mix for my profile and the risks.">Ask why</button></div>`)}
+        ${U.card('A starting mix for this profile', `Expected ${sgn(s.er, 1, '%')} a year, volatility ${num(s.vol, 1)}%, a bad year ${sgn(s.p5, 0, '%')}.`, `<div class="mixlist">${rows}</div>${mix.notes.length ? `<div class="callout" style="margin-top:10px"><b>Adjusted for today's conditions:</b><ul>${mix.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}<div class="pill-row" style="margin-top:10px"><button type="button" class="btn pri" data-labload="${esc(JSON.stringify(mix.w))}">Open under What if</button><button type="button" class="btn" data-ask="Explain the suggested mix for my profile and the risks.">Ask why</button></div>`)}
         <div>${R.list(list.slice(0, 3))}</div>
       </div>
       ${U.sec('More ideas', 'Ranked lower for this profile, but worth reading.')}
