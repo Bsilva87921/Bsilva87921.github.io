@@ -21,7 +21,7 @@ on:
         default: ""
   push:
     branches: ["main"]
-    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", "probable-atlas/pipeline/videos.py", ".github/workflows/news.yml"]
+    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", "probable-atlas/pipeline/videos.py", "live-sports-lab/pipeline/videos.py", "live-sports-lab/source/words/lessons.txt", ".github/workflows/news.yml"]
 
 permissions:
   contents: write
@@ -76,6 +76,11 @@ jobs:
           OUT_DIR: out
           PREV_DIR: prev
         run: python probable-atlas/pipeline/videos.py || (echo "videos failed; keeping the previous list" && cp -n prev/videos*.json prev/video-check.json out/ 2>/dev/null || true)
+      - name: Fetch sports highlights and check the sports lessons
+        env:
+          OUT_DIR: out
+          PREV_DIR: prev
+        run: python live-sports-lab/pipeline/videos.py || (echo "sports videos failed; keeping the previous list" && cp -n prev/videos-sports*.json prev/video-check-sports.json out/ 2>/dev/null || true)
       - name: Save to news-data branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

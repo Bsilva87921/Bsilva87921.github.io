@@ -143,8 +143,7 @@ const SUITE = (() => {
       const dk = e.target.closest('.ag-dock [data-dock]'); if (dk) { const a = dk.dataset.dock; if (window.HAPTIC) HAPTIC.tick(); if (a === 'more') more(); else if (a === 'modules') switcher(); else if (a === 'reels') REELS.open({}); else if (a === 'search') { if (window.SRCH) SRCH.open(''); } else if (O.onTab) { O.onTab(a); toTop(); } return; }
       const mt = e.target.closest('[data-mt]'); if (mt) { const pc = mt.querySelector('.ag-img'); if (pc) { document.querySelectorAll('.ag-pic').forEach(x => { x.style.viewTransitionName = 'none'; }); pc.style.viewTransitionName = 'mod-pic'; } }
     });
-    document.addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); }); const mn = document.getElementById('main');
-    if (mn && window.MutationObserver) { let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; mn.querySelectorAll('input[type=range]').forEach(fill); }); }).observe(mn, { childList: true, subtree: true }); }
+    document.addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); }); if (window.MutationObserver) document.querySelectorAll('#main,#spDrawer').forEach(mn => { let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; mn.querySelectorAll('input[type=range]').forEach(fill); }); }).observe(mn, { childList: true, subtree: true }); });
     shine(); scrolling(); opening(k); NAV.mount(k);
   }
   /* the colored part of a slider follows its thumb */

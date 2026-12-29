@@ -6,21 +6,23 @@
 const VID = (() => {
   const esc = K.esc, HOST = !!window.ATLAS_HOSTED, NAT = !!window.PROBABLE_NATIVE, DATA = () => window.ATLAS_DATA_BASE || (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../') + 'data/', LIVE = 'https://bsilva87921.github.io/probable-atlas/';
   let N = null, np = null; const R = new Map(), url = x => `https://www.youtube.com/${x.s ? 'shorts/' : 'watch?v='}${x.id}`;
+  /* what the clips are called on this site */
+  const CW = Object.assign({ news: 'News clips', one: 'News clip', learn: 'From the source', les: 'Lessons', from: n => `From ${n} newsrooms, newest first.`, lesFrom: 'Short courses from Khan Academy, CrashCourse, TED-Ed, central banks and scientists.' }, SUITE.CF.clips);
   const time = s => { const m = Math.max(1, Math.round(s / 60)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; }, ago = d => window.NEWS ? NEWS.ago(d) : '';
   const keep = x => { const o = R.get(x.id); if (o) return Object.assign(o, x, { terms: x.terms || o.terms }); R.set(x.id, x); return x; };
   function load() {
     return np || (np = fetch(DATA() + 'videos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => {
-      const mk = (r, m, s) => keep({ id: r[0], t: r[1], ch: (j.ch[r[2]] || [r[2]])[0], c: r[2], d: r[3], k: (j.ch[r[2]] || [])[1] || 'news', s: s ? 1 : 0, m: r[4] ? [r[4]] : [m] }), M = {};
+      const mk = (r, m, s) => keep({ id: r[0], t: r[1], ch: (j.ch[r[2]] || [r[2]])[0], c: r[2], d: r[3], k: (j.ch[r[2]] || [])[1] || 'news', s: s ? 1 : 0, m: r[4] ? [r[4]] : [m], lg: r[5] || '', hk: r[6] || '', ext: r[7] || 0 }), M = {};
       for (const m in j.m) M[m] = { v: j.m[m].v.map(r => mk(r, m, 0)), s: j.m[m].s.map(r => mk(r, m, 1)) }; return (N = { at: j.at, m: M, home: { v: j.home.v.map(r => mk(r, 'home', 0)), s: j.home.s.map(r => mk(r, 'home', 1)) }, bad: j.bad || [] });
     }).catch(e => { np = null; throw e; }));
   }
   const meta = x => esc(x.ch) + (x.dur ? `, ${time(x.dur)}` : x.d && x.k !== 'lesson' ? `, ${ago(x.d)}` : ''), done = x => window.LEARN && LEARN.seen(x.id);
   /* the still: 16 by 9 from YouTube, or the module's own picture where nothing remote may load */
   function still(x, big) { const m = SUITE.get((x.m || ['home'])[0]).k; if (HOST) return SUITE.pic(m === 'hub' || SUITE.MODS.some(q => q.k === m) ? m : 'home', { sizes: '300px' }); return `<img class="vd-i" src="https://i.ytimg.com/vi/${x.id}/${big ? 'hq720' : 'mqdefault'}.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth<=120&&this.src.includes('hq720')?this.src='https://i.ytimg.com/vi/${x.id}/mqdefault.jpg':this.classList.add('in')" onerror="this.remove()">`; }
-  const tagO = (x, cls) => HOST ? `<a class="${cls}" href="${esc(url(x))}" target="_blank" rel="noopener"` : `<button type="button" class="${cls}" data-vd="${esc(x.id)}"`, tagC = () => HOST ? '</a>' : '</button>';
-  const thumb = x => `<span class="vd-t" style="${SUITE.vars((x.m || ['home'])[0])}">${still(x)}${SUITE.ui('play')}${done(x) ? `<em>${SUITE.ui('check')}Watched</em>` : ''}</span>`;
-  const row = x => { keep(x); return `${tagO(x, 'vd-r')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<span class="vd-x"><b>${esc(x.t)}</b><small>${meta(x)}</small></span>${tagC()}`; };
-  const card = x => { keep(x); return `${tagO(x, 'vd-c')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<b>${esc(x.t)}</b><small>${meta(x)}</small>${tagC()}`; };
+  const tagO = (x, cls) => HOST || x.ext ? `<a class="${cls}" href="${esc(url(x))}" target="_blank" rel="noopener"` : `<button type="button" class="${cls}" data-vd="${esc(x.id)}"`, tagC = x => HOST || x.ext ? '</a>' : '</button>';
+  const thumb = x => `<span class="vd-t" style="${SUITE.vars((x.m || ['home'])[0])}">${still(x)}${SUITE.ui('play')}${done(x) ? `<em>${SUITE.ui('check')}Watched</em>` : x.ext ? `<em>${SUITE.ui('open')}On YouTube</em>` : ''}</span>`;
+  const row = x => { keep(x); return `${tagO(x, 'vd-r')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<span class="vd-x"><b>${esc(x.t)}</b><small>${meta(x)}</small></span>${tagC(x)}`; };
+  const card = x => { keep(x); return `${tagO(x, 'vd-c')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<b>${esc(x.t)}</b><small>${meta(x)}</small>${tagC(x)}`; };
   /* a row of cards that scrolls sideways, with arrows where there is a mouse */
   function shelf(L, o = {}) { if (!L.length) return ''; return `<div class="vs-w${o.cls ? ' ' + o.cls : ''}"><div class="vs-s" data-vl>${L.map(card).join('')}</div><button type="button" class="vs-a l" data-vsa="-1" aria-label="Back" hidden>${SUITE.ui('left')}</button><button type="button" class="vs-a r" data-vsa="1" aria-label="More videos">${SUITE.ui('right')}</button></div>`; }
 
@@ -30,8 +32,8 @@ const VID = (() => {
   function fillOne(el) {
     const m = el.dataset.vs, k = el.dataset.vk; Promise.allSettled([load(), window.LEARN ? LEARN.lessons() : null]).then(() => {
       if (!el.isConnected) return; const home = m === 'home', b = home ? { news: N ? N.home.v.filter(x => x.k === 'news') : [], learn: [] } : both(m), les = window.LEARN && LEARN.V ? LEARN.V.l.filter(x => home ? x.core && !x.m.includes('hub') : x.core && x.m.includes(m)) : [], day = Math.floor(Date.now() / 864e5);
-      const kinds = [['news', 'News clips', b.news], ['learn', 'From the source', b.learn], ['les', 'Lessons', home ? les.map((x, i) => [((i * 37 + day * 11) % les.length), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]) : les]].filter(q => q[2].length > (q[0] === 'les' ? 0 : 1)); if (!kinds.length) { el.remove(); return; }
-      const cur = ST[m + k] && kinds.some(q => q[0] === ST[m + k]) ? ST[m + k] : kinds[0][0], L = kinds.find(q => q[0] === cur)[2], n = k === 'news' ? 60 : 18, about = { news: `From ${new Set(b.news.map(x => x.ch)).size} newsrooms, newest first.`, learn: 'From public bodies, central banks and teachers.', les: 'Short courses from Khan Academy, CrashCourse, TED-Ed, central banks and scientists.' }[cur];
+      const kinds = [['news', CW.news, b.news], ['learn', CW.learn, b.learn], ['les', CW.les, home ? les.map((x, i) => [((i * 37 + day * 11) % les.length), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]) : les]].filter(q => q[2].length > (q[0] === 'les' ? 0 : 1)); if (!kinds.length) { el.remove(); return; }
+      const cur = ST[m + k] && kinds.some(q => q[0] === ST[m + k]) ? ST[m + k] : kinds[0][0], L = kinds.find(q => q[0] === cur)[2], n = k === 'news' ? 60 : 18, about = { news: CW.from(new Set(b.news.map(x => x.ch)).size), learn: 'From public bodies, central banks and teachers.', les: CW.lesFrom }[cur];
       el.innerHTML = `<div class="sec-h vs-h"><div><h2>Watch</h2><p>${esc(about)}</p></div><div class="vs-c">${kinds.length > 1 ? `<div class="seg sm" role="group" aria-label="Kind of video">${kinds.map(q => `<button type="button" data-vkind="${q[0]}" aria-pressed="${q[0] === cur}">${q[1]}</button>`).join('')}</div>` : ''}${window.REELS ? `<button type="button" class="btn vs-r" data-reels="${home ? '' : m}">${SUITE.ui('reel')}Reels</button>` : ''}</div></div>${shelf(L.slice(0, n))}`; arrows(el);
     });
   }
@@ -68,7 +70,7 @@ const VID = (() => {
     F = frame(x.id, { title: x.t, start: o.start, cb: (e, a, b) => { if (e === 'state' && a === 1) got = true; if (e === 'state' && a === 0 && !ended) { ended = true; if (window.LEARN) LEARN.watched(x.id); after(); } if (e === 'time' && b && a / b > 0.85 && x.k === 'lesson' && !done(x)) { LEARN.watched(x.id); } if (e === 'error') fail(x, a); if (e === 'silent' && !got) $('.vt-i').classList.add('slow'); } });
     const p = $('.vt-p'); p.innerHTML = ''; p.classList.toggle('tall', !!x.s); p.append(F.el); T.style.cssText = SUITE.vars((x.m || ['home'])[0]); $('.vt-n').textContent = Q.length > 1 ? `${i + 1} of ${Q.length}` : x.ch; $('.vt-bar b').textContent = x.t; T.querySelectorAll('[data-vt="prev"]').forEach(b => { b.disabled = i === 0; }); T.querySelectorAll('[data-vt="next"]').forEach(b => { b.disabled = i === Q.length - 1; }); info(); queue();
   }
-  const kindOf = x => x.k === 'lesson' ? 'Lesson' : x.k === 'learn' ? 'From the source' : 'News clip';
+  const kindOf = x => x.k === 'lesson' ? 'Lesson' : x.k === 'learn' ? CW.learn : CW.one;
   function info(n) {
     const x = Q[at], tt = x.terms && x.terms.length ? x.terms : window.LEARN && LEARN.G ? LEARN.inText(x.t, 5) : [], sv = saved(x), y = Q[at + 1];
     $('.vt-i').className = 'vt-i'; $('.vt-i').innerHTML = `${n != null && y ? `<div class="vt-nx"><span>Next in ${n}: <b>${esc(y.t)}</b></span><button type="button" class="ag-btn sm" data-vt="stay">Stay here</button><button type="button" class="ag-btn sm pri" data-vt="next">Play now</button></div>` : ''}<h2>${esc(x.t)}</h2><p class="vt-m">${esc(kindOf(x))} from ${esc(x.ch)}${x.d && x.k !== 'lesson' ? `, ${esc(ago(x.d))}` : ''}${x.dur ? `, ${time(x.dur)}` : ''}</p>

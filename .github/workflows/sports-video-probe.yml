@@ -13,4 +13,3 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 live-sports-lab/pipeline/probe_lessons.py
-      - run: pip install -q playwright && python3 -m playwright install --with-deps chromium > /dev/null 2>&1 && python3 live-sports-lab/pipeline/probe_play.py
