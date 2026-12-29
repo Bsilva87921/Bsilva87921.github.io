@@ -1,13 +1,15 @@
-"""Every tab of every page in one size and theme: script errors, sideways scroll, NaN, empty tabs. smoke.py <d|m><l|d> [keys]"""
-import asyncio, sys
+"""Every section of every page in one size and theme: script errors, sideways scroll, NaN, empty sections, cards with no plain explanation.
+smoke.py <d|m><l|d> [keys]. SHIFT=10 in the environment runs the pages ten days from now, to see a new year coming."""
+import asyncio, os, sys
 import h
 from playwright.async_api import async_playwright
 from h import P
+LATER = "(()=>{const O=Date,s=%d*864e5;window.Date=class extends O{constructor(...a){if(a.length)super(...a);else super(O.now()+s)}static now(){return O.now()+s}}})()" % int(os.environ['SHIFT']) if os.environ.get('SHIFT') else ''
 async def main(mode, keys):
     h.serve(); mob = 'm' == mode[0]; th = 'light' if mode[1] == 'l' else 'dark'
     async with async_playwright() as p:
         for k in keys:
-            b, pg = await h.page(p, '/probable-atlas/' + P[k], 390 if mob else 1360, 844 if mob else 900, th, 1, mob, init=f"try{{sessionStorage.setItem('atlas-open','1');localStorage.setItem('atlas-theme','{th}')}}catch(e){{}}")
+            b, pg = await h.page(p, '/probable-atlas/' + P[k], 390 if mob else 1360, 844 if mob else 900, th, 1, mob, init=f"try{{sessionStorage.setItem('atlas-open','1');localStorage.setItem('atlas-theme','{th}')}}catch(e){{}}" + LATER)
             await pg.wait_for_timeout(3200); out = []; nopl = []
             tabs = await pg.evaluate("[...document.querySelectorAll('#tabs [data-tab]')].map(b=>b.dataset.tab)") or ['']
             for t in tabs:
