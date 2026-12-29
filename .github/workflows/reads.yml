@@ -1,0 +1,31 @@
+# Recommended reads. Checks every book, paper and page on the reading lists against public registers (Open Library, Crossref, OpenAlex),
+# and finds the Wikipedia article for each word of the glossaries. The result goes to the branch reads-data, where the build reads it.
+name: Reading lists
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 1 * *"
+  push:
+    branches: [main]
+    paths: ['probable-atlas/pipeline/reads/**', 'probable-atlas/source/learn/reads.txt', 'probable-atlas/source/learn/wiki.txt', 'live-sports-lab/source/words/reads.txt', 'live-sports-lab/source/words/wiki.txt', '.github/workflows/reads.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reads
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 probable-atlas/pipeline/reads/check.py out
+      - name: Save to reads-data branch
+        run: |
+          cd out && git init -q -b reads-data && git config user.name Claude && git config user.email noreply@anthropic.com && git add -A && git commit -qm "Reading lists $(date -u +%F)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reads-data

@@ -1,0 +1,63 @@
+# Recommended reads for each sport. Same layout as probable-atlas/source/learn/reads.txt; "hub" is Numbers and odds.
+@ football
+book|football|1|Take Your Eye Off the Ball|Kirwan, Pat; Seigerman, David|2010|Triumph Books||How to watch a football game and see more than the ball.
+book|football|1|The Blind Side|Lewis, Michael|2006|W. W. Norton||How one position became so valuable, told through one boy's life.
+book|football|2|The Games That Changed the Game|Jaworski, Ron|2010|ESPN Books||Seven games that changed how football is played, explained play by play.
+book|football|3|The Hidden Game of Football|Carroll, Bob; Palmer, Pete; Thorn, John|1988|Warner Books||The book that started football statistics as we know them.
+web|football|1|NFL Rulebook|National Football League|2026|NFL Football Operations|https://operations.nfl.com/the-rules/nfl-rulebook/|The rules themselves, with short explanations.
+paper|football,hub|3|Do Firms Maximize? Evidence from Professional Football|Romer, David|2006|Journal of Political Economy|10.1086/501171|Showed that teams punted far too often on fourth down.
+@ basketball
+book|basketball|1|SprawlBall|Goldsberry, Kirk|2019|Houghton Mifflin Harcourt||How the three-pointer changed the game, in maps and charts.
+book|basketball|1|The Breaks of the Game|Halberstam, David|1981|Alfred A. Knopf||A season on the road with one NBA team. Many call it the best book on the sport.
+book|basketball|3|Basketball on Paper|Oliver, Dean|2004|Potomac Books||Where possessions, ratings and the four factors come from.
+web|basketball|2|Official Rulebook|National Basketball Association|2026|NBA Official|https://official.nba.com/rulebook/|The rules of the NBA, with videos of real calls.
+paper|basketball|3|A Starting Point for Analyzing Basketball Statistics|Kubatko, Justin; Oliver, Dean; Pelton, Kevin; Rosenbaum, Dan T.|2007|Journal of Quantitative Analysis in Sports|10.2202/1559-0410.1070|How the ratings per 100 possessions are worked out.
+paper|basketball,hub|2|The hot hand in basketball: On the misperception of random sequences|Gilovich, Thomas; Vallone, Robert; Tversky, Amos|1985|Cognitive Psychology|10.1016/0010-0285(85)90010-6|Is a player who makes three in a row really hot? The famous first answer: no.
+paper|basketball,hub|3|Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers|Miller, Joshua B.; Sanjurjo, Adam|2018|Econometrica|10.3982/ECTA14943|The answer 33 years later: there was a mistake in the math, and a small hot hand is real.
+@ baseball
+book|baseball|1|Moneyball|Lewis, Michael|2003|W. W. Norton||How a poor team used numbers to beat the rich ones.
+book|baseball|2|Big Data Baseball|Sawchik, Travis|2015|Flatiron Books||How the Pirates ended twenty losing seasons with data and trust.
+book|baseball|3|The Book: Playing the Percentages in Baseball|Tango, Tom M.; Lichtman, Mitchel G.; Dolphin, Andrew E.|2006|TMA Press||When to bunt, steal or walk a batter, answered with numbers. Where wOBA comes from.
+book|baseball|2|The Physics of Baseball|Adair, Robert K.|1990|Harper & Row||Why a curveball curves and how far a home run can fly.
+web|baseball|1|Glossary|Major League Baseball|2026|MLB.com|https://www.mlb.com/glossary|Every rule and statistic of the league, explained by the league.
+web|baseball|2|Sabermetrics Library|FanGraphs|2026|FanGraphs|https://library.fangraphs.com/|What each modern statistic means and what a good value looks like.
+@ hockey
+book|hockey|1|The Game|Dryden, Ken|1983|Macmillan of Canada||A champion goalie on his last season. A classic of sports writing.
+book|hockey|2|The Physics of Hockey|Haché, Alain|2002|Johns Hopkins University Press||Why ice is slippery and how a slap shot gets its speed.
+book|hockey|3|Stat Shot: The Ultimate Guide to Hockey Analytics|Vollman, Rob; Awad, Tom; Fyffe, Iain|2016|ECW Press||The numbers behind modern hockey, in plain language.
+web|hockey|1|Rulebook|USA Hockey|2026|USA Hockey|https://www.usahockeyrulebook.com/|The rules for players of every age, easy to search.
+paper|hockey,hub|3|Competing process hazard function models for player ratings in ice hockey|Thomas, A. C.; Ventura, Samuel L.; Jensen, Shane T.; Ma, Stephen|2013|The Annals of Applied Statistics|10.1214/13-AOAS646|One way to work out what each player on the ice adds.
+@ soccer
+book|soccer|1|Soccernomics|Kuper, Simon; Szymanski, Stefan|2009|Nation Books||Why some clubs and countries win, seen through money and data.
+book|soccer|2|Inverting the Pyramid|Wilson, Jonathan|2008|Orion||The history of tactics, from eight attackers to one.
+book|soccer|2|The Numbers Game|Anderson, Chris; Sally, David|2013|Penguin Books||Why luck decides about half of soccer, and other surprises.
+book|soccer|2|The Expected Goals Philosophy|Tippett, James|2019|Independently published||Expected goals from the first idea to the clubs that use it.
+web|soccer|1|Laws of the Game|The International Football Association Board|2026|The IFAB|https://www.theifab.com/laws-of-the-game-documents/|The seventeen laws, from the people who write them.
+paper|soccer,hub|3|Modelling Association Football Scores and Inefficiencies in the Football Betting Market|Dixon, Mark J.; Coles, Stuart G.|1997|Journal of the Royal Statistical Society Series C|10.1111/1467-9876.00065|The goal model that most soccer forecasts, the lab's too, grew out of.
+@ tennis
+book|tennis|1|The Inner Game of Tennis|Gallwey, W. Timothy|1974|Random House||About quieting your own mind. Read far beyond tennis.
+book|tennis|1|Open|Agassi, Andre|2009|Alfred A. Knopf||A champion who hated tennis tells his story.
+book|tennis|2|Levels of the Game|McPhee, John|1969|Farrar, Straus and Giroux||One match, two lives, told point by point.
+web|tennis|1|Rules and Regulations|International Tennis Federation|2026|International Tennis Federation|https://www.itftennis.com/en/about-us/governance/rules-and-regulations/|The official rules of tennis.
+paper|tennis,hub|3|Probability of Winning at Tennis I. Theory and Data|Newton, Paul K.; Keller, Joseph B.|2005|Studies in Applied Mathematics|10.1111/j.0022-2526.2005.01547.x|How the chance to win a point on serve becomes the chance to win the match.
+@ golf
+book|golf|1|Harvey Penick's Little Red Book|Penick, Harvey; Shrake, Bud|1992|Simon & Schuster||Sixty years of a teacher's notes, one short lesson at a time.
+book|golf|2|Ben Hogan's Five Lessons: The Modern Fundamentals of Golf|Hogan, Ben|1957|A. S. Barnes||The swing, taken apart by one of the best who ever played.
+book|golf|2|Every Shot Counts|Broadie, Mark|2014|Gotham Books||Where strokes gained comes from, and what it says about your own game.
+web|golf|1|The Rules of Golf|The R&A|2023|The R&A|https://www.randa.org/rog/the-rules-of-golf|All the rules, with pictures.
+paper|golf,hub|3|Assessing Golfer Performance on the PGA TOUR|Broadie, Mark|2012|Interfaces|10.1287/inte.1120.0626|The study that introduced strokes gained.
+@ ufc
+book|ufc|1|A Fighter's Heart|Sheridan, Sam|2007|Atlantic Monthly Press||A writer trains with fighters around the world to find out why they do it.
+book|ufc|1|Blood in the Cage|Wertheim, L. Jon|2009|Houghton Mifflin||How the sport grew from a banned spectacle to a business.
+book|ufc|2|The Professor in the Cage|Gottschall, Jonathan|2015|Penguin Press||An English teacher learns to fight, and asks why people watch.
+book|ufc|2|Total MMA: Inside Ultimate Fighting|Snowden, Jonathan|2008|ECW Press||The early history, from Japan and Brazil to Las Vegas.
+@ hub
+book|hub|1|Scorecasting|Moskowitz, Tobias J.; Wertheim, L. Jon|2011|Crown Archetype||Why home teams win and other sports beliefs, tested with data.
+book|hub|2|Mathletics|Winston, Wayne L.|2009|Princeton University Press||How the math of baseball, basketball and football works, step by step.
+book|hub|2|The Success Equation: Untangling Skill and Luck|Mauboussin, Michael J.|2012|Harvard Business Review Press||How to tell how much of a result is skill.
+book|hub|1|The Signal and the Noise|Silver, Nate|2012|Penguin Press||Why some predictions work and most do not, with a long look at baseball.
+book|hub|3|The Rating of Chessplayers, Past and Present|Elo, Arpad E.|1978|Arco||The inventor of the Elo rating explains it.
+paper|hub,football|3|On the Probability of Winning a Football Game|Stern, Hal|1991|The American Statistician|10.1080/00031305.1991.10475798|How a point spread becomes a chance to win.
+paper|hub,basketball|3|A Brownian Motion Model for the Progress of Sports Scores|Stern, Hal S.|1994|Journal of the American Statistical Association|10.1080/01621459.1994.10476851|How a lead and the time left become a chance. The lab's live chances build on it.
+paper|hub|3|Verification of Forecasts Expressed in Terms of Probability|Brier, Glenn W.|1950|Monthly Weather Review|10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2|The score the lab uses to grade its own forecasts.
+paper|hub|3|How often does the best team win? A unified approach to understanding randomness in North American sport|Lopez, Michael J.; Matthews, Gregory J.; Baumer, Benjamin S.|2018|The Annals of Applied Statistics|10.1214/18-AOAS1165|Compares luck across four big leagues.

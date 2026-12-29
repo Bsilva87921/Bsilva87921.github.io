@@ -1,0 +1,108 @@
+# Recommended reads. kind|subjects|level|title|authors|year|publisher or journal|id|why, in one plain sentence
+# kind: book, paper (id = doi), web (id = address, free to read), free (a book that is free to read at the address in id)
+# level: 1 start here, 2 next, 3 for the curious. Everything here is checked against library and publisher records by pipeline/reads/check.py
+# before the build takes it in (reads-ok.json).
+@ econ
+book|econ|1|Naked Economics|Wheelan, Charles|2002|W. W. Norton||The whole subject without a single graph, told with everyday examples.
+book|econ|1|The Undercover Economist|Harford, Tim|2005|Oxford University Press||Why coffee costs what it does, and other everyday questions answered by an economist.
+book|econ,wealth|2|GDP: A Brief but Affectionate History|Coyle, Diane|2014|Princeton University Press||A short story of the number on this page: who invented it, what it counts and what it misses.
+book|econ,fin|2|This Time Is Different|Reinhart, Carmen M.; Rogoff, Kenneth S.|2009|Princeton University Press||Eight centuries of debt crises and bank runs, and how alike they look.
+web|econ|1|The Fed Explained: What the Central Bank Does|Board of Governors of the Federal Reserve System|2021|Federal Reserve|https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm|The central bank explains its own job: rates, banks and money.
+web|econ|2|The Economy|CORE Econ|2017|CORE Econ|https://www.core-econ.org/the-economy/|A full university textbook with charts to play with, free to read.
+web|econ|2|World Economic Outlook|International Monetary Fund|2026|International Monetary Fund|https://www.imf.org/en/Publications/WEO|The forecasts used on this page, with the reasons behind them.
+paper|econ|3|Discretion versus policy rules in practice|Taylor, John B.|1993|Carnegie-Rochester Conference Series on Public Policy|10.1016/0167-2231(93)90009-L|The paper that gave the Taylor rule its name. The interest rate tool here uses it.
+paper|econ|3|Predicting U.S. Recessions: Financial Variables as Leading Indicators|Estrella, Arturo; Mishkin, Frederic S.|1998|Review of Economics and Statistics|10.1162/003465398557320|Why the yield curve became the best known recession signal.
+@ fin
+book|fin|1|The Little Book of Common Sense Investing|Bogle, John C.|2007|Wiley||The case for owning the whole market at low cost, by the man who built the first index fund for everyone.
+book|fin|1|A Random Walk Down Wall Street|Malkiel, Burton G.|1973|W. W. Norton||Why beating the market is so hard, and what to do instead.
+book|fin|2|The Intelligent Investor|Graham, Benjamin|1949|Harper & Brothers||The classic on patience, value and keeping a margin of safety.
+book|fin|2|Irrational Exuberance|Shiller, Robert J.|2000|Princeton University Press||How bubbles grow, from the economist whose valuation measure this page uses.
+book|fin,hub|2|Against the Gods: The Remarkable Story of Risk|Bernstein, Peter L.|1996|Wiley||How people learned to put a number on risk.
+web|fin|1|Introduction to Investing|U.S. Securities and Exchange Commission|2026|Investor.gov|https://www.investor.gov/introduction-investing|The basics from the public body that oversees US markets, with nothing to sell.
+paper|fin|3|Portfolio Selection|Markowitz, Harry|1952|The Journal of Finance|10.1111/j.1540-6261.1952.tb01525.x|The start of modern portfolio theory: look at how investments move together.
+paper|fin|3|Common risk factors in the returns on stocks and bonds|Fama, Eugene F.; French, Kenneth R.|1993|Journal of Financial Economics|10.1016/0304-405X(93)90023-5|Where the size and value factors on this page come from.
+paper|fin|3|Generalized autoregressive conditional heteroskedasticity|Bollerslev, Tim|1986|Journal of Econometrics|10.1016/0304-4076(86)90063-1|The volatility model behind the forecasts of market swings.
+@ comm
+book|comm|1|Material World|Conway, Ed|2023|Alfred A. Knopf||Six materials that hold up modern life: sand, salt, iron, copper, oil and lithium.
+book|comm|1|The World for Sale|Blas, Javier; Farchy, Jack|2021|Oxford University Press||The little known traders who move the world's oil, metal and grain.
+book|comm|2|The Prize|Yergin, Daniel|1990|Simon & Schuster||The history of oil, and of the power that came with it.
+web|comm|1|Energy Explained|U.S. Energy Information Administration|2026|U.S. Energy Information Administration|https://www.eia.gov/energyexplained/|Where oil, gas and electricity come from and what they are used for, in plain words.
+web|comm|2|Mineral Commodity Summaries|U.S. Geological Survey|2026|U.S. Geological Survey|https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries|Two pages on every mineral: who digs it, who buys it and how much is left.
+paper|comm,ag|3|Identifying Supply and Demand Elasticities of Agricultural Commodities: Implications for the US Ethanol Mandate|Roberts, Michael J.; Schlenker, Wolfram|2013|American Economic Review|10.1257/aer.103.6.2265|The price reactions used in the supply shock tool.
+@ wx
+book|wx|1|The Weather Machine|Blum, Andrew|2019|Ecco||How the world works together to make the forecast on your phone.
+book|wx|1|What We Know about Climate Change|Emanuel, Kerry|2007|MIT Press||A leading scientist sums it up in about a hundred small pages.
+book|wx|2|The Thinking Person's Guide to Climate Change|Henson, Robert|2014|American Meteorological Society||The evidence, the doubts and the choices, clearly laid out.
+free|wx,comm|2|Sustainable Energy: Without the Hot Air|MacKay, David J. C.|2008|UIT Cambridge|https://www.withouthotair.com/|Adds up what clean energy could supply, with simple sums anyone can check. Free online.
+web|wx|2|Climate Change 2023: Synthesis Report|Intergovernmental Panel on Climate Change|2023|Intergovernmental Panel on Climate Change|https://www.ipcc.ch/report/ar6/syr/|What thousands of studies say together. Start with the summary for policymakers.
+paper|wx|3|The quiet revolution of numerical weather prediction|Bauer, Peter; Thorpe, Alan; Brunet, Gilbert|2015|Nature|10.1038/nature14956|How forecasts gained about one day of skill every ten years.
+@ ag
+book|ag|1|The Omnivore's Dilemma|Pollan, Michael|2006|Penguin Press||Follows four meals back to the fields they came from.
+book|ag,comm|1|How the World Really Works|Smil, Vaclav|2022|Viking||How food, energy and materials really get made, in numbers.
+book|ag|2|An Edible History of Humanity|Standage, Tom|2009|Walker||Ten thousand years of history, told through food.
+book|ag,hunger|2|The Wizard and the Prophet|Mann, Charles C.|2018|Alfred A. Knopf||Two scientists, two answers to one question: how do we feed ten billion people?
+web|ag|1|Crop Yields|Ritchie, Hannah; Rosado, Pablo; Roser, Max|2022|Our World in Data|https://ourworldindata.org/crop-yields|How much more an acre gives than it used to, country by country.
+paper|ag|3|Solutions for a cultivated planet|Foley, Jonathan A.; Ramankutty, Navin; Brauman, Kate A.|2011|Nature|10.1038/nature10452|How the world could double its food and shrink farming's footprint.
+@ hunger
+book|hunger|1|Enough: Why the World's Poorest Starve in an Age of Plenty|Thurow, Roger; Kilman, Scott|2009|PublicAffairs||Two reporters show how policy, more than nature, leaves people hungry.
+book|hunger|2|Famine: A Short History|Ó Gráda, Cormac|2009|Princeton University Press||What famines have in common, and why they have become rarer.
+book|hunger|2|Mass Starvation: The History and Future of Famine|de Waal, Alex|2017|Polity||Why today's famines are nearly always made by people.
+book|hunger|3|Poverty and Famines|Sen, Amartya|1981|Oxford University Press||The book that showed people can starve while there is food to buy.
+book|hunger,wealth,econ|1|Poor Economics|Banerjee, Abhijit V.; Duflo, Esther|2011|PublicAffairs||How families on two dollars a day really decide, from two Nobel winners.
+web|hunger|2|The State of Food Security and Nutrition in the World|FAO; IFAD; UNICEF; WFP; WHO|2025|Food and Agriculture Organization of the United Nations|https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-food-security-and-nutrition-in-the-world/en|The yearly count of hunger by five United Nations agencies.
+web|hunger|1|Hunger and Undernourishment|Ritchie, Hannah; Rosado, Pablo; Roser, Max|2023|Our World in Data|https://ourworldindata.org/hunger-and-undernourishment|The main numbers on hunger, each with a chart and a plain explanation.
+@ wealth
+book|wealth,hub|1|Factfulness|Rosling, Hans; Rosling, Ola; Rosling Rönnlund, Anna|2018|Flatiron Books||Ten habits that make the world look worse than the data says.
+book|wealth|1|The Great Escape: Health, Wealth, and the Origins of Inequality|Deaton, Angus|2013|Princeton University Press||How much of the world escaped poverty and early death, and who was left behind.
+book|wealth|2|Global Inequality: A New Approach for the Age of Globalization|Milanovic, Branko|2016|Harvard University Press||Who gained from globalization and who did not, in one famous chart.
+book|wealth|3|Capital in the Twenty-First Century|Piketty, Thomas|2013|Harvard University Press||Two centuries of data on who owns what.
+book|wealth|2|Inequality: What Can Be Done?|Atkinson, Anthony B.|2015|Harvard University Press||Fifteen proposals from the economist who built much of the field.
+paper|wealth|3|Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States|Chetty, Raj; Hendren, Nathaniel; Kline, Patrick; Saez, Emmanuel|2014|The Quarterly Journal of Economics|10.1093/qje/qju022|How much a child's chances depend on the place it grows up in.
+web|wealth|2|World Inequality Report 2022|Chancel, Lucas; Piketty, Thomas; Saez, Emmanuel; Zucman, Gabriel|2022|World Inequality Lab|https://wir2022.wid.world/|The state of income and wealth in every region, free to read.
+@ tech
+book|tech|1|Chip War|Miller, Chris|2022|Scribner||How tiny chips became the most fought-over product in the world.
+book|tech|1|The Innovators|Isaacson, Walter|2014|Simon & Schuster||The people behind the computer and the internet, who mostly worked in teams.
+book|tech|1|Artificial Intelligence: A Guide for Thinking Humans|Mitchell, Melanie|2019|Farrar, Straus and Giroux||What AI can and cannot do, from a scientist who has worked on it for decades.
+book|tech|2|The Innovator's Dilemma|Christensen, Clayton M.|1997|Harvard Business School Press||Why good companies miss the next big thing.
+web|tech|2|The AI Index Report|Stanford Institute for Human-Centered Artificial Intelligence|2026|Stanford University|https://hai.stanford.edu/ai-index|The yearly check-up on AI: what it can do, what it costs and who uses it.
+paper|tech|3|Statistical Basis for Predicting Technological Progress|Nagy, Béla; Farmer, J. Doyne; Bui, Quan M.; Trancik, Jessika E.|2013|PLOS ONE|10.1371/journal.pone.0052669|Tests which simple rule predicts falling prices best. Free to read.
+paper|tech|3|Cramming More Components Onto Integrated Circuits|Moore, Gordon E.|1998|Proceedings of the IEEE|10.1109/JPROC.1998.658762|The 1965 article behind Moore's law, reprinted.
+@ conflict
+book|conflict|1|Why We Fight: The Roots of War and the Paths to Peace|Blattman, Christopher|2022|Viking||Why most rivals do not go to war, and the five reasons some do.
+book|conflict|2|The Better Angels of Our Nature|Pinker, Steven|2011|Viking||The case that violence has fallen over the long run.
+book|conflict|2|Only the Dead: The Persistence of War in the Modern Age|Braumoeller, Bear F.|2019|Oxford University Press||The case against that view, with the same kind of data. Read both.
+free|conflict|3|On War|Clausewitz, Carl von|1832|Project Gutenberg|https://www.gutenberg.org/ebooks/1946|The classic on war as politics by other means. Free online.
+web|conflict|1|Global Trends|UNHCR|2026|United Nations High Commissioner for Refugees|https://www.unhcr.org/global-trends|How many people had to flee, from where and to where.
+paper|conflict|3|Armed Conflict 1946-2001: A New Dataset|Gleditsch, Nils Petter; Wallensteen, Peter; Eriksson, Mikael; Sollenberg, Margareta; Strand, Håvard|2002|Journal of Peace Research|10.1177/0022343302039005007|The start of the count of wars used on this page.
+paper|conflict|3|Measuring Geopolitical Risk|Caldara, Dario; Iacoviello, Matteo|2022|American Economic Review|10.1257/aer.20191823|How newspaper words become the tension index shown here.
+@ pol
+book|pol|1|How Democracies Die|Levitsky, Steven; Ziblatt, Daniel|2018|Crown||How elected leaders have weakened democracy from the inside, in many countries.
+book|pol|1|On Democracy|Dahl, Robert A.|1998|Yale University Press||What the word means and what it needs, in a short and clear book.
+book|pol|2|The Dictator's Handbook|Bueno de Mesquita, Bruce; Smith, Alastair|2011|PublicAffairs||A blunt theory of how anybody stays in power.
+book|pol|3|Democracy for Realists|Achen, Christopher H.; Bartels, Larry M.|2016|Princeton University Press||What studies say about how people really vote.
+free|pol|2|The Federalist Papers|Hamilton, Alexander; Madison, James; Jay, John|1788|Project Gutenberg|https://www.gutenberg.org/ebooks/1404|The arguments for the US Constitution, by the people who made them. Free online.
+web|pol|2|Democracy Report|V-Dem Institute|2026|University of Gothenburg|https://www.v-dem.net/publications/democracy-reports/|The yearly report behind the democracy scores on this page.
+paper|pol|3|Measuring Economic Policy Uncertainty|Baker, Scott R.; Bloom, Nicholas; Davis, Steven J.|2016|The Quarterly Journal of Economics|10.1093/qje/qjw024|How uncertainty about policy is counted from newspapers.
+@ health
+book|health|1|The Emperor of All Maladies|Mukherjee, Siddhartha|2010|Scribner||The life story of cancer, and of the people who fought it.
+book|health|1|Being Mortal|Gawande, Atul|2014|Metropolitan Books||A surgeon on aging, and on what medicine is for.
+book|health|1|Bad Science|Goldacre, Ben|2008|Fourth Estate||How to spot a health claim that does not hold up.
+book|health|2|The Great Influenza|Barry, John M.|2004|Viking||The 1918 pandemic, and how science was built around it.
+book|health,hub|2|The Rules of Contagion|Kucharski, Adam|2020|Basic Books||Why things spread and why they stop, from flu to rumors.
+web|health|2|World health statistics|World Health Organization|2026|World Health Organization|https://www.who.int/data/gho/publications/world-health-statistics|The yearly health check of the world, country by country.
+paper|health|3|A contribution to the mathematical theory of epidemics|Kermack, William Ogilvy; McKendrick, A. G.|1927|Proceedings of the Royal Society of London. Series A|10.1098/rspa.1927.0118|The equations behind the outbreak simulator.
+@ pulse
+book|pulse,hub|1|Superforecasting: The Art and Science of Prediction|Tetlock, Philip E.; Gardner, Dan|2015|Crown||What the best forecasters do differently, from a tournament with thousands of people.
+book|pulse,fin|2|The Black Swan|Taleb, Nassim Nicholas|2007|Random House||Why rare events matter so much, and why we never see them coming.
+book|pulse|2|The Precipice|Ord, Toby|2020|Hachette Books||The biggest risks to humanity, one by one, with honest odds.
+web|pulse|1|Global Risks Report|World Economic Forum|2026|World Economic Forum|https://www.weforum.org/publications/series/global-risks-report/|What a thousand experts worry about most, each January.
+@ hub
+book|hub|1|The Art of Statistics|Spiegelhalter, David|2019|Basic Books||Learning from data, one real question at a time.
+book|hub|1|How to Lie with Statistics|Huff, Darrell|1954|W. W. Norton||A short and funny guide to the tricks. Knowing them protects you.
+book|hub|1|Naked Statistics|Wheelan, Charles|2013|W. W. Norton||The ideas behind the numbers, without the formulas.
+book|hub,pulse|2|The Signal and the Noise|Silver, Nate|2012|Penguin Press||Why some predictions work and most do not.
+book|hub|2|Thinking, Fast and Slow|Kahneman, Daniel|2011|Farrar, Straus and Giroux||How our minds jump to conclusions, and how to slow down.
+book|hub|2|The Visual Display of Quantitative Information|Tufte, Edward R.|1983|Graphics Press||The classic on honest and beautiful charts.
+free|hub|1|OpenIntro Statistics|Diez, David; Çetinkaya-Rundel, Mine; Barr, Christopher D.|2019|OpenIntro|https://www.openintro.org/book/os/|A full first course in statistics. Free to download.
+free|hub|3|Forecasting: Principles and Practice|Hyndman, Rob J.; Athanasopoulos, George|2021|OTexts|https://otexts.com/fpp3/|How the kind of forecast on these pages is made and tested. Free online.
+free|hub,tech|3|An Introduction to Statistical Learning|James, Gareth; Witten, Daniela; Hastie, Trevor; Tibshirani, Robert|2013|Springer|https://www.statlearning.com/|Machine learning explained by the people who shaped it. Free to download.
