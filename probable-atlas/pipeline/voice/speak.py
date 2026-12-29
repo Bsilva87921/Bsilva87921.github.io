@@ -54,9 +54,23 @@ def keep(o, w, sr):
 
 
 lim = 0.5 if LG in ('zh', 'ja', 'ko', 'hi', 'ar') else 0.22; L.sort(key=lambda o: (o['r'], len(o['s']))); T1 = time.time(); bad = []
-for b in range(0, len(L), BS):
+# A long line needs a lot of memory, so lines are read together only while they are short. If a group still brings this process down, the
+# next try (the workflow starts it again) reads that group one by one, and leaves out a line that brings it down on its own.
+STATE, PART = f'{OUT}/_state.json', f'{OUT}/_part.json'
+try: D.update(json.load(open(PART)))
+except Exception: pass
+try: Z = json.load(open(STATE))
+except Exception: Z = dict(now=[], solo=[], skip=[])
+if Z['now']: Z['skip' if len(Z['now']) == 1 else 'solo'] += Z['now']; print('this group brought the last try down:', Z['now'], flush=True); Z['now'] = []
+seen = set(D) | set(Z['skip']) | set(Z.get('bad', [])); L = [o for o in L if o['i'] not in seen]; WIDE = 3 if LG in ('zh', 'ja', 'ko') else 1; groups, n0 = [], len(D)
+for o in L:
+    k = len(o['s']) * WIDE; g = groups[-1] if groups else None
+    if g and o['i'] not in Z['solo'] and not g[0]['i'] in Z['solo'] and len(g) < BS and max(k, max(len(x['s']) * WIDE for x in g)) * (len(g) + 1) <= 1300: g.append(o)
+    else: groups.append([o])
+def state(ids): Z['now'] = ids; json.dump(Z, open(STATE, 'w'))
+for b, G in enumerate(groups):
     if (time.time() - T0) / 60 > MINS: print('time is up', flush=True); break
-    G = L[b:b + BS]
+    state([o['i'] for o in G])
     try: w, sr = read([o['s'] for o in G])
     except Exception as e: print('failed', repr(e)[:200], flush=True); continue
     for o, x in zip(G, w):
@@ -68,7 +82,9 @@ for b in range(0, len(L), BS):
                 except Exception: continue
                 if e2 < e: x, e = y[0], e2
                 if e <= lim: break
-        if e > lim * 1.9: bad.append((round(e, 2), o['s'][:80])); continue
+        if e > lim * 1.9: bad.append((round(e, 2), o['s'][:80])); Z.setdefault('bad', []).append(o['i']); continue
         keep(o, x, sr); F += e
-    if (b // BS) % 4 == 3 or b + BS >= len(L): print(f'{len(D)}/{len(L)} clips, {sum(D.values()) / 60:.1f} min of speech, {(time.time() - T1) / max(1, sum(D.values())):.1f} s of work for each second, mean mismatch {F / max(1, len(D)):.3f}', flush=True); json.dump(D, open(f'{OUT}/_part.json', 'w'))
-json.dump(D, open(f'{OUT}/_part.json', 'w')); print('left out:', bad[:10])
+    json.dump(D, open(PART, 'w'))
+    if b % 6 == 5 or b == len(groups) - 1:
+        import resource; s = sum(v for k, v in D.items() if k in {o['i'] for o in L}); print(f'{len(D) - n0}/{len(L)} clips, {s / 60:.1f} min of speech, {(time.time() - T1) / max(1, s):.1f} s of work for each second, mean mismatch {F / max(1, len(D) - n0):.3f}, {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.1f} GB at most', flush=True)
+state([]); json.dump(D, open(PART, 'w')); print('left out:', bad[:10])
