@@ -14,13 +14,14 @@ const DECK = (() => {
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
   let X = null;
   /* o: label, noun ("insight"), n, start, mod(i), slide(i) -> html, title(i), dur(i) -> ms (0: the slide keeps its own time), top (html for more
-     buttons), act(name, button, i), show(i, el), hide(i, el), pause(on), end {title, text, html}, cls, closed() */
+     buttons), act(name, button, i), show(i, el), hide(i, el), pause(on), end {title, text, html}, cls, closed(), head (html under the title row), mid(i) (buttons
+     between Back and Next) */
   function open(o) {
     if (X) close(true); if (!o.n) return null; const N = o.n + (o.end ? 1 : 0), el = document.createElement('div'), few = o.n <= 24;
     el.className = 'dk ' + (o.cls || ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.label);
     el.innerHTML = `<div class="dk-bg" aria-hidden="true"></div>
       <div class="dk-h"><div class="dk-d${few ? '' : ' one'}" aria-hidden="true">${few ? Array.from({ length: o.n }, (_, i) => `<i data-to="${i}"><b></b></i>`).join('') : '<i><b></b></i>'}</div>
-        <div class="dk-t">${SUITE.mark}<span class="dk-l">${esc(o.label)}</span>${o.top || ''}<button type="button" class="rf-b" data-dk="help" aria-label="Show how to move around">${SUITE.ui('help')}</button><button type="button" class="rf-b" data-dk="pause" aria-label="Pause">${SUITE.ui('pause')}</button><button type="button" class="rf-b" data-dk="close" aria-label="Close">${SUITE.ui('x')}</button></div></div>
+        <div class="dk-t">${SUITE.mark}<span class="dk-l">${esc(o.label)}</span>${o.top || ''}<button type="button" class="rf-b" data-dk="help" aria-label="Show how to move around">${SUITE.ui('help')}</button><button type="button" class="rf-b" data-dk="pause" aria-label="Pause">${SUITE.ui('pause')}</button><button type="button" class="rf-b" data-dk="close" aria-label="Close">${SUITE.ui('x')}</button></div>${o.head || ''}</div>
       <div class="dk-s" tabindex="-1" aria-roledescription="carousel">${Array.from({ length: N }, (_, i) => `<article class="rf-c${i === o.n ? ' dk-end' : ''}" data-i="${i}" role="group" aria-label="${i === o.n ? 'The end' : `${i + 1} of ${o.n}`}"${i < o.n ? ` style="${SUITE.vars(o.mod(i))}"` : ''}></article>`).join('')}</div>
       <button type="button" class="dk-e l" data-dk="prev" tabindex="-1" aria-hidden="true">${SUITE.ui('left')}</button><button type="button" class="dk-e r" data-dk="next" tabindex="-1" aria-hidden="true">${SUITE.ui('right')}</button>
       <div class="dk-n"><button type="button" class="dk-b" data-dk="prev">${SUITE.ui('left')}<span>Back</span></button><div class="dk-m"><b id="dkN"></b><small id="dkX"></small></div><button type="button" class="dk-b" data-dk="next"><span>Next</span>${SUITE.ui('right')}</button></div>
@@ -41,7 +42,7 @@ const DECK = (() => {
   function on(i) {
     const p = X.i; if (p >= 0 && p < X.n && X.o.hide) X.o.hide(p, X.C[p]); X.i = i; X.t0 = performance.now(); X.p = 0; [i, i + 1, i - 1].forEach(fill); if (X.o.lean) X.C.forEach((_, j) => { if (Math.abs(j - i) > 2) empty(j); });
     X.C.forEach((c, j) => { c.classList.toggle('on', j === i); c.inert = j !== i; }); if (X.few) X.el.querySelectorAll('.dk-d i').forEach((d, j) => { d.classList.toggle('past', j < i); d.classList.toggle('now', j === i); d.firstChild.style.width = ''; });
-    const last = i >= X.n - 1, en = i === X.n; X.el.querySelector('#dkN').textContent = en ? 'The end' : `${i + 1} of ${X.n}`;
+    const last = i >= X.n - 1, en = i === X.n; if (X.o.mid) X.el.querySelector('.dk-m').innerHTML = `<b id="dkN"></b><small id="dkX"></small>${en ? '' : `<div class="dk-a">${X.o.mid(i)}</div>`}`; X.el.querySelector('#dkN').textContent = en ? 'The end' : `${i + 1} of ${X.n}`;
     const nx = en ? '' : last ? (X.o.end ? 'Last one' : '') : 'Next: ' + X.o.title(i + 1); X.el.querySelector('#dkX').textContent = SWIPE.known || fine() ? nx : en ? 'Swipe right to go back' : i === 0 ? 'Swipe left for the next' : 'Swipe left or right';
     X.el.querySelectorAll('[data-dk="prev"]').forEach(b => { b.disabled = i === 0; }); X.el.querySelectorAll('[data-dk="next"]').forEach(b => { b.disabled = i === X.N - 1; }); X.el.classList.toggle('at-end', en);
     if (!en) { X.el.querySelector('.dk-bg').style.backgroundImage = `url(${SUITE.blur(X.o.mod(i))})`; X.el.querySelector('#dkA').textContent = `${i + 1} of ${X.n}. ${X.o.title(i)}`; if (X.o.show) X.o.show(i, X.C[i]); } if (window.HAPTIC && p >= 0) HAPTIC.tick();
@@ -60,7 +61,7 @@ const DECK = (() => {
   function got() { if (!X.co) return; X.co = false; SWIPE.mark('deck'); X.el.classList.remove('teach'); X.el.querySelector('.dk-co').hidden = true; X.t0 = performance.now(); if (X.o.pause) X.o.pause(X.pz); }
   function click(e) {
     const t = e.target.closest('[data-dk]'); if (t) { const a = t.dataset.dk; if (a === 'close') close(); else if (a === 'pause') pause(!X.pz); else if (a === 'prev') to(X.i - 1); else if (a === 'next') to(X.i + 1); else if (a === 'help') X.co ? got() : coach(); else if (a === 'got') got(); else if (a === 'again') to(0); else X.o.act(a, t, X.i); return; }
-    const d = e.target.closest('[data-to]'); if (d) { to(+d.dataset.to); return; } if (X.skip) { X.skip = false; return; }
+    const d = e.target.closest('[data-to]'); if (d) { to(+d.dataset.to); return; } if (e.target.closest('.dk-h,.dk-n')) return; if (X.skip) { X.skip = false; return; }
     const c = e.target.closest('.rf-c'); if (!c) { if (e.target === X.el || e.target.classList.contains('dk-bg') || e.target === X.S) close(); return; } if (e.target.closest('button,a,input,select,[data-own]')) return;
     const j = +c.dataset.i; if (j !== X.i) { to(j); return; } const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x < 0.3) to(X.i - 1); else if (x > 0.7) to(X.i + 1); else if (X.co) got(); else pause(!X.pz);
   }
@@ -68,7 +69,7 @@ const DECK = (() => {
     const k = e.key, inp = e.target.closest('input,select,textarea'); if (k === 'Escape') { e.stopPropagation(); if (X.co) got(); else close(); return; } if (inp) return;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); to(X.i + 1); } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); to(X.i - 1); } else if (k === 'Home') { e.preventDefault(); to(0); } else if (k === 'End') { e.preventDefault(); to(X.n - 1); }
     else if (k === ' ' && !e.target.closest('button,a')) { e.preventDefault(); if (X.co) got(); else pause(!X.pz); }
-    else if (k === 'Tab') { const f = [...X.el.querySelectorAll(X.co ? '.dk-co button' : '.dk-h button,.rf-c.on button,.rf-c.on a[href],.rf-c.on iframe,.dk-n button')].filter(x => x.offsetParent && !x.disabled); if (!f.length) return; const j = f.indexOf(document.activeElement); e.preventDefault(); f[(j + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus({ preventScroll: true }); }
+    else if (k === 'Tab') { const f = [...X.el.querySelectorAll(X.co ? '.dk-co button' : '.dk-h button,.dk-h select,.rf-c.on button,.rf-c.on a[href],.rf-c.on iframe,.dk-n button')].filter(x => x.offsetParent && !x.disabled); if (!f.length) return; const j = f.indexOf(document.activeElement); e.preventDefault(); f[(j + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus({ preventScroll: true }); }
   }
   /* fingers and mice: the browser scrolls sideways itself; a downward pull closes, a long press holds, a mouse can drag */
   function hands(S) {
@@ -89,6 +90,6 @@ const DECK = (() => {
     if (!X) return; const x = X; if (x.i >= 0 && x.i < x.n && x.o.hide) x.o.hide(x.i, x.C[x.i]); X = null; cancelAnimationFrame(x.raf); removeEventListener('resize', fit); if (x.cw) { const w = x.cw; x.cw = null; w.onclose = null; w.destroy(); }
     document.documentElement.classList.remove('kx-lock'); x.el.classList.add('bye'); setTimeout(() => x.el.remove(), now ? 0 : 220); if (x.o.closed) x.o.closed(); if (!now && x.back && x.back.focus) try { x.back.focus({ preventScroll: true }); } catch (e) { /* gone */ }
   }
-  return { open, close, to, next: () => X && next(), pause, redraw: i => { if (!X) return; delete X.C[i].dataset.in; fill(i); }, progress: p => { if (X) X.p = p; }, get el() { return X && X.el; }, get i() { return X ? X.i : -1; }, get paused() { return !X || still(); }, get isOpen() { return !!X; } };
+  return { open, close, to, next: () => X && next(), pause, redraw: i => { if (!X) return; delete X.C[i].dataset.in; fill(i); }, progress: p => { if (X) X.p = p; }, get el() { return X && X.el; }, get i() { return X ? X.i : -1; }, get paused() { return !X || still(); }, get isOpen() { return !!X; }, get coaching() { return !!(X && X.co); }, mid: () => { if (X && X.o.mid && X.i < X.n) { const a = X.el.querySelector('.dk-a'); if (a) a.innerHTML = X.o.mid(X.i); } } };
 })();
 window.DECK = DECK;

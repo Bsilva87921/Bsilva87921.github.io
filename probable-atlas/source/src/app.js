@@ -1,5 +1,5 @@
 /* Probable Atlas, Economics: app shell (routing, scope, module nav, country drawer, events). */
-const TABS = [['live', 'Now'], ['news', 'News'], ['indicators', 'Explore'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['history', 'History'], ['how', 'How it works']];
+const TABS = [['live', 'Now'], ['news', 'News'], ['indicators', 'Explore'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-econ-v1', { scope: 'WLD', tab: 'live', mapInd: 'g', indGrp: 'Growth & size', indFilter: 'top40', usSeries: 'UNRATE', usRange: '10', cSeries: 'imf:NGDP_RPCH', recModel: 'classic', wiIso: 'CHN' }, ['tab', 'scope', 'mapInd', 'indGrp', 'indFilter', 'usRange', 'recModel', 'usSeries', 'cSeries', 'wiIso']);
 
 const APP = (() => {
@@ -25,7 +25,7 @@ const APP = (() => {
     syncScopeUI();
     let html = '';
     try {
-      html = STATE.tab === 'live' ? V.live(STATE) : STATE.tab === 'news' ? '<div id="newsHost"></div>' : STATE.tab === 'indicators' ? VI.view(STATE) : STATE.tab === 'models' ? VM.view(STATE) : STATE.tab === 'whatif' ? VW.view(STATE) : STATE.tab === 'recs' ? VR.view(STATE) : STATE.tab === 'history' ? VH.view(STATE) : VH.how();
+      html = STATE.tab === 'live' ? V.live(STATE) : STATE.tab === 'news' ? VID.section('econ', 'news') + '<div id="newsHost"></div>' : STATE.tab === 'learn' ? LUI.tab('econ') : STATE.tab === 'indicators' ? VI.view(STATE) : STATE.tab === 'models' ? VM.view(STATE) : STATE.tab === 'whatif' ? VW.view(STATE) : STATE.tab === 'recs' ? VR.view(STATE) : STATE.tab === 'history' ? VH.view(STATE) : VH.how();
     } catch (e) { console.error(e); html = `<div class="card empty">Something went wrong building this view (${esc(e.message)}). Try another tab or scope.</div>`; }
     main.innerHTML = html;
     C.mount(main); C.gc(); T.gc();
@@ -114,7 +114,7 @@ const APP = (() => {
     CH.init(GUIDEA.wrap('econ', ECHAT.adapter(), { can: 'any of 190 economies, the US recession and inflation models, forecasts and what-if scenarios', own: q => !!ECHAT.indicatorOf(q) || ECHAT.scenario(q), foot: 'Answers come from World Bank, IMF and Federal Reserve data and the models on this page.' }), STATE);
     try { FX.init(STATE); } catch (e) { console.error(e); }
     try { EX.init(STATE); } catch (e) { console.error(e); }
-    render(true);
+    render(true); SUITE.landed(STATE.tab);
   }
   return { start, render, openCountry, go };
 })();

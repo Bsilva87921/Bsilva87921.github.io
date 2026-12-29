@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Pack the rendered pictures for the web: AVIF and WebP at two widths each, a tiny blurred copy for instant paint, and the
-guide's portrait. Usage: pack.py <renders dir> [fallback dir]  ->  ../../../pics/ and ../../src/kit-pics.js"""
+guide's portrait. Usage: pack.py <renders dir> [fallback dir]  ->  ../../../pics/ and ../../src/kit-pics.js
+ONLY="learn hub" packs just those and keeps the rest."""
 import base64, io, json, os, sys
 from PIL import Image, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, '..', '..', '..', 'pics'); JS = os.path.join(H, '..', '..', 'src', 'kit-pics.js')
-NAMES = 'econ fin comm wx ag hunger wealth tech conflict pol health pulse home hub mercator'.split()
+NAMES = 'econ fin comm wx ag hunger wealth tech conflict pol health pulse home hub learn mercator'.split(); ONLY = os.environ.get('ONLY', '').split()
 dirs = sys.argv[1:]; os.makedirs(OUT, exist_ok=True); blur, tot, missing = {}, 0, []
+if ONLY: t = open(JS).read(); blur = json.loads(t[t.index('= ') + 2:].strip().rstrip(';')); NAMES = ONLY
 def find(k, s):
     for d in dirs:
         p = os.path.join(d, f'{k}-{s}.png')

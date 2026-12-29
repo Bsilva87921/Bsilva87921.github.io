@@ -1,0 +1,459 @@
+# What each measure means. modules ~ name pattern ~ glossary terms ~ how to read it. The first match wins. $1 is the first group.
+@ econ
+^US trade balance ~ Trade balance ~ Exports minus imports for the month. Below zero, the country bought more from abroad than it sold.
+^US federal debt ~ Debt-to-GDP ratio; Government debt ~ What the federal government owes, set against one year of output. At 100%, the debt equals a full year of GDP.
+^US federal surplus ~ Budget deficit; Budget surplus ~ Below zero, the government spent more than it collected that year.
+^US federal interest ~ Interest outlays ~ What the government pays in interest in a year, set against output. It rises with the debt and with interest rates.
+^US real GDP growth ~ Real GDP; Annualized rate ~ Growth in the quarter, written as if that pace lasted a whole year.
+^US real GDP ~ Real GDP; Real terms ~ The value of everything the country produced, with price rises taken out.
+^US potential GDP ~ Potential output ~ What the economy could produce without overheating, as the Congressional Budget Office estimates it.
+GDPNow ~ Nowcast; Real GDP ~ A running estimate of growth in the current quarter. It moves as new data arrive and carries no human judgment.
+^US real consumer spending ~ Consumer spending; Real terms ~ What households bought, with price rises taken out. It is about two thirds of the US economy.
+^US real personal income ~ Income; Real terms ~ Income from work and investments, without government payments and with price rises taken out. It helps to date recessions.
+^US industrial production ~ Industrial production; Index number ~ Output of factories, mines and utilities. A falling line often comes with a weak economy.
+^US capacity utilization ~ Capacity utilization ~ The share of factories, mines and utilities in use. High readings can push prices up; low ones mean idle plants.
+^US real retail sales ~ Retail sales; Real terms ~ Sales in shops, restaurants and online, with price rises taken out, so the line shows volumes.
+^US retail sales ~ Retail sales; Nominal ~ Sales in shops, restaurants and online in the dollars of the day, so price rises lift it too.
+^NBER recession ~ NBER; Recession ~ It reads 1 in recession months and 0 in all others.
+^US housing starts ~ Housing starts; Annualized rate ~ New homes on which building began, at a yearly pace. It turns early in the business cycle.
+^US building permits ~ Building permits; Leading indicator ~ Permission to build new homes, at a yearly pace. Permits come before starts, so they turn first.
+30-year mortgage ~ Mortgage rate ~ The average rate on a new 30-year home loan. Higher rates mean higher monthly payments on the same loan.
+^US home prices ~ Home price index; Index number ~ Prices of the same homes sold again and again, so changes in the mix of houses do not distort it.
+^US fed funds rate ~ Federal funds rate; Federal Reserve ~ The overnight rate the Federal Reserve steers. Most other US interest rates move with it.
+^US yield curve ~ Yield curve; Inverted yield curve ~ A long rate minus a short one. Below zero, the curve is upside down, which came before most US recessions since the 1960s.
+^US corporate credit spread ~ Credit spread ~ The extra yield companies pay above the government. It widens when lenders worry about losses.
+financial conditions ~ Financial conditions ~ Zero is average. Above zero, money is harder to get than usual; below zero, easier.
+^US (\d+-(?:month|year)) Treasury ~ Treasury yield; Treasury ~ What the US government pays to borrow for this long. It is the yardstick for other interest rates.
+^US unemployment rate ~ Unemployment rate ~ People without a job who looked for one in the past four weeks, as a share of the labor force. Lower is better.
+^US underemployment ~ Underemployment; Unemployment rate ~ The unemployed, plus people who gave up looking and those with part-time work who want full-time.
+^US nonfarm payrolls ~ Nonfarm payrolls ~ The number of jobs outside farming, counted from employers. The monthly change is the headline number of the jobs report.
+^US labor force participation ~ Labor force participation ~ The share of people aged 16 and over who work or look for work. Ageing lowers it over time.
+prime-age employment ~ Prime-age employment ~ The share of people aged 25 to 54 with a job. It avoids most effects of schooling and retirement.
+^US job openings ~ Job openings ~ Jobs employers were trying to fill at the end of the month. More openings per worker push wages up.
+^US average hourly earnings ~ Average hourly earnings; Nominal ~ Average pay per hour in the dollars of the day. Compare it with prices to see whether pay buys more.
+Sahm rule ~ Sahm rule; Recession ~ How far unemployment stands above its low of the past year. At 0.5 or more, a US recession has usually begun.
+natural rate of unemployment ~ Natural rate of unemployment ~ The unemployment that remains in a healthy economy, as the Congressional Budget Office estimates it.
+jobless claims ~ Initial jobless claims; Leading indicator ~ People who filed for unemployment benefits for the first time that week. It is one of the earliest signs of layoffs.
+consumer sentiment ~ Consumer sentiment ~ How households feel about their money and the economy. Below its average, people are gloomier than usual.
+^US oil price ~ WTI crude; Barrel ~ The price of a barrel of the main US grade of oil.
+trade-weighted dollar ~ Trade-weighted dollar; Exchange rate ~ The dollar against the currencies of the main US trading partners. A rise makes US exports dearer abroad and imports cheaper.
+money supply ~ Money supply ~ Cash, bank deposits and money market funds held by the public.
+expected inflation ~ Inflation expectations ~ The price rise that households expect over the next year. Central banks watch it, since expectations can feed on themselves.
+^US core CPI ~ Core inflation; Consumer price index ~ Consumer prices without food and energy, which jump around. It shows the underlying trend better.
+^US CPI ~ Consumer price index; Index number ~ What a fixed basket of goods and services costs, with 1982–84 as 100. Its yearly change is the inflation rate.
+^US core PCE ~ Core inflation; Personal consumption expenditures index ~ The Federal Reserve's preferred measure without food and energy. The goal for PCE inflation is 2% a year.
+^US PCE ~ Personal consumption expenditures index ~ The price measure that the Federal Reserve's 2% goal refers to.
+breakeven|forward inflation ~ Breakeven inflation; Inflation expectations ~ The average inflation that bond prices imply, from the gap between ordinary and inflation-protected Treasuries.
+^External debt ~ External debt ~ What a country's government, banks and companies owe to foreign lenders, set against national income.
+^Real interest rate ~ Real interest rate ~ The interest rate after inflation. Below zero, money borrowed is paid back in money that buys less.
+^Private credit ~ Private credit ~ Loans to households and companies, set against output. It shows how deep a country's banking is, and very fast growth can warn of trouble.
+^Government gross debt ~ Debt-to-GDP ratio; Government debt ~ Everything the government owes, set against one year of output.
+^Government net lending ~ Net lending; Budget deficit ~ Below zero, the government borrows; above zero, it saves.
+^Access to electricity ~ Electricity access ~ The share of people with electricity at home. Higher is better.
+^Real GDP per capita growth ~ GDP per person; Economic growth ~ Growth after taking out population growth, so it shows whether output per person is rising.
+^Real GDP growth ~ Economic growth; Real GDP ~ How much more an economy produced than the year before, with price rises taken out.
+^GDP per capita, PPP|^GDP per person ~ GDP per person; Purchasing power parity ~ Output per person, adjusted for what money buys in each country, so living standards can be compared.
+^GDP per capita ~ GDP per person ~ Output divided by population, at market exchange rates. It is an average and says nothing about who gets what.
+^Share of world GDP ~ Purchasing power parity; Gross domestic product (GDP) ~ The country's part of world output, adjusted for prices.
+^GDP, PPP ~ Purchasing power parity; Gross domestic product (GDP) ~ The size of the economy, adjusted for what money buys there.
+^Inflation, GDP deflator ~ GDP deflator; Inflation ~ Price change of everything produced in the country, wider than the consumer basket.
+^Inflation ~ Inflation ~ How fast consumer prices rise from a year earlier. Most large central banks aim for about 2%.
+^Youth unemployment ~ Youth unemployment ~ People aged 15 to 24 who want work and have none, as a share of all who work or look at that age.
+^Unemployment ~ Unemployment rate ~ People who want work and have none, as a share of the labor force.
+[Ll]abor force participation ~ Labor force participation ~ The share of people aged 15 and over who work or look for work.
+^Population growth ~ Population growth ~ The yearly change from births, deaths and migration. Below zero, the population shrinks.
+^Working-age population ~ Working-age population; Dependency ratio ~ The share of people aged 15 to 64. A falling share means fewer workers for each child and pensioner.
+^Population ~ Population growth ~ The number of people living in the country.
+^Education spending ~ Education spending; Human capital ~ What the government spends on schools and universities, set against output.
+^Investment ~ Investment; Capital ~ Spending on buildings, machines and stocks, set against output. Fast-growing economies often invest a third or more.
+^Gross savings ~ Gross savings ~ Income that was not spent, set against output. It pays for investment at home or abroad.
+^Trade \(exports ~ Trade openness ~ Exports and imports added together, set against output. Small countries usually score higher.
+^Exports ~ Exports ~ Goods and services sold abroad, set against output.
+^Current account ~ Current account ~ Below zero, the country spends more abroad than it earns there and must borrow or sell assets to cover it.
+^FDI ~ Foreign direct investment ~ Money from abroad put into companies and plants the investor controls, set against output.
+^Foreign reserves ~ Foreign reserves ~ How many months of imports the central bank could pay for. Three months is a common minimum.
+^Manufacturing output ~ Manufacturing ~ What factories add to the economy, as a share of the total.
+^Services output ~ Services ~ What services such as shops, banks, health care and schools add to the economy, as a share of the total.
+^GDP ~ Gross domestic product (GDP) ~ The value of everything produced in the country in a year.
+@ fin
+AGG fund ~ Bond; Exchange-traded fund ~ The price of a fund that holds thousands of US government, mortgage and company bonds. It falls when interest rates rise.
+SHY fund|BIL fund ~ Treasury; Exchange-traded fund ~ The price of a fund that holds short US government debt. It moves little, since the bonds mature soon.
+IEF fund|TLT fund ~ Treasury; Duration ~ The price of a fund that holds long US government bonds. The longer the bonds, the more it falls when yields rise.
+TIP fund ~ Treasury inflation-protected securities ~ The price of a fund whose bonds grow with consumer prices.
+LQD fund ~ Investment grade; Bond ~ The price of a fund that lends to companies with sound credit ratings.
+HYG fund ~ High-yield bond ~ The price of a fund that lends to companies with weaker credit ratings. It behaves partly like stocks.
+EMB fund ~ Emerging market; Bond ~ The price of a fund that holds dollar bonds of governments in developing countries.
+spread ~ Credit spread ~ The extra yield over US Treasuries that lenders ask for. It jumps when investors fear defaults.
+financial stress ~ Financial conditions ~ Zero is normal. Above zero, markets are under more strain than usual.
+^Bitcoin ~ Bitcoin; Cryptocurrency ~ The price of one bitcoin in dollars. It swings several times as much as the stock market.
+^Ether ~ Ether; Cryptocurrency ~ The price of one ether in dollars.
+dollar index ~ US dollar index ~ The dollar against six major currencies. A rise means a stronger dollar.
+^US\$ per (\w+) ~ Exchange rate; Foreign exchange ~ Dollars needed to buy one $1. A rise means a weaker dollar.
+per US\$ ~ Exchange rate; Foreign exchange ~ How much of the currency one dollar buys. A rise means a stronger dollar.
+Gold ~ Gold; Safe haven ~ Gold pays no interest, so it tends to rise when real interest rates fall or fear grows.
+Silver ~ Precious metals ~ Silver is part money, part industrial metal, so it swings more than gold.
+DBC fund ~ Commodity index ~ The price of a fund that holds futures on oil, metals and crops.
+VNQ fund|XLRE fund ~ Real estate investment trust ~ The price of a fund that owns companies whose business is renting out property.
+WTI crude ~ WTI crude; Futures ~ The price of a barrel of the main US grade of oil for delivery next month.
+Copper ~ Copper; Futures ~ Copper goes into wiring, building and machines, so its price is read as a sign of world demand.
+Brent ~ Brent crude; Spot price ~ The price of a barrel of the oil that sets prices for much of the world.
+Henry Hub ~ Natural gas; Spot price ~ The main US price of natural gas.
+real yield ~ Real yield; Treasury inflation-protected securities ~ The return on US government debt after inflation. High real yields weigh on stocks and gold.
+Treasury yield ~ Treasury yield; Treasury ~ What the US government pays to borrow for this long. Bond prices fall when it rises.
+^SOFR ~ SOFR; Repo market ~ What banks pay to borrow overnight against Treasuries. Many loans are tied to it.
+equal weight ~ Equal weight; S&P 500 ~ The 500 companies with the same weight each. When it lags the usual index, a few giants are doing the lifting.
+large value|Cheap stocks ~ Value stock; Factor investing ~ How stocks that are cheap for their earnings or assets have done.
+large growth ~ Growth stock ~ How stocks of companies expected to grow fast have done.
+momentum|Winners over losers ~ Momentum; Factor investing ~ How recent winners have done afterwards. The pattern is long and well studied, with sudden reversals.
+quality|Profitable over ~ Quality stock; Factor investing ~ How profitable, steady companies have done.
+low-volatility ~ Low-volatility stock ~ How the calmest stocks have done. They usually fall less in bad markets and rise less in good ones.
+Stock market over cash ~ Risk premium; Return ~ What $100 would have become from the reward for holding stocks instead of cash.
+Small companies over ~ Size factor; Factor investing ~ What $100 would have become from the gap between small and large companies.
+Careful spenders ~ Factor investing; Investment ~ What $100 would have become from the gap between companies that invest cautiously and those that expand fast.
+^US stocks since 1871 ~ Stock market index; Nominal ~ US share prices over a century and a half, without dividends.
+dividends since ~ Dividend; S&P 500 ~ The dividends paid by the companies in the index over a year.
+earnings since ~ Earnings; S&P 500 ~ The profits of the companies in the index over a year.
+consumer prices since ~ Consumer price index ~ US consumer prices over a century and a half.
+interest rate since ~ Treasury yield ~ The long-term US interest rate over a century and a half.
+CAPE ~ CAPE; Valuation ~ The price of US stocks against ten years of average profits. High readings have come before weaker returns over the next decade, but say little about next year.
+SPY fund|^S&P 500 index ~ S&P 500 ~ About 500 large US companies, around four fifths of the value of the US stock market.
+QQQ fund|Nasdaq ~ Nasdaq ~ Heavy in technology, so it swings more than the S&P 500.
+Dow Jones ~ Dow Jones Industrial Average ~ Thirty large US companies, weighted by share price rather than size.
+IWM fund|Russell 2000 ~ Russell 2000; Size factor ~ About 2,000 smaller US companies. They depend more on the home economy and on borrowing costs.
+EFA fund ~ Advanced economy; Exchange-traded fund ~ Stocks of rich countries outside the US and Canada, in dollars.
+EEM fund ~ Emerging-market stock ~ Stocks of developing countries, in dollars.
+stocks, XL ~ Sector; Exchange-traded fund ~ The price of a fund that holds the S&P 500 companies in this part of the economy.
+VIX 3-month ~ VIX; Implied volatility ~ The swings options price in for the next three months. When it stands below the 30-day VIX, markets are nervous now.
+^VIX ~ VIX; Implied volatility ~ The swings options price in for the next 30 days. Around 20 is its long average; above 30 marks fear.
+^MOVE ~ MOVE index; Implied volatility ~ The swings options price in for US Treasuries, the bond market's version of the VIX.
+. ~ Stock market index ~ The value of the country's leading companies taken together. The level alone means little; look at the change.
+@ comm
+^World Bank index ~ Commodity index; Base year ~ An average of prices, with 2010 as 100. At 120, prices are 20% above 2010.
+Brent ~ Brent crude; Barrel ~ The price of a barrel of the oil that sets prices for much of the world.
+WTI ~ WTI crude; Barrel ~ The price of a barrel of the main US grade of oil.
+Oil production ~ Crude oil; Terawatt-hour ~ Oil pumped in a year, measured by its energy.
+US crude oil production ~ Crude oil; Barrel ~ Oil pumped in the US each day.
+strategic petroleum ~ Strategic petroleum reserve ~ The government's emergency oil, kept in salt caverns on the Gulf coast.
+crude stocks|gasoline stocks ~ Stockpile; Crude oil ~ What companies hold in tanks. Falling stocks point to a tight market.
+distillate ~ Distillate; Stockpile ~ Diesel and heating oil in tanks. Low stocks before winter raise prices.
+gas in storage ~ Natural gas; Stockpile ~ Gas kept underground for winter. It fills from spring to autumn and drains in the cold.
+Crude oil ~ Crude oil; Benchmark price ~ An average of the main world oil prices.
+Heating oil ~ Distillate; Futures ~ The price of the fuel closest to diesel, for delivery next month.
+Gasoline ~ Refinery; Futures ~ The wholesale price of US gasoline, before taxes and station costs.
+LNG ~ Liquefied natural gas ~ The price of gas that was cooled to a liquid and shipped.
+Coal ~ Coal; Fossil fuel ~ Coal is the largest source of electricity in the world and of carbon dioxide.
+Gas production ~ Natural gas; Terawatt-hour ~ Gas produced in a year, measured by its energy.
+Natural gas ~ Natural gas; Million British thermal units ~ Gas is costly to ship, so prices differ widely between regions.
+Potash ~ Potash; Fertilizer ~ The price of the main source of potassium for crops.
+Phosphate|DAP|TSP|Urea ~ Fertilizer ~ The price of a fertilizer, which feeds into food prices months later.
+Beef|Chicken|Lamb|cattle|hogs ~ Livestock ~ Meat prices follow the cost of feed and the size of herds.
+Shrimp ~ Aquaculture ~ More than half of the world's shrimp comes from farms.
+Bananas|Oranges|Orange juice|Tea|Tobacco|Sugar|Cotton|Coffee ~ Soft commodities ~ Weather in a few growing regions moves the price quickly.
+Cocoa ~ Cocoa; Soft commodities ~ Most cocoa comes from West Africa, so one poor season there moves the world price.
+Palm oil|Soybean oil|Sunflower oil ~ Vegetable oil ~ Cooking oils also go into fuel, so they follow both food and energy prices.
+Soybean|Groundnut ~ Livestock; Grain ~ Most of the world's soybeans feed animals.
+Corn|Rice|Wheat|Barley|Oats|rice ~ Grain; Bushel ~ Grain prices react to weather, stocks and export limits.
+Aluminum ~ Aluminum; Base metals ~ Making aluminum takes a great deal of electricity, so power prices matter.
+Iron ore ~ Iron ore; Steel ~ Iron ore becomes steel, and China buys most of what is shipped.
+Copper ~ Copper; Base metals ~ Copper goes into wiring, building and machines, so its price is read as a sign of world demand.
+Lead|Tin|Nickel|Zinc ~ Base metals ~ Industrial metals rise and fall with building and manufacturing.
+Lumber|Logs|Sawnwood ~ Timber ~ Wood prices follow home building.
+Gold ~ Gold; Troy ounce ~ Gold pays no interest, so it tends to rise when real interest rates fall or fear grows.
+Silver|Platinum|Palladium ~ Precious metals; Troy ounce ~ Part store of value, part industrial metal: car catalysts, electronics and solar panels all use them.
+Rubber ~ Rubber ~ Most natural rubber becomes tires.
+^Renewables ~ Renewable energy; Primary energy ~ The share of all energy used that comes from sun, wind, water and other sources that do not run out.
+^Fossil fuels ~ Fossil fuel; Primary energy ~ The share of all energy used that comes from coal, oil and gas.
+^Energy use per person ~ Primary energy ~ All the energy a country uses, divided by its people. It covers heat, transport and industry as well as electricity.
+^Low-carbon ~ Low-carbon electricity ~ The share of electricity from sun, wind, water and nuclear power.
+^Solar share ~ Solar power ~ The share of electricity that comes from the sun.
+^Net energy imports ~ Net energy imports; Energy security ~ Above zero, the country buys energy from abroad; below zero, it is a net seller.
+^Natural resource rents ~ Resource rents; Resource curse ~ Income from oil, gas, minerals and forests after costs, set against output. High shares make an economy depend on prices it cannot set.
+^Fuel exports|^Ores and metals ~ Resource curse; Exports ~ The higher the share, the more the country depends on the price of raw materials.
+^Water stress ~ Water stress; Freshwater withdrawal ~ Water taken from rivers and aquifers, set against what nature renews. Above 100%, a country is drawing on reserves or making fresh water from the sea.
+^Renewable fresh water ~ Water stress; Water cycle ~ Rain and rivers renew this much water a year for each person. Below 1,000 cubic meters, a country counts as water-scarce.
+@ wx
+average daily high ~ Climate; Climate normal ~ The average of each day's highest temperature over the year.
+days at 90 ~ Heat wave; Climate change ~ How many days a year reached 90 °F, or 32 °C.
+nights at or below freezing ~ Climate normal; Climate change ~ How many nights a year fell to freezing or below. Fewer cold nights help some pests survive.
+(?:disasters|average|damage)[^:]*: ?drought|from droughts ~ Drought; Natural disaster ~ Records before about 1980 miss many events, so an older low does not prove that they were rare.
+flood ~ Flood; Natural disaster ~ Records before about 1980 miss many events, so an older low does not prove that they were rare.
+wildfire ~ Wildfire; Natural disaster ~ Records before about 1980 miss many events, so an older low does not prove that they were rare.
+extreme temperature ~ Heat wave; Natural disaster ~ It covers heat waves and cold spells. Deaths from heat are often counted late or not at all.
+weather|storm ~ Hurricane; Natural disaster ~ It covers hurricanes, tornadoes and other storms. Warnings have cut deaths even as damage has grown.
+disaster|Deaths from ~ Natural disaster; Early warning system ~ One very large event can dominate a year, so look at the ten-year pattern. Records before about 1980 miss many events.
+El Niño index ~ El Niño; La Niña ~ At 0.5 °C or more, El Niño conditions are present; at −0.5 °C or less, La Niña.
+emissions from land use ~ Land-use change; Emissions ~ Carbon dioxide from clearing forests, less what regrowing forests take back.
+^World CO₂ emissions ~ Emissions; Carbon dioxide ~ Carbon dioxide from burning coal, oil and gas and from making cement.
+^Carbon dioxide at Mauna Loa ~ Keeling curve; Parts per million ~ The air before industry held about 280 parts per million. The line wiggles each year as northern plants grow and rest.
+^Methane, global ~ Methane; Greenhouse gas ~ Methane traps far more heat than carbon dioxide but breaks down in about twelve years.
+^Nitrous oxide ~ Nitrous oxide; Greenhouse gas ~ Most of the rise comes from farming, above all fertilizer. The gas stays in the air for more than a century.
+sea ice ~ Sea ice; Albedo ~ The area of ocean with at least 15% ice. Bright ice reflects sunlight, so losing it adds warming.
+sea level ~ Sea level rise ~ The height of the oceans as satellites measure it since 1993. Melting ice and warmer, larger water both add to it.
+rainfall ~ Precipitation; Temperature anomaly ~ Rain and snow over land against the usual amount. Above zero, the world was wetter than normal.
+^Temperature by latitude ~ Temperature anomaly ~ Warming in one band of the globe against 1951–1980. The far north warms fastest.
+^Temperature vs|temperature vs|Hemisphere vs ~ Temperature anomaly; Global temperature ~ How much warmer or cooler than the average of the base years, not the temperature itself.
+^CO₂ emissions per person ~ Carbon footprint; Emissions ~ Carbon dioxide from fossil fuels and cement made in the country, divided by its people.
+^CO₂ emissions ~ Emissions; Carbon dioxide ~ Carbon dioxide from fossil fuels and cement made in the country.
+^CO₂ emitted since ~ Cumulative emissions ~ Carbon dioxide stays in the air for centuries, so the total since 1750 decides who caused how much warming.
+^Consumption-based ~ Consumption-based emissions ~ Emissions counted where goods are used, not where they are made.
+^Methane emissions ~ Methane; Carbon dioxide equivalent ~ Methane from farming, oil, gas, coal and waste, converted to the warming effect of carbon dioxide.
+^Contribution to warming ~ Transient climate response to emissions; Cumulative emissions ~ The part of global warming that the country's emissions have caused since 1851.
+@ ag
+FAO|^Cereals ~ FAO Food Price Index; Base year ~ World prices of traded food, with 2014–16 as 100. Shop prices follow months later and move less.
+extreme drought ~ Drought Monitor; Drought ~ The share of the US in the two worst classes of drought.
+drought ~ Drought Monitor; Drought ~ The share of the US in moderate drought or worse.
+area harvested ~ Area harvested; Hectare ~ Land from which the crop was gathered. Output grows from more land or from more on the same land.
+stocks at the end ~ Ending stocks; Stocks-to-use ratio ~ What is left in store when the new harvest arrives. The thinner the cushion, the harder prices react to bad weather.
+^World .* use$ ~ Stocks-to-use ratio; Marketing year ~ What people, animals and industry used in the season.
+World .* exports ~ Exports; Marketing year ~ What was shipped across borders in the season. Few countries sell and many buy.
+World .* imports ~ Imports; Marketing year ~ What was bought across borders in the season.
+World .* production ~ Marketing year; Metric ton ~ The size of the world harvest in the season, as the US Department of Agriculture estimates it.
+[Yy]ield ~ Crop yield; Yield gap ~ Harvest per hectare. Better seed, water and fertilizer raise it.
+production index ~ Food production index; Base year ~ The volume of food a country grows, with 2014–16 as 100.
+^Cereal production ~ Grain; Metric ton ~ All wheat, rice, corn and other grains harvested in the year.
+^Fertilizer use ~ Fertilizer ~ Fertilizer spread per hectare of arable land. Too little leaves harvests small; too much pollutes water.
+^Farming, share of GDP ~ Gross domestic product (GDP); Value chain ~ What farms, forests and fishing add to the economy. The share shrinks as countries grow richer.
+^Farming, share of jobs ~ Smallholder; Rural population ~ The share of workers in farming. It falls as countries grow richer.
+^Arable land ~ Arable land; Hectare ~ Land for crops, divided by people. It shrinks as populations grow.
+^Food, share of goods imports ~ Imports; Food security ~ The higher the share, the harder a rise in world food prices hits.
+^Food, share of goods exports ~ Exports; Value chain ~ How much the country's export income depends on food.
+@ hunger
+Cereals ~ FAO Food Price Index; Grain ~ World prices of traded grain, with 2014–16 as 100.
+Famine ~ Famine ~ Deaths in famines, added up by decade. Most modern famines come from war and politics, not from too little food in the world.
+^Aid received ~ Foreign aid ~ Development aid the country receives, divided by its people.
+stunted ~ Stunting; First 1,000 days ~ Children too short for their age after long underfeeding. Most of the harm is done before the second birthday.
+wasted ~ Wasting; Malnutrition ~ Children too thin for their height. It comes on fast and can kill without treatment.
+overweight ~ Malnutrition; Obesity ~ Children too heavy for their height. Many countries now have both too thin and too heavy children.
+prenatal ~ Prenatal care ~ Women seen by a trained health worker at least once during pregnancy.
+production index ~ Food production index; Base year ~ The volume of crops a country grows, with 2014–16 as 100.
+^Rural share ~ Rural population ~ The share of people who live outside towns and cities.
+^Cannot afford ~ Healthy diet; Food access ~ The share of people who could not pay for even the cheapest food that meets basic dietary guidelines.
+^Cost of a healthy ~ Healthy diet; Food access ~ The cheapest food that meets basic dietary guidelines, at local prices, for one person a day.
+^People undernourished ~ Undernourishment ~ The number of people who do not get enough calories for a normal, active life.
+^Undernourished ~ Undernourishment; Calorie ~ The share of people who do not get enough calories for a normal, active life.
+^Severe food insecurity ~ Food insecurity; Food access ~ People who ran out of food or went a whole day without eating at some point in the year.
+food insecurity ~ Food insecurity; Food access ~ People who had to cut the quality or amount of their food at some point in the year.
+^Food supply ~ Food supply per person; Calorie ~ Food available in the country, divided by its people. It includes what is thrown away.
+Global Hunger Index ~ Global Hunger Index ~ From 0 to 100. Below 10 is low hunger, 20 and over is serious and 35 and over is alarming.
+@ wealth
+^Average income or spending ~ Purchasing power parity; Household survey ~ What the average person has to live on each day, adjusted for prices. It is an average, so a few rich people lift it.
+\$3 a day ~ Extreme poverty; Purchasing power parity ~ The share of people below the World Bank's line for extreme poverty, at prices adjusted between countries.
+extreme poverty ~ Extreme poverty ~ Counted with what people could buy, over two centuries. Older figures are careful estimates.
+basic needs ~ Extreme poverty ~ People who could not afford a basic diet, some heat and a small place to live. Older figures are careful estimates.
+debt payments ~ Household debt payments ~ The part of after-tax income that goes to paying debts.
+saving rate ~ Saving rate; Disposable income ~ The part of after-tax income that households did not spend.
+median household income ~ Median income; Real terms ~ Half of all households have more and half have less, with price rises taken out.
+^US Gini|^Gini ~ Gini index ~ Zero means everybody has the same; the top of the scale means one person has everything.
+poverty rate|national poverty line ~ Poverty line; Relative poverty ~ The share of people below the line the country itself uses, so countries cannot be compared directly.
+weekly earnings ~ Usual weekly earnings; Real wages ~ Pay of the full-time worker in the middle, with price rises taken out.
+housing affordability ~ Housing affordability ~ At 100, a family with the middle income can just afford the middle-priced home. Lower is less affordable.
+household income: ~ Quintile; Income ~ The income that marks the edge of this group when households are lined up from poorest to richest.
+income share|Income share ~ Income share; Inequality ~ The part of all income that goes to this group.
+wealth share|Wealth share ~ Wealth; Top 1% ~ The part of all household wealth held by this group. Wealth is always spread less evenly than income.
+net worth ~ Wealth; Liability ~ Everything this group owns, less what it owes.
+^Median income ~ Median income; Household survey ~ What the person in the middle has to live on each day, adjusted for prices.
+^Purchasing power ~ Purchasing power parity ~ How much local money buys what one dollar buys in the US.
+^Consumer price index ~ Consumer price index; Base year ~ Consumer prices, with 2010 as 100.
+social protection ~ Social protection; Cash transfer ~ People covered by at least one benefit, such as a pension, sick pay or child support.
+^GDP per person ~ GDP per person; Purchasing power parity ~ Output per person, adjusted for what money buys in each country.
+@ tech
+Notable AI models ~ Artificial intelligence; Machine learning ~ Models that advanced the field or were widely used, as the research group Epoch AI counts them.
+^Computing used ~ Training compute; Order of magnitude ~ The arithmetic used to train the year's largest model. The scale is logarithmic: each step is ten times more.
+investment in AI ~ Artificial intelligence; Venture capital ~ Private money put into AI companies in the year, with price rises taken out.
+solar panel ~ Solar power; Learning curve ~ The price of a solar panel for each watt of power. It has fallen by about a fifth with each doubling of the total ever made.
+Solar power capacity ~ Installed capacity; Gigawatt ~ The most that all solar panels could produce at once in full sun. Real output is a fraction of it.
+Electric share ~ Electric vehicle; Adoption curve ~ New cars that run on a battery or can be plugged in, as a share of all new cars.
+Transistors ~ Transistor; Moore's law ~ The number of switches on one chip. It has doubled about every two years for half a century.
+genome ~ Genome sequencing; Learning curve ~ The cost of reading all of one person's DNA. It fell faster than the cost of computing.
+storage ~ Computer memory; Learning curve ~ The price of holding a terabyte of data.
+supercomputer ~ Supercomputer ~ Calculations a second on the fastest machine in the world.
+^US adoption ~ Adoption curve; Logistic growth ~ The share of US households with it. Most lines follow an S: slow, then fast, then flat.
+arXiv|papers ~ Preprint; Research and development ~ New research papers posted before or beside journal review. More papers is not the same as more progress.
+Objects launched ~ Satellite; Low Earth orbit ~ Satellites, probes and spacecraft sent up in the year. One company's internet satellites now make up most of them.
+^Internet users ~ Internet users; Digital divide ~ People who used the internet in the past three months.
+^Mobile ~ Mobile subscription ~ Active SIM cards, not people, so it often passes 100.
+broadband ~ Broadband; Digital divide ~ Fixed fast internet lines per 100 people. One line often serves a household.
+^ICT services ~ Exports; Services ~ Software, computer and telecom services as a share of all services sold abroad.
+^R&D ~ Research and development ~ Spending on research by companies, universities and government, set against output.
+^Researchers ~ Research and development; Human capital ~ People whose job is to create new knowledge, for every million people.
+^Patent ~ Patent ~ Requests to protect an invention. Rules and habits differ by country, so compare trends rather than levels.
+^High-tech ~ High-tech exports ~ Goods such as aircraft, computers and medicines, as a share of factory goods sold abroad.
+^Tertiary ~ Human capital ~ Students in college or university, set against the number of people of that age. It can pass 100%, since older students count too.
+^GDP ~ Gross domestic product (GDP); Purchasing power parity ~ The size of the economy, adjusted for prices between countries and over time.
+@ conflict
+^Wars between states ~ Interstate war ~ Active armed conflicts in which two or more governments fought each other.
+^Civil conflicts with foreign ~ Internationalized civil war; Proxy war ~ Active conflicts inside a country with troops from another.
+^Civil conflicts ~ Civil war; Armed conflict ~ Active conflicts between a government and a group inside the country.
+^Colonial ~ Armed conflict ~ Conflicts between a state and a territory it ruled overseas. The kind ended in the 1970s.
+1,000\+ battle deaths ~ War; Battle deaths ~ Conflicts large enough to count as a war.
+civil wars with foreign ~ Internationalized civil war; Battle deaths ~ Deaths in fighting inside a country where other countries sent troops.
+Deaths in civil ~ Civil war; Battle deaths ~ Deaths in fighting between a government and a group inside the country.
+Deaths in colonial ~ Armed conflict; Battle deaths ~ Deaths in fighting between a state and a territory it ruled overseas.
+wars between states ~ Interstate war; Battle deaths ~ Deaths in fighting between governments.
+^Refugees ~ Refugee; UNHCR ~ People who fled across a border and are recognized as refugees.
+displaced inside ~ Internally displaced person ~ People forced from home who are still in their own country. They outnumber refugees.
+^Asylum ~ Asylum seeker ~ People who have asked for protection and are waiting for an answer, and others who need it.
+warheads ~ Nuclear warhead; Deterrence ~ Estimates by independent researchers, since governments rarely publish numbers.
+wars involving a state ~ Battle deaths; Armed conflict ~ Deaths in fighting where at least one side is a government.
+conflicts between groups ~ Non-state conflict ~ Deaths in fighting between armed groups with no government on either side.
+attacks on civilians ~ One-sided violence ~ Deaths when a government or armed group attacks people who cannot fight back.
+peacekeepers ~ Peacekeeping ~ Soldiers, police and experts serving in United Nations missions.
+^Geopolitical ~ Geopolitical risk index; Base year ~ How often leading newspapers write about war, tension and terrorism. The average of the base years is 100.
+^Military spending, share ~ Military spending ~ Spending on the armed forces, set against output. NATO members agreed to raise theirs well above the old goal of 2%.
+^Military spending ~ Military spending ~ Spending on the armed forces in dollars.
+organized violence ~ Organized violence; Battle deaths ~ Deaths in wars, fights between groups and attacks on civilians.
+^Homicides ~ Homicide rate; Per 100,000 people ~ Killings outside war for every 100,000 people. The world average is about 5 to 6.
+@ pol
+liberal democracies ~ Liberal democracy; V-Dem ~ Free elections, and courts and laws that hold leaders to account.
+electoral democracies ~ Electoral democracy; V-Dem ~ Free and fair elections with several parties, but weaker checks on leaders.
+electoral autocracies ~ Electoral autocracy; V-Dem ~ Elections take place, but they are not free or fair.
+closed autocracies ~ Closed autocracy; V-Dem ~ Leaders do not face real elections at all.
+^Countries: autocratizing ~ Autocratization ~ Countries where democracy is getting clearly weaker.
+^Countries: ~ Democratization; Autocratization ~ How many countries are moving in this direction, or in neither.
+economic policy uncertainty ~ Economic policy uncertainty ~ How often newspapers write about doubt over economic policy. Spikes come with elections, wars and budget fights.
+voting records ~ DW-NOMINATE; Polarization ~ The gap between the average Democrat and the average Republican, worked out from every recorded vote.
+US House ~ House of Representatives; Congress ~ Seats out of 435. The majority is 218.
+US Senate ~ Senate; Congress ~ Seats out of 100. Most laws need 60 votes to end debate.
+final rules ~ Federal rule ~ Rules issued by US agencies that carry the force of law.
+executive orders ~ Executive order ~ Orders the president signed in the year. The next president can undo them.
+^Electoral democracy index ~ Electoral democracy; V-Dem ~ From 0 to 1. Higher means freer and fairer elections, as thousands of country experts judge them.
+^Liberal democracy index ~ Liberal democracy; V-Dem ~ From 0 to 1. Higher means free elections plus strong courts and rights.
+^Freedom of expression ~ Freedom of expression ~ From 0 to 1. Higher means people and the press can speak more freely.
+polarization ~ Polarization; Affective polarization ~ Higher means society is more split into hostile camps.
+regime ~ V-Dem; Democracy ~ Four kinds of government, from closed autocracy at 0 to liberal democracy at 3.
+^Voice and ~ Voice and accountability; Worldwide Governance Indicators ~ Zero is the world average. Higher means citizens have more say over their government.
+^Government effectiveness ~ Government effectiveness; Worldwide Governance Indicators ~ Zero is the world average. Higher means better public services and a sounder civil service.
+^Regulatory ~ Regulatory quality; Worldwide Governance Indicators ~ Zero is the world average. Higher means rules that let businesses start and grow.
+^Political stability ~ Political stability; Worldwide Governance Indicators ~ Zero is the world average. Higher means less risk of violence and upheaval.
+^Tax revenue ~ Tax revenue ~ Taxes the central government collects, set against output.
+corruption index ~ Corruption; V-Dem ~ From 0 to 1. Higher means more corruption.
+^Control of corruption ~ Corruption; Worldwide Governance Indicators ~ Zero is the world average. Higher means less corruption.
+^Rule of law index ~ Rule of law; V-Dem ~ From 0 to 1. Higher means laws are clear, fair and enforced.
+^Rule of law ~ Rule of law; Worldwide Governance Indicators ~ Zero is the world average. Higher means laws are better kept.
+^Trust ~ Trust in government ~ The share of people who say they trust their national government.
+turnout, registered ~ Voter turnout; Electorate ~ Votes cast as a share of people on the voter roll.
+turnout ~ Voter turnout; Electorate ~ Votes cast as a share of everybody old enough to vote.
+^Women ~ Women in parliament ~ The share of seats held by women in the lower or only house.
+@ health
+^Drug approvals ~ Drug approval ~ New medicines, combinations and forms that the Food and Drug Administration cleared in the year, generics included.
+^Clinical trials ~ Clinical trial ~ Studies in people that began in the year, from the US register, which researchers in most countries use.
+[Uu]niversal health coverage ~ Universal health coverage ~ From 0 to 100. Higher means more people can get the basic care they need.
+^Child mortality|^Under-5 ~ Child mortality ~ Children who die before their fifth birthday. Clean water, vaccines and care at birth have cut it more than anything else.
+overdose ~ Overdose; Age-adjusted rate ~ Most US overdose deaths involve opioids such as fentanyl.
+Alzheimer ~ Alzheimer's disease; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+COVID-19$ ~ COVID-19; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+deaths: cancer ~ Cancer; Age-adjusted rate ~ Deaths for every 100,000 people in a year. The rate has fallen for decades as smoking declined and treatment improved.
+deaths: diabetes ~ Diabetes; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+deaths: heart ~ Heart disease; Age-adjusted rate ~ The leading cause of death in the US.
+deaths: HIV ~ HIV; Age-adjusted rate ~ Deaths for every 100,000 people in a year. Treatment has cut them sharply since the 1990s.
+deaths: hypertension ~ Hypertension; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+deaths: influenza ~ Influenza; Age-adjusted rate ~ Deaths for every 100,000 people in a year. It rises and falls with each winter's flu.
+deaths: homicide|deaths: suicide|deaths: firearm ~ Cause of death; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+^US deaths ~ Cause of death; Age-adjusted rate ~ Deaths for every 100,000 people in a year.
+^US measles ~ Measles; Herd immunity ~ The US declared measles eliminated in 2000, so cases now start with travel and spread where few are vaccinated.
+emergency visits ~ Emergency visits; Respiratory syncytial virus ~ How many of all visits to US emergency rooms were for this illness. It rises before hospital stays do.
+measles ~ Measles; Vaccine ~ Measles spreads so easily that about 95% must be vaccinated to stop it.
+DTP|diphtheria ~ DTP vaccine; Vaccine ~ Three doses in the first year of life. It shows how well a country's health service reaches children.
+polio ~ Polio; Vaccine ~ The share of one-year-olds who got the vaccine.
+vaccination ~ Vaccine; Herd immunity ~ The share of one-year-olds who got the vaccine.
+four chronic diseases ~ Chronic disease; Probability ~ The chance that a 30-year-old dies before 70 from heart disease, cancer, diabetes or lung disease.
+with diabetes ~ Diabetes; Prevalence ~ The share of adults living with diabetes.
+smoke ~ Risk factor; Prevalence ~ The share of adults who smoke or use tobacco. Smoking is among the largest causes of early death that can be avoided.
+with obesity ~ Obesity; Prevalence ~ The share of adults with a body mass index of 30 or more.
+chronic diseases, share ~ Chronic disease; Cause of death ~ As countries grow richer and older, more people die of chronic disease and fewer of infections.
+from injuries ~ Cause of death ~ Road crashes, falls, violence, drowning and other injuries.
+^Health spending per ~ Health spending; Purchasing power parity ~ What is spent on health for each person, adjusted for prices.
+^Health spending ~ Health spending ~ What is spent on health by government, insurers and patients, set against output.
+^Out-of-pocket ~ Out-of-pocket spending ~ What patients pay themselves. High shares push families into debt when someone falls ill.
+^Doctors ~ Health spending ~ Doctors for every 1,000 people.
+^Hospital beds ~ Hospital beds ~ Beds for every 1,000 people. Fewer beds can mean shorter stays, not worse care.
+^Tuberculosis ~ Tuberculosis; Incidence ~ New cases in the year for every 100,000 people.
+^Malaria ~ Malaria; Incidence ~ New cases in the year for every 1,000 people who live where malaria spreads.
+^HIV ~ HIV; Prevalence ~ The share of people aged 15 to 49 living with HIV. Treatment keeps more people alive, which holds the share up.
+infections, childbirth ~ Infectious disease; Cause of death ~ The share falls as countries grow richer.
+^Healthy life ~ Healthy life expectancy ~ Years a newborn can expect to live in good health.
+^Life expectancy ~ Life expectancy ~ How long a newborn would live if today's death rates stayed the same.
+^People aged 65 ~ Median age; Dependency ratio ~ The share of people aged 65 or older.
+^Median age ~ Median age ~ Half of the people are older and half are younger.
+^Maternal ~ Maternal mortality ~ Women who die from pregnancy or childbirth for every 100,000 births.
+drinking water ~ Safely managed water ~ People with clean water at home whenever they need it.
+@ pulse
+^US national activity ~ National activity index ~ Zero is average growth. When its three-month average drops below −0.7, a recession has often begun.
+IMF ~ Commodity index; Base year ~ World prices, with 2016 as 100.
+China goods exports ~ Exports; Globalization ~ What China ships abroad in a month. It is an early sign of world demand.
+freight ~ Freight; Leading indicator ~ Goods moved by trucks, trains, ships and planes, with 2000 as 100.
+supply-chain pressure ~ Supply chain; Standard deviation ~ Zero is normal. Each point is one standard deviation of strain in shipping and delivery times.
+^World Pulse: ~ World Pulse; Percentile ~ From 0 to 100. It shows how today ranks against this part's own past.
+^World Pulse ~ World Pulse; Composite index ~ From 0 to 100. It averages twelve kinds of strain, from markets to health.
+@ *
+. ~ Trend; Data source ~ Look at the direction over several years before you read much into the last figure.
+# The live figure each word shows, where the first one in the list would not be the best: ! words ~ module: measure; module: measure
+! Gross domestic product (GDP) ~ econ: GDP; econ: Real GDP growth
+! GDP per person ~ econ: GDP per capita
+! Purchasing power parity ~ wealth: GDP per person
+! Consumer price index; Cost of living ~ econ: US CPI, all items; econ: Inflation, consumer prices
+! Exports ~ econ: Exports; pulse: China goods exports
+! Imports; Globalization ~ econ: Trade (exports plus imports)
+! Exchange rate; Foreign exchange ~ fin: US$ per euro; fin: Yen per US$
+! Emerging market ~ fin: Emerging-market stocks, EEM fund
+! Stock market index; Stock; Return ~ fin: S&P 500 index; fin: Nasdaq Composite
+! Treasury; Treasury yield; Bond yield; Bond ~ econ: US 10-year Treasury yield; econ: US 2-year Treasury yield
+! Factor investing ~ fin: Winners over losers, growth of $100
+! Base metals ~ comm: World Bank index: base metals; comm: Copper (daily)
+! Precious metals ~ comm: World Bank index: precious metals; comm: Silver (daily)
+! Soft commodities ~ comm: Coffee, arabica (daily); comm: Cocoa
+! Timber ~ comm: Lumber
+! Climate; Climate change; Global temperature; Temperature anomaly; Preindustrial ~ wx: Global temperature vs 1951–1980
+! Climate normal ~ wx: World rainfall, difference from normal
+! Heat wave ~ wx: Phoenix: days at 90 °F (32 °C) or more; wx: Natural disasters a year: extreme temperature
+! Greenhouse effect; Greenhouse gas; Carbon dioxide; Parts per million ~ wx: Carbon dioxide at Mauna Loa; wx: Methane, global
+! Marketing year ~ ag: World corn production; ag: World wheat production
+! Area harvested ~ ag: World wheat area harvested; ag: World corn area harvested
+! Ending stocks ~ ag: World wheat stocks at the end of the season; ag: World corn stocks at the end of the season
+! Stocks-to-use ratio ~ ag: World wheat use; ag: World wheat stocks at the end of the season
+! Fertilizer ~ ag: Fertilizer use; comm: Urea
+! Livestock ~ comm: Live cattle; comm: Beef
+! Grain ~ ag: Cereal production; comm: Wheat
+! Yield gap ~ ag: Corn (maize) yield
+! Famine ~ hunger: Famine deaths by decade: World
+! Malnutrition ~ hunger: Children under 5 wasted; hunger: Children under 5 overweight (modeled)
+! Food security; Food access ~ hunger: Moderate or severe food insecurity
+! Extreme poverty ~ wealth: Living on less than $3 a day: World; wealth: People living in extreme poverty
+! Income share ~ wealth: Income share of the richest 10%; wealth: Income share of the poorest 20%
+! Quintile ~ wealth: US income share: poorest fifth; wealth: US income share: richest fifth
+! Inequality ~ wealth: Gini index; wealth: US Gini index
+! Top 1% ~ wealth: Wealth share of the richest 1%; wealth: US wealth share: top 0.1%
+! Real wages ~ wealth: US real median weekly earnings
+! Artificial intelligence; Machine learning ~ tech: Notable AI models released; tech: Private investment in AI: World
+! Neural network; Large language model; Scaling law ~ tech: Computing used to train the largest AI model of the year
+! Adoption curve; Logistic growth; Early adopter ~ tech: US adoption: smartphone; tech: Electric share of new cars: World
+! Learning curve ~ tech: Price of a solar panel; tech: Cost of reading a human genome
+! Moore's law ~ tech: Transistors per microprocessor
+! Installed capacity ~ tech: Solar power capacity: World
+! Electric vehicle ~ tech: Electric share of new cars: World; tech: Electric share of new cars: United States
+! Armed conflict ~ conflict: Civil conflicts; conflict: Wars between states
+! Organized violence ~ conflict: Deaths in wars involving a state; conflict: Deaths in attacks on civilians
+! Displacement ~ conflict: People displaced inside their country; conflict: Refugees under UNHCR's mandate
+! Nuclear warhead ~ conflict: Nuclear warheads: World
+! Geopolitical risk index ~ conflict: Geopolitical risk index
+! Democracy; V-Dem ~ pol: Electoral democracy index; pol: Countries: liberal democracies
+! Democratization ~ pol: Countries: democratizing regimes
+! Congress ~ pol: Democrats in the US House; pol: Democrats in the US Senate
+! Child mortality ~ health: Child mortality: World; health: Child mortality: United States
+! Life expectancy ~ health: Life expectancy
+! Cause of death ~ health: Deaths from chronic diseases, share of all
+! Vaccine; Herd immunity ~ health: Children vaccinated against measles; health: Children vaccinated against DTP
+! Universal health coverage ~ health: Universal health coverage index: World
+! Health spending ~ health: Health spending, share of GDP; health: Health spending per person
+! Dependency ratio ~ health: People aged 65 or older
+! Population growth ~ econ: Population growth; econ: Population
+! Recession; Business cycle ~ econ: US Sahm rule indicator; econ: US real GDP growth (annualized)
+! Volatility; Implied volatility ~ fin: VIX (expected S&P 500 volatility, 30 days)
+! Interest rate; Central bank; Federal Reserve; Monetary policy ~ econ: US fed funds rate; econ: US 30-year mortgage rate
+! Government debt ~ econ: US federal debt
+! Fiscal policy ~ econ: US federal surplus/deficit
+! Cryptocurrency ~ fin: Bitcoin; fin: Ether
+! Safe haven ~ fin: Gold futures
+! Commodity ~ comm: World Bank index: all commodities
+! Valuation; Price-to-earnings ratio ~ fin: US stock valuation (CAPE)
+! Bull market; Bear market; Correction ~ fin: S&P 500 index

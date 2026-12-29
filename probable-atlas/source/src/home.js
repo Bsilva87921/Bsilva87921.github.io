@@ -121,6 +121,15 @@ const HOME = (() => {
     const el = $('#hmNews'); el.classList.add('kx-news'); NEWS.render(el);
   }
 
+  /* ---------- learning: a word for today, a quick check, the explainers ---------- */
+  function learn() {
+    LEARN.lessons().then(() => { const el = $('#hmLearn'), T = LEARN.G.t.filter(t => t.w && t.d.length < 190 && LEARN.G.p[t.i]),   /* everyday words with a live figure behind them */
+      t = T[(day * 131) % T.length], m = LEARN.modOf(t.m), f = SUITE.get('learn').f[0]; if (!el) return; el.hidden = false;
+      el.innerHTML = head('Learn', `${num(LEARN.G.t.length, 0)} words explained, ${num(LEARN.V.l.length, 0)} lessons and ${REELS.names.length} explainers. Tap any underlined word on the site to see what it means.`) + `<div class="ho-learn"><a class="ag-mt ho-hbt" href="${esc(SUITE.url('learn'))}"${SUITE.ext()} style="${SUITE.vars('learn')}" data-tilt>${SUITE.pic('learn', { sizes: '(max-width:760px) 130vw, 640px', pos: `${f[0]}% ${f[1]}%` })}<span class="ho-p"><span class="ho-f">Every word, explained and shown</span><span class="ag-btn pri ho-hbo">Open Learn</span></span></a>
+        <section class="card ho-word" style="${SUITE.vars(m)}"><p class="lu-k">Word of the day</p><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p><p class="muted">${esc(t.w)}</p><button type="button" class="btn" data-gl="${t.i}">See it in today's numbers</button></section><section class="card">${LUI.quiz('', 3)}</section></div>${LUI.films(REELS.names.slice(day % 7).concat(REELS.names.slice(0, day % 7)).slice(0, 16))}`; VID.arrows(el); REELS.fill(el);
+    }).catch(() => { const el = $('#hmLearn'); if (el) el.remove(); });
+  }
+
   /* ---------- search ---------- */
   function index() {
     const o = SUITE.MODS.map(m => ({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', boost: 6, go: () => go(m.k) }));
@@ -129,7 +138,7 @@ const HOME = (() => {
     every().forEach(x => o.push({ id: 'i:' + x.mod + x.id, kind: 'Insight', title: x.title || x.text, sub: SUITE.get(x.mod).name, icon: '✦', badge: String(x.val), go: () => REEL.open([x]) }));
     SUITE.MODS.forEach(m => [['whatif', 'What-if lab'], ['models', 'Models'], ['recs', 'What works']].forEach(([t, l]) => o.push({ id: `t:${m.k}:${t}`, kind: 'Section', title: `${m.name}: ${l}`, icon: '▤', go: () => go(m.k, { tab: t }) })));
     NEWS.items.slice(0, 60).forEach(it => o.push({ id: 'n:' + it.u, kind: 'News', title: it.t, sub: `${it.s}, ${NEWS.ago(it.d)}`, icon: '✉', go: () => NEWS.open(it) }));
-    return o.concat([{ id: 'm:hub', kind: 'Module', title: 'Data hub', sub: SUITE.HUB.blurb, icon: '▦', boost: 6, go: () => go('hub') }, { id: 'a:reel', kind: 'Action', title: 'Play the insights reel', icon: '▶', go: () => REEL.open() }, { id: 'a:five', kind: 'Action', title: 'Play the daily five', kw: 'game quiz', icon: '◈', go: () => $('#hmFive').scrollIntoView({ behavior: 'smooth' }) }, { id: 'a:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => $('#themeBtn').click() }]);
+    return o.concat(LEARN.entries(), [{ id: 'm:learn', kind: 'Module', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', boost: 6, go: () => go('learn') }, { id: 'a:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({}) }, { id: 'm:hub', kind: 'Module', title: 'Data hub', sub: SUITE.HUB.blurb, icon: '▦', boost: 6, go: () => go('hub') }, { id: 'a:reel', kind: 'Action', title: 'Play the insights reel', icon: '▶', go: () => REEL.open() }, { id: 'a:five', kind: 'Action', title: 'Play the daily five', kw: 'game quiz', icon: '◈', go: () => $('#hmFive').scrollIntoView({ behavior: 'smooth' }) }, { id: 'a:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => $('#themeBtn').click() }]);
   }
 
   function bind() {
@@ -158,14 +167,14 @@ const HOME = (() => {
     P = S_.places && Object.keys(CT).length ? S_.places : null; const M = S_.mods, rd = (k, j) => { const r = M[k] && M[k].reads[j]; return r ? { ...r, go: () => go(k) } : null; };
     SUITE.find(M.pulse ? M.pulse.find : 'The world in twelve modules'); SUITE.readings([rd('pulse', 0), rd('econ', 0), rd('fin', 0), rd('wx', 0)]);
     $('#fresh').innerHTML = `<span><span class="dot"></span>${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}. ${S_.at ? (SUITE.SNAP ? 'Saved copy from ' + esc(K.isoLab(S_.at.slice(0, 10))) : 'Updated ' + esc(K.ago(S_.at.replace(/Z$/, ':00Z')))) : 'The readings did not load, so this page shows what it can'}.</span>`;
-    $('#agCta').insertAdjacentHTML('beforeend', `<button type="button" class="ag-btn" data-hm="reel">${SUITE.ui('play')}Play today's reel</button>`);
+    $('#agCta').insertAdjacentHTML('beforeend', `<button type="button" class="ag-btn" data-hm="reel">${SUITE.ui('play')}Play today's insights</button><button type="button" class="ag-btn" data-reels="">${SUITE.ui('reel')}Reels</button>`);
     CH.init(GUIDEA.home({ suite: async () => S_, country: P && country, rank, CT: () => CT, hub: async () => { await hubData(); return HX; } }), ST);
-    since(); reel('today'); mods(); hub().then(() => mine()); world(); G.qs = P ? deal(day * 7919) : []; five(); guide(); mine(); news();
+    since(); reel('today'); mods(); $('#hmReels').outerHTML = REELS.strip('home'); $('#hmWatch').outerHTML = VID.section('home', 'home'); VID.fill(); REELS.fill(); learn(); hub().then(() => mine()); world(); G.qs = P ? deal(day * 7919) : []; five(); guide(); mine(); news();
     const tick = FILT.today[1](); INS.mount({ parent: $('#agTick'), ask }); INS.set(tick.map((x, i) => ({ id: x.mod + x.id, tag: SUITE.get(x.mod).name, tone: x.tone, text: x.title || x.text, val: String(x.val), go: () => REEL.open(tick.map(y => y), i) })));
-    SRCH.mount({ key: 'atlas-home', placeholder: 'Search metrics, countries, modules, news', source: index, suggest: () => index().filter(x => x.kind === 'Module').concat(index().filter(x => x.kind === 'Action')), groups: ['Module', 'Metric', 'Country', 'Insight', 'Section', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    SRCH.mount({ key: 'atlas-home', placeholder: 'Search data, words, lessons, countries', source: index, suggest: () => index().filter(x => x.kind === 'Module').concat(index().filter(x => x.kind === 'Action')), groups: ['Module', 'Metric', 'Term', 'Lesson', 'Country', 'Insight', 'Section', 'News', 'Action'], ask, host: '#agActs', prepend: true });
     PAPP.init({ sw: '../sw.js', scope: '/probable-atlas/', host: '#agActs', before: $('#themeBtn'), name: 'Probable Atlas' }); PAPP.ask(ask);
     SHARE.brand({ name: 'Probable Atlas', url: 'https://bsilva87921.github.io/probable-atlas/app/', accent: '#b1c6e2', bg: ['#0b1420', '#293747'], ink: '#f2f5f9', muted: '#b4c0cf', up: '#a5dcbf', down: '#f0b5ae', fd: '"Libre Caslon Condensed",Georgia,serif', fb: '"Public Sans",system-ui,sans-serif', fm: '"Public Sans",system-ui,sans-serif' });
-    UX.key('m', 'Switch module', () => SUITE.switcher()); UX.key('a', GUIDE.ask, () => ask('')); UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('t', 'Switch light or dark theme', () => $('#themeBtn').click()); UX.ptr({ onRefresh: async () => location.reload() });
+    UX.key('m', 'Switch module', () => SUITE.switcher()); UX.key('a', GUIDE.ask, () => ask('')); UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('v', 'Open Reels', () => REELS.open({})); UX.key('t', 'Switch light or dark theme', () => $('#themeBtn').click()); UX.ptr({ onRefresh: async () => location.reload() });
     const x0 = (location.hash || '').slice(1).toUpperCase(); if (P && P.r[x0]) { pick(x0); $('#hmWorld').scrollIntoView(); }
   }
 

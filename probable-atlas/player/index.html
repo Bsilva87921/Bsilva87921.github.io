@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Probable Atlas: video player</title>
+<style>
+html,body{margin:0;height:100%;background:#05080d;color:#f7f9fc;font:16px/1.5 "Public Sans","Segoe UI",system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+p{position:fixed;inset:0;margin:0;display:grid;place-content:center;text-align:center;padding:24px}
+a{color:#b1c6e2}
+</style>
+</head>
+<body>
+<noscript><p>The player needs JavaScript.</p></noscript>
+<script>
+/* The Atlas apps show videos through this one page. YouTube asks which website is showing a video, and an installed app has no web address of
+   its own to give, so the app shows this page and this page shows YouTube's own player, untouched. It carries a few messages both ways (play,
+   pause, sound, and how far the video is) and nothing else. */
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('v') || '';
+  if (!/^[\w-]{11}$/.test(id)) { document.body.innerHTML = '<p>No video was asked for.<br><a href="../learn/#videos">See the Atlas videos</a></p>'; return; }
+  var p = new URLSearchParams({ playsinline: '1', rel: '0', enablejsapi: '1', origin: location.origin }), n = function (k, max) { var v = parseInt(q.get(k), 10); return v > 0 && v <= max ? v : 0; };
+  p.set('autoplay', q.get('autoplay') === '0' ? '0' : '1'); if (n('mute', 1)) p.set('mute', '1'); if (n('loop', 1)) { p.set('loop', '1'); p.set('playlist', id); } if (n('start', 86400)) p.set('start', String(n('start', 86400)));
+  var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + p; f.title = 'Video player'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; document.body.appendChild(f);
+  var YT = /^https:\/\/www\.youtube(-nocookie)?\.com$/, OK = { playVideo: 1, pauseVideo: 1, mute: 1, unMute: 1, setVolume: 1, seekTo: 1, addEventListener: 1 }, up = window.parent !== window ? window.parent : null;
+  addEventListener('message', function (e) {
+    if (e.source === f.contentWindow) { if (up && YT.test(e.origin)) up.postMessage(e.data, '*'); return; }
+    if (!up || e.source !== up) return; var j; try { j = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (j && (j.event === 'listening' || (j.event === 'command' && OK[j.func]))) f.contentWindow.postMessage(JSON.stringify({ event: j.event, id: 1, channel: 'widget', func: j.func, args: Array.isArray(j.args) ? j.args.slice(0, 2) : [] }), '*');
+  });
+})();
+</script>
+</body>
+</html>

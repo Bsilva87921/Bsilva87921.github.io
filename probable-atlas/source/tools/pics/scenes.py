@@ -494,6 +494,127 @@ def sc_hub(s):
     light("AREA", (-2.6, -4.2, 3.4), 90, (0.86, 1.0, 0.84), (-0.4, -0.4, 1.3), 1.6)
     shot(s, 10.0, 2.9, (0.2, 0.2, 1.36), 60, 4.6, (-0.2, -0.6, 1.4), sx=-0.17, tk=1.12, tsy=-0.17)
 
+# ------------------------------------------------------------------ Learn: a dictionary, a projector and a film of charts
+def learn_font(kind, size):
+    """the site's own typefaces, unpacked from its web fonts"""
+    p = os.path.join(TEX, kind + ".ttf")
+    if not os.path.exists(p):
+        from fontTools.ttLib import TTFont
+        f = TTFont(os.path.join(HERE, "..", "..", "..", "kit", "fonts", kind + ".woff2")); f.flavor = None; f.save(p)
+    f = ImageFont.truetype(p, size)
+    return f
+
+def dictionary_pages(pl, pr, W=1900):
+    """two pages of the Atlas glossary as it stands today, set in two columns"""
+    T = json.load(open(os.path.join(HERE, "..", "..", "..", "kit", "glossary.json")))["t"]; T = sorted(((t[0], t[4]) for t in T), key=lambda t: t[0].lower())
+    H = int(W * 1.30); hd, tx, big, sm = learn_font("source-serif-4", 40), learn_font("source-serif-4", 32), learn_font("libre-caslon-condensed", 92), learn_font("public-sans", 27)
+    start = next(i for i, t in enumerate(T) if t[0].startswith("Inflation")) - 17
+    for path, side in ((pl, 0), (pr, 1)):
+        im = Image.new("RGB", (W, H), "#e4d9c2"); d = ImageDraw.Draw(im); m, g = int(W * 0.09), int(W * 0.05); cw = (W - 2 * m - g) // 2; d.line((m, 190, W - m, 190), fill="#3b332a", width=4)
+        d.text((m, 108) if side == 0 else (W - m, 108), T[start][0], font=hd, fill="#2b241d", anchor="ls" if side == 0 else "rs"); d.text((W // 2, H - 70), str(412 + side), font=sm, fill="#5d5346", anchor="ms")
+        for c in range(2):
+            x, y = m + c * (cw + g), 262
+            if c: d.line((x - g // 2, 230, x - g // 2, H - 170), fill="#cdbfa6", width=2)
+            while y < H - 230 and start < len(T):
+                n, t = T[start]; start += 1; first = side == 1 and c == 0 and y == 262
+                if first: n, t = next(q for q in T if q[0] == "Inflation"); d.text((x, y + 66), n, font=big, fill="#1c1712", anchor="ls"); y += 104
+                else: d.text((x, y), n if d.textlength(n, font=hd) <= cw else {"Integrated Food Security Phase Classification": "IPC food security scale"}.get(n, n.split(" (")[0][:30]), font=hd, fill="#1c1712"); y += 50
+                line = ""
+                for w in t.split():
+                    q = (line + " " + w).strip()
+                    if d.textlength(q, font=tx) > cw: d.text((x, y), line, font=tx, fill="#1d1813"); y += 41; line = w
+                    else: line = q
+                    if y > H - 190: break
+                if y <= H - 190: d.text((x, y), line, font=tx, fill="#1d1813")
+                y += 66
+        im.save(path)
+
+def chart_film(path, n=16, w=300, h=330):
+    """a strip of film: every frame holds a small chart, lit from behind"""
+    im = Image.new("RGB", (n * w, h), "#0b0a09"); d = ImageDraw.Draw(im); rnd = random.Random(5); INKS = ("#ffd9a0", "#bfe3f2", "#f3efe4", "#c9e6c4")
+    for i in range(n):
+        x0 = i * w; [d.rounded_rectangle((x0 + 18 + k * 75, y, x0 + 18 + k * 75 + 40, y + 26), 7, fill="#cfc6b4") for k in range(4) for y in (10, h - 36)]
+        a, b, c, e = x0 + 14, 50, x0 + w - 14, h - 50; d.rounded_rectangle((a, b, c, e), 12, fill="#26303c"); ink = INKS[i % 4]; k = i % 8; ww, hh = c - a - 44, e - b - 50; X, Y = lambda t: a + 22 + t * ww, lambda v: e - 24 - v * hh
+        if k in (0, 5):
+            v = 0.2 if k == 0 else 0.8; P = []
+            for q in range(15): v = min(0.96, max(0.05, v + rnd.uniform(-0.1, 0.17) * (1 if k == 0 else -1))); P.append((X(q / 14), Y(v)))
+            d.line(P, fill=ink, width=9, joint="curve"); d.ellipse((P[-1][0] - 11, P[-1][1] - 11, P[-1][0] + 11, P[-1][1] + 11), fill="#ffffff")
+        elif k in (1, 6): [d.rounded_rectangle((X(q / 6) + 3, Y((0.25, 0.42, 0.36, 0.62, 0.78, 0.98)[q] if k == 1 else (0.9, 0.7, 0.74, 0.5, 0.4, 0.3)[q]), X((q + 1) / 6) - 3, Y(0)), 5, fill=ink) for q in range(6)]
+        elif k == 2: r = hh * 0.5; cx, cy = X(0.5), Y(0.5); d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=ink, width=8); [d.ellipse((cx - r * f, cy - r, cx + r * f, cy + r), outline=ink, width=5) for f in (0.45,)]; [d.line((cx - r * 0.95, cy + g * r, cx + r * 0.95, cy + g * r), fill=ink, width=5) for g in (-0.4, 0, 0.4)]
+        elif k == 3:
+            for q in range(16): u = q / 15; v = min(0.98, max(0.03, u * 0.85 + rnd.uniform(-0.13, 0.17))); d.ellipse((X(u) - 9, Y(v) - 9, X(u) + 9, Y(v) + 9), fill=ink)
+        elif k == 4: r = hh * 0.52; cx, cy = X(0.5), Y(0.5); d.pieslice((cx - r, cy - r, cx + r, cy + r), -90, 130, fill=ink); d.pieslice((cx - r, cy - r, cx + r, cy + r), 134, 214, fill="#7f93aa"); d.pieslice((cx - r, cy - r, cx + r, cy + r), 218, 266, fill="#e2b67e")
+        else: d.polygon([(X(q / 40), Y(math.exp(-((q / 40 - 0.5) / 0.17) ** 2 / 2) * 0.95)) for q in range(41)] + [(X(1), Y(0)), (X(0), Y(0))], fill=ink)
+    im.save(path)
+
+def beam_mat(color="#ffdcaa", k=0.34):
+    """light in dusty air: bright by the lens, gone at the far end, soft at the sides"""
+    m = bpy.data.materials.new("beam"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new; out, mx, tr, em = N("ShaderNodeOutputMaterial"), N("ShaderNodeMixShader"), N("ShaderNodeBsdfTransparent"), N("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*lin(color), 1); em.inputs["Strength"].default_value = 1.0; uv, sp, lw = N("ShaderNodeTexCoord"), N("ShaderNodeSeparateXYZ"), N("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5; L(uv.outputs["UV"], sp.inputs[0])
+    a, b, c, e = (N("ShaderNodeMath") for _ in range(4)); a.operation = "POWER"; b.operation = "SUBTRACT"; c.operation = "POWER"; e.operation = "MULTIPLY"; b.inputs[0].default_value = 1.0; L(lw.outputs["Facing"], b.inputs[1]); L(b.outputs[0], c.inputs[0]); c.inputs[1].default_value = 2.1
+    L(sp.outputs[0], a.inputs[0]); a.inputs[1].default_value = 2.6; L(a.outputs[0], e.inputs[0]); L(c.outputs[0], e.inputs[1]); f = N("ShaderNodeMath"); f.operation = "MULTIPLY"; f.inputs[1].default_value = k; L(e.outputs[0], f.inputs[0]); L(f.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); return m
+
+@scene
+def sc_learn(s):
+    """learning, old and new: an open dictionary under a magnifier, and a projector throwing a film of charts"""
+    stage(s, "#22364a", env=0.34, depth=4.4, key=1.05, warm=(1.0, 0.92, 0.8)); wash("#0b1726", (-5, 0, 5), (-4.6, 6, 2.2), 760); wash("#e8b873", (4.2, 1.2, 4.2), (3.4, 6, 2.2), 520, spot=68)
+    br, gm, st = brass(), mat("body", (0.045, 0.06, 0.075), 0.34, 0.55, coat=0.5, bump=0.12, bscale=320), steel(); dk = mat("filmpack", "#17110d", 0.32, coat=0.6, bump=0.05, bscale=500); rub = mat("rub", "#121417", 0.6)
+    pl, pr, fl = (os.path.join(TEX, f) for f in ("dict_l.png", "dict_r.png", "film.png"))
+    if not os.path.exists(pr): dictionary_pages(pl, pr)
+    if not os.path.exists(fl): chart_film(fl)
+    # books under the projector
+    with group((0.95, 0.95, 0), (0, 0, 13)):
+        for i, (c, a, t) in enumerate((("#5a2a30", 3, 0.30), ("#1f3a58", -4, 0.25))):
+            z = (0, 0.30)[i]; box((2.05 - i * 0.14, 1.35 - i * 0.08, t), (0, 0, z + t / 2), mat("lb%d" % i, c, 0.5, bump=0.25, bscale=200, coat=0.12), 0.025, (0, 0, a)); box((2.0 - i * 0.14, 1.31 - i * 0.08, t * 0.74), (0.045, -0.035, z + t / 2), mat("lpg", "#e9dcc0", 0.8, bump=0.3, bscale=260), 0.008, (0, 0, a))
+            [box((0.018, 1.352 - i * 0.08, t + 0.004), (q * (1 - i * 0.07), 0, z + t / 2), br, 0.004, (0, 0, a)) for q in (-0.72, -0.62)]
+        # the projector: a cast body, a lamp house with fins, two reels on arms, and a brass lens
+        with group((0.02, 0, 0.55), (0, 0, 9)):
+            box((1.18, 0.60, 0.09), (0.06, 0, 0.055), gm, 0.03); [cyl(0.055, 0.05, (x, y, 0.0), rub) for x in (-0.44, 0.56) for y in (-0.22, 0.22)]
+            box((0.62, 0.46, 0.74), (-0.10, 0, 0.47), gm, 0.055); box((0.44, 0.42, 0.58), (0.42, 0, 0.40), gm, 0.05); [box((0.36, 0.45, 0.014), (0.42, 0, 0.26 + k * 0.055), st, 0.004) for k in range(6)]
+            cyl(0.115, 0.16, (0.42, 0, 0.76), gm, bevel=0.02); cyl(0.135, 0.03, (0.42, 0, 0.85), br)
+            box((0.48, 0.016, 0.56), (-0.10, -0.236, 0.47), mat("door", (0.075, 0.095, 0.115), 0.26, 0.6, coat=0.6), 0.03); torus(0.13, 0.012, (-0.02, -0.25, 0.52), br, (90, 0, 0)); cyl(0.115, 0.02, (-0.02, -0.246, 0.52), glass("port", (1, 0.9, 0.72), 0.0, 1.35), (90, 0, 0)); ball(0.05, (-0.02, -0.21, 0.52), glow("lamp", "#ffcf8a", 9), 24)
+            for x, z, r in ((-0.28, 0.24, 0.045), (0.08, 0.24, 0.035), (-0.28, 0.72, 0.03)): cyl(r, 0.05, (x, -0.262, z), br, (90, 0, 0)); cyl(r * 0.5, 0.075, (x, -0.27, z), st, (90, 0, 0))
+            with group((0, 0, 0)):   # the lens, pointing left
+                zl = 0.50; cyl(0.150, 0.10, (-0.45, 0, zl), gm, (0, 90, 0), bevel=0.012); cyl(0.128, 0.16, (-0.56, 0, zl), br, (0, 90, 0), bevel=0.01); [cyl(0.134, 0.010, (-0.51 - k * 0.026, 0, zl), br, (0, 90, 0), bevel=0.003) for k in range(4)]; cyl(0.146, 0.10, (-0.69, 0, zl), br, (0, 90, 0), bevel=0.012); torus(0.134, 0.016, (-0.745, 0, zl), br, (0, 90, 0)); ball(0.128, (-0.725, 0, zl), glass("front", (1, 0.97, 0.9), 0.0, 1.45), 48, (0.34, 1, 1)); cyl(0.095, 0.01, (-0.69, 0, zl), glow("gate", "#ffe0ae", 14), (0, 90, 0), bevel=0)
+            for x, z, sg in ((-0.42, 1.52, -1), (0.62, 1.44, 1)):   # arms and reels
+                tube([(-0.16 if sg < 0 else 0.02, 0.10, 0.80), (x * 0.82, 0.10, 1.12), (x, 0.10, z)], 0.040, gm); cyl(0.035, 0.30, (x, 0.0, z), br, (90, 0, 0)); ball(0.045, (x, -0.17, z), br, 32)
+                with group((x, 0, z), (0, 18 if sg < 0 else 41, 0)):
+                    cyl(0.42 if sg < 0 else 0.30, 0.085, (0, -0.02, 0), dk, (90, 0, 0), bevel=0.004, seg=120); [torus((0.42 if sg < 0 else 0.30) * f, 0.0016, (0, -0.0635, 0), st, (90, 0, 0), seg=96, seg2=6) for f in (0.55, 0.62, 0.70, 0.78, 0.86, 0.94)]
+                    for y in (-0.085, 0.045):
+                        torus(0.50, 0.018, (0, y, 0), st, (90, 0, 0)); torus(0.13, 0.014, (0, y, 0), st, (90, 0, 0)); cyl(0.10, 0.012, (0, y, 0), st, (90, 0, 0), bevel=0.002)
+                        for k in range(5): a = R(k * 72); box((0.40, 0.012, 0.115), (0.31 * math.cos(a), y, 0.31 * math.sin(a)), st, 0.004, (0, -k * 72, 0))
+        # the beam
+        V, F, U = [], [], []; n = 48; L0, L1 = -0.76, -5.6
+        with group((0.02, 0, 0.55), (0, 0, 9)):
+            for j in range(9):
+                f = j / 8; r = 0.10 + 0.98 * f; x = L0 + (L1 - L0) * f
+                for i in range(n + 1): a = 2 * math.pi * i / n; V.append((x, r * math.cos(a), 0.50 + r * math.sin(a) + 0.10 * f)); U.append(1 - f)
+            F = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(8) for i in range(n)]; o = mesh("beam", V, F, beam_mat()); uv = o.data.uv_layers.new(name="u"); [setattr(uv.data[l.index], "uv", (U[l.vertex_index], 0.5)) for l in o.data.loops]
+            for a in ("visible_glossy", "visible_shadow", "visible_diffuse"): setattr(o, a, False)
+    # the film, unrolled on its edge across the table
+    film = image_mat("film", fl, 0.22, coat=0.5, emit=0.75, extension="REPEAT"); P = [(2.75, 0.75), (2.86, -0.25), (2.42, -0.95), (1.86, -0.78), (1.38, -0.72), (0.98, -1.18), (0.56, -1.62), (0.42, -1.98)]; Q = []
+    for i in range(len(P) - 1):
+        p0, p1, p2, p3 = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        for q in range(24): t = q / 24; Q.append(tuple(0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t ** 3) for k in (0, 1)))
+    Q.append(P[-1]); ln = [0]; [ln.append(ln[-1] + math.dist(Q[i], Q[i + 1])) for i in range(len(Q) - 1)]
+    def at(u):
+        d_ = u * ln[-1]; i = min(len(ln) - 2, max(0, next((k for k, v in enumerate(ln) if v >= d_), 1) - 1)); f = (d_ - ln[i]) / max(1e-6, ln[i + 1] - ln[i]); return Q[i][0] + (Q[i + 1][0] - Q[i][0]) * f, Q[i][1] + (Q[i + 1][1] - Q[i][1]) * f
+    o = sheet(lambda u, v: (*at(1 - u), 0.012 + v * 0.40), 220, 2, film); fr = ln[-1] / (0.40 * 300 / 330) / 16   # square frames, however long the strip is
+    for l in o.data.uv_layers.active.data: l.uv = (l.uv[0] * fr, l.uv[1])
+    # the dictionary, open at the word on every front page
+    w, hgt = 1.22, 1.62; cov = mat("dcov", "#3b1f22", 0.5, coat=0.2, bump=0.2, bscale=260); edge = mat("dedge", (0.93, 0.80, 0.58), 0.5, 0.2, bump=0.6, bscale=240); curve = lambda u: 0.07 + 0.20 * math.sin(math.pi * min(1, u * 1.15) ** 0.62) * (1 - u) ** 0.42 + 0.11 * (1 - u)
+    with group((-0.98, -0.72, 0), (0, 0, -9)):
+        for sg, m in ((-1, image_mat("dl", pl, 0.7, sss=0.04)), (1, image_mat("dr", pr, 0.7, sss=0.04))):
+            box((w + 0.07, hgt + 0.11, 0.04), (sg * (w + 0.07) / 2, 0, 0.02), cov, 0.01); sheet(lambda u, v, sg=sg: ((sg * (1 - u if sg < 0 else u)) * w * 0.985 + sg * 0.006, (v - 0.5) * hgt, curve(1 - u if sg < 0 else u) + 0.04), 60, 8, m); n = 28; V, Fc = [], []
+            for i in range(n + 1):
+                u = i / n; x = sg * u * w * 0.985 + sg * 0.006; z = curve(u) + 0.038
+                for y in (-hgt / 2, hgt / 2): V += [(x, y, 0.04), (x, y, z)]
+            for i in range(n): a, b = i * 4, (i + 1) * 4; Fc += [(a, b, b + 1, a + 1), (a + 2, a + 3, b + 3, b + 2)]
+            e = n * 4; Fc += [(e, e + 2, e + 3, e + 1)]; mesh("dedge", V, Fc, edge, smooth=False)
+        with group((0.40, 0.52, 0.40), (6, 5, -52)): torus(0.255, 0.024, (0, 0, 0), br); ball(0.243, (0, 0, 0), glass("lens2", (1, 1, 1), 0.0, 1.38), 64, (1, 1, 0.13)); cyl(0.030, 0.13, (0.33, 0, 0), br, (0, 90, 0)); cyl(0.036, 0.52, (0.64, 0, 0), wood("mh", "#2c160a", "#6e3f1f", 1.4, coat=0.8), (0, 90, 0)); ball(0.042, (0.91, 0, 0), br, 32)
+    light("AREA", (-2.4, -3.8, 3.6), 120, (1.0, 0.95, 0.86), (-0.9, -0.7, 0.2), 1.4); light("SPOT", (-0.2, -3.0, 3.2), 160, (1.0, 0.93, 0.82), (0.9, 0.7, 1.4), 0.7, 46, 1.0)
+    shot(s, 9.9, 4.5, (0.30, 0.1, 0.92), 60, 5.0, (0.3, -0.5, 0.9), sx=-0.15, tk=1.34, tsx=-0.025, tsy=-0.13)
+
 def sc_icon(s):
     """the app icon: a globe with gold continents inside a brass meridian ring, alone on deep teal (kept out of the picture set)"""
     stage(s, "#0f4650", env=0.36, depth=5.0, key=1.15, warm=(1.0, 0.92, 0.8)); wash("#0a2a3c", (-4, 0, 5), (-3.5, 6, 2.4), 900, 2.0); wash("#38b7a6", (3.6, 1, 4.2), (2.6, 6, 2.6), 620, 2.0, 70)

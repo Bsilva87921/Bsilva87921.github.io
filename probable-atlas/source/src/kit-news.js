@@ -202,20 +202,23 @@ const NEWS = (() => {
         ${it.img && !it.fx ? `<figure class="kx-r-fig"><img src="${esc(it.img)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>Image: ${name}</figcaption></figure>` : ''}
         ${it.fx ? '<div class="kx-r-text" data-rtext><div class="kx-r-sk" aria-label="Loading the article"><i></i><i></i><i></i><i></i><i></i></div></div>' : ''}
         <div class="kx-r-cta"><a class="kx-btn${it.fx ? '' : ' pri'}" href="${esc(it.u)}" target="_blank" rel="noopener" data-rout>${it.fx ? `Original at ${name}` : app ? 'Read the full article' : `Read it at ${name}`} ${I.out}</a>${O.ask ? '<button type="button" class="kx-btn" data-rask>✦ What it means</button>' : ''}<button type="button" class="kx-btn kx-ico" data-rshare aria-label="Share this story">${window.SHARE ? SHARE.ICON : '↗'}</button></div>
-        ${note}
+        ${note}<div class="kx-r-terms" data-rterms></div>
         ${nx ? `<button type="button" class="kx-r-nx" data-rnext><small>Next story</small><b>${esc(nx.t)}</b><span>${esc(nx.s)}${nx.fx ? `, full article, ${nx.rt || 1} min` : ''}</span></button>` : ''}
         ${more.length ? `<section class="kx-r-more"><h3>More on this</h3><ul class="kx-n-list${more.some(x => x.img) ? '' : ' nopics'}">${more.map(x => `<li><a href="${esc(x.u)}" data-rrel="${esc(key(x))}">${more.some(y => y.img) ? img(x, 'kx-n-thumb') : ''}<span><b>${esc(x.t)}</b><small>${esc(x.s || host(x.u))}, ${esc(ago(x.d))}${x.fx ? ', full article' : ''}</small></span></a></li>`).join('')}</ul></section>` : ''}
       </article>`;
   }
+  /* words worth explaining and clips on the same story, below the article: the publisher's own text is never touched */
+  function helps(it, r, tok) { if (!window.LEARN || !window.VID) return; Promise.allSettled([LEARN.load(), VID.load()]).then(() => { const el = R && R.querySelector('[data-rterms]'); if (!el || tok !== rTok || !LEARN.G) return; const flat = r ? r.b.map(x => { try { return line(typeof x === 'string' ? x : x.slice(1)).replace(/<[^>]+>/g, ' '); } catch (e) { return ''; } }).join(' ') : '', t = LEARN.inText(`${it.t}. ${it.x || ''} ${flat}`, 6), v = VID.related(it.t, 2); el.innerHTML = (t.length ? `<h3>Words in this story</h3><div class="gl-cs">${t.map(LEARN.chip).join('')}</div>` : '') + (v.length ? `<h3>Watch</h3><div data-vl>${v.map(VID.row).join('')}</div>` : ''); }); }
   async function paintReader() {
     const it = rList[rIdx]; if (!R || !it) return;
     const panel = R.querySelector('.kx-r-panel'), tok = ++rTok; panel.innerHTML = readerHTML(it); panel.scrollTop = 0; prog();
     R.setAttribute('aria-label', it.t);
     const c = R.querySelector('.kx-r-x'); if (c) c.focus({ preventScroll: true });
-    if (!it.fx) return;
+    if (!it.fx) { helps(it, null, tok); return; }
     const r = await textOf(it); if (tok !== rTok) return; const el = panel.querySelector('[data-rtext]'); if (!el) return;
     if (r) { const d = panel.querySelector('.kx-r-dek'), first = r.b.length ? line(typeof r.b[0] === 'string' ? r.b[0] : r.b[0].slice(1)).replace(/<[^>]+>/g, '') : ''; if (d && norm(first).startsWith(norm(d.innerHTML).slice(0, 60))) d.remove(); el.innerHTML = bodyHTML(it, r); prog(); }
     else el.innerHTML = `<p class="kx-r-note">The article did not load. Check your connection, or read it at ${link(it.u, esc(it.s))}.</p>`;
+    helps(it, r, tok);
   }
   function prog() { const p = R && R.querySelector('.kx-r-panel'), b = p && p.querySelector('.kx-r-prog'); if (b) { const t = p.querySelector('[data-rtext]'), end = t ? t.offsetTop + t.offsetHeight - p.clientHeight * .7 : 0; b.style.transform = `scaleX(${t && end > 200 ? Math.max(0, Math.min(1, p.scrollTop / end)).toFixed(3) : 0})`; } }
   /* who the stories come from, and which publishers let us show whole articles */

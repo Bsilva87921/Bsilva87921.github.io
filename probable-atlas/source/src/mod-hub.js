@@ -27,7 +27,7 @@ const HUB = (() => {
   }
   /* V: the value as people write it. long: 1 adds what it is measured in, 0 leaves even the short unit out (for the marks on an axis) */
   function V(e, v, long) { if (!ok(v)) return '–'; const u = U(e.u), x = v * (u.k || 1), ax = Math.abs(x), s = u.a && ax >= 1 && ax < 1000 && !Number.isInteger(ax) && (long !== 0 || ax >= 100) ? num(ax, long === 0 ? 0 : 2) : N(ax, u.z === '%'), neg = x < 0 && /[1-9]/.test(s); return (neg ? K.MINUS : '') + (u.a || '') + s + (u.z || '') + (long === 1 && u.l ? one(x, u.l) : long !== 0 && u.s ? one(x, u.s) : ''); }
-  const one = (x, w) => Math.abs(x) === 1 ? w.replace(/^( (?!times)[a-z]+?)s\b/, '$1') : w;   // 1 object, 2 objects
+  const one = (x, w) => Math.abs(x) === 1 ? w.replace(/^( [a-z]+)ies\b/, '$1y').replace(/^( (?!times)[a-z]+?)s\b/, '$1') : w;   // 1 object, 2 objects
   const A = (e, v) => V(e, v, 0);
   /* a change: percent for things that can only be positive, points for rates, shares and anything that crosses zero */
   function dV(e, c) { if (!ok(c)) return '–'; if (!e.d) return c >= 1000 ? '×' + (c < 1e6 ? num(c / 100 + 1, 0) : N(c / 100 + 1)) : sg(c, Math.abs(c) >= 100 ? 0 : 1); const u = U(e.u), s = V(e, Math.abs(c)); return (c > 0 && /[1-9]/.test(s) ? '+' : c < 0 && /[1-9]/.test(s) ? K.MINUS : '') + (u.z === '%' ? s.replace('%', ' pts') : s); }

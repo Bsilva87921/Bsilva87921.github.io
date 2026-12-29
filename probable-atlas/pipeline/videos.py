@@ -49,6 +49,15 @@ IS = {
     'conflict': W(r"\bwar\b|ukrain|russia'?n? (?:strike|attack|drone|missile|force|troop|advance)|gaza|israel|hamas|hezbollah|iran\b|sudan|yemen|houthi|syria|ceasefire|cease-fire|air ?strikes?|missile|drone (?:strike|attack)|troops|militar|nato\b|pentagon|taiwan strait|refugees?\b|displaced|hostage|insurgen|rebels?\b|coup\b|peace (?:talk|deal|plan)|nuclear (?:weapon|warhead|arsenal|talks|test)|warship|myanmar|\bcongo\b|frontline"),
     'pol': W(r"election|midterm|voters?\b|voting\b|ballot|primary\b|congress|senat(?:e|or|ors)\b|house (?:vote|speaker|republican|democrat|passes|committee)|speaker johnson|supreme court|white house|president\b|governor|lawmakers?|shutdown|executive order|impeach|parliament|prime minister|chancellor|democracy|republicans?\b|democrats?\b|gop\b|cabinet\b|campaign|redistrict|gerrymander|coalition government|inaugurat"),
     'health': W(r"health\b|covid|flu\b|flu season|measles|vaccin|virus|outbreak|disease|cancer|alzheimer|dementia|diabetes|obesity|ozempic|wegovy|glp-1|hospital|doctors?\b|nurses?\b|patients?\b|fda\b|cdc\b|medicare|medicaid|obamacare|affordable care act|drug (?:price|trial|approval|overdose|shortage)s?|opioid|fentanyl|mental health|heart (?:attack|disease)|stroke\b|ebola|mpox|cholera|malaria|tuberculosis|polio|\brsv\b|norovirus|life expectancy|medical\b|abortion")}
+# words that fool the rules above: a landslide win is not weather, and a fire in a retirement home is not about wealth
+BUT = {
+    'wx': W(r"election|elects|president|votes?\b|(?:by|in a) landslide|landslide (?:win|victory)|politic|snowboards?\b|brainstorm|storm(?:s|ed|ing) (?:the|into|out)|perfect storm"),
+    'ag': W(r"murder|arrest|killed|crash|police|six men|trafficking|body farm|open on"),
+    'wealth': W(r"wages? war|waging war|(?:retirement|nursing|care) home|fire\b|killed|speech\b|retires? (?:from|after)|announces? retirement"),
+    'health': W(r"ceiling|brutal|charged\b|crash|collapse|taken to hospital|hospitali[sz]ed after|explosion|spousal|shot in\b|police say|rocket hits|computer virus"),
+    'comm': W(r"flights?\b|travel|on board|kill at least|fire on|strikes? kill|deliberately cause"),
+    'fin': W(r"weapons stock|stock(?:pile|holm|ton)|shares (?:her|his|baby|story|photo|video|satellite)|laughing stock|weapons (?:trader|investor)"),
+    'econ': W(r"chess"), 'tech': W(r"baseball|potato chips?|season\.\.\."), 'hunger': W(r"hunger games"), 'pol': W(r"student council|class president")}
 # never: opinion and talk shows, entertainment and sport, live streams, whole episodes, lists of the day
 NOT = re.compile(r"\b(?:hannity|gutfeld|ingraham|the five\b|watters|bongino|mark levin|life, liberty|kudlow|maddow|morning joe|ari melber|o'donnell|the view\b|bill maher|joe rogan|tucker|megyn|the daily show|jimmy (?:kimmel|fallon)|stephen colbert|last week tonight|snl\b|opinion|op-ed|monologue|reacts? to|slams|destroys|epic|rips\b|torches|roasts|blasts\b|"
                  r"trailer|recipes?|oscars?|emmys?|grammys?|golden globes|box office|celebrit|kardashian|taylor swift|beyonc|red carpet|royal family|prince (?:harry|william)|queen camilla|king charles|kate middleton|meghan|netflix|maradona|lebron|nike\b|bear grylls|doctor strange|santa\b|christmas (?:book|tree|market|gift|meals|shopping|day grocery)|season'?s greetings|merry christmas|happy (?:holidays|new year)|movie|film review|actors?\b|actress|singer|rapper|album|concert|"
@@ -58,9 +67,9 @@ NOT = re.compile(r"\b(?:hannity|gutfeld|ingraham|the five\b|watters|bongino|mark
 LIVE = re.compile(r"^\W*(?:watch )?live\b|\blive[:!]|\blive ?(?:stream|blog|updates?|coverage|view|cam)\b|🔴|\bwatch live\b|24/7|\bLIVE\b", re.I)
 ABROAD = re.compile(r"\b(?:el|la|los|las|del|de|en|y|al|su|con|para|una|une|les|des|du|et|au|aux|pour|avec|dans|der|die|das|und|mit|für|cómo|qué|por|sur|dos|uma|não|escuelas|jóvenes|ciclo|perspectives économiques)\b", re.I)
 # conferences, office business and how-tos for data users: fine videos, but not for a general reader
-OFFICE = re.compile(r"\b(?:forum|cycle of|webinar|seminar|symposium|conference|roundtable|colloquium|keynote|workshop|session|side event|launch event|high-level|remarks|opening statement|annual report|board of governors|wrapped|congratulat\w+|once-in-a-generation|refreshed strategy|population survey|clinicians?|zohu|data gem|data\.census\.gov|cube chats|conversation: |your fed, your voice|talking development|to (?:make an announcement|host)|tree lighting|librarian|podcast|episode|ep\.? ?\d|governing council|monetary policy decisions?|meet the|job opening|careers?|internship|award|ceremony|anniversary|statement (?:by|on)|day 20\d\d|at cop\d|\d{4} annual meeting\w*)\b|^\W*:|^\d{1,2}\. \w+ \d{4}$", re.I)
+OFFICE = re.compile(r"\b(?:forum|cycle of|webinar|seminar|symposium|conference|roundtable|colloquium|keynote|workshop|session|side event|launch event|high-level|remarks|opening statement|annual report|board of governors|wrapped|congratulat\w+|once-in-a-generation|refreshed strategy|population survey|clinicians?|zohu|data gem|data\.census\.gov|cube chats|conversation: |your fed, your voice|talking development|to (?:make an announcement|host)|tree lighting|librarian|podcast|episode|ep\.? ?\d|governing council|monetary policy decisions?|meet the|job opening|careers?|internship|award|ceremony|anniversary|statement (?:by|on)|day 20\d\d|at cop\d|\d{4} annual meeting\w*|compliance|requirements|submissions?|barcode|participates in)\b|^\W*:|^\d{1,2}\. \w+ \d{4}$", re.I)
 CAPS = set('NASA NATO OPEC COVID UNICEF UNHCR UNESCO FEMA AIDS SNAP FOMC USDA CNBC CRISPR ASEAN BRICS AUKUS TSMC LGBTQ ICBM ISIS DACA NOAA PFAS SARS MERS DOGE FDIC FIFA MAGA SWIFT CHIPS GMOS NIMBY SCOTUS POTUS IRGC HIMARS WASDE IAEA'.split())
-DAILY = re.compile(r"^\d{1,2}/\d{1,2}/|\b10 day trend\b|weather forecast (?:uk|for)|met office (?:weather )?forecast|deep dive\b.*\d|snow forecast|\bcall day\b|press (?:conference|briefing)|introductory statement|town hall|webinar|lecture \d|office hours|grade \d", re.I)
+DAILY = re.compile(r"^\d{1,2}/\d{1,2}/|\b10 day trend\b|weather forecast (?:uk|for)|\baudio only\b|mad money|squawk pod|[-–] ?\d{1,2}/\d{1,2}/\d\d|fireside chat|panel discussion|^\W*[A-Z]{4,} 20\d\d\b|met office (?:weather )?forecast|deep dive\b.*\d|snow forecast|\bcall day\b|press (?:conference|briefing)|introductory statement|town hall|webinar|lecture \d|office hours|grade \d", re.I)
 HOME = {k: m for k, _, _, m in LEARN}
 lock, gap = threading.Lock(), [0.0]
 
@@ -107,7 +116,7 @@ def fit(t, news):
 
 
 def mods_of(c, t):   # which modules a title belongs to
-    own = HOME.get(c, '').split(); m = [a for a, rx in IS.items() if rx.search(t)]
+    own = HOME.get(c, '').split(); m = [a for a, rx in IS.items() if rx.search(t) and not (a in BUT and BUT[a].search(t))]
     return list(dict.fromkeys(own + m))
 
 

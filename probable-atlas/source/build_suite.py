@@ -8,29 +8,32 @@
 Economics and Finance keep their own engines (build lists below); modules 3 to 12 are one small file each (src/mod-<key>.js) on
 the shared engine (src/atlas-engine.js). Names, colours and web addresses come from src/kit-suite.js."""
 import hashlib, html, json, os, re, shutil, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn'))
+import build_learn
 R = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(R, 'src'); SITE = os.path.dirname(R); KIT = os.path.join(SITE, 'kit')
 read = lambda f: open(f if os.path.isabs(f) else os.path.join(SRC, f), encoding='utf-8').read()
 PX3D = os.path.join(R, '..', '..', 'assets', 'probable-3d', 'source', 'src', 'px3d.css')
 ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/npm-tools/node_modules/.bin/esbuild', shutil.which('esbuild') or '') if p and os.path.exists(p)), None)
 LIVE = 'https://bsilva87921.github.io/probable-atlas/'
 
-CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css']
-JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
+CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css', 'learn.css']
+JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'kit-video.js', 'kit-learn.js', 'kit-learnui.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
+REELS = ['kit-film.js', 'kit-concepts.js', 'kit-reels.js']   # the film engine, the explainers and the full-screen feed, fetched when first wanted
 HUB = ['hub-core.js', 'mod-hub.js', 'mod-hub-2.js', 'mod-hub-3.js']   # hub-core.js is also what the data job runs
 # what each page says about itself to search engines and link previews
 DESC = {
     'econ': 'Live economics for 214 economies: growth, inflation, jobs and debt, with tested forecasts, a what-if lab and an AI guide.', 'fin': 'Live markets since 1990: stocks, bonds, rates and crypto, with tested forecasts, a portfolio lab and an AI guide.',
     'comm': 'Prices for 60 raw materials, supply risk for 37 minerals, energy and water by country, and a lab for supply shocks.', 'wx': 'Forecasts for any city, warming, carbon dioxide, sea ice and storms, and a lab for the path of emissions.', 'ag': 'Harvests, stocks and prices for ten crops, weather in 16 farm regions, and a lab for a failed harvest.',
     'hunger': 'Who goes hungry, where it is rising, an early-warning map you can adjust, and what works.', 'wealth': 'Who owns what, poverty in 172 economies, and where your own income falls in the world.', 'tech': 'AI models, patents, research and how fast technology spreads, with forecasts you can check.', 'conflict': 'Wars, displacement, forecasts of violence and where humanitarian money falls short.',
-    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
+    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One risk reading drawn from all twelve Atlas modules, and how a shock in one spreads to the rest.', 'learn': 'Nearly 800 words from economics, markets, climate, health and politics explained in plain language, with video lessons, half-minute explainers, courses and quizzes.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
 FOOT = {
     'econ': 'Data: World Bank, IMF World Economic Outlook, FRED (Federal Reserve Bank of St. Louis). Analytical and educational, not investment or policy advice.', 'fin': 'Data: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Robert Shiller (Yale), Kenneth French (Dartmouth). Educational analytics, not investment advice.',
     'comm': 'Data: World Bank, USGS, EIA, Yahoo Finance, Our World in Data. Educational, not investment advice.', 'wx': 'Data: NOAA, NASA, Open-Meteo, Our World in Data, EM-DAT. For safety decisions, follow your national weather service.', 'ag': 'Data: USDA, FAO, World Bank, Open-Meteo. Educational, not trading advice.', 'hunger': 'Data: FAO, World Bank, UNICEF, WHO, IPC, Our World in Data. If you need food in the United States, call 211.',
     'wealth': 'Data: World Bank, Federal Reserve, US Census Bureau, World Inequality Database. Educational, not financial advice.', 'tech': 'Data: Epoch AI, World Bank, OECD, GitHub, Our World in Data. Educational, not investment advice.', 'conflict': 'Data: Uppsala Conflict Data Program, UNHCR, IDMC, VIEWS, SIPRI, UN OCHA. Analytical and educational.', 'pol': 'Data: V-Dem, Voteview, World Bank, International IDEA, US Government. Every party is measured the same way.',
-    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'hub': 'Data: more than 80 public sources, named beside each metric. Educational, not investment, medical or policy advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
+    'health': 'Data: WHO, World Bank, CDC, FDA, ClinicalTrials.gov. Educational, not medical advice.', 'pulse': 'Data: every Atlas module, FRED and the New York Fed. Educational, not investment advice.', 'hub': 'Data: more than 80 public sources, named beside each metric. Educational, not investment, medical or policy advice.', 'learn': 'Definitions written for this site. Lessons belong to their makers and play in YouTube\'s player. Educational, not investment, medical or policy advice.', 'home': 'Data: more than 60 public sources, named on each page.'}
 
 
 def mods():
@@ -48,15 +51,17 @@ def minify(text, kind):
 
 def bundle():
     os.makedirs(os.path.join(KIT, 'fonts'), exist_ok=True)
-    css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify('\n'.join(read(f) for f in JS) + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
-    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify('\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify('\n'.join(read(f) for f in FIN), 'js')}
+    sha = lambda t: hashlib.sha1(t.encode()).hexdigest()[:8]; gloss, less, _ = build_learn.build(); reels = minify('\n'.join(read(f) for f in REELS), 'js'); learn = sha(gloss + less)
+    names = re.findall(r"^    '([^']+)': \{ q:", read('kit-concepts.js'), re.M); fill = lambda t: t.replace('__LEARN_VER__', learn).replace('__REELS_VER__', sha(reels)).replace('__CONCEPTS__', json.dumps(names, ensure_ascii=False))
+    css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify(fill('\n'.join(read(f) for f in JS)) + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
+    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify('\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify('\n'.join(read(f) for f in FIN), 'js'), 'reels.js': reels, 'glossary.json': gloss, 'lessons.json': less}
     if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify('\n'.join(read(f) for f in HOME), 'js')
     for m in mods():
         p = os.path.join(SRC, f"mod-{m['k']}.js")
         if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify('\n'.join(read(f) for f in HUB) if m['k'] == 'hub' else read(p), 'js')
     ver = {}
     for n, t in files.items():
-        ver[n] = hashlib.sha1(t.encode()).hexdigest()[:8]
+        ver[n] = learn if n.endswith('.json') else sha(t)
         with open(os.path.join(KIT, n), 'w', encoding='utf-8') as f: f.write(t)
     return files, ver
 
@@ -157,6 +162,7 @@ if __name__ == '__main__':
         d = os.path.join(SITE, m['slug']); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(m, ver))
         done.append(m['k'])
+    os.makedirs(os.path.join(SITE, 'player'), exist_ok=True); open(os.path.join(SITE, 'player', 'index.html'), 'w', encoding='utf-8').write(read('player.html'))   # the one page the installed apps play videos through
     # the offline worker lists every page and file of this build, and its version changes with them
     shell = ['/probable-atlas/' + m['slug'] for m in mods() if m['k'] in done] + [f'/probable-atlas/kit/{n}?v={ver[n]}' for n in files] + ['/probable-atlas/kit/fonts/' + f for f in sorted(os.listdir(os.path.join(KIT, 'fonts'))) if f.endswith('.woff2') and '-ext' not in f] + ['/probable-atlas/manifest.webmanifest', '/probable-atlas/icons/atlas-192.png', '/probable-atlas/icons/atlas-512.png', '/probable-atlas/ai-config.js', '/probable-atlas/pics/mercator-face.webp']
     shell.sort(key=lambda u: not u.endswith('/app/'))

@@ -1,5 +1,5 @@
 /* Probable Atlas, Finance: app shell (tabs, module nav, asset drawer, events, theme, chat hookup). */
-const TABS = [['live', 'Now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['history', 'History'], ['how', 'How it works']];
+const TABS = [['live', 'Now'], ['news', 'News'], ['markets', 'Markets'], ['models', 'Models'], ['whatif', 'What-if lab'], ['recs', 'What works'], ['learn', 'Learn'], ['history', 'History'], ['how', 'How it works']];
 const STATE = K.store('atlas-fin-v1', { tab: 'live', focus: '^GSPC', cmp: [], range: '5Y', mview: 'price', logY: true, sectPer: 'm1', cwin: '156', cback: 0, rHorizon: 'long', rRisk: 'med', hFrom: '1980', mAll: '0', lab: null }, ['tab', 'focus', 'cmp', 'range', 'mview', 'logY', 'sectPer', 'cwin', 'rHorizon', 'rRisk', 'hFrom', 'lab']);
 
 const HAS_CH = () => typeof CH !== 'undefined';
@@ -18,7 +18,7 @@ const APP = (() => {
     document.title = `Probable Atlas Finance${STATE.tab === 'live' ? '' : ': ' + TABS.find(t => t[0] === STATE.tab)[1]}`; SUITE.syncTab(STATE.tab);
     let html = '';
     try {
-      html = STATE.tab === 'live' ? FV.live(STATE) : STATE.tab === 'news' ? '<div id="newsHost"></div>' : STATE.tab === 'markets' ? VMK.view(STATE) : STATE.tab === 'models' ? VMO.view(STATE) : STATE.tab === 'whatif' ? VL.view(STATE) : STATE.tab === 'recs' ? VRF.view(STATE) : STATE.tab === 'history' ? VHF.view(STATE) : VHF.how();
+      html = STATE.tab === 'live' ? FV.live(STATE) : STATE.tab === 'news' ? VID.section('fin', 'news') + '<div id="newsHost"></div>' : STATE.tab === 'learn' ? LUI.tab('fin') : STATE.tab === 'markets' ? VMK.view(STATE) : STATE.tab === 'models' ? VMO.view(STATE) : STATE.tab === 'whatif' ? VL.view(STATE) : STATE.tab === 'recs' ? VRF.view(STATE) : STATE.tab === 'history' ? VHF.view(STATE) : VHF.how();
     } catch (e) { console.error(e); html = `<div class="card empty">Something went wrong building this view (${esc(e.message)}). Try another tab.</div>`; }
     main.innerHTML = html;
     C.mount(main); C.gc(); T.gc();
@@ -86,7 +86,7 @@ const APP = (() => {
     CH.init(GUIDEA.wrap('fin', FCHAT.adapter(), { can: 'any market or rate, the regime and correction models, stress tests and portfolio mixes', own: q => FCHAT.owns ? FCHAT.owns(q) : false, foot: 'Answers come from the prices and models on this page. Educational, not investment advice.' }), STATE);
     try { FX.init(STATE); } catch (e) { console.error(e); }
     try { FINX.init(STATE); } catch (e) { console.error(e); }
-    setTimeout(() => render(true), 0);
+    setTimeout(() => { render(true); SUITE.landed(STATE.tab); }, 0);
   }
   return { start, render, go };
 })();

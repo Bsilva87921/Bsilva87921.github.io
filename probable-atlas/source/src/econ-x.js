@@ -95,7 +95,8 @@ const EX = (() => {
   let lastKey = null;
   function after(main, st) {
     if (st.tab === 'news') { const h = main.querySelector('#newsHost'); if (h) { h.classList.add('kx-news'); NEWS.render(h); } }
-    if (st.tab === 'live') {
+    if (st.tab === 'learn') LUI.mountTab(main);
+    if (st.tab === 'live') { main.insertAdjacentHTML('beforeend', REELS.strip('econ') + VID.section('econ'));
       const first = main.querySelector('.tiles');
       const mine = document.createElement('div'); mine.className = 'fx-mine-wrap'; mine.innerHTML = yourCountries();
       const news = document.createElement('div'); news.className = 'fx-news-mini';
@@ -104,7 +105,7 @@ const EX = (() => {
     }
     const key = st.tab + '|' + st.scope;
     if (key !== lastKey) { lastKey = key; main.querySelectorAll('.tile .val').forEach(el => { if (!el.children.length) el.setAttribute('data-count', ''); }); UX.countUp(main); }
-    FAV.paint();
+    VID.fill(main); REELS.fill(main); FAV.paint();
   }
 
   /* ---------- search everything ---------- */
@@ -131,7 +132,8 @@ const EX = (() => {
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
     SUITE.MODS.forEach(m => { if (m.k !== 'econ') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
-    return out;
+out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'econ' }) }, { id: 'm:learn', kind: 'Module', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
+    return out.concat(LEARN.entries());
   }
   function suggest() {
     const mine = myIsos().slice(0, 4).map(iso => countryRow(E.BYISO[iso], { group: 'Your countries' }));
@@ -164,7 +166,7 @@ const EX = (() => {
 
   /* ---------- start ---------- */
   function init(st) {
-    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, indicators, charts, modules', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    SRCH.mount({ key: 'atlas-econ', placeholder: 'Search countries, data, words, lessons', source: index, suggest, groups: ['Country', 'Section', 'Indicator', 'US data', 'Chart', 'Term', 'Lesson', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
     UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
     UX.key('a', GUIDE.ask, () => ask(''));

@@ -40,6 +40,7 @@ const FV = (() => {
     K.drawer.open(`<div class="dh"><div><h2 id="drTitle">${esc(F.short(id))}</h2><div class="meta">${esc(F.CLS[s.cls] || 'Market')}${F.tick(id) ? ', ' + esc(F.tick(id)) : ''}. ${esc(s.name)}${s.cur && s.cur !== 'USD' ? ', prices in ' + esc(s.cur) : ''}, data since ${esc(K.isoLab(F.CAL[s.s]))}</div></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
       <div class="db"><div class="tiles t3">${tiles}</div>
       ${U.card('Last five years', s.log ? 'Log scale, with the 200-day moving average.' : 'Daily values.', chart)}
+      ${LEARN.whatId('fin', id)}
       ${yrs.length ? U.card('Calendar-year returns', `Total return including dividends for funds; price change for indexes. ${new Date(F.CAL[F.N - 1]).getUTCFullYear()} is the year so far.`, C.bars({ items: yrs, h: 180, yFmt: v => num(v, 0) + '%', valueLabels: yrs.length <= 8, tip: d => `<b>${esc(d.label)}</b>${K.tipRow(d.color, 'Return', esc(P(d.y)))}` })) : ''}
       ${kv ? U.card('Risk and return', '', kv) : ''}
       <div class="pill-row"><button type="button" class="btn pri" data-goto="markets" data-focus="${esc(id)}">Chart it in Markets</button>${SUITE.hubLink('fin.' + id)}<button type="button" class="btn" data-ask="${esc('How is ' + F.short(id) + ' doing, and what are the risks?')}">${esc(GUIDE.ask)}</button><button type="button" class="btn" data-close>Close</button></div></div>`);

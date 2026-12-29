@@ -93,7 +93,8 @@ const FINX = (() => {
   let lastTab = null;
   function after(main, st, keepScroll) {
     if (st.tab === 'news') { const h = main.querySelector('#newsHost'); if (h) { h.classList.add('kx-news'); NEWS.render(h); } }
-    if (st.tab === 'live') {
+    if (st.tab === 'learn') LUI.mountTab(main);
+    if (st.tab === 'live') { main.insertAdjacentHTML('beforeend', REELS.strip('fin') + VID.section('fin'));
       const read = main.querySelector('.read');
       const mine = document.createElement('div'); mine.className = 'fx-mine-wrap'; mine.innerHTML = yourMarkets();
       const news = document.createElement('div'); news.className = 'fx-news-mini';
@@ -102,7 +103,7 @@ const FINX = (() => {
     }
     // numbers count up when a tab first opens (not on every small re-render)
     if (st.tab !== lastTab) { lastTab = st.tab; main.querySelectorAll('.tile .val').forEach(el => { if (!el.children.length) el.setAttribute('data-count', ''); }); UX.countUp(main); }
-    FAV.paint();
+    VID.fill(main); REELS.fill(main); FAV.paint();
   }
 
   /* ---------- search everything ---------- */
@@ -125,7 +126,8 @@ const FINX = (() => {
     out.push({ id: 'act:theme', kind: 'Action', title: 'Switch light or dark theme', kw: 'dark mode light mode', icon: '◐', go: () => { const b = document.getElementById('themeBtn'); if (b) b.click(); } });
     out.push({ id: 'act:keys', kind: 'Action', title: 'Keyboard shortcuts', kw: 'keys help', icon: '⌨', go: () => UX.help() });
     SUITE.MODS.forEach(m => { if (m.k !== 'fin') out.push({ id: 'm:' + m.k, kind: 'Module', title: m.name, sub: m.blurb, icon: '◆', go: () => SUITE.go(m.k) }); });
-    return out;
+out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos shorts films clips swipe', icon: '▶', go: () => REELS.open({ mod: 'fin' }) }, { id: 'm:learn', kind: 'Module', title: 'Learn', sub: SUITE.LEARN.blurb, kw: 'glossary videos courses quiz flash cards', icon: '◆', go: () => SUITE.go('learn') });
+    return out.concat(LEARN.entries());
   }
   function suggest() {
     const mine = myIds().slice(0, 4).map(id => marketRow(id, { group: 'Your markets' }));
@@ -151,7 +153,7 @@ const FINX = (() => {
 
   /* ---------- start ---------- */
   function init(st) {
-    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, rates, charts, modules', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, words, lessons, charts', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Term', 'Lesson', 'Module', 'News', 'Action'], ask, host: '#agActs', prepend: true });
     UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Switch module', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
     UX.key('a', GUIDE.ask, () => ask(''));
