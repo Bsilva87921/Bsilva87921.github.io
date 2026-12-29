@@ -1,86 +1,4 @@
-NFL
-NBA
-MLB
-NHLVideo
-NHL
-WNBA
-wnba
-ESPN
-espn
-NCAA
-ESPNCollegeFootball
-cbssports
-cbssportshq
-NBCSports
-nbcsports
-foxsports
-FOXSports
-FoxSoccer
-foxsoccer
-skysports
-SkySportsFootball
-skysportsfootball
-bbcsport
-TNTSports
-BTSport
-btsport
-premierleague
-PremierLeague
-laliga
-LaLiga
-seriea
-serieatim
-SerieA
-bundesliga
-Bundesliga
-ligue1
-Ligue1
-mls
-MLS
-UEFA
-uefa
-FIFATV
-fifatv
-ATPWorldTour
-TennisTV
-tennistv
-WTA
-wta
-Wimbledon
-wimbledon
-usopen
-australianopentv
-australianopen
-rolandgarros
-tennischannel
-pgatour
-PGATour
-USGA
-usga
-themasters
-TheMasters
-Masters
-LPGA
-lpga
-EuropeanTour
-europeantour
-golfdigest
-GolfChannel
-golfchannel
-UFC
-ufc
-mmafighting
-espnmma
-BleacherReport
-bleacherreport
-theathletic
-SecretBase
-sbnation
-SBNation
-NinhLy
-ninhlyuk
-thinkingbasketball
-JxmyHighroller
+# highlights
 UCDVYQ4Zhbm3S2dlz7P1GBDg
 UCWJ2lWNubArHWmf3FIHbfcQ
 UCoLrcjPV5PbUrUyXq5mjc_A
@@ -90,6 +8,7 @@ UCiWLfSweyRNmLpgEHekhoAg
 UCzRWWsFjqHk1an4OnVPsl9g
 UCja8sZ2T4ylIqjggA1Zuukg
 UCqZQlzSHbVJrwrn5XvzrzcA
+UCwNqHDsnBCKT-olwJwIFyfg
 UCooTLkxcpnTNx6vfOovfBFA
 UCG5qGWdu8nIRZqJ_GgDwQ-w
 UCTv-XvfzLX3i4IGWAm4sbmA
@@ -99,15 +18,136 @@ UCQsH5XtIc9hONE1BQjucM0g
 UCSZbXT5TLLW_i-5W8FZpFsg
 UCyGa1YEx9ST66rYrJTGIKOw
 UCpcTrCXblq78GZrTUTLWeBw
+UCY_5h5zaSwN7Or4kIJDYNXA
 UCbcxFkd6B9xUU54InHv4Tig
-UCaBWzEAdUOj2VTmyuLA6Rzw
+UCaBIVVpHjq6j3tSyxwTE-8Q
 UCNa8NxMgSm7m4Ii9d4QGk1Q
-UCXWHTHA-JWWYh85fC8R0bhg
-UCeTKJSW1OyYEeMBQ_c5tNTw
+UCXbboag48Qlr78zzz6SkzkQ
+UCeTKJSW1NTAkf27nNmjWt5A
+UCF3K1Jf8hjFW8qliei8fQ3A
+UCDitdIjOjS9Myza9I21IqzQ
 UCKwGZZMrhNYKzucCtTPY2Nw
+UCSZxaHGo1OEs06vQumIooug
+UC5igJFdBQVqg7hXFI7075OQ
 UCvgfXK4nTYKudb0rFR6noLA
 UCO4AcsPKEkIqDmbeiZLfd1A
-UCDRmGMSgrtZkOsh_NQl4_xw
-UCqQo7ewe87aYAe7ub5UqXMw
 UCNAf1k0yIjyGu3k9BwAg3lg
 UC6c1z7bA__85CIWZ_jpCK-Q
+UCET00YnetHT7tOpu12v8jxg
+UC4i_9WvfPRTuRWEaWyfKuFw
+UCW6-BQWFA70Dyyc7ZpZ9Xlg
+UC9-OpMMVoNP5o10_Iyq7Ndw
+# names to look up
+NFL Network
+NFL Films
+MLB Network
+NBA TV
+CBS Sports
+CBS Sports HQ
+CBS Sports Golazo
+BBC Sport
+TNT Sports
+Sky Sports
+beIN Sports
+Sportsnet
+The Sports Network
+NCAA March Madness
+Big Ten Network
+SEC Network
+Southeastern Conference
+Atlantic Coast Conference
+Big 12 Conference
+Big Ten Conference
+College Football Playoff
+LPGA
+DP World Tour
+PGA European Tour
+United States Golf Association
+The Royal and Ancient Golf Club of St Andrews
+The R&A
+The Open Championship
+PGA of America
+Ryder Cup
+Golf Digest
+Davis Cup
+International Tennis Federation
+United States Tennis Association
+UEFA Champions League
+CONCACAF
+The Football Association
+FA Cup
+FIBA
+USA Basketball
+USA Hockey
+USA Football
+International Ice Hockey Federation
+Hockey Canada
+United States Soccer Federation
+Women's National Basketball Association
+National Women's Soccer League
+Professional Fighters League
+Association of Boxing Commissions
+Little League Baseball
+Society for American Baseball Research
+National Baseball Hall of Fame and Museum
+Pro Football Hall of Fame
+Hockey Hall of Fame
+Olympics
+*Secret Base
+*Ninh Ly
+*Tifo Football
+*The Athletic
+*Jomboy Media
+*Rick Shiels
+*Thinking Basketball
+*Foolish Baseball
+*Baseball Savant
+*Statcast
+*Opta Sports
+*StatsBomb
+*FiveThirtyEight
+*Pro Football Focus
+*UCGYYNGmyhZ_kwBF_lqqXdAQ
+*UCl9E4Zxa8CVr2LBLD0_TaNg
+*UCFHZHhZaH7Rc_FOMIzUziJA
+*=NinhLy1
+*=ninhly
+*=NinhLyUK
+*=BigTenNetwork
+*=ACCDigitalNetwork
+*=theACCDigitalNetwork
+*=SECDigitalNetwork
+*=marchmadness
+*=ncaaondemand
+*=NFLFilms
+*=NFLNetwork
+*=nflthrowback
+*=MLBNetwork
+*=usga
+*=TheOpen
+*=randa
+*=RandAChampionships
+*=LPGATour
+*=lpgamedia
+*=golfdigestmagazine
+*=usta
+*=USTA
+*=essentialtennis
+*=ussoccer
+*=usahockey
+*=USAHockeyMag
+*=USABasketball
+*=usafootball
+*=fiba
+*=FIBAWorld
+*=thefa
+*=TheFATV
+*=Sportsnet
+*=TSNCanada
+*=nhlnetwork
+*=nbahistory
+*=statsbomb
+*=expertvillage
+*=ehow
+*=Howcast
+*=howcastsports

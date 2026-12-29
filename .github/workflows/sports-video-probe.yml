@@ -1,4 +1,4 @@
-# Temporary: which sports channels are which. Removed once the list is settled.
+# Temporary: which sports channels are which, and whether their clips play here. Removed once the list is settled.
 name: Sports video probe
 on:
   push:
@@ -9,7 +9,8 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: python3 live-sports-lab/pipeline/probe_channels.py live-sports-lab/pipeline/channels-try.txt
+      - run: pip install -q playwright && python3 -m playwright install --with-deps chromium > /dev/null 2>&1 && python3 live-sports-lab/pipeline/probe_play.py
