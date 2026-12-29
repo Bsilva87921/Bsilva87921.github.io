@@ -81,7 +81,7 @@ const VID = (() => {
   function mini(v) { T.classList.toggle('mini', v); T.toggleAttribute('aria-modal', false); if (!v) T.setAttribute('aria-modal', 'true'); lock(!v); if (v && last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) { /* gone */ } }
   function close() { if (!T || T.hidden) return; clearInterval(nx); if (F) { F.off(); F = null; } T.classList.remove('on', 'mini'); T.hidden = true; lock(false); if (last && last.focus) try { last.focus({ preventScroll: true }); } catch (e) { /* gone */ } document.dispatchEvent(new CustomEvent('atlas:learn')); }
   /* kept for later on this device */
-  const SK = 'atlas-watch', list = () => { try { return JSON.parse(localStorage.getItem(SK)) || []; } catch (e) { return []; } }, saved = x => list().some(y => y.id === x.id), savev = x => { const l = list(), i = l.findIndex(y => y.id === x.id); if (i >= 0) l.splice(i, 1); else l.unshift({ id: x.id, t: x.t, ch: x.ch, m: x.m, k: x.k, s: x.s, dur: x.dur, d: x.d }); try { localStorage.setItem(SK, JSON.stringify(l.slice(0, 80))); } catch (e) { /* storage blocked */ } if (window.HAPTIC) HAPTIC.tick(); };
+  const SK = (SUITE.CF.ns || 'atlas') + '-watch', list = () => { try { return JSON.parse(localStorage.getItem(SK)) || []; } catch (e) { return []; } }, saved = x => list().some(y => y.id === x.id), savev = x => { const l = list(), i = l.findIndex(y => y.id === x.id); if (i >= 0) l.splice(i, 1); else l.unshift({ id: x.id, t: x.t, ch: x.ch, m: x.m, k: x.k, s: x.s, dur: x.dur, d: x.d }); try { localStorage.setItem(SK, JSON.stringify(l.slice(0, 80))); } catch (e) { /* storage blocked */ } if (window.HAPTIC) HAPTIC.tick(); };
   /* clips that share the most words with a headline */
   function related(t, n = 2) { if (!N) return []; const W = LEARN.norm(t).split(' ').filter(w => w.length > 4), S = new Map(); if (W.length < 2) return []; for (const m in N.m) N.m[m].v.concat(N.m[m].s).forEach(x => { if (x.k !== 'news' || S.has(x.id)) return; const q = ' ' + LEARN.norm(x.t) + ' ', c = W.filter(w => q.includes(' ' + w)).length; if (c >= 2 && c / W.length > 0.24) S.set(x.id, [c, x]); }); return [...S.values()].sort((a, b) => b[0] - a[0]).slice(0, n).map(a => a[1]); }
 
@@ -97,8 +97,8 @@ window.VID = VID;
 
 /* Reels: the strip on the pages, and the door to the full-screen feed (kit/reels.js) */
 const REELS = (() => {
-  const KIT = () => window.ATLAS_KIT_URL || (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../') + 'kit/', NAMES = __CONCEPTS__, CON = new Set(NAMES); let p = null;
-  const need = () => window.REELX ? Promise.resolve(window.REELX) : p || (p = new Promise((res, rej) => { const s = document.createElement('script'); s.src = KIT() + 'reels.js?v=__REELS_VER__'; s.onload = () => res(window.REELX); s.onerror = () => { p = null; rej(new Error('reels.js')); }; document.head.append(s); }));
+  const KIT = () => window.ATLAS_KIT_URL || (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../') + 'kit/', NAMES = SUITE.CF.concepts || __CONCEPTS__, CON = new Set(NAMES); let p = null;
+  const need = () => window.REELX ? Promise.resolve(window.REELX) : p || (p = new Promise((res, rej) => { const s = document.createElement('script'); s.src = KIT() + 'reels.js?v=' + (SUITE.CF.reelsVer || '__REELS_VER__'); s.onload = () => res(window.REELX); s.onerror = () => { p = null; rej(new Error('reels.js')); }; document.head.append(s); }));
   const oops = () => { if (window.ALERT) ALERT.toast({ title: 'Reels did not load', body: 'Check your connection and try again.', tone: 'down' }); };
   const open = o => (VOICE.unlock(), need()).then(X => X.open(o || {})).catch(e => { console.warn(e); oops(); }), concept = n => (VOICE.unlock(), need()).then(X => X.concept(n)).catch(oops), film = id => (VOICE.unlock(), need()).then(X => X.film(id)).catch(oops);
   /* the strip fills itself when it comes near the screen: data-rs="module" */

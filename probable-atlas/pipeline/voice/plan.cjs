@@ -15,6 +15,7 @@ const dir = path.join(VD, APP); fs.mkdirSync(path.join(dir, 'script'), { recursi
 for (const l of LG) {
   const L = kit(), T = J(path.join(LD, APP, 'all', l + '.json'), {}), P = J(path.join(dir, l + '.json'), { c: {} }), V = P.c, todo = [], script = []; L.as(l); L.use(T); let gone = 0; const own = P.own || {};
   for (const i in V) if (!(i in last) && !own[i]) { delete V[i]; gone++; fs.rmSync(path.join(dir, l, i + '.m4a'), { force: true }); } if (gone) fs.writeFileSync(path.join(dir, l + '.json'), JSON.stringify(P));
+  if (l !== 'en' && Object.keys(T).length < 800) { seen[l] = [Object.keys(V).length, 0, 0, gone]; continue; }   /* not translated yet */
   const have = new Set(Object.keys(V)), done = new Set(), first = have.size < 900;
   for (const [k, e] of N) {
     const i = L.id(e.replace(/\s+/g, ' ').trim()); if (done.has(i)) continue; done.add(i); let ok = true;

@@ -14,13 +14,13 @@ const NAV = (() => {
 
   /* ---------- the cards on the page, and which one is on the screen ---------- */
   const NO = '[data-nonav],.gl-d,.gl-what,.pl-x,.lu-q,.kx-n-list,.kx-n-card,.tl,.lw,.lg,.vs-s,.rs-row,.nx,.pcard:not(.keep),.lu-ls';
-  function list() { const m = $('main'); if (!m) return []; return [...m.querySelectorAll('h2,h3')].filter(h => h.getClientRects().length && !h.closest(NO) && !(h.tagName === 'H3' && h.closest('.st0'))).map(h => ({ h, t: PLAIN.own(h), s: PLAIN.slug(PLAIN.title(h)), sec: h.tagName === 'H2' })).filter(x => x.t); }
+  function list() { const m = $('main'); if (!m) return []; return [...m.querySelectorAll('h2,h3' + (SUITE.CF.heads || ''))].filter(h => h.getClientRects().length && !h.closest(NO) && !(h.tagName === 'H3' && h.closest('.st0'))).map(h => ({ h, t: PLAIN.own(h), s: PLAIN.slug(PLAIN.title(h)), sec: h.tagName === 'H2' })).filter(x => x.t); }
   /* how much of the top of the screen the header and the sticky tab bar cover */
   function cover() { const t = document.querySelector('.ag-top-in'), b = document.querySelector('.bar'), a = t ? t.getBoundingClientRect() : { bottom: 0 }, st = b && getComputedStyle(b).position === 'sticky'; return Math.max(a.bottom, st ? (parseFloat(getComputedStyle(b).top) || 0) + b.offsetHeight : 0) + 12; }
   function spot() {
     const off = Math.min(innerHeight * 0.42, cover() + 90); let c = null, top = -1e9; for (const x of heads) { if (!x.h.isConnected) continue; const r = x.h.getBoundingClientRect(); if (!r.height) continue; if (r.top <= off && r.top > top + 12) { c = x; top = r.top; } } return c || heads[0] || null;
   }
-  const label = () => { const T = (SUITE.tabs || []).find(t => t[0] === tab); return T ? T[1] : ''; }, home = () => SUITE.cur === 'home', name = () => home() ? 'Home' : SUITE.get(SUITE.cur).name;
+  const label = () => { const T = (SUITE.tabs || []).find(t => t[0] === tab); return T ? T[1] : ''; }, home = () => SUITE.cur === 'home', name = () => home() ? SUITE.WORD.home : SUITE.get(SUITE.cur).name;
   function paint() {
     const w = $('agWay'); if (!w) return; const x = spot(); at = x; const a = `${name()}${label() ? ', ' + label() : ''}`, b = x ? x.t : label() || 'Top of the page', s = w.querySelector('small'), t = w.querySelector('b'), bk = w.querySelector('[data-nav="back"]'); if (s.textContent !== a) s.textContent = a; if (t.textContent !== b) t.textContent = b; if (bk) bk.hidden = !can();
   }
@@ -73,20 +73,20 @@ const NAV = (() => {
   function pop(e) { const s = e.state, T = SUITE.tabs; if (!T) return; if (foreign()) { own = foreign(); popped = performance.now(); depth = (s && s.d) || depth; return; } const t = s && s.tab ? s.tab : (T.find(x => x[0] === location.hash.slice(1)) || T[0])[0]; depth = (s && s.d) || 0; if (t === tab && (!s || s.x == null || s.x === ext)) { paint(); return; } back = (s && s.y) || 0; visit(t, s && s.x); }
   /* the pages visited in this tab, for the way back to the subject before */
   const trail = () => { try { return JSON.parse(ss.get('atlas-trail')) || []; } catch (e) { return []; } }, keep = T => ss.set('atlas-trail', JSON.stringify(T.slice(-20)));
-  function arrive(k) { const T = trail(), l = T[T.length - 1]; if (HOST) { if (!l || l.k !== k) { T.push({ k, t: '' }); keep(T); } prev = T.length > 1 ? T[T.length - 2] : null; } else { let r = ''; try { r = new URL(document.referrer); } catch (e) { r = ''; } prev = r && r.origin === location.origin && /probable-atlas|index\.html|\/app\//.test(r.pathname) && r.pathname !== location.pathname ? { k: '' } : null; } }
+  function arrive(k) { const T = trail(), l = T[T.length - 1]; if (HOST) { if (!l || l.k !== k) { T.push({ k, t: '' }); keep(T); } prev = T.length > 1 ? T[T.length - 2] : null; } else { let r = ''; try { r = new URL(document.referrer); } catch (e) { r = ''; } prev = r && r.origin === location.origin && /probable-atlas|live-sports-lab|index\.html|\/app\//.test(r.pathname) && r.pathname !== location.pathname ? { k: '' } : null; } }
 
   /* ---------- the menu ---------- */
   const row = (o) => `<${o.href ? `a href="${esc(o.href)}"${SUITE.ext()}` : 'button type="button"'} class="nv-r${o.on ? ' on' : ''}${o.in ? ' in' : ''}" ${o.at || ''}>${o.ic || ''}<span class="nv-t"><b>${esc(o.t)}</b>${o.d ? `<small>${esc(o.d)}</small>` : ''}</span>${o.on ? '<em>You are here</em>' : ui('right')}</${o.href ? 'a' : 'button'}>`, one = s => String(s || '').split(/(?<=[.!?]) /)[0];
   const VIEWS = {
     page: ['This page', () => { heads = list(); at = spot(); const L = heads; let grp = false; return L.length ? `<div class="nv-l">${L.map((x, i) => { if (x.sec) grp = true; return row({ t: x.t, d: x.sec ? '' : one(PLAIN.line(x.h)), on: at && at.h === x.h, in: grp && !x.sec, at: `data-nvh="${i}"` }).replace('class="nv-r', `class="nv-r${x.sec ? ' g' : ''}`); }).join('')}</div>` : '<p class="muted">Nothing here yet. The page is still loading.</p>'; }],
     sections: ['Sections', () => `<div class="nv-l">${(SUITE.tabs || []).map(([t, l]) => row({ t: l, d: PLAIN.tabLine(SUITE.cur, t), on: t === tab, ic: ui(SUITE.TABIC[t] || 'now'), at: `data-nvt="${t}"` })).join('')}</div>`],
-    subjects: ['Subjects', () => `<div class="nv-l">${row({ t: 'Home', d: 'Every subject on one page', on: home(), ic: ui('home'), href: SUITE.url('home') })}</div>${SUITE.wall()}`],
+    subjects: [SUITE.WORD.subjects, () => `<div class="nv-l">${row({ t: SUITE.WORD.home, d: SUITE.WORD.homeLine, on: home(), ic: ui('home'), href: SUITE.url('home') })}</div>${SUITE.wall()}`],
     settings: ['Settings', () => { const m = PLAIN.mode, th = U.current(), seg = (a, L, c) => `<div class="seg" role="group">${L.map(([v, l]) => `<button type="button" data-nvs="${a}:${v}" aria-pressed="${v === c}">${esc(l)}</button>`).join('')}</div>`;
       return `<div class="nv-s lg-s"><h3>Language</h3><p>Choose the language you read best.</p>${LANG.picker()}</div><div class="nv-s"><h3>Explanations</h3><p>Simple shows one plain sentence on each card. Open shows everything at once. Original brings back the wording and headings the experts use.</p>${seg('plain', [['simple', 'Simple'], ['all', 'Open'], ['off', 'Original']], m)}</div><div class="nv-s"><h3>Underlined words</h3><p>Tap one to see what it means.</p>${seg('words', [['on', 'Show'], ['off', 'Hide']], LEARN.on ? 'on' : 'off')}</div><div class="nv-s"><h3>Narrator</h3><p>An AI voice, chosen to sound like a person, reads the films, lessons and explanations. Lines he has not recorded yet are read by your device.</p>${VOICE.settings()}</div><div class="nv-s"><h3>Colors</h3><p>Light is easier in the sun, dark at night.</p>${seg('theme', [['light', 'Light'], ['dark', 'Dark']], th)}</div>`; }]
   };
   function menu(v) {
     const V_ = Object.keys(VIEWS).filter(x => x !== 'sections' || (SUITE.tabs || []).length); if (!V_.includes(v)) v = V_[0];
-    const crumb = [`<a href="${esc(SUITE.url('home'))}"${SUITE.ext()}>${ui('home')}Home</a>`].concat(home() ? [] : [`<button type="button" data-nvv="sections">${esc(name())}</button>`, label() ? `<button type="button" data-nvv="page">${esc(label())}</button>` : '']).filter(Boolean).join(ui('right'));
+    const crumb = [`<a href="${esc(SUITE.url('home'))}"${SUITE.ext()}>${ui('home')}${esc(SUITE.WORD.home)}</a>`].concat(home() ? [] : [`<button type="button" data-nvv="sections">${esc(name())}</button>`, label() ? `<button type="button" data-nvv="page">${esc(label())}</button>` : '']).filter(Boolean).join(ui('right'));
     const html = `<nav class="nv-c" aria-label="Where you are">${crumb}</nav><div class="seg nv-seg" role="tablist">${V_.map(x => `<button type="button" role="tab" data-nvv="${x}" aria-selected="${x === v}" aria-pressed="${x === v}">${VIEWS[x][0]}</button>`).join('')}</div><div class="nv-b">${VIEWS[v][1]()}</div><div class="ag-sh-row nv-f"><button type="button" class="ag-btn" data-suite="search" data-shut>${ui('search')}Search</button><button type="button" class="ag-btn lg-b" data-suite="lang">${ui('lang')}<span translate="no">${esc(LANG.name())}</span></button><button type="button" class="ag-btn" data-tour="1" data-shut>${ui('way')}Take the tour</button><button type="button" class="ag-btn" data-reels="" data-shut>${ui('reel')}Reels</button></div>`;
     const open = document.querySelector('.ag-sheet.nv .ag-sb'); if (open) { open.innerHTML = html; const b = open.querySelector('.nv-seg [aria-selected="true"]'); if (b) b.focus({ preventScroll: true }); } else SUITE.sheet(html, { title: 'Menu', label: 'Menu', cls: 'nv' });
     const s = document.querySelector('.ag-sheet.nv .ag-sb'), on = s && s.querySelector('.nv-r.on'); if (s) s.scrollTop = on && v === 'page' ? Math.max(0, on.offsetTop - s.clientHeight / 2) : 0;
@@ -95,8 +95,8 @@ const NAV = (() => {
   /* ---------- where a section ends ---------- */
   function foot() {
     const m = $('main'), T = SUITE.tabs; if (!m || !T || !T.length || home()) return; let n = $('agNext'); if (!n) { n = document.createElement('nav'); n.id = 'agNext'; n.className = 'nx wrap'; n.setAttribute('aria-label', 'Next and previous sections'); m.after(n); }
-    const i = T.findIndex(t => t[0] === tab), p = T[i - 1], x = T[i + 1], k = SUITE.cur, A = SUITE.MODS.map(s => s.k).concat('hub', 'learn'), o = SUITE.get(A[(A.indexOf(k) + 1) % A.length]), c = (cls, l, t, d, a, ic) => `<${a.startsWith('href') ? 'a' : 'button type="button"'} class="nx-c ${cls}" ${a}>${cls === 'p' ? ui('left') : ''}<span><small>${esc(l)}</small><b>${esc(t)}</b><i>${esc(d)}</i></span>${cls === 'p' ? '' : ui('right')}</${a.startsWith('href') ? 'a' : 'button'}>`;
-    n.innerHTML = `${x ? c('n', 'Next', x[1], PLAIN.tabLine(k, x[0]), `data-nvt="${x[0]}"`) : c('n', 'Next subject', o.name, o.blurb, `href="${esc(SUITE.url(o.k))}"${SUITE.ext()}`)}${p ? c('p', 'Before this', p[1], PLAIN.tabLine(k, p[0]), `data-nvt="${p[0]}"`) : ''}<div class="nx-b"><button type="button" class="ag-btn" data-nav="top">${ui('up')}Back to the top</button><button type="button" class="ag-btn" data-nav="subjects">${ui('grid')}All subjects</button></div>`;
+    const i = T.findIndex(t => t[0] === tab), p = T[i - 1], x = T[i + 1], k = SUITE.cur, A = SUITE.CF.order || SUITE.MODS.map(s => s.k).concat('hub', 'learn'), o = SUITE.get(A[(A.indexOf(k) + 1) % A.length]), c = (cls, l, t, d, a, ic) => `<${a.startsWith('href') ? 'a' : 'button type="button"'} class="nx-c ${cls}" ${a}>${cls === 'p' ? ui('left') : ''}<span><small>${esc(l)}</small><b>${esc(t)}</b><i>${esc(d)}</i></span>${cls === 'p' ? '' : ui('right')}</${a.startsWith('href') ? 'a' : 'button'}>`;
+    n.innerHTML = `${x ? c('n', 'Next', x[1], PLAIN.tabLine(k, x[0]), `data-nvt="${x[0]}"`) : c('n', `Next ${SUITE.CF.order ? 'page' : 'subject'}`, o.name, o.blurb, `href="${esc(SUITE.url(o.k))}"${SUITE.ext()}`)}${p ? c('p', 'Before this', p[1], PLAIN.tabLine(k, p[0]), `data-nvt="${p[0]}"`) : ''}<div class="nx-b"><button type="button" class="ag-btn" data-nav="top">${ui('up')}Back to the top</button><button type="button" class="ag-btn" data-nav="subjects">${ui('grid')}${esc(SUITE.WORD.all)}</button></div>`;
   }
 
   /* ---------- wiring ---------- */
@@ -122,7 +122,7 @@ window.NAV = NAV;
 const TOUR = (() => {
   const esc = K.esc, ph = () => innerWidth <= 760; let el = null, L = [], i = 0, tm = 0, talk = false;
   const vis = s => [...document.querySelectorAll(s)].find(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
-  const steps = () => { const H = SUITE.cur === 'home', G = GUIDE.name; return [
+  const steps = () => { const H = SUITE.cur === 'home', G = GUIDE.name; if (SUITE.CF.tour && SUITE.CF.tour[SUITE.cur]) return SUITE.CF.tour[SUITE.cur](ph(), G); return [
     ['#agFind', 'Start with the headline', 'This sentence is the main thing to know today. The boxes under it are the key numbers.'],
     ['#agReel', 'One fact on each card', 'Swipe left or right, or use the arrows. Tap a card to see it big.'],
     [H ? '#hmAsk .st-l' : '#plStart', H ? 'Start with a question' : 'The subject in one minute', H ? 'Tap a question and you land on the chart that answers it.' : 'What this is, why it matters, and the questions people ask. Tap one to go straight to the answer.'],
@@ -148,7 +148,7 @@ const TOUR = (() => {
     h.style.cssText = `left:${x0}px;top:${y0}px;width:${Math.max(0, x1 - x0)}px;height:${Math.max(0, y1 - y0)}px;border-radius:${Math.min(28, (parseFloat(cs.borderTopLeftRadius) || 10) + p)}px`; const w = c.offsetWidth, ch = c.offsetHeight, below = innerHeight - y1 - 14 > ch + 8, above = y0 - 14 > ch + 8;
     c.style.left = Math.max(12, Math.min(innerWidth - w - 12, (x0 + x1) / 2 - w / 2)) + 'px'; c.style.top = (below ? y1 + 14 : above ? y0 - ch - 14 : innerHeight - ch - 16) + 'px';
   }
-  function stop(done) { clearTimeout(tm); if (!el) return; if (talk) VOICE.stop(); el.remove(); el = null; tgt = null; document.documentElement.classList.remove('tr-on'); document.removeEventListener('keydown', keys, true); removeEventListener('resize', put); removeEventListener('scroll', put); if (done) try { localStorage.setItem('atlas-tour', '1'); } catch (e) { /* storage blocked */ } }
+  function stop(done) { clearTimeout(tm); if (!el) return; if (talk) VOICE.stop(); el.remove(); el = null; tgt = null; document.documentElement.classList.remove('tr-on'); document.removeEventListener('keydown', keys, true); removeEventListener('resize', put); removeEventListener('scroll', put); if (done) try { localStorage.setItem((SUITE.CF.ns || 'atlas') + '-tour', '1'); } catch (e) { /* storage blocked */ } }
   return { start, stop, get on() { return !!el; } };
 })();
 window.TOUR = TOUR;

@@ -74,7 +74,7 @@ jobs:
       - name: Keep the clips
         if: always()
         run: |
-          [ -s clips/_part.json ] || exit 0; git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; A=${{ matrix.app }}; L=${{ matrix.lang }}
+          ls clips/*.m4a >/dev/null 2>&1 || exit 0; git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; A=${{ matrix.app }}; L=${{ matrix.lang }}
           for i in 1 2 3 4 5 6 7 8; do
             rm -rf vd; git clone -q --depth 1 --filter=blob:none --sparse --branch voice-data "$U" vd && git -C vd sparse-checkout set --no-cone "/$A/*.json" >/dev/null; mkdir -p vd/$A/$L; cp clips/*.m4a vd/$A/$L/
             node -e "const fs=require('fs'),f='vd/$A/$L.json';let j={c:{}};try{j=JSON.parse(fs.readFileSync(f))}catch(e){}Object.assign(j.c,JSON.parse(fs.readFileSync('clips/_part.json')));fs.writeFileSync(f,JSON.stringify(j));console.log(Object.keys(j.c).length,'clips in $L')"

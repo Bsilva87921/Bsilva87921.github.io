@@ -24,7 +24,7 @@ const REELVIZ = (() => {
 window.REELVIZ = REELVIZ;
 
 const SAVED = (() => {   // insights kept for later, on this device
-  const K_ = 'atlas-saved', get = () => { try { return JSON.parse(localStorage.getItem(K_) || '[]') || []; } catch (e) { return []; } }, put = l => { try { localStorage.setItem(K_, JSON.stringify(l.slice(0, 60))); } catch (e) { /* storage blocked */ } }, key = s => s.mod + ':' + s.id;
+  const K_ = (SUITE.CF.ns || 'atlas') + '-saved', get = () => { try { return JSON.parse(localStorage.getItem(K_) || '[]') || []; } catch (e) { return []; } }, put = l => { try { localStorage.setItem(K_, JSON.stringify(l.slice(0, 60))); } catch (e) { /* storage blocked */ } }, key = s => s.mod + ':' + s.id;
   const has = s => get().some(x => key(x) === key(s));
   function toggle(s) { const l = get(), i = l.findIndex(x => key(x) === key(s)); if (i >= 0) l.splice(i, 1); else l.unshift({ id: s.id, mod: s.mod, kicker: s.kicker, title: s.title, value: s.value, tone: s.tone, sub: s.sub, ask: s.ask, chart: s.chart, at: Date.now() }); put(l); document.dispatchEvent(new CustomEvent('atlas:saved')); return i < 0; }
   return { list: get, has, toggle, key };
@@ -89,7 +89,7 @@ const REEL = (() => {
   }
   let sig = ''; function chips(h) { O.chips = h; const c = host && host.querySelector('.rl-chips'); if (c) c.outerHTML = h; }
   function set(items, mod) { const n = (items || []).filter(x => x && (x.text || x.title || x.story)).map((x, i) => norm(x, i, mod)), s = JSON.stringify(n.map(x => [x.id, x.value, x.title])); if (s === sig) return; sig = s; L = n; VOICE.note('insight', n.flatMap(x => [`${x.title}.`, x.sub])); at = 0; paint(); if (vis) { tick(); teach(); } }
-  function save(s, b) { const on = SAVED.toggle(s); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } if (window.HAPTIC) HAPTIC[on ? 'success' : 'tick'](); if (window.ALERT && ALERT.toast) ALERT.toast({ title: on ? 'Saved' : 'Removed from saved', body: on ? 'Find it on the Atlas home.' : '' }); }
+  function save(s, b) { const on = SAVED.toggle(s); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } if (window.HAPTIC) HAPTIC[on ? 'success' : 'tick'](); if (window.ALERT && ALERT.toast) ALERT.toast({ title: on ? 'Saved' : 'Removed from saved', body: on ? (SUITE.CF.savedAt || 'Find it on the Atlas home.') : '' }); }
 
   /* ---------- full screen ---------- */
   let F = [];

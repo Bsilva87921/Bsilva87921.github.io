@@ -43,7 +43,8 @@ def far(a, b):
 
 def heard(w, sr):
     import librosa
-    return ' '.join(s.text for s in W.transcribe(librosa.resample(np.asarray(w, dtype='float32'), orig_sr=sr, target_sr=16000), language=LG, beam_size=1, vad_filter=False)[0])
+    s = ' '.join(s.text for s in W.transcribe(librosa.resample(np.asarray(w, dtype='float32'), orig_sr=sr, target_sr=16000), language=LG, beam_size=1, vad_filter=False)[0])
+    return speech(re.sub(r'\d[\d,]*(?:\.\d+)?', lambda m: '⟦' + m[0].replace(',', '' if LG in ('en', 'zh', 'ja', 'ko') else '.') + '⟧', s), LG)   # numbers it wrote in figures, back in words
 
 
 def keep(o, w, sr):

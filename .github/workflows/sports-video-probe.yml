@@ -1,0 +1,15 @@
+# Temporary: which sports channels are which. Removed once the list is settled.
+name: Sports video probe
+on:
+  push:
+    branches: [main]
+    paths: ['live-sports-lab/pipeline/channels-try.txt']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 live-sports-lab/pipeline/probe_channels.py live-sports-lab/pipeline/channels-try.txt

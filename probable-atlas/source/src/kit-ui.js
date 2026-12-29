@@ -15,7 +15,7 @@ const U = (() => {
   const skill = (lvl, txt) => `<span class="skill sk-${lvl}" title="${esc(txt || '')}"><i></i>${esc({ high: 'Strong track record', mid: 'Useful track record', low: 'Modest track record', none: 'No proven skill' }[lvl])}</span>`;
 
   /* ---- theme: light/dark switch, remembered on this device; follows the system until chosen ---- */
-  const KEY = 'atlas-theme';
+  const KEY = (typeof window !== 'undefined' && (window.SUITE_CONF || {}).themeKey) || 'atlas-theme';
   function current() { const t = document.documentElement.dataset.theme; if (t === 'light' || t === 'dark') return t; return matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   function paint() { const b = document.getElementById('themeBtn'); if (!b) return; const t = current(); if (b.dataset.icon == null) b.textContent = t === 'dark' ? '☀︎ Light mode' : '☾ Dark mode'; else b.title = t === 'dark' ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
   function theme() {
