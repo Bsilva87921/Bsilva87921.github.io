@@ -1,0 +1,11 @@
+{"es": ["Latin American Spanish", "Address the reader as tú. Use neutral vocabulary understood across Latin America."],
+ "pt": ["Brazilian Portuguese", "Address the reader as você."],
+ "fr": ["French", "Address the reader as vous. In short labels leave out the article where natural."],
+ "de": ["German", "Address the reader as Sie. Keep sentences short; avoid long compound nouns where a plain phrase is natural."],
+ "it": ["Italian", "Address the reader as tu."],
+ "ru": ["Russian", "Address the reader as вы. Where a sentence contains a country or month placeholder, word it so that the name can stand in its dictionary form."],
+ "zh": ["Simplified Chinese", "Address the reader as 你. Use full-width Chinese punctuation."],
+ "ja": ["Japanese", "Use the polite です・ます style, plain everyday words, and full-width punctuation. Headings and buttons are short noun phrases."],
+ "ko": ["Korean", "Use the polite 합니다/하세요 style. Headings and buttons are short noun phrases."],
+ "hi": ["Hindi", "Address the reader as आप. Use everyday Hindi and common English loanwords in Devanagari where people really say them."],
+ "ar": ["Modern Standard Arabic", "Use clear, simple Modern Standard Arabic. Word sentences so that a number, date or country placeholder fits without changing its form."]}

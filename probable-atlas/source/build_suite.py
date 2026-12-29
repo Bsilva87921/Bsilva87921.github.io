@@ -17,7 +17,7 @@ ESBUILD = next((p for p in (os.path.join(R, 'node_modules/.bin/esbuild'), '/opt/
 LIVE = 'https://bsilva87921.github.io/probable-atlas/'
 
 CSS = ['style.css', 'kit-fx.css', PX3D, 'kit-x.css', 'fin.css', 'glass.css', 'hub.css', 'home.css', 'learn.css', 'plain.css']
-JS = ['kit-core.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'kit-video.js', 'kit-learn.js', 'kit-learnui.js', 'kit-plain.js', 'kit-nav.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
+JS = ['kit-core.js', 'kit-lang.js', 'kit-stats.js', 'kit-charts.js', 'kit-table.js', 'kit-ui.js', 'kit-chat.js', 'kit-insights.js', 'photo-meta.js', 'kit-media.js', 'kit-3d.js', 'kit-app.js', 'kit-favs.js', 'kit-search.js', 'kit-share.js', 'kit-news.js', 'kit-ux.js', 'kit-pics.js', 'kit-suite.js', 'kit-deck.js', 'kit-reel.js', 'kit-video.js', 'kit-learn.js', 'kit-learnui.js', 'kit-plain.js', 'kit-nav.js', 'map-data.js', 'atlas-engine.js', 'atlas-guide.js']
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
@@ -69,7 +69,7 @@ def bundle():
     return files, ver
 
 
-BOOT = "<script>try{var t=localStorage.getItem('atlas-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}catch(e){if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}</script>"
+BOOT = "<script>try{var l=localStorage.getItem('atlas-lang'),q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q)l=q[1];if(l&&l!=='en')document.documentElement.classList.add('lg-wait')}catch(e){}try{var t=localStorage.getItem('atlas-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}catch(e){if(window.PROBABLE_NATIVE)document.documentElement.dataset.theme='dark'}</script>"
 SHELL_END = '<div class="tip" id="tip" hidden></div><div class="scrim" id="scrim" hidden></div><aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="drTitle"></aside><div id="chatRoot"></div>'
 BAR = '<div class="bar"><div class="wrap"><div class="bar-in glass">{scope}<div class="tabs" role="tablist" id="tabs" aria-label="Sections"></div></div></div></div>'
 SCOPE = {
@@ -97,10 +97,10 @@ def page(m, ver):
     head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title)}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icons/atlas-192.png"><link rel="apple-touch-icon" href="{root}icons/atlas-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Atlas"><meta name="theme-color" content="{m["t2"]}">'
-            f"{BOOT}<script>window.ATLAS_ROOT='{root}'</script>"
+            f"{BOOT}<script>window.ATLAS_ROOT='{root}';window.LANG_CONF={{off:1}}</script>"
             f'<link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/libre-caslon-condensed.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{root}kit/fonts/public-sans.woff2" crossorigin>'
             f'<link rel="stylesheet" href="{v("atlas.css")}"><style>:root{{--t1:{m["t1"]};--t2:{m["t2"]};--ad:{m["ad"]};--al:{m["al"]}}}</style><script src="{root}ai-config.js"></script>')
-    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(m)}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}</body></html>\n'
+    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(m)}<script src="{v("atlas.js")}"></script><script src="{v(run)}"></script>{start}<script>LANG.start()</script></body></html>\n'
 
 
 HOSTED = r"""<script>

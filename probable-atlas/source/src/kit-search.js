@@ -5,14 +5,14 @@ const SRCH = (() => {
   const AI = () => typeof GUIDE !== 'undefined' ? GUIDE.ask : 'Ask AI';   // the Atlas guide has a name; the Sports Lab says Ask AI
   let O = {}, root = null, inp = null, ul = null, rows = [], sel = 0, last = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%&+.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}%&+.\- ]+/gu, ' ').replace(/\s+/g, ' ').trim();
   const isMac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent || '');
   const RK = () => (O.key || 'probable') + '-search-recent';
   const recents = () => { try { return JSON.parse(localStorage.getItem(RK()) || '[]'); } catch (e) { return []; } };
   const remember = it => { try { const r = recents().filter(x => x !== it.id); r.unshift(it.id); localStorage.setItem(RK(), JSON.stringify(r.slice(0, 8))); } catch (e) { /* ignore */ } };
 
   function score(it, q, toks) {
-    const t = it._t || (it._t = norm(it.title)), all = it._a || (it._a = norm([it.title, it.sub, it.kw].join(' ')));
+    const tr = window.LANG && LANG.on, t = it._t || (it._t = norm(it.title)), all = it._a || (it._a = norm([it.title, it.sub, it.kw].join(' ')) + (tr ? ' ' + norm(LANG.t(it.title)) + ' ' + norm(LANG.t(it.sub || '')) : ''));
     let s = 0;
     if (t === q) s = 100; else if (t.startsWith(q)) s = 82; else if ((' ' + t).includes(' ' + q)) s = 64;
     else if (toks.every(w => all.includes(w))) s = 40 + (toks.every(w => t.includes(w)) ? 12 : 0);

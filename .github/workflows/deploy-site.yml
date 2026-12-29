@@ -37,7 +37,8 @@ jobs:
           cp news-tmp/news-sports.json live-sports-lab/data/news.json 2>/dev/null || true
           cp news-tmp/news-m-*.json news-tmp/news-suite.json news-tmp/news-full-*.json news-tmp/videos.json probable-atlas/data/ 2>/dev/null || true
           cp news-tmp/news-full-gu-a.json news-tmp/news-full-sports.json live-sports-lab/data/ 2>/dev/null || true
-          rm -rf news-tmp
+          if git fetch --depth=1 origin lang-data; then mkdir -p lang-tmp && git archive FETCH_HEAD | tar -x -C lang-tmp && rm -rf lang-tmp/*/all; [ -d lang-tmp/atlas ] && mv lang-tmp/atlas probable-atlas/lang; [ -d lang-tmp/sports ] && mv lang-tmp/sports live-sports-lab/lang; fi || true
+          rm -rf news-tmp lang-tmp
           ls -la probable-atlas/data live-sports-lab/data
       # The home screen, World Pulse and answers that cross modules read one small file with every module's headline,
       # readings and insights, written here from the data just assembled.

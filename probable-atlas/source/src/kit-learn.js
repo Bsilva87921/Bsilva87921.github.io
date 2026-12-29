@@ -9,12 +9,18 @@ const LEARN = (() => {
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/₂/g, '2').replace(/[’']/g, "'").replace(/[^a-z0-9&%/'+.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const WORD = /[A-Za-z0-9&][A-Za-z0-9&₂]*/g, first = w => (w.match(WORD) || [''])[0].toLowerCase();
 
+  /* ================= other languages ================= */
+  /* the words of the glossary in the reader's language, longest first; Chinese, Japanese and Korean words are found without spaces around them */
+  let TR = null; const await0 = t => { const M = new Map(); t.forEach(x => { [x.n, x.n.replace(/\s*\(.*?\)/, '')].concat(x.a.slice(0, 2)).forEach(w => { const o = LANG.t(w); if (o === w || o.length < 2) return; const k = o.replace(/\s*[(（].*?[)）]/g, '').trim().toLowerCase(); if (k.length > 1 && !M.has(k)) M.set(k, x); }); }); if (!M.size) return; const L = [...M.keys()].sort((a, b) => b.length - a.length).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), tight = /^(zh|ja|ko)$/.test(LANG.cur); TR = { M, rx: new RegExp(tight ? L.filter(w => w.length > 2 || LANG.cur !== 'ja').join('|') : `(?<![\\p{L}\\p{N}])(?:${L.join('|')})(?![\\p{L}\\p{N}])`, 'giu') }; };
+  function hitsIn(s, m) { const out = []; TR.rx.lastIndex = 0; let q; while ((q = TR.rx.exec(s))) { const x = TR.M.get(q[0].toLowerCase()); if (x && !(x.own && x.own !== m)) out.push([q.index, q.index + q[0].length, x.i]); } return out; }
+
   /* ================= loading ================= */
   function load() {
-    return gp || (gp = get('glossary.json').then(j => {
+    return gp || (gp = Promise.all([get('glossary.json'), window.LANG ? LANG.more('gloss') : null]).then(([j]) => {
       const t = j.t.map((r, i) => ({ i, n: r[0], m: r[1], g: r[2], a: r[3].map(x => x.replace(/^\*/, '')), d: r[4], w: r[5], r: r[6] })), by = new Map(), F = new Map();
       t.forEach(x => { [x.n, x.n.replace(/\s*\(.*?\)/, '')].concat(x.a).forEach(w => { const k = norm(w); if (k && !by.has(k)) by.set(k, x.i); }); });
       j.k.forEach(([w, i, own, ac]) => { const f = first(w); if (!F.has(f)) F.set(f, []); F.get(f).push({ w, i, own, ac, l: w.length }); }); F.forEach(L => L.sort((a, b) => b.l - a.l));
+      if (window.LANG && LANG.on) await0(t);
       return (G = { t, by, F, x: j.x.map(([m, rx, tt, s]) => ({ m, rx: new RegExp(rx), t: tt, s })), p: j.p || {} });
     }).catch(e => { gp = null; throw e; }));
   }
@@ -46,13 +52,13 @@ const LEARN = (() => {
   const SKIP = 'a,button,svg,input,select,textarea,label,summary,h1,h2,h3,h4,h5,th,td,nav,.gl-t,[data-nogl],.kx-news,.kx-n-list,.chart,.legend,.map,.tile,.ag-rd,.src,.rl,.dk,.vt,.ag-hero,.ag-top,.ag-dock,.foot,.hm,.rgs,[role="button"],[data-act],[data-asset],[data-country],[data-series],.kx-search,.ag-reads,.loading,.meta,.sugg,.eng,.hb-bar,output,.gl-d,.px3d,.pl-b,.pl-f,.st-l,.nx';
   const CARD = '.card,.callout,.sec-h,.msg,.pcard,.gl-ok,section,article', done = new WeakSet();
   function hits(s, m) {   // every term in a stretch of text: [start, end, term]
-    const out = []; if (!G) return out; WORD.lastIndex = 0; let q, end = 0; const lo = s.toLowerCase();
+    const out = []; if (!G) return out; if (TR) return hitsIn(s, m); WORD.lastIndex = 0; let q, end = 0; const lo = s.toLowerCase();
     while ((q = WORD.exec(s))) { if (q.index < end) continue; const L = G.F.get(q[0].toLowerCase()) || (q[0].length > 3 && /s$/i.test(q[0]) ? G.F.get(q[0].slice(0, -1).toLowerCase()) : null); if (!L) continue; const at = q.index;
       for (const c of L) { if (c.own && c.own !== 'all' && c.own !== m) continue; if (!(c.ac ? s.startsWith(c.w, at) : lo.startsWith(c.w, at))) continue; let e = at + c.l; if (!c.ac && /[a-z]$/.test(c.w) && s[e] === 's' && !/[A-Za-z0-9]/.test(s[e + 1] || '')) e++; if (/[A-Za-z0-9]/.test(s[e] || '') || (s[e] === '-' && /[a-z]/i.test(s[e + 1] || ''))) continue; if (at && /[\w$€£.,\-]/.test(s[at - 1]) && s[at - 1] !== '.') continue; out.push([at, e, c.i]); end = e; break; } }
     return out;
   }
   function scan(root, m) {
-    if (!G || !on || !root) return; const W = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => done.has(n) || n.nodeValue.length < 14 || !/[a-z]{3}/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), T = []; while (W.nextNode()) T.push(W.currentNode);
+    if (!G || !on || !root) return; const W = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => done.has(n) || n.nodeValue.length < (TR ? 6 : 14) || !(TR ? /\p{L}{2}/u : /[a-z]{3}/).test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), T = []; while (W.nextNode()) T.push(W.currentNode);
     for (const n of T) {
       done.add(n); const p = n.parentElement; if (!p || p.closest(SKIP)) continue; const box = p.closest(CARD) || root, had = [...box.querySelectorAll('.gl-t')]; if (had.length >= 4) continue; const used = new Set(had.map(x => +x.dataset.gl)), A = hits(n.nodeValue, m).filter(h => !used.has(h[2]) && used.size < 4 && used.add(h[2])); if (!A.length) continue;
       const f = document.createDocumentFragment(); let at = 0; for (const [a, b, i] of A) { if (a > at) { const t = document.createTextNode(n.nodeValue.slice(at, a)); done.add(t); f.append(t); } const s = document.createElement('span'); s.className = 'gl-t'; s.dataset.gl = i; s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', `${n.nodeValue.slice(a, b)}: what it means`); s.textContent = n.nodeValue.slice(a, b); f.append(s); at = b; } if (at < n.nodeValue.length) { const t = document.createTextNode(n.nodeValue.slice(at)); done.add(t); f.append(t); } n.replaceWith(f);

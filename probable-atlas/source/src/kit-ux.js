@@ -53,7 +53,7 @@ const UX = (() => {
     const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e); if (k < 1) requestAnimationFrame(step); else el.textContent = txt; };
     requestAnimationFrame(step);
   }
-  function countUp(root) { if (reduced() || !io) return; (root || document).querySelectorAll('[data-count]').forEach(el => { if (counted.has(el)) return; counted.add(el); io.observe(el); }); }
+  function countUp(root) { if (reduced() || !io || (window.LANG && LANG.on)) return; (root || document).querySelectorAll('[data-count]').forEach(el => { if (counted.has(el)) return; counted.add(el); io.observe(el); }); }
   // confetti in the given colors
   function confetti(colors) {
     if (reduced()) return;

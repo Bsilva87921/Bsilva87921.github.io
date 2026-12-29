@@ -4,7 +4,7 @@
    (the scripts come from data/hub-reels.json), insights, today's headlines, and the explainers in kit-concepts.js. */
 const FILM = (() => {
   const W = 1080, P = 82, SF = '"Libre Caslon Condensed","Times New Roman",serif', SS = '"Public Sans","Segoe UI",sans-serif', UP = '#a5dcbf', DN = '#f0b5ae', INK = '#f7f9fc', SOFT = 'rgba(240,245,251,.82)';
-  const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lp = (a, b, t) => a + (b - a) * t, eo = t => 1 - (1 - cl(t)) ** 3, io = t => { t = cl(t); return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; }, seg = (t, a, b) => cl((t - a) / (b - a)), sp = t => { t = cl(t); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; };
+  const tr = s => window.LANG && (LANG.on || LANG.collect) ? LANG.t(String(s)) : s, cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, lp = (a, b, t) => a + (b - a) * t, eo = t => 1 - (1 - cl(t)) ** 3, io = t => { t = cl(t); return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; }, seg = (t, a, b) => cl((t - a) / (b - a)), sp = t => { t = cl(t); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; };
   let FR = null; const fonts = () => FR || (FR = Promise.race([Promise.all([`620 90px ${SF}`, `400 40px ${SS}`, `600 40px ${SS}`].map(f => document.fonts.load(f, 'Ag0%'))).catch(() => { }), new Promise(r => setTimeout(r, 1500))]));
   const PX = {}; function picture(k) { return PX[k] || (PX[k] = new Promise(res => { const im = new Image(), b = (window.ATLAS_PICS_URL || (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../') + 'pics/'); im.onload = () => res(im); im.onerror = () => res(null); im.src = `${b}${k}-t.webp`; })); }
 
@@ -13,7 +13,7 @@ const FILM = (() => {
   function lines(c, s, w) { const out = []; for (const para of String(s).split('\n')) { let cur = ''; for (const q of para.split(' ')) { const t = cur ? cur + ' ' + q : q; if (cur && c.measureText(t).width > w) { out.push(cur); cur = q; } else cur = t; } out.push(cur); } return out; }
   /* text that arrives word by word; returns the height it takes when it is all there */
   function text(c, s, x, y, o = {}) {
-    let size = o.size || 54; const f = o.f || SS, w = o.w || W - 2 * P, wt = o.wt || 400; font(c, size, wt, f); let L = lines(c, s, w); while (o.max && L.length > o.max && size > (o.min || 34)) { size -= 3; font(c, size, wt, f); L = lines(c, s, w); }
+    s = tr(s);     let size = o.size || 54; const f = o.f || SS, w = o.w || W - 2 * P, wt = o.wt || 400; font(c, size, wt, f); let L = lines(c, s, w); while (o.max && L.length > o.max && size > (o.min || 34)) { size -= 3; font(c, size, wt, f); L = lines(c, s, w); }
     const lh = size * (o.lh || (f === SF ? 1.08 : 1.34)), n = L.reduce((a, l) => a + l.split(' ').length, 0), p = o.p == null ? 1 : o.p; let k = 0; c.textBaseline = 'alphabetic'; c.fillStyle = o.color || INK; const al = c.globalAlpha;
     if (o.measure) return { h: L.length * lh, size, n: L.length };
     if (o.up) y -= L.length * lh;   // grow upwards from y
@@ -28,7 +28,7 @@ const FILM = (() => {
   }
   function mark(c, x, y, r) { c.lineWidth = r * 0.13; c.strokeStyle = INK; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.beginPath(); c.ellipse(x, y, r * 0.42, r, 0, 0, 7); c.stroke(); for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x - r * 0.96, y + s * r * 0.27); c.quadraticCurveTo(x, y + s * r * 0.58, x + r * 0.96, y + s * r * 0.27); c.stroke(); } }
   function chrome(E) { const { c, H, f } = E, y = H - 74; c.globalAlpha = 0.92; mark(c, P + 21, y - 11, 21); font(c, 33, 600); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('Probable Atlas', P + 58, y); font(c, 30, 400); c.fillStyle = SOFT; c.textAlign = 'right'; c.fillText(E.name, W - P, y); c.textAlign = 'left'; c.globalAlpha = 1; }
-  const kicker = (E, s, y, p = 1) => { const { c } = E; c.globalAlpha *= p; font(c, 37, 600); c.fillStyle = E.a.a[0]; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(s, P, y); };
+  const kicker = (E, s, y, p = 1) => { s = tr(s); const { c } = E; c.globalAlpha *= p; font(c, 37, 600); c.fillStyle = E.a.a[0]; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(s, P, y); };
 
   /* ================= a line that draws itself ================= */
   function chart(E, d, B, p, o = {}) {   // d: points; B: box; p: how much of it is drawn
@@ -39,7 +39,7 @@ const FILM = (() => {
     const e = pts[pts.length - 1], col = o.color || E.a.a[0]; if (pts.length > 1) { const g = c.createLinearGradient(0, B.y, 0, B.y + B.h); g.addColorStop(0, col + '66'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.beginPath(); c.moveTo(pts[0][0], B.y + B.h); pts.forEach(q => c.lineTo(q[0], q[1])); c.lineTo(e[0], B.y + B.h); c.closePath(); c.fill(); c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.lineWidth = o.lw || 8; c.lineJoin = c.lineCap = 'round'; c.strokeStyle = col; c.stroke(); }
     if (!o.nodot) { c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.arc(e[0], e[1], 26, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(e[0], e[1], 13, 0, 7); c.fill(); } return { X, Y, e, v, x, log };
   }
-  const tag = (c, s, x, y, o = {}) => { font(c, o.size || 34, o.wt || 600); const w = c.measureText(s).width, x0 = o.fit ? cl(x - w / 2, P - 20, W - P + 20 - w) : x; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; if (o.bg) { rr(c, x0 - 16, y - (o.size || 34) - 4, w + 32, (o.size || 34) + 24, 14); c.fillStyle = 'rgba(9,15,25,.72)'; c.fill(); } c.fillStyle = o.color || INK; c.fillText(s, x0, y); return w; };
+  const tag = (c, s, x, y, o = {}) => { s = tr(s); font(c, o.size || 34, o.wt || 600); const w = c.measureText(s).width, x0 = o.fit ? cl(x - w / 2, P - 20, W - P + 20 - w) : x; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; if (o.bg) { rr(c, x0 - 16, y - (o.size || 34) - 4, w + 32, (o.size || 34) + 24, 14); c.fillStyle = 'rgba(9,15,25,.72)'; c.fill(); } c.fillStyle = o.color || INK; c.fillText(s, x0, y); return w; };
 
   /* ================= data films ================= */
   const nice = n => String(n).replace(/ \((?:monthly|daily|IMF|V-Dem|WID|modeled|CBO)\)/g, ''), year = s => (String(s).match(/\d{4}/) || [s])[0], low = s => K.low(s);

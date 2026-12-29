@@ -9,7 +9,7 @@ const PLAIN = (() => {
   if (['simple', 'all', 'off'].includes(get(KEY))) mode = get(KEY); const flag = () => document.documentElement.classList.toggle('pl-off', mode === 'off'); if (typeof document !== 'undefined' && document.documentElement) flag();
   /* a heading as it appears in a link: letters only, so next year's heading still matches */
   const slug = s => String(s || '').toLowerCase().replace(/[$'’]/g, '').replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '');
-  const squeeze = s => String(s || '').replace(/\s+/g, ' ').trim(), own = h => squeeze([...h.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.matches('button,.gl-q,.badge'))).map(n => n.textContent).join('')), title = h => h.dataset.was || own(h);
+  const squeeze = s => String(s || '').replace(/\s+/g, ' ').trim(), own = h => squeeze([...h.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.matches('button,.gl-q,.badge'))).map(n => n.textContent).join('')), title = h => h.dataset.was || (window.LANG && LANG.orig(h)) || own(h);
   const rows = L => L.map(r => ({ tab: r[0], rx: r[1][0] === '/' && r[1].length > 2 && r[1].endsWith('/') ? new RegExp(r[1].slice(1, -1)) : null, s: r[1].toLowerCase(), r }));
   const data = j => { P = { h: rows(j.h), t: rows(j.t), a: rows(j.a || []), c: rows(j.c || []), k: rows(j.k || []), v: rows(j.v || []), s: j.s || {} }; }, book = j => { BOOK = j; };
   /* the best rule for a text: this tab's own first, then the shared ones; any tab at all inside a side panel */

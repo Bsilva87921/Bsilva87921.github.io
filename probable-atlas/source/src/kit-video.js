@@ -19,8 +19,8 @@ const VID = (() => {
   function still(x, big) { const m = SUITE.get((x.m || ['home'])[0]).k; if (HOST) return SUITE.pic(m === 'hub' || SUITE.MODS.some(q => q.k === m) ? m : 'home', { sizes: '300px' }); return `<img class="vd-i" src="https://i.ytimg.com/vi/${x.id}/${big ? 'hq720' : 'mqdefault'}.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth<=120&&this.src.includes('hq720')?this.src='https://i.ytimg.com/vi/${x.id}/mqdefault.jpg':this.classList.add('in')" onerror="this.remove()">`; }
   const tagO = (x, cls) => HOST ? `<a class="${cls}" href="${esc(url(x))}" target="_blank" rel="noopener"` : `<button type="button" class="${cls}" data-vd="${esc(x.id)}"`, tagC = () => HOST ? '</a>' : '</button>';
   const thumb = x => `<span class="vd-t" style="${SUITE.vars((x.m || ['home'])[0])}">${still(x)}${SUITE.ui('play')}${done(x) ? `<em>${SUITE.ui('check')}Watched</em>` : ''}</span>`;
-  const row = x => { keep(x); return `${tagO(x, 'vd-r')} aria-label="${esc(`Watch: ${x.t}, ${x.ch}`)}">${thumb(x)}<span class="vd-x"><b>${esc(x.t)}</b><small>${meta(x)}</small></span>${tagC()}`; };
-  const card = x => { keep(x); return `${tagO(x, 'vd-c')} aria-label="${esc(`Watch: ${x.t}, ${x.ch}`)}">${thumb(x)}<b>${esc(x.t)}</b><small>${meta(x)}</small>${tagC()}`; };
+  const row = x => { keep(x); return `${tagO(x, 'vd-r')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<span class="vd-x"><b>${esc(x.t)}</b><small>${meta(x)}</small></span>${tagC()}`; };
+  const card = x => { keep(x); return `${tagO(x, 'vd-c')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<b>${esc(x.t)}</b><small>${meta(x)}</small>${tagC()}`; };
   /* a row of cards that scrolls sideways, with arrows where there is a mouse */
   function shelf(L, o = {}) { if (!L.length) return ''; return `<div class="vs-w${o.cls ? ' ' + o.cls : ''}"><div class="vs-s" data-vl>${L.map(card).join('')}</div><button type="button" class="vs-a l" data-vsa="-1" aria-label="Back" hidden>${SUITE.ui('left')}</button><button type="button" class="vs-a r" data-vsa="1" aria-label="More videos">${SUITE.ui('right')}</button></div>`; }
 

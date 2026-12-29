@@ -177,7 +177,7 @@ const CH = (() => {
     const tools = toolList(attach), looked = [];
     const wrap = tools.map(t => Object.assign({}, t, { execute: async (inp, cx) => { looked.push(t.name.replace(/_/g, ' ')); stat.textContent = 'Looked up: ' + Array.from(new Set(looked)).join(', '); return t.execute(inp || {}, cx); } }));
     /* the guide writes the way the page does: plainly, unless the reader has chosen the original wording */
-    const system = A.system(ST) + (window.PLAIN && PLAIN.mode !== 'off' ? '\nWrite for someone with no background in this subject: the answer first, short sentences, everyday words. Keep the numbers, and say in a few words what a technical term means the first time you use it. Never talk down to the reader. If the user asks what the page or a chart shows, or seems lost, call plain_words first.' : '');
+    const system = A.system(ST) + (window.LANG && LANG.on ? `\nThe visitor reads ${LANG.english()}. Write every answer in ${LANG.english()}, whatever language the page data is in.` : '') + (window.PLAIN && PLAIN.mode !== 'off' ? '\nWrite for someone with no background in this subject: the answer first, short sentences, everyday words. Keep the numbers, and say in a few words what a technical term means the first time you use it. Never talk down to the reader. If the user asks what the page or a chart shows, or seems lost, call plain_words first.' : '');
     turns.push({ role: 'user', content: q });
     while (turns.length > 12) turns.shift();
     if (turns[0].role !== 'user') turns.shift();
