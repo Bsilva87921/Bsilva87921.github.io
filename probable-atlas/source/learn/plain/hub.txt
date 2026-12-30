@@ -7,14 +7,16 @@
 ! tab.charts: Every number as a small picture.
 ! tab.stats: What is normal for each number.
 ! tab.analytics: What moved, and what is unusual today.
-! tab.adv: Which numbers move together.
+! tab.adv: Six big questions, each answered in one sentence and one picture.
+! tab.comp: Put any numbers from any countries on one chart.
 ! tab.pred: Where each number may go next.
 ! tab.places: Everything we know about one country.
 ! tab.data: Where it all comes from, and downloads.
 ? What is unusual today? | over ~ What stands out today
 ? Can I look up one number? | metrics ~ Every metric
 ? Can I see one country on one page? | places ~ One country, every metric
-? Which things rise and fall together? | adv ~ Study a pair
+? How do two countries compare? | comp ~ What do you want to compare?
+? Why are some countries ahead of others? | adv ~ Why are some countries ahead?
 ? What may happen next? | pred ~ The forecast board
 ? What is at a record? | analytics ~ Records
 ? Can I download the numbers? | data ~ Downloads
@@ -185,7 +187,66 @@ Numbers that go up and down at the same time every year, such as heating gas.
 Things where only five countries hold most of the world's total.
 = Countries on the move
 The country that rose the most and the country that fell the most, for each number.
+@ comp
+= Compare anything
+Put up to six lines on one chart and see who is ahead, who is catching up, and what moves together.
+= What do you want to compare?
+Start with one of these, or pick your own number and countries.
+= The comparison
+The sentence says who is ahead. The chart shows how it got that way.
+> When the numbers are measured in different units, each gets a small chart of its own. "All start at 100" shows who grew the fastest.
+= In numbers
+The same comparison in a table: now, ten years ago, and the best and worst on file.
+= Do they move together?
+Whether good years for one were also good years for the other.
+> A dot on the far right means that they almost always went the same way. In the middle means that one tells you nothing about the other.
+@ stats
+= Every number
+: Every number for this country
+What it is now, how it compares with other countries, and which way it is going.
+= /^Statistics for (.+)$/
+Everything here is about one country.
+@ analytics
+= /^What stands out in (.+)\?$/
+What makes this country different from the others.
+= /^Where (.+) is among the highest$/
+Numbers on which few countries are higher. Higher is not always better.
+= /^Where (.+) is among the lowest$/
+Numbers on which few countries are lower. Lower is not always worse.
+= Rose the most, compared with others
+What went up here more than almost anywhere else, over about ten years.
+= Fell the most, compared with others
+What went down here more than almost anywhere else, over about ten years.
+@ pred
+= /^Where is (.+) heading\?$/
+A tested forecast for any number of this country.
+= The forecast
+Where the number may be in a few years, with a fair range around it.
+> The solid line is what happened. The dashed line is the forecast. The colored band is where forecasts like this ended up eight times out of ten.
+@ metrics
+= Is it high or low right now?
+Whether today's number is normal for it.
+> The bar holds every reading we have, from the lowest to the highest. The dark part in the middle is where it spent half of the time.
+= Where does a country stand?
+Pick a country and see where it stands among all the others.
+> The bar runs from the lowest country to the highest. Half of all countries are in the dark part.
 @ adv
+= Why are some countries ahead?
+Pick a country and see what puts it above or below the average.
+> A bar to the right helps the country. A bar to the left holds it back. "Everything else" is what these reasons cannot explain.
+* It shows what goes together. It does not prove that changing one thing would change the other.
+= Which countries are alike?
+Pick a country and see which others look the most like it, in numbers.
+= What moves with what?
+Pick a number and see what usually rises and falls with it.
+= What moves first?
+Some numbers move months before others. That makes them early signs.
+= What are the big shared waves?
+Many numbers rise and fall together because something bigger moves them.
+= How is everything tied?
+Which subjects rise and fall together the most.
+> A stronger color means a stronger tie. Tap a square to see the ties of that subject.
+= Want to put two things side by side?
 = The map of everything
 Every tiny square compares two numbers. Blue means they tend to move together. Red means they go opposite ways.
 > White means there is no clear link. The line from corner to corner is each number beside itself. A link does not prove that one causes the other.

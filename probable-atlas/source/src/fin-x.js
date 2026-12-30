@@ -153,7 +153,7 @@ out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos sho
 
   /* ---------- start ---------- */
   function init(st) {
-    SRCH.mount({ key: 'atlas-fin', placeholder: 'Search markets, words, lessons, charts', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Term', 'Lesson', 'Subject', 'News', 'Action'], ask, host: '#agActs', prepend: true });
+    SRCH.mount({ opened: again => ANY.list().then(() => ANY.facts()).then(again).catch(() => 0), live: q => ANY.IX ? ANY.find(q, {}, 7).map(i => ANY.row(ANY.IX.s[i])).filter(a => !F.has(a.id) || F.ser(a.id).grp === 'mine').slice(0, 6).map(a => ({ id: 'any:' + a.id, kind: 'Stocks, funds and coins', title: a.n, sub: [a.id, a.k === 's' ? a.ct : 'Fund'].filter(Boolean).join(', '), icon: '◆', badge: K.ok(ANY.fig(a.id, 'y1')) ? K.sgn(ANY.fig(a.id, 'y1'), 0, '%') + ' in a year' : '', badgeTone: ANY.fig(a.id, 'y1') >= 0 ? 'up' : 'down', go: () => ANY.open(a.id) })) : [], key: 'atlas-fin', placeholder: 'Search any stock, market, word or chart', source: index, suggest, groups: ['Market', 'Section', 'Chart', 'Term', 'Lesson', 'Subject', 'News', 'Action'], ask, host: '#agActs', prepend: true });
     UX.key('r', 'Play the insights reel', () => REEL.open()); UX.key('m', 'Choose a subject', () => SUITE.switcher());
     UX.key('n', 'Open the news', () => APP.go({ tab: 'news' }));
     UX.key('a', GUIDE.ask, () => ask(''));
@@ -164,7 +164,7 @@ out.push({ id: 'act:reels', kind: 'Action', title: 'Open Reels', kw: 'videos sho
     NEWS.load().then(() => { if (st.tab === 'news') NEWS.repaint(); });
     watch();
     // deep link from the app home or a shared card: ?asset=GC%3DF opens that market
-    try { const a = new URLSearchParams(location.search).get('asset'); if (a && F.has(a)) setTimeout(() => FV.openAsset(a), 350); } catch (e) { /* ignore */ }
+    try { const a = new URLSearchParams(location.search).get('asset'); if (a) setTimeout(() => F.has(a) ? FV.openAsset(a) : ANY.open(a), 350); } catch (e) { /* ignore */ }
   }
   return { init, after, onAsset, index, watch };
 })();

@@ -287,7 +287,10 @@ const FCHAT = (() => {
 
   /* ---------------- routing ---------------- */
   let ST = null;
-  function answer(q, st) {
+  /* a company, fund or coin that is not one of the page's own markets is fetched first, then answered like the others */
+  function answer(q, st) { if (typeof ANY === 'undefined' || (findAssets(q).length && !/\b(compare|versus|vs)\b/i.test(q))) return reply(q, st); return ANY.mention(q).catch(() => []).then(ids => { ids.forEach(learnName); return reply(q, st); }); }
+  const NAMED = new Set(), learnName = id => { if (NAMED.has(id)) return; NAMED.add(id); const n = F.ser(id).name.toLowerCase().replace(/[.,]/g, '').replace(/\b(inc|corp|corporation|company|co|ltd|plc|sa|ag|nv|holdings?|group|class [a-z]|the)\b/g, ' ').replace(/\s+/g, ' ').trim(); if (n.length > 2) { ALIAS.push([n, id]); const w = n.split(' '); if (w.length > 1 && w[0].length > 3) ALIAS.push([w[0], id]); } };
+  function reply(q, st) {
     ST = st; const n = N.norm(q);
     const scored = I.filter(x => !x.fallback).map(x => ({ x, s: N.score(n, x.words) })).filter(o => o.s > 0).sort((a, b) => b.s - a.s);
     // scenario and plan language wins when numbers describe a situation
@@ -300,7 +303,7 @@ const FCHAT = (() => {
     const order = pri.map(id => I.find(x => x.id === id)).concat(scored.map(o => o.x));
     for (const it of order) { const r = it.fn(q); if (r) return pack(r); }
     const fb = I.find(x => x.id === 'asset').fn(q); if (fb) return pack(fb);
-    return pack({ md: `I can't answer that from this page's data. It follows 60 markets and funds and 34 interest rates, not single companies, and it can test a portfolio or a scenario of yours. Try one of these:`, follow: suggestions(st).slice(0, 5) });
+    return pack({ md: `I can't answer that from this page's data. Name a company, a fund, a coin, a market or an interest rate, or ask me to test a portfolio or a scenario of yours. Try one of these:`, follow: suggestions(st).slice(0, 5) });
   }
   const pack = r => ({ html: CH.md(r.md) + (r.extra ? `<div class="x">${r.extra}</div>` : ''), follow: r.follow });
 

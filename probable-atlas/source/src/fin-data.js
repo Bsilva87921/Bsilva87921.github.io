@@ -51,6 +51,8 @@ const F = (() => {
     SER.set(id, o); return o;
   }
   const has = id => !!P.s[id];
+  /* a stock, fund or coin the visitor picked (fin-any.js): from here on it is a market like the others */
+  function add(id, o) { P.s[id] = { s: o.s, e: 'l', d: { length: o.e - o.s + 1 } }; P.meta[id] = [o.name, o.cls, 'mine', o.cur]; SER.set(id, { id, v: o.v, s: o.s, e: o.e, log: true, name: o.name, cls: o.cls, grp: 'mine', cur: o.cur, unit: '', q: null }); }
   const at = (id, i) => { const s = ser(id); return s && i >= s.s && i <= s.e ? s.v[i] : NaN; };
   const lastIdx = id => { const s = ser(id); return s ? s.e : -1; };
   const lastVal = id => { const s = ser(id); return s ? s.v[s.e] : NaN; };
@@ -185,7 +187,7 @@ const F = (() => {
   /* ---- catalog ---- */
   const GROUPS = [['us', 'US indexes'], ['core', 'Core asset classes'], ['style', 'US styles & factors'], ['sector', 'US sectors'], ['world', 'World stock markets'], ['macro', 'Dollar & commodities'], ['fred', 'Rates, credit & FX']];
   function assets(grp) { return Object.keys(P.s).filter(id => (ser(id).grp === grp)); }
-  const CLS = { eq: 'Stocks', bd: 'Bonds', ra: 'Real assets', cx: 'Crypto', ix: 'Index', vol: 'Volatility', fx: 'Currency', rate: 'Rate' };
+  const CLS = { eq: 'Stocks', bd: 'Bonds', ra: 'Real assets', cx: 'Crypto', ix: 'Index', vol: 'Volatility', fx: 'Currency', rate: 'Rate', co: 'Company', fu: 'Fund', nt: 'Note or preferred share' };
   const SHORT = { '^GSPC': 'S&P 500', '^IXIC': 'Nasdaq', '^DJI': 'Dow', '^RUT': 'Russell 2000', '^VIX': 'VIX', '^VIX3M': 'VIX 3M', '^MOVE': 'MOVE', 'DX-Y.NYB': 'Dollar (DXY)', 'GC=F': 'Gold', 'CL=F': 'WTI oil', 'HG=F': 'Copper', 'BTC-USD': 'Bitcoin', 'ETH-USD': 'Ether', '^FTSE': 'FTSE 100', '^GDAXI': 'DAX', '^FCHI': 'CAC 40', '^STOXX50E': 'Euro Stoxx 50', '^N225': 'Nikkei 225', '^HSI': 'Hang Seng', '000001.SS': 'Shanghai', '^NSEI': 'Nifty 50', '^KS11': 'KOSPI', '^AXJO': 'ASX 200', '^GSPTSE': 'TSX', '^BVSP': 'Bovespa', '^MXX': 'IPC Mexico', DGS10: '10-year yield', DGS2: '2-year yield', DGS3MO: '3-month bill', DGS30: '30-year yield', DFF: 'Fed funds', BAA10Y: 'Baa spread', BAMLH0A0HYM2: 'High-yield spread', DTWEXBGS: 'Broad dollar', DCOILWTICO: 'WTI spot', DFII10: '10-year real yield', T10YIE: '10-year breakeven' };
   const short = id => SHORT[id] || (ser(id) ? ser(id).name : id);
   const tick = id => /^(\^|DGS|DF|T5|T10|BAA|AAA|BAML|DTW|DEX|DCO|DHH|NFCI|STL|MORT|SOFR)/.test(id) ? '' : id.replace('-USD', '').replace('=F', '').replace('.NYB', '');
@@ -205,7 +207,7 @@ const F = (() => {
 
   return {
     load, get P() { return P; }, get L() { return L; }, get ST() { return ST; }, get CAL() { return CAL; }, get N() { return N; }, get X() { return X; }, get ORD() { return ORD; },
-    idx, idxX, xLab, isoToOrd, ordToIso, fracYear, ser, has, at, lastIdx, lastVal, quote, chg, chgSince, ytd, ytdBase, annRet, rets, vol, sma, drawdown, maxDD, hi52,
+    add, idx, idxX, xLab, isoToOrd, ordToIso, fracYear, ser, has, at, lastIdx, lastVal, quote, chg, chgSince, ytd, ytdBase, annRet, rets, vol, sma, drawdown, maxDD, hi52,
     pts, seriesPts, monthEnds, weekEnds, sampled, sampledRets, spxLong, shiller, french, ymX, ymKey, recessions, macroM, macroQ, lastOf,
     GROUPS, assets, CLS, short, tick, label, fmtLevel, money, info
   };

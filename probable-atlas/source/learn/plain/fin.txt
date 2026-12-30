@@ -334,3 +334,47 @@ How much it gained or lost in each year.
 The price over five years. The dashed line is its own average of the last 200 days.
 = Risk and return
 What it has earned over the long run, and how rough the ride was.
+! tab.any: Look up any company, fund, coin or currency, compare them, or build your own mix.
+? Is this company a good buy at today's price? | any ~ In plain words
+? What if I had bought Apple ten years ago? | any ~ If you had put money in
+@ any
+= Any stock, fund or coin
+Pick one thing to do. Everything on this page works with every one of them.
+* A price alone says little. What matters is how it got there, how bumpy the way was, and what you pay for each dollar of profit.
+= In plain words
+Six questions about it, answered with its own numbers.
+> The dot on each bar shows where it stands between the lowest and the highest of its kind.
+= The price
+What it has cost over the time you choose.
+> Up and to the right means that it gained. The dashed line is the whole US market starting from the same point, so you can see which did better.
+= If you had put money in
+Choose an amount and a year, and see what it would be worth today.
+> The top line is this one. The others show the same money in the US market and in very safe loans. The dashed line is what you put in.
+* It is easy to pick a winner looking back. Try a few companies you did not hear about for that reason.
+= What could the next year look like?
+A fair range for a year from now, not a prediction.
+> The wider the band, the less anyone can say. The middle line is not a target.
+= How is the business doing?
+What the company sold, kept, owed and had left over in each year.
+= Good years and bad years
+What it gained or lost in each year.
+= Companies like it
+Others in the same line of work, so you have something to compare it with.
+= Others like it
+More of the same kind.
+= Compare up to six
+Every line starts with the same $1,000 on the same day, so the highest line did best.
+> The steeper the line, the faster it grew. A jagged line means a rough ride.
+= Side by side
+The same comparison in numbers.
+= Do they move together?
+Whether they rise and fall on the same days.
+= What are you looking for?
+Tap a question and see the list that answers it.
+= Your mix
+Decide how much of your money goes into each.
+= How it would have done
+What your mix would have become, beside the whole US market.
+= Where the ups and downs come from
+A small part of your money can cause most of the swings.
+> Blue is the share of your money. Orange is the share of the ups and downs it causes.

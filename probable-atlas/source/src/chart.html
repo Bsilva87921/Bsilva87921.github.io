@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Probable Atlas: live chart</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;color:#1b2430;font:16px/1.5 "Public Sans","Segoe UI",system-ui,sans-serif}
+html.dark{color:#f2f5f9;color-scheme:dark}
+.box{position:fixed;inset:0;display:flex;flex-direction:column}
+.tradingview-widget-container{flex:1;min-height:0}
+.tradingview-widget-container__widget{height:calc(100% - 28px)}
+.tradingview-widget-copyright{height:28px;font-size:13px;line-height:28px;text-align:center}
+a{color:#2f63b8}html.dark a{color:#b1c6e2}
+p{margin:0;padding:40px 24px;text-align:center}
+</style>
+</head>
+<body>
+<noscript><p>The live chart needs JavaScript.</p></noscript>
+<script>
+/* TradingView's free chart, untouched, on a page of its own: its code never touches the Atlas's pages or what they keep on this device. The
+   Atlas says what to show in the address: {"s": symbol, "t": "light" or "dark", "l": language}. */
+(function () {
+  var o = {}; try { o = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}'); } catch (e) { /* nothing asked for */ }
+  var sym = String(o.s || 'NASDAQ:AAPL').replace(/[^\w:.\/!=^&\- ]/g, '').slice(0, 40), dark = o.t === 'dark', LG = { en: 'en', es: 'es', pt: 'br', fr: 'fr', de: 'de_DE', it: 'it', ru: 'ru', zh: 'zh_CN', ja: 'ja', ko: 'kr', hi: 'en', ar: 'ar_AE' };
+  if (dark) document.documentElement.className = 'dark';
+  var d = document.createElement('div'); d.className = 'box'; d.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Live chart by TradingView</a></div></div>'; document.body.appendChild(d);
+  var s = document.createElement('script'); s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'; s.async = true;
+  s.text = JSON.stringify({ autosize: true, symbol: sym, interval: 'D', timezone: 'exchange', theme: dark ? 'dark' : 'light', style: '1', locale: LG[o.l] || 'en', allow_symbol_change: true, calendar: false, hide_side_toolbar: true, support_host: 'https://www.tradingview.com' });
+  s.onerror = function () { d.innerHTML = '<p>The live chart did not load. Check your connection and open it again.</p>'; };
+  d.firstChild.appendChild(s);
+})();
+</script>
+</body>
+</html>

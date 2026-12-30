@@ -4,7 +4,7 @@ const VMK = (() => {
   const COLS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s7)'];
   const VIEWS = [['price', 'Price'], ['growth', 'Growth of $10k'], ['dd', 'Drawdown'], ['vol', 'Volatility'], ['rel', 'vs S&P 500']];
   function assetOptions() {
-    return F.GROUPS.map(([g, lab]) => ({ group: lab, items: F.assets(g).map(id => [id, F.label(id)]).sort((a, b) => g === 'fred' ? 0 : a[1].localeCompare(b[1])) })).filter(o => o.items.length);
+    return [['__find', 'Search every stock, fund and coin…'], ...[['mine', 'You looked at']].concat(F.GROUPS).map(([g, lab]) => ({ group: lab, items: F.assets(g).map(id => [id, F.label(id)]).sort((a, b) => g === 'fred' ? 0 : a[1].localeCompare(b[1])) })).filter(o => o.items.length)];
   }
   function seriesFor(id, view, i0, i1, color) {
     const s = F.ser(id), a = Math.max(i0, s.s), base = s.v[a];
@@ -20,7 +20,7 @@ const VMK = (() => {
   function explorer(st) {
     const id = F.has(st.focus) ? st.focus : '^GSPC', s = F.ser(id), cmp = (st.cmp || []).filter(c => F.has(c) && c !== id).slice(0, 4);
     let view = st.mview || 'price'; if (!s.log) view = 'price'; if (cmp.length && view === 'price' && s.log) view = 'growth';
-    const i1 = F.N - 1, i0 = FV.rangeStart(st.range || '5Y', id);
+    const i1 = Math.min(F.N - 1, s.e), i0 = FV.rangeStart(st.range || '5Y', id);
     const ids = [id].concat(cmp.filter(c => F.ser(c).log === s.log));
     const series = ids.map((x, k) => seriesFor(x, view, i0, i1, COLS[k]));
     const logOK = s.log && (view === 'price' || view === 'growth') && s.cls !== 'vol';
@@ -49,8 +49,8 @@ const VMK = (() => {
       stats = `<div class="tiles t4 mini">${[U.tile({ lab: 'Latest', val: esc(F.fmtLevel(id, s.v[s.e])) }), U.tile({ lab: 'Change over range', val: esc(FV.pp(s.v[s.e] - s.v[a])) }), U.tile({ lab: 'Range high', val: esc(F.fmtLevel(id, Math.max(...lv))) }), U.tile({ lab: 'Range low', val: esc(F.fmtLevel(id, Math.min(...lv))) })].join('')}</div>`;
     }
     const cmpChips = cmp.map((c, k) => `<button type="button" class="chip on" data-uncmp="${esc(c)}" style="border-color:${COLS[k + 1]}" aria-label="Remove ${esc(F.short(c))}"><i style="background:${COLS[k + 1]}"></i>${esc(F.short(c))} ×</button>`).join('');
-    const addSel = cmp.length < 4 ? `<label class="picker"><span class="sr">Compare with</span><select class="sel" data-addcmp aria-label="Compare with"><option value="">+ Compare…</option>${assetOptions().map(o => `<optgroup label="${esc(o.group)}">${o.items.filter(([v]) => v !== id && !cmp.includes(v)).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>` : '';
-    const ctl = `<div class="exp-ctl"><div class="row">${U.sel('focus', assetOptions(), id, 'Market')}${cmpChips}${addSel}</div><div class="row">${U.seg('range', FV.RANGES, st.range || '5Y', 'Range')}${s.log ? U.seg('mview', VIEWS, view, 'View') : ''}${logOK ? `<label class="tog"><input type="checkbox" data-logy ${logY ? 'checked' : ''}> Log scale</label>` : ''}</div></div>`;
+    const addSel = cmp.length < 4 ? `<label class="picker"><span class="sr">Compare with</span><select class="sel" data-addcmp aria-label="Compare with"><option value="">+ Compare…</option><option value="__find">Search every stock, fund and coin…</option>${assetOptions().filter(o => o.group).map(o => `<optgroup label="${esc(o.group)}">${o.items.filter(([v]) => v !== id && !cmp.includes(v)).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>` : '';
+    const ctl = `<div class="exp-ctl"><div class="row">${U.sel('focus', assetOptions(), id, 'Market')}${cmpChips}${addSel}<button type="button" class="btn sm" data-an="find:focus">Any stock or fund</button></div><div class="row">${U.seg('range', FV.RANGES, st.range || '5Y', 'Range')}${s.log ? U.seg('mview', VIEWS, view, 'View') : ''}${logOK ? `<label class="tog"><input type="checkbox" data-logy ${logY ? 'checked' : ''}> Log scale</label>` : ''}</div></div>`;
     return `<section class="card">${ctl}${chart}${U.src(`${esc(F.label(id))}: ${s.log ? (s.cls === 'ix' ? 'price index' : s.cls === 'vol' ? 'index level' : 'total return (adjusted close)') : esc(s.unit === '%' ? 'percent' : s.unit)}. Shaded bands are US recessions (NBER). Source: ${s.log ? 'Yahoo Finance' : 'FRED'}.`)}${stats}</section>`;
   }
   function distribution(st) {

@@ -96,8 +96,11 @@ Object.assign(HUB, (() => {
   }
   function pair(ST) {
     const a = D().e(ST.pa), b = D().e(ST.pb); if (!a || !b) return ''; if (a === b) return '<div class="empty">Pick two different metrics.</div>';
-    return wait([a.m, b.m], () => {
-      const al = align(series(a), series(b)), span = al && al.per === 4 ? 8 : 3; if (!al || !al.cor(0)) return '<div class="empty">These two do not share enough years to compare.</div>';
+    return wait([a.m, b.m], () => pairCore(a, b, series(a), series(b)));
+  }
+  /* the close look at two series: which one moves first, year against year, and whether the tie has lasted */
+  function pairCore(a, b, sa, sb) {
+      const al = align(sa, sb), span = al && al.per === 4 ? 8 : 3; if (!al || !al.cor(0)) return '<div class="empty">These two do not share enough years to compare.</div>';
       const lags = Array.from({ length: span * 2 + 1 }, (_, i) => i - span).map(l => ({ l, c: al.cor(l) })).filter(x => x.c), r0 = al.cor(0).r, near = lags.filter(x => Math.abs(x.l) <= (al.per === 4 ? 4 : 2)), best = near.reduce((m, x) => Math.abs(x.c.r) > Math.abs(m.c.r) + 0.03 ? x : m, near.find(x => x.l === 0)), u = al.per === 4 ? 3 : 12, mo = best.l * u, ks = [...al.A.keys()].filter(k => al.Q.has(k + best.l)).sort((x, y) => x - y), mid = ks[Math.floor(ks.length / 2)], c1 = al.cor(best.l, -1e9, mid), c2 = al.cor(best.l, mid, 1e9), x = k => k / al.per, win = al.per * (ks.length / al.per > 40 ? 15 : 8), roll = []; ks.forEach((k, i) => { if (i >= win) { const c = al.cor(best.l, ks[i - win], k + 1); if (c) roll.push([x(k), c.r]); } });
       const yrs = Math.round(ks.length / al.per), steady_ = c1 && c2 && c1.r * c2.r > 0 && Math.min(Math.abs(c1.r), Math.abs(c2.r)) >= 0.25, weak = Math.abs(best.c.r) < 0.2, when = weak ? '' : mo ? ` ${mo > 0 ? esc(a.n) : esc(b.n)} moved first, by about ${plural(Math.abs(mo), 'month')}.` : ' Neither moved clearly first.';
       return `<p class="hb-say">Over ${yrs} shared years, <b>${esc(a.n)}</b> and <b>${esc(b.n)}</b> were tied ${strength(best.c.r)} (${num(best.c.r, 2)})${weak ? '.' : best.c.r < 0 ? ': when one had an unusually strong year, the other tended to have a weak one.' : ': when one had an unusually strong year, the other tended to as well.'}${when} ${weak ? '' : steady_ ? 'The tie held in both halves of the record.' : 'It did not hold in both halves of the record, so do not lean on it.'}</p>
@@ -105,7 +108,6 @@ Object.assign(HUB, (() => {
         <div><h4 class="hb-h">Sooner or later</h4>${h.bars(lags.map(q => ({ label: q.l === 0 ? '0' : (q.l > 0 ? '+' : K.MINUS) + Math.abs(q.l * u), y: q.c.r, color: q.l === best.l ? 'var(--accent)' : 'color-mix(in srgb,var(--accent) 40%,transparent)' })), { h: 230, y0: -1, y1: 1, yFmt: v => num(v, 1), labelEvery: al.per === 4 ? 4 : 1, tip: d => `<b>${esc(d.label)} months</b>${K.tipRow(null, 'Correlation', num(d.y, 2))}` })}<p class="cnote">Months by which ${esc(b.n)} follows. The tallest bar is the best fit.</p></div></div>
         <div class="grid g2" style="margin-top:14px"><div><h4 class="hb-h">Year against year</h4>${C.scatter({ pts: ks.map(k => ({ x: al.A.get(k), y: al.Q.get(k + best.l), r: 3, color: 'var(--accent)', name: al.per === 4 ? K.qLab(k) : String(k) })), h: 250, xLab: a.n.length > 34 ? 'First metric' : a.n, yLab: b.n.length > 34 ? 'Second metric' : b.n, xFmt: v => num(v, 0), yFmt: v => num(v, 0), paths: [{ pts: [[-3, -3 * best.c.r], [3, 3 * best.c.r]], color: 'var(--ink-2)', dash: '5 4' }] })}</div><div><h4 class="hb-h">Is the tie stable?</h4>${roll.length > 6 ? C.line({ series: [{ name: `Correlation over ${Math.round(win / al.per)} years`, pts: roll, color: 'var(--accent)', width: 2.2 }], h: 250, y0: -1, y1: 1, yFmt: v => num(v, 1), tipFmt: v => num(v, 2), aria: 'Correlation through time' }) : '<div class="empty">Too few shared years for a moving view.</div>'}</div></div>
         <p class="cnote">Moving together is not the same as one causing the other. A third thing can drive both, and about one listed link in twenty is luck.</p>`;
-    });
   }
   function leads(ST) { const t = D().raw.top.filter(q => (!ST.xo || q[3]) && (!ST.xm || D().ser[q[0]].m === ST.xm || D().ser[q[1]].m === ST.xm)); return `<div class="hb-list two">${t.slice(0, ST.nl).map(B.pairItem).join('')}</div>${more(ST, t.length, 'nl', 20)}${t.length ? '' : '<div class="empty">No strong link to another subject here.</div>'}`; }
   function patterns() {
@@ -164,5 +166,5 @@ Object.assign(HUB, (() => {
 
   const rg = { find: (d, q, ST) => B.finder(ST), wall: (d, q, ST) => B.wall(ST), wallnote: (d, q, ST) => `<p class="note">${B.WT[ST.wm][2]}</p>`, cat: (d, q, ST) => B.cat(ST), charts: (d, q, ST) => B.wallOf(ST), tsel: (d, q, ST) => B.tsel(ST), st1: (d, q, ST) => statTop(ST), st2: (d, q, ST) => statAll(ST), an_move: (d, q, ST) => anMove(ST), mx: (d, q, ST) => matrix(ST), subj: (d, q, ST) => subj(ST), pairsel: (d, q, ST) => pairPick(ST), pair: (d, q, ST) => pair(ST), leads: (d, q, ST) => leads(ST), pcs: patterns, alike, reg: (d, q, ST) => regress(ST), board: (d, q, ST) => board(ST), mods: (d, q, ST) => register(ST) };
   ['odd', 'rec', 'run', 'turn', 'tr', 'off', 'sea', 'ctry', 'conc'].forEach(k => { rg['an_' + k] = (d, q, ST) => an[k](ST.am); });
-  return { rg, statistics, analytics, advanced, predictive, mxAt, showPair, series, align, strength, LV, LT, badge, nowOf, nowAt, pp, mcol, optsOf, panOpts, more };
+  return { rg, pairCore, regress, groupsOf: groups, statistics, analytics, advanced, predictive, mxAt, showPair, series, align, strength, LV, LT, badge, nowOf, nowAt, pp, mcol, optsOf, panOpts, more };
 })());

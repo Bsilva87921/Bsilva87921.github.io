@@ -38,7 +38,7 @@ const SRCH = (() => {
     // keep the best match first, then group the rest by kind
     const top = hit.slice(0, 1).map(i => Object.assign({}, i, { group: 'Top result' }));
     const rest = hit.slice(1).sort((a, b) => gi(a.kind) - gi(b.kind)).slice(0, 24).map(i => Object.assign({}, i, { group: i.kind }));
-    const out = top.concat(rest);
+    const more = O.live ? O.live(q).filter(i => !hit.some(h => h.id === i.id)).map(i => Object.assign({}, i, { group: i.kind })) : [], out = more.length && (!hit.length || score(hit[0], nq, toks) < 60) ? more.concat(hit.slice(0, 24).map(i => Object.assign({}, i, { group: i.kind }))) : top.concat(rest, more);
     if (O.ask) out.push({ id: 'ask:' + q, kind: AI(), group: AI(), icon: '✦', title: `${AI()}: “${q}”`, sub: 'Answers from this page’s data and models', go: () => O.ask(q) });
     return out;
   }
@@ -77,7 +77,7 @@ const SRCH = (() => {
   function openP(q) {
     if (!root) build();
     last = document.activeElement; root.hidden = false; document.documentElement.classList.add('kx-lock');
-    inp.value = q || ''; sel = 0; render(); requestAnimationFrame(() => { inp.focus(); inp.select(); });
+    inp.value = q || ''; sel = 0; render(); if (O.opened) O.opened(() => { if (!root.hidden && inp.value) render(); }); requestAnimationFrame(() => { inp.focus(); inp.select(); });
   }
   function close() { if (!root || root.hidden) return; root.hidden = true; document.documentElement.classList.remove('kx-lock'); if (last && last.focus) try { last.focus(); } catch (e) { /* ignore */ } }
   function mount(o) {
