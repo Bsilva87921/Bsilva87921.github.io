@@ -15,13 +15,13 @@ Rules:
 - Short items are headings, buttons, labels or table columns: translate them as such, short.
 - Keep names of teams, companies, products, people, institutions' short names and ticker symbols. Use the usual {NAME} abbreviation where there is one (GDP, IMF, UN).
 - Do not add, explain or leave out anything. Do not end an item with a full stop if the English does not.
-You get a JSON object with "about" (where the text appears), sometimes "notes" on tricky words, and "items". Answer with a JSON array of the translations only, same length, same order."""
+You get a JSON object with "about" (where the text appears), sometimes "notes" on tricky words, and "items", each under its number. Answer with a JSON object that holds the translation of each item under the same number. Every item stands alone: never join two, never move words from one to another."""
 
 
 def call(items, about, temp=0.1):
-    low = ' '.join(items).lower(); nt = [f'{a}: {b}' for a, b in NOTES if re.search(r'(?<![a-z])' + re.escape(a.lower()) + r'(?![a-z])', low)][:8]; u = dict(about=about, items=items); nt and u.update(notes=nt)
-    b = dict(messages=[dict(role='system', content=SYS), dict(role='user', content=json.dumps(u, ensure_ascii=False))], temperature=temp, max_tokens=2900, cache_prompt=True, chat_template_kwargs=dict(enable_thinking=False), response_format=dict(type='json_schema', json_schema=dict(name='t', schema=dict(type='array', items=dict(type='string'), minItems=len(items), maxItems=len(items)))))
-    r = json.load(U.urlopen(U.Request('http://127.0.0.1:8099/v1/chat/completions', json.dumps(b).encode(), {'Content-Type': 'application/json'}), timeout=2400)); return json.loads(r['choices'][0]['message']['content']), r.get('usage', {}).get('completion_tokens', 0)
+    low = ' '.join(items).lower(); nt = [f'{a}: {b}' for a, b in NOTES if re.search(r'(?<![a-z])' + re.escape(a.lower()) + r'(?![a-z])', low)][:8]; u = dict(about=about, items={str(i + 1): s for i, s in enumerate(items)}); nt and u.update(notes=nt); keys = list(u['items'])
+    b = dict(messages=[dict(role='system', content=SYS), dict(role='user', content=json.dumps(u, ensure_ascii=False))], temperature=temp, max_tokens=2900, cache_prompt=True, chat_template_kwargs=dict(enable_thinking=False), response_format=dict(type='json_schema', json_schema=dict(name='t', schema=dict(type='object', properties={k: dict(type='string') for k in keys}, required=keys, additionalProperties=False))))
+    r = json.load(U.urlopen(U.Request('http://127.0.0.1:8099/v1/chat/completions', json.dumps(b).encode(), {'Content-Type': 'application/json'}), timeout=2400)); J = json.loads(r['choices'][0]['message']['content']); return [J.get(k, '') for k in keys], r.get('usage', {}).get('completion_tokens', 0)
 
 
 MARK = re.compile(r'\{[a-z]\d+\}|</?\d+/?>'); CJK = LANG in ('zh', 'ja', 'ko')
@@ -47,7 +47,7 @@ def fix(s, t):
 def batches():
     B, cur, size, about = [], [], 0, None
     for o in I:
-        if cur and (o['w'] != about or len(cur) >= 30 or size + len(o['k']) > 1700): B.append((about, cur)); cur, size = [], 0
+        if cur and (o['w'] != about or len(cur) >= 24 or size + len(o['k']) > 1500): B.append((about, cur)); cur, size = [], 0
         about = o['w']; cur.append(o); size += len(o['k'])
     if cur: B.append((about, cur))
     # small groups from different places can share a request
