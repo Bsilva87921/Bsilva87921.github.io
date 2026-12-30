@@ -1,2 +1,5 @@
-# The voices to try in the listening test (talk.py says what each one is). Change the line below to run the test again, for all of them or only some.
-today kokoro chatterbox qwen17 voxcpm zonos ming kitten phonon supertonic
+# The voices to try in the listening test (talk.py says what each one is). Change the line below to run the test again, for all of them or only some:
+# a name alone reads every text, and voxcpm-en2-es reads only the second English text and the Spanish one.
+# First round: today kokoro chatterbox qwen17 voxcpm zonos ming kitten phonon supertonic
+# Second round: the words Eric says in the film on inflation, and voices that grew up with each language
+studio-en2 zonos today-en2 qwen17-en2 voxcpm-en2 ming-en2 kitten-en2 phonon-en2 supertonic-en2 chatterbox-en2

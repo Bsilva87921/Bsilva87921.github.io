@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - id: p
-        run: echo "list=$(grep -v '^#' probable-atlas/pipeline/voice/lab/run.txt | tr -s ' \n' '\n\n' | grep -xE '[a-z0-9]+' | jq -Rnc '[inputs]')" | tee -a "$GITHUB_OUTPUT"
+        run: echo "list=$(grep -v '^#' probable-atlas/pipeline/voice/lab/run.txt | tr -s ' \n' '\n\n' | grep -xE '[a-z0-9]+(-[a-z0-9]+)*' | jq -Rnc '[inputs]')" | tee -a "$GITHUB_OUTPUT"
 
   talk:
     needs: pick
@@ -47,8 +47,9 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsndfile1 espeak-ng >/dev/null; pip install -q uv; ALONE=''
-          case "$ENGINE" in
+          case "${ENGINE%%-*}" in
             today|qwen17) P='qwen-tts';;
+            studio) P='numpy';;
             kokoro) P='kokoro>=0.9.4 misaki[en]';;
             chatterbox) P='chatterbox-tts';;
             voxcpm) P='torch==2.8.0 torchaudio==2.8.0 transformers<5 einops inflect wetext pydantic tqdm librosa safetensors huggingface-hub regex pyyaml argbind'; ALONE='voxcpm==2.0.3';;
@@ -107,7 +108,7 @@ jobs:
           ls new/*.wav >/dev/null 2>&1 || { echo 'no clips'; exit 0; }
           (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; git config --global user.name Claude; git config --global user.email noreply@anthropic.com
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; mkdir -p out; if git clone -q --depth 1 --branch voice-try "$U" old 2>/dev/null; then rm -rf old/.git; cp -r old/. out/; fi
-          # voices tried again replace their old clips; every clip is brought to the same loudness, so that a louder one does not sound better
-          node -e "const fs=require('fs'),rd=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return[]}};let N=rd('scores/scores.json');if(!N.length)N=[].concat(...fs.readdirSync('new').filter(f=>f.endsWith('.json')).map(f=>rd('new/'+f)));const E=new Set(N.map(r=>r.engine)),O=rd('out/scores.json');for(const r of O)if(E.has(r.engine))fs.rmSync('out/'+r.name+'.m4a',{force:true});fs.writeFileSync('out/scores.json',JSON.stringify([...O.filter(r=>!E.has(r.engine)),...N],null,1));console.log(N.length,'new clips')"
+          # a clip read again replaces the old one; every clip is brought to the same loudness, so that a louder one does not sound better
+          node -e "const fs=require('fs'),rd=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return[]}};let N=rd('scores/scores.json');if(!N.length)N=[].concat(...fs.readdirSync('new').filter(f=>f.endsWith('.json')).map(f=>rd('new/'+f)));const E=new Set(N.map(r=>r.name));fs.writeFileSync('out/scores.json',JSON.stringify([...rd('out/scores.json').filter(r=>!E.has(r.name)),...N],null,1));console.log(N.length,'new clips')"
           for f in new/*.wav; do ffmpeg -v error -y -i "$f" -af 'highpass=f=50,loudnorm=I=-17:TP=-1.5:LRA=11' -ac 1 -ar 44100 -c:a aac -b:a 96k -movflags +faststart "out/$(basename "$f" .wav).m4a"; done
           cd out && git init -q -b voice-try && git add -A && git commit -qm "Voice test: clips and measures" && git push -q -f "$U" voice-try && du -sh --exclude=.git . && ls | wc -l
