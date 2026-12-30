@@ -39,6 +39,8 @@ jobs:
           # the narrator himself: the clip that won the listening test, kept without compression from then on
           if [ ! -f vd/narrator/A.wav ]; then gh run download 52599525364 -n clips-design -D nd && mkdir -p vd/narrator && cp nd/ds-n42-en.wav vd/narrator/A.wav && cp nd/ds-n11-en.wav vd/narrator/B.wav && cp nd/ds-n31-en.wav vd/narrator/C.wav && rm -rf vd/lab && git -C vd add -A && git -C vd commit -qm "The narrator" && git -C vd push -q origin voice-data; fi
           if ls probable-atlas/recordings/*/*/* >/dev/null 2>&1; then (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; python3 probable-atlas/pipeline/voice/own.py probable-atlas/recordings vd; fi
+          # the explainer films have studio voices: one clip per line, cut from the owner's recordings
+          (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; node probable-atlas/pipeline/voice/studio.cjs vd
           for a in atlas sports; do node probable-atlas/pipeline/voice/plan.cjs $a ld vd plan/$a; done
           # one commit holds the whole branch, so that old clips do not pile up in its history
           cd vd && git checkout -q --orphan fresh && git add -A && git commit -qm "Narrator: clips up to $(date -u +%F)" && git push -q -f origin fresh:voice-data; du -sh --exclude=.git .; cd ..
