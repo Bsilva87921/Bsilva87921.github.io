@@ -3,6 +3,7 @@ measure in the data hub means (words/metrics.txt), the plain words of each page 
 (words/cols.txt)."""
 import json, os, re, sys, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, 'words'); LEARN = os.path.join(HERE, '..', '..', 'probable-atlas', 'source', 'learn'); sys.path.insert(0, LEARN)
+sys.path.insert(0, os.path.join(LEARN, '..'))
 import build_learn as L, build_plain as P
 SPORTS = 'football basketball baseball hockey soccer tennis golf ufc'.split(); PAGES = ['lab', 'learn', 'hub']
 
@@ -39,9 +40,11 @@ def build():
     for f in ('lessons.txt', 'metrics.txt'):
         if not os.path.exists(os.path.join(W, f)): open(os.path.join(W, f), 'w').close()
     gloss, less, _ = L.build(); terms = {t['n'] for t in L.terms()[0]}; P.R, P.KEYS = os.path.join(W, 'plain'), PAGES; plain, _ = P.build(terms); C = cols(err)
+    import build_reads as RD, build_suite as BS; reads, left = RD.build(W, lessons=BS.channels(less), clips=BS.clips(os.path.join(HERE, '..', 'pipeline', 'videos.py')))
+    if left: print(len(left), 'reads left out:', [x for x in left if x[1] != 'not checked'][:12])
     if err: sys.exit('Columns:\n  ' + '\n  '.join(err[:40]))
     book = {k: {'q': p['s']['q'], 'what': p['s'].get('what', ''), 'tab': p['s']['tab']} for k, p in plain.items()}
-    return dict(files={'glossary.json': gloss, 'lessons.json': less}, vers=dict(learn=hashlib.sha1((gloss + less).encode()).hexdigest()[:8]), plain=plain, book=book, cols=C, adapt=adapt, terms=terms)
+    return dict(files={'glossary.json': gloss, 'lessons.json': less, 'reads.json': reads}, vers=dict(learn=hashlib.sha1((gloss + less).encode()).hexdigest()[:8], reads=hashlib.sha1(reads.encode()).hexdigest()[:8]), plain=plain, book=book, cols=C, adapt=adapt, terms=terms)
 
 
 if __name__ == '__main__':

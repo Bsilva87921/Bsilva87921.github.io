@@ -176,7 +176,7 @@
     else if (cur === 'team') body = mirror(b.team, g);
     else if (cur === 'away' || cur === 'home') body = players(b.players[cur], cur === 'away' ? g.away : g.home, kind);
     else body = playsHTML(b, g, kind);
-    const src = b.src === 'ESPN' ? `ESPN game feed${g.state === 'in' ? ' · refreshes with the board' : ''}` : `Sportradar box score · retrieved with the snapshot`;
+    const src = b.src === 'ESPN' ? `ESPN game feed${g.state === 'in' ? ', refreshes with the board' : ''}` : `Sportradar box score, retrieved with the snapshot`;
     return `<div class="panel panel-pad bx"><div class="sec-h"><h2 style="font-size:17px">${g.state === 'in' ? 'Live box score' : g.state === 'post' ? 'Box score' : 'Game preview'}</h2><span class="aside">${esc(src)}</span></div>${nav}<div class="bx-body">${body}</div></div>`;
   };
   function summary(b, g, kind) {
@@ -194,8 +194,8 @@
       const bigTxt = w.big.i > 0 ? `${(Math.abs(w.big.d) * 100).toFixed(0)} pts toward ${w.big.d > 0 ? H : A}${b.wpText && b.wpText[w.big.i] ? ': ' + b.wpText[w.big.i] : ''}` : '';
       h += `<div class="bx-sub"><span class="eyebrow">Win-probability story</span><div class="kv"><div><span class="k">Excitement index</span><span class="v">${w.exc.toFixed(1)}</span><span class="n">sum of every swing in win probability</span></div><div><span class="k">Lead changes (in win probability)</span><span class="v">${w.lc}</span></div>${w.winner ? `<div><span class="k">${g.state === 'post' ? 'Winner\'s lowest point' : 'Leader\'s lowest point'}</span><span class="v">${(w.minW * 100).toFixed(0)}%</span><span class="n">${esc(g[w.winner].abbr)} win probability at its worst</span></div>` : ''}</div>${bigTxt ? `<p class="note"><b>Biggest single swing:</b> ${esc(bigTxt)}</p>` : ''}</div>`;
     }
-    if (b.inj && b.inj.length) h += `<div class="bx-sub"><span class="eyebrow">Injury report</span><div class="sx-two">${b.inj.map(t => `<div><b>${esc(t.team)}</b><ul class="inj">${t.list.slice(0, 8).map(x => `<li>${esc(x.n)} <span class="muted">${esc(x.st)}${x.d ? ' · ' + esc(x.d) : ''}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`;
-    if (b.notes && b.notes.length) h += `<p class="note">${b.notes.map(esc).join(' · ')}</p>`;
+    if (b.inj && b.inj.length) h += `<div class="bx-sub"><span class="eyebrow">Injury report</span><div class="sx-two">${b.inj.map(t => `<div><b>${esc(t.team)}</b><ul class="inj">${t.list.slice(0, 8).map(x => `<li>${esc(x.n)} <span class="muted">${esc(x.st)}${x.d ? ', ' + esc(x.d) : ''}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`;
+    if (b.notes && b.notes.length) h += `<p class="note">${b.notes.map(esc).join(', ')}</p>`;
     return h || '<p class="note">The box score fills in once the game starts.</p>';
   }
   function mirror(rows, g) {
@@ -212,7 +212,7 @@
       const st = act.filter(r => r.starter), bn = act.filter(r => !r.starter), split = kind === 'bk' && st.length && bn.length;
       const tr = r => `<tr data-lab="${esc(String(r.name).split(' ').slice(-1)[0])}" data-name="${esc(r.name)}"><td class="l"><b>${esc(r.name)}</b>${r.pos ? ` <span class="muted">${esc(r.pos)}</span>` : ''}</td>${r.stats.map(s => `<td>${esc(String(s))}</td>`).join('')}</tr>`;
       const rows = split ? st.map(tr).join('') + `<tr class="grp"><td colspan="${gr.labels.length + 1}">Bench</td></tr>` + bn.map(tr).join('') : act.map(tr).join('');
-      return `<div class="bx-grp"><span class="eyebrow">${esc(team.abbr)} · ${esc(gr.name)}</span><div class="vz" data-vz="box" data-vz-on="0" data-vz-dir="0" data-vz-types="bars,dots" data-vz-n="10" data-vz-pref="PTS,YDS,SOG,G,H,K,TOT,SV,R"><div class="tbl-wrap"><table class="tbl sx box"><thead><tr><th class="l">${split ? 'Starters' : 'Player'}</th>${gr.labels.map(l => `<th>${esc(l)}</th>`).join('')}</tr></thead><tbody>${rows}${gr.totals && gr.totals.length && gr.totals.some(x => x !== '' && x != null) ? `<tr class="tot"><td class="l">Team</td>${gr.totals.map(s => `<td>${esc(String(s == null ? '' : s))}</td>`).join('')}</tr>` : ''}</tbody></table></div></div>${dnp.length ? `<p class="note">Did not play: ${dnp.map(r => esc(r.name) + (r.reason ? ` (${esc(r.reason.toLowerCase())})` : '')).join(', ')}</p>` : ''}</div>`;
+      return `<div class="bx-grp"><span class="eyebrow">${esc(team.abbr)}, ${esc(gr.name)}</span><div class="vz" data-vz="box" data-vz-on="0" data-vz-dir="0" data-vz-types="bars,dots" data-vz-n="10" data-vz-pref="PTS,YDS,SOG,G,H,K,TOT,SV,R"><div class="tbl-wrap"><table class="tbl sx box"><thead><tr><th class="l">${split ? 'Starters' : 'Player'}</th>${gr.labels.map(l => `<th>${esc(l)}</th>`).join('')}</tr></thead><tbody>${rows}${gr.totals && gr.totals.length && gr.totals.some(x => x !== '' && x != null) ? `<tr class="tot"><td class="l">Team</td>${gr.totals.map(s => `<td>${esc(String(s == null ? '' : s))}</td>`).join('')}</tr>` : ''}</tbody></table></div></div>${dnp.length ? `<p class="note">Did not play: ${dnp.map(r => esc(r.name) + (r.reason ? ` (${esc(r.reason.toLowerCase())})` : '')).join(', ')}</p>` : ''}</div>`;
     }).join('');
   }
   function playsHTML(b, g, kind) {

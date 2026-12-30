@@ -317,7 +317,7 @@
   SC.actor = function (item, st, T) { return item.per === 'bat' ? batting(st) : T; };
   SC.label = function (item, T, O, st, c) {
     const lab = item.lab.replace(/\{T\}/g, T).replace(/\{O\}/g, O);
-    return item.dyn && st && c ? lab + ' · ' + item.dyn(st, c) : lab;
+    return item.dyn && st && c ? lab + ', ' + item.dyn(st, c) : lab;
   };
   SC.avail = function (item, st, T, c) { if (!item.avail) return true; const r = item.avail(st, T, c); return r === true || r === 1 ? true : r || false; };
   // fold active conditions into model modifiers
@@ -348,7 +348,7 @@
       opts.push({ lab: `Go for it (${Math.round(SC.convP(st) * 100)}% to convert)`, p: mix(SC.find('fb', 'go4').br(st, T, c), T) });
       if (st.yl >= 42) opts.push({ lab: `Field goal, ${(100 - st.yl) + 17} yds (${Math.round(SC.fgP(st.yl, c.lgId) * 100)}%)`, p: mix(SC.find('fb', 'fga').br(st, T, c), T) });
       if (st.yl <= 90) { const s2 = clone(st); fb.punt(s2, T); opts.push({ lab: 'Punt (net 41 yds)', p: pw(run(s2), T) }); }
-      return { title: `4th-down decision · 4th & ${st.dist} at ${ylTxt(st.yl)}`, team: T, opts };
+      return { title: `4th-down decision, 4th & ${st.dist} at ${ylTxt(st.yl)}`, team: T, opts };
     }
     if (kind === 'bk' && st.poss && st.period >= 4 && st.clock <= 35 && Math.abs(st.hs - st.as) <= 4) {
       const T = st.poss;

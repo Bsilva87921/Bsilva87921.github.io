@@ -1,12 +1,13 @@
-/* Probable Sports Lab — service worker: the app shell is cached for instant, offline starts; pages and data are fetched
-   fresh when online (network first, with a time limit) and the last good copy is served when offline. */
-const V = 'sports-v4', DATA = 'sports-data';
-const SHELL = ["/live-sports-lab/", "/live-sports-lab/manifest.webmanifest", "/live-sports-lab/icons/sports-192.png", "/live-sports-lab/icons/sports-512.png", "/assets/probable-3d/probable-3d.js?v=4", "/probable-atlas/ai-config.js"];
+/* Probable Sports Lab service worker. Built by source/build.py: the version and the file list come from the bundle.
+   The front page, Learn, the shared code and the fonts are cached for instant, offline starts; pages and data are fetched fresh when
+   online (network first, with a time limit) and the last good copy is served when offline. */
+const V = 'sports-e97eb16c', DATA = 'sports-data', PICS = 'sports-pics';
+const SHELL = ["/live-sports-lab/", "/live-sports-lab/learn/", "/live-sports-lab/manifest.webmanifest", "/live-sports-lab/icons/sports-192.png", "/live-sports-lab/icons/sports-512.png", "/live-sports-lab/pics/scout-face.webp", "/live-sports-lab/kit/sports.css?v=273a2511", "/live-sports-lab/kit/glossary.json?v=ae9242b2", "/live-sports-lab/kit/lessons.json?v=ae9242b2", "/live-sports-lab/kit/reels.js?v=e7273c9c", "/live-sports-lab/kit/conf.js?v=944a3c60", "/live-sports-lab/kit/lab.js?v=449e0381", "/live-sports-lab/kit/learn.js?v=92319ba7", "/live-sports-lab/kit/pages.css?v=65a5574a", "/probable-atlas/kit/atlas.css?v=0ae71a0c", "/probable-atlas/kit/atlas.js?v=ef3ca926", "/probable-atlas/kit/fonts/libre-caslon-condensed.woff2", "/probable-atlas/kit/fonts/public-sans.woff2", "/assets/probable-3d/probable-3d.js?v=4", "/probable-atlas/ai-config.js"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sports-') && k !== V && k !== DATA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sports-') && k !== V && k !== DATA && k !== PICS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const withTimeout = (p, ms) => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(r => { clearTimeout(t); res(r); }, e => { clearTimeout(t); rej(e); }); });
 async function trim(cache, max) { const ks = await cache.keys(); for (let i = 0; i < ks.length - max; i++) await cache.delete(ks[i]); }
@@ -32,9 +33,11 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (/\/data\/news-full-gu-/.test(u.pathname)) return;   // Guardian articles are never kept on the device: their terms allow a copy for a day at most
-  if (u.origin === location.origin && u.pathname.startsWith('/live-sports-lab/') && /\/data\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 9000)); return; }
+  if (/\.m4a$/.test(u.pathname)) return;   // the narrator's clips are streamed in pieces, which only the browser itself can do
+  if (u.origin === location.origin && u.pathname.startsWith('/live-sports-lab/') && /\/(data|lang|voice)\//.test(u.pathname)) { e.respondWith(networkFirst(req, DATA, 12000)); return; }
   if (/(^|\.)espn\.com$/.test(u.hostname)) { e.respondWith(networkFirst(req, DATA, 9000, 240)); return; }
+  // pictures and the 3D engine rarely change: keep them apart so a new version does not download them again
+  if (u.origin === location.origin && (u.pathname.startsWith('/live-sports-lab/pics/') || u.pathname.startsWith('/assets/'))) { e.respondWith(staleWhileRevalidate(req, PICS)); return; }
   if (req.mode === 'navigate') { e.respondWith(networkFirst(req, V, 6000)); return; }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(staleWhileRevalidate(req, V)); return; }
   if (u.origin === location.origin) { e.respondWith(staleWhileRevalidate(req, V)); return; }
 });

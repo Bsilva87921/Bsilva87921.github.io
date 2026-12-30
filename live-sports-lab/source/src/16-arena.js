@@ -19,7 +19,7 @@
     const photo = window.MEDIA ? `<div class="mx-backdrop arena-photo" aria-hidden="true">${MEDIA.photo('stadium-lights', { alt: '', eager: true, sizes: '100vw', pos: '50% 58%' })}</div>` : '';
     el.innerHTML = `${photo}<div class="wrap arena-in">
       <div class="arena-copy">
-        <span class="arena-eyebrow"><i class="arena-dot" aria-hidden="true"></i>Live scoreboard · 3D</span>
+        <span class="arena-eyebrow"><i class="arena-dot" aria-hidden="true"></i>Live scoreboard, 3D</span>
         <h2 class="arena-h">Every game at a glance</h2>
         <p class="arena-lede">Each card is one game: the score, the clock and each team's chance to win right now. Live games glow and come first. Swipe or use the arrows to turn the board, and tap a card to open the game.</p>
         <div class="arena-stats" id="arenaStats"></div>
@@ -27,8 +27,7 @@
       </div>
       <div class="arena-stage px3d" id="arenaStage"><div class="px3d-fallback" id="arenaFb">Loading the 3D scoreboard…</div></div>
     </div>`;
-    const mast = document.querySelector('.mast');
-    mast.parentNode.insertBefore(el, mast.nextSibling);
+    const host = document.getElementById('spTop'); host.insertBefore(el, host.firstChild);
     return el;
   }
 

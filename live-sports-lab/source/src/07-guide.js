@@ -8,19 +8,19 @@
   'use strict';
   window.APP.GLOSS = {
     all: [
-      ['Pythagorean expectation', 'The win % a team\'s scoring "deserves".', 'PF^x ÷ (PF^x + PA^x); x = 2.37 football, 14 basketball, 1.83 baseball, 2.05 hockey.', 'Team stats · Analytics · History'],
-      ['Luck (W − Pythag)', 'Wins above or below what the scoring supports; it mostly does not repeat.', 'Actual wins − Pythagorean win % × games.', 'Team stats · Analytics · History'],
-      ['Power index', 'One number for how good a team is, blending several views of strength.', 'Average z-score of margin per game, Pythagorean % (xPts in soccer) and results, plus an efficiency measure when team stats are loaded; 50 = average, ±15 per standard deviation.', 'Team stats (Advanced) · Analytics'],
+      ['Pythagorean expectation', 'The win % a team\'s scoring "deserves".', 'PF^x ÷ (PF^x + PA^x); x = 2.37 football, 14 basketball, 1.83 baseball, 2.05 hockey.', 'Team stats, Analytics, History'],
+      ['Luck (W − Pythag)', 'Wins above or below what the scoring supports; it mostly does not repeat.', 'Actual wins − Pythagorean win % × games.', 'Team stats, Analytics, History'],
+      ['Power index', 'One number for how good a team is, blending several views of strength.', 'Average z-score of margin per game, Pythagorean % (xPts in soccer) and results, plus an efficiency measure when team stats are loaded; 50 = average, ±15 per standard deviation.', 'Team stats (Advanced), Analytics'],
       ['Scoring share', 'Share of all points, runs or goals scored in a team\'s games (GF% in hockey and soccer).', 'PF ÷ (PF + PA).', 'Team stats (Advanced)'],
       ['SRS (Simple Rating System)', 'Point margin adjusted for opponents: how much better than an average team on a neutral field.', 'Average margin with the home edge removed + average opponent SRS, solved for every team at once.', 'Analytics (live)'],
       ['Strength of schedule', 'How hard a team\'s opponents were.', 'SRS − average margin.', 'Analytics (live)'],
       ['Elo', 'A rating updated after every game; beating good teams by a lot moves it most.', 'Expected = 1 ÷ (1 + 10^(−Δ/400)) with a home edge; change = K × margin multiplier × (result − expected).', 'Analytics (live)'],
       ['Noll–Scully ratio', 'League parity: how spread out records are compared with pure chance.', 'SD of team win % ÷ (0.5 ÷ √games). 1.0 = coin flips.', 'History'],
-      ['Win probability & excitement', 'Chance each side wins from any game state, and how much it swung.', 'Sport-specific models (Brownian motion, Monte Carlo, Poisson); excitement = sum of absolute swings.', 'Board · Game center · Lab']
+      ['Win probability & excitement', 'Chance each side wins from any game state, and how much it swung.', 'Sport-specific models (Brownian motion, Monte Carlo, Poisson); excitement = sum of absolute swings.', 'Board, Game center, Lab']
     ],
     bk: [
       ['Pace', 'Possessions per game: how fast a team plays.', 'FGA − OREB + TOV + 0.44 × FTA.', 'Team stats'],
-      ['Offensive / defensive / net rating', 'Points scored and allowed per 100 possessions; net rating is the best single team metric.', '100 × points ÷ possessions.', 'Team stats · Analytics'],
+      ['Offensive / defensive / net rating', 'Points scored and allowed per 100 possessions; net rating is the best single team metric.', '100 × points ÷ possessions.', 'Team stats, Analytics'],
       ['Four factors', 'Why a team scores: shooting, ball security, offensive rebounding, getting to the line.', 'eFG% = (FGM + 0.5 × 3PM) ÷ FGA; TOV% = TOV ÷ (FGA + 0.44 FTA + TOV); ORB% = OREB ÷ (OREB + opponent DREB, league average here); FT rate = FTM ÷ FGA.', 'Team stats'],
       ['True shooting %', 'Scoring efficiency counting threes and free throws.', 'PTS ÷ (2 × (FGA + 0.44 × FTA)).', 'Team & player stats'],
       ['AST% (team)', 'How much of the offense is created by passing.', 'Assists ÷ made field goals.', 'Team stats'],
@@ -52,7 +52,7 @@
       ['OPS+', 'OPS relative to league.', '100 × (OBP ÷ lg OBP + SLG ÷ lg SLG − 1); no park factors.', 'Team & player stats'],
       ['ISO, BABIP, BB%, K%, BB/K, HR%', 'Power, luck on balls in play, and plate discipline.', 'ISO = SLG − AVG; BABIP = (H − HR) ÷ (AB − K − HR + SF).', 'Team & player stats'],
       ['Runs created', 'Bill James\'s estimate of a hitter\'s run production.', '(H + BB) × TB ÷ (AB + BB).', 'Player stats (Advanced hitting)'],
-      ['BaseRuns', 'Runs a lineup should score from its components; the gap to actual runs is sequencing.', 'A × B ÷ (B + C) + HR, with A = H + BB + HBP − HR, B = 1.02 × (1.4 TB − 0.6 H − 3 HR + 0.1 (BB + HBP)), C = AB − H.', 'Team stats (Advanced) · Analytics'],
+      ['BaseRuns', 'Runs a lineup should score from its components; the gap to actual runs is sequencing.', 'A × B ÷ (B + C) + HR, with A = H + BB + HBP − HR, B = 1.02 × (1.4 TB − 0.6 H − 3 HR + 0.1 (BB + HBP)), C = AB − H.', 'Team stats (Advanced), Analytics'],
       ['FIP and FIP−', 'Pitching judged only on strikeouts, walks and homers.', '(13 HR + 3 BB − 2 K) ÷ IP + constant; FIP− = 100 × FIP ÷ league.', 'Team & player stats'],
       ['ERA+', 'ERA relative to league; higher is better.', '100 × league ERA ÷ ERA; no park factors.', 'Team & player stats'],
       ['K%, BB%, K−BB%', 'Strikeout and walk rates per batter; K−BB% is the best simple predictor.', 'Per batter faced (estimated 3 × IP + H + BB).', 'Team & player stats'],
@@ -62,8 +62,8 @@
       ['xwOBA, barrel %, exit velocity, Stuff+', 'Statcast quality-of-contact and pitch-quality metrics.', 'Need ball-tracking data; not in these feeds.', 'Not in these feeds', 1]
     ],
     hk: [
-      ['GF% and shot share', 'Share of goals, and of shots on goal, in a team\'s games; shot share is the possession proxy.', 'GF ÷ (GF + GA); shots ÷ (shots + shots against).', 'Team stats · Analytics'],
-      ['PDO', 'Shooting % + save %; values far from 100 tend to regress (luck).', 'SH% + SV%.', 'Team stats · Analytics'],
+      ['GF% and shot share', 'Share of goals, and of shots on goal, in a team\'s games; shot share is the possession proxy.', 'GF ÷ (GF + GA); shots ÷ (shots + shots against).', 'Team stats, Analytics'],
+      ['PDO', 'Shooting % + save %; values far from 100 tend to regress (luck).', 'SH% + SV%.', 'Team stats, Analytics'],
       ['PP%, PK% and special-teams index', 'Power-play and penalty-kill success.', 'PP goals ÷ opportunities; kills ÷ times shorthanded; index = PP% + PK%.', 'Team stats (Advanced)'],
       ['Per-60 rates', 'Points, goals, assists and shots per 60 minutes of ice time.', 'Stat ÷ TOI × 60.', 'Player stats (Skater rates)'],
       ['GSAA and GSAA/60', 'Goals a goalie saved beyond a league-average save % on the same shots.', 'Saves − shots against × league SV%.', 'Player stats (Goalies)'],
@@ -71,8 +71,8 @@
     ],
     sc: [
       ['Points per game & points pace', 'Form and projected season total.', 'Points ÷ games; × games in the season.', 'Team stats (Advanced)'],
-      ['Attack & defense strength', 'Scoring and conceding relative to league average: the inputs of Poisson / Dixon–Coles models.', 'GF per game ÷ league average; GA per game ÷ league average.', 'Team stats (Advanced) · Analytics'],
-      ['xPts (goal-based)', 'Points expected from each side\'s scoring and conceding rates; Pts − xPts is luck.', 'Poisson probabilities of every scoreline from GF/G and GA/G.', 'Team stats · Analytics · History'],
+      ['Attack & defense strength', 'Scoring and conceding relative to league average: the inputs of Poisson / Dixon–Coles models.', 'GF per game ÷ league average; GA per game ÷ league average.', 'Team stats (Advanced), Analytics'],
+      ['xPts (goal-based)', 'Points expected from each side\'s scoring and conceding rates; Pts − xPts is luck.', 'Poisson probabilities of every scoreline from GF/G and GA/G.', 'Team stats, Analytics, History'],
       ['GF%', 'Share of the goals in a team\'s matches.', 'GF ÷ (GF + GA).', 'Team stats (Advanced)'],
       ['Goal share (players)', 'How much of a club\'s scoring runs through one player.', 'Player goals ÷ team league goals.', 'Player stats'],
       ['xG, xA, PPDA, field tilt', 'Shot-quality and pressing metrics.', 'Need event or tracking data; not in these feeds.', 'Not in these feeds', 1]

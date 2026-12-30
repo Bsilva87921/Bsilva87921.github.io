@@ -1,0 +1,60 @@
+/* Probable Sports Lab in the Atlas's design: the same paper, ink, slate and glass, with the teams' own colors where they mean something.
+   The lab's older styles (style.css, fx.css) hold the layout of its views; this file, loaded last, gives them the shared look. */
+:root{--home:#b3574f;--away:#2f66a5;--draw:#9aa5b2;--home-wash:rgba(179,87,79,.1);--away-wash:rgba(47,102,165,.1);--bad:#a93a33;--led:#ecd3a0;--glow:none;--hl:#8a6414;--heat:#2b5f9e;--arena-bg:#0b1420;--f-display:var(--f-serif);--f-body:var(--f-sans);--ins-h:0px}
+.sp{font:400 15.5px/1.5 var(--f-sans);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--home:#dd8a82;--away:#6c9bd6;--draw:#66727f;--home-wash:rgba(221,138,130,.14);--away-wash:rgba(108,155,214,.14);--bad:#dd8279;--hl:#d9b35c;--heat:#6c9bd6}}
+:root[data-theme="dark"]{--home:#dd8a82;--away:#6c9bd6;--draw:#66727f;--home-wash:rgba(221,138,130,.14);--away-wash:rgba(108,155,214,.14);--bad:#dd8279;--hl:#d9b35c;--heat:#6c9bd6}
+/*SCOPED*/
+/* ---------- glass panes ---------- */
+.sp .panel,.sp .card,.sp .notice,.sp .howto,.sp .fcard,.sp .hero{background:var(--card);border:1px solid var(--hair);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--edge),var(--lift);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.sp .panel .panel{background:var(--card-2);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:var(--r-sm)}
+.sp .card,.sp .fcard{border-radius:18px}.sp .card::before{border-radius:18px 0 0 18px}
+.sp .eyebrow,.sp .lg-tag,.sp .st,.sp .legend,.sp .line{letter-spacing:0;text-transform:none;font-family:var(--f-sans)}
+.sp .eyebrow{font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.sp .sec-h{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin:30px 0 12px}.sp .sec-h h2{font:620 clamp(23px,2.6vw,30px)/1.12 var(--f-serif);letter-spacing:0;text-transform:none}.sp .sec-h .aside{font-size:14.500px;color:var(--muted)}
+.sp h3{font:620 21px/1.2 var(--f-serif);letter-spacing:0;text-transform:none}
+.sp .btn,.sp .qbtn,.sp .icon-btn{min-height:40px;border-radius:12px;font:550 14.500px/1.2 var(--f-sans);letter-spacing:0;text-transform:none}
+.sp .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.sp .tile .val,.sp .prob .v,.sp .kv .v,.sp .wpbig .v,.sp .tk b{font-family:var(--f-serif);font-weight:620;letter-spacing:0}
+.sp .seg,.sp .sx-nav{border-radius:13px}.sp .seg button,.sp .sx-nav button{border-radius:10px;font-family:var(--f-sans);letter-spacing:0;text-transform:none}
+.sp th,.sp .tbl th button{letter-spacing:0;text-transform:none;font-family:var(--f-sans)}
+/* ---------- the strip that says how fresh the scores are ---------- */
+.sp-live{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:18px 0 4px;font-size:14.500px;color:var(--ink-2)}
+.sp-live .status{display:flex;align-items:center;gap:8px;flex:1 1 220px;background:none;border:0;padding:0;font:400 14.500px/1.4 var(--f-sans);color:var(--ink-2)}.sp-live .status b{color:var(--ink);font-weight:650}.sp-live .status .st-short{display:none}
+.sp-live .icon-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--ink)}.sp-live .icon-btn svg{width:15px;height:15px}.sp-live .icon-btn[aria-pressed="false"]{color:var(--muted)}
+.sp-live .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}.sp-live .status.live .dot{background:var(--good)}
+@media (max-width:760px){.sp-live{margin-top:14px}.sp-live .status .st-long{display:none}.sp-live .status .st-short{display:inline}.sp-live .status{flex:1 1 100px}}
+/* ---------- the league filter ---------- */
+.sp.railbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:14px 0 4px;position:static;background:none;border:0}
+.sp .rail{flex:1 1 420px;display:flex;gap:8px;flex-wrap:wrap;min-width:0;mask:none;-webkit-mask:none}
+.sp .chip{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:550 14.500px/1 var(--f-sans);letter-spacing:0;text-transform:none;white-space:nowrap}
+.sp .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}.sp .chip .n{background:var(--good);color:#fff;border-radius:9px;padding:2px 6px;font:650 12.500px/1.1 var(--f-sans)}
+.sp .chip .chip-ic{width:17px;height:17px}
+@media (max-width:760px){.sp .rail{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,3vw,32px));padding-inline:clamp(16px,3vw,32px);scroll-snap-type:x proximity}.sp .rail::-webkit-scrollbar{display:none}.sp .chip{flex:none}}
+.sp .search{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line-2);background:var(--card);flex:0 1 230px}.sp .search input{flex:1;min-width:0;border:0;background:none;font:400 16px/1.2 var(--f-sans);color:var(--ink);outline:0}.sp .search svg{width:16px;height:16px;color:var(--muted)}
+@media (max-width:760px){.sp .search{flex:1 1 100%}}
+/* ---------- the 3D scoreboard and today by sport sit in the page's column ---------- */
+.sp .arena{border-radius:var(--r-lg);overflow:hidden;margin:20px 0 0;border:1px solid var(--hair)}.sp .arena .wrap{padding-inline:clamp(16px,2.600vw,30px)}.sp .arena-h{font-family:var(--f-serif);font-weight:620;letter-spacing:0;text-transform:none}.sp .arena-eyebrow{letter-spacing:0;text-transform:none;font:600 14.500px/1.2 var(--f-sans)}
+.sp .sb.wrap{padding-inline:0;max-width:none}.sp .sb-t{border-radius:20px}.sp .sb-name b{font-family:var(--f-serif)}
+.sp .drawer-panel{background:var(--bg)}.sp .dr-head{letter-spacing:0}
+.sp main.wrap{padding:0}
+/* the sentence under each heading, inside the lab's own rows */
+.sp .sec-h+.pl{margin:-6px 0 12px}.sp .panel>.pl{padding:0;margin:2px 0 8px}.sp .ptool+.pl{padding-inline:14px}.sp .pl-t{display:block;margin-top:5px;font:400 14px/1.42 var(--f-sans);color:var(--ink-2);letter-spacing:0;text-transform:none;white-space:normal}
+.sp .prob .pl-t,.sp .tk .pl-t{font-size:13.500px}
+/* what the columns mean */
+.sp-cm{padding:4px 12px 12px}.sp-cm dl{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 26px}.sp-cm dl[hidden]{display:none}.sp-cm dl>div{padding:9px 0;border-top:1px solid var(--hair)}.sp-cm dt{font:650 14.500px/1.3 var(--f-sans);color:var(--ink)}.sp-cm dd{margin:2px 0 0;font:400 14.500px/1.45 var(--f-sans);color:var(--ink-2)}
+.sp .sb-h h2{font:620 clamp(23px,2.6vw,30px)/1.12 var(--f-serif);letter-spacing:0;text-transform:none}.sp .sb-h .aside{font-size:14.500px;color:var(--muted)}
+/* labels in ordinary letters, team codes in the sans, and the two team colors as a clean edge on each card */
+.sp *{letter-spacing:0!important;text-transform:none!important}
+.sp .badge{font-family:var(--f-sans);font-weight:750;font-size:13px;letter-spacing:0}.sp .hteam .badge,.sp .bteam .badge{font-size:16px}
+.sp .card{position:relative;overflow:hidden}.sp .card::before{inset:0 0 auto;width:auto;height:4px;border-radius:0}
+.sp .kick,.sp .wpbig .lab{font:600 14.500px/1.3 var(--f-sans);color:var(--ink-2)}
+/* ---------- Highlights ---------- */
+.hl-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}.hl-bar .presets{flex:1 1 420px;margin:0}.hl-bar .chip{display:inline-flex;align-items:center;gap:8px}.hl-bar .chip svg{width:17px;height:17px}.hl-bar .btn{display:inline-flex;align-items:center;gap:9px}.hl-bar .btn svg{width:17px;height:17px}#view-highlights .empty{display:block}.chip .n0{margin-left:7px;font-size:12.500px;opacity:.7}#view-highlights>.presets{margin:0 0 12px}#view-highlights>.seg{margin:0 0 14px}
+.hl-lead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin:6px 0 26px;align-items:start}.hl-lead .hl-big{width:100%;flex:none}.hl-lead .hl-big b{font:620 clamp(21px,2.400vw,28px)/1.16 var(--f-serif);margin-top:12px;-webkit-line-clamp:3}.hl-side{display:grid;gap:14px}.hl-side .vd-r{width:100%}
+.hl-h h2{margin:0}.hl-go{appearance:none;border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:10px}.hl-go svg{width:23px;height:23px;color:var(--accent-ink,var(--accent))}.hl-go svg:last-child{width:17px;height:17px;color:var(--muted);transition:transform .2s}.hl-go:hover svg:last-child{transform:translateX(3px)}
+#view-highlights .sec-h{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap}#view-highlights .sec-h .aside{font-size:14.500px;color:var(--muted)}
+.hl-note{margin:22px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}.hl-note p{margin:0 0 10px;max-width:62ch}.hl-note .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hl-wait{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}.hl-wait i{aspect-ratio:16/10;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--card-2) 50%,var(--card) 70%) 0 0/300% 100%;animation:hlw 1.6s linear infinite}@keyframes hlw{to{background-position:-150% 0}}@media (prefers-reduced-motion:reduce){.hl-wait i{animation:none}}
+@media (max-width:760px){.hl-lead{grid-template-columns:1fr;gap:18px}.hl-bar .presets{flex-basis:100%}#view-highlights .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,3vw,32px));padding-inline:clamp(16px,3vw,32px)}#view-highlights .presets::-webkit-scrollbar{display:none}#view-highlights .presets .chip{flex:none}.lvs{grid-template-columns:1fr}}
+.dr-clips .vs-s{margin-inline:-18px;padding-inline:18px}

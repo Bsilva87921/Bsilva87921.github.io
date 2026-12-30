@@ -12,8 +12,8 @@ const VID = (() => {
   const keep = x => { const o = R.get(x.id); if (o) return Object.assign(o, x, { terms: x.terms || o.terms }); R.set(x.id, x); return x; };
   function load() {
     return np || (np = fetch(DATA() + 'videos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => {
-      const mk = (r, m, s) => keep({ id: r[0], t: r[1], ch: (j.ch[r[2]] || [r[2]])[0], c: r[2], d: r[3], k: (j.ch[r[2]] || [])[1] || 'news', s: s ? 1 : 0, m: r[4] ? [r[4]] : [m], lg: r[5] || '', hk: r[6] || '', ext: r[7] || 0 }), M = {};
-      for (const m in j.m) M[m] = { v: j.m[m].v.map(r => mk(r, m, 0)), s: j.m[m].s.map(r => mk(r, m, 1)) }; return (N = { at: j.at, m: M, home: { v: j.home.v.map(r => mk(r, 'home', 0)), s: j.home.s.map(r => mk(r, 'home', 1)) }, bad: j.bad || [] });
+      const mk = (r, m, s) => keep({ id: r[0], t: r[1], ch: (j.ch[r[2]] || [r[2]])[0], c: r[2], d: r[3], k: (j.ch[r[2]] || [])[1] || 'news', s: s ? 1 : 0, m: r[4] ? [r[4]] : [m], lg: r[5] || '', hk: r[6] || '', ext: r[7] || 0 }), here = L => L.filter(x => !x.ext), M = {};
+      for (const m in j.m) M[m] = { v: here(j.m[m].v.map(r => mk(r, m, 0))), s: here(j.m[m].s.map(r => mk(r, m, 1))) }; return (N = { at: j.at, m: M, home: { v: here(j.home.v.map(r => mk(r, 'home', 0))), s: here(j.home.s.map(r => mk(r, 'home', 1))) }, yt: j.yt || {}, bad: j.bad || [] });
     }).catch(e => { np = null; throw e; }));
   }
   const meta = x => esc(x.ch) + (x.dur ? `, ${time(x.dur)}` : x.d && x.k !== 'lesson' ? `, ${ago(x.d)}` : ''), done = x => window.LEARN && LEARN.seen(x.id);

@@ -56,7 +56,7 @@
     if (dayKey(d) === dayKey(now)) return 'Today ' + t;
     if (dayKey(d) === dayKey(tm)) return 'Tomorrow ' + t;
     if (dayKey(d) === dayKey(ym)) return 'Yesterday ' + t;
-    return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + t;
+    return d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + t;
   }
   function dateShort(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }); }
   function hexToRgb(h) { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return isNaN(n) ? [120, 120, 120] : [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -348,7 +348,7 @@
       const fights = (ev.competitions || []).map(c => {
         const cs = c.competitors || []; const nm = x => x?.athlete?.displayName || '—';
         const w = cs.find(x => x.winner);
-        return [nm(cs[0]), nm(cs[1]), c.type?.abbreviation || c.type?.text || '', w ? nm(w) + (c.status?.type?.detail ? ' · ' + c.status.type.detail : '') : (c.status?.type?.state === 'in' ? 'In progress' : ''), cs[0]?.records?.[0]?.summary || '', cs[1]?.records?.[0]?.summary || ''];
+        return [nm(cs[0]), nm(cs[1]), c.type?.abbreviation || c.type?.text || '', w ? nm(w) + (c.status?.type?.detail ? ', ' + c.status.type.detail : '') : (c.status?.type?.state === 'in' ? 'In progress' : ''), cs[0]?.records?.[0]?.summary || '', cs[1]?.records?.[0]?.summary || ''];
       }).reverse();
       const done = (ev.status?.type?.state || '') === 'post';
       S.extras.ufc = done ? { last: { name: ev.name, date: ev.date, fights: fights.slice(0, 6) } } : { next: { name: ev.name, date: ev.date, fights: fights.slice(0, 6), state: ev.status?.type?.state } };

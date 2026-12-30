@@ -124,7 +124,7 @@
       if (v == null) { out += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="var(--sunk)"/>`; continue; }
       const fill = C.divColor(v), lead = sf.ys[yi];
       const leadTxt = lead === 0 ? 'Tied' : (lead > 0 ? (o.home || 'Home') + ' +' + lead : (o.away || 'Away') + ' +' + (-lead));
-      out += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${fill}" data-tip="${esc(leadTxt)} · ${esc(sf.xl[xi])}<br>${esc(o.home || 'Home')} win: <b>${pct(v)}</b>"/>`;
+      out += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${fill}" data-tip="${esc(leadTxt)}, ${esc(sf.xl[xi])}<br>${esc(o.home || 'Home')} win: <b>${pct(v)}</b>"/>`;
       if (cw >= 34 && !o.compact) out += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" style="fill:${C.ink(fill)};font-size:10px;pointer-events:none">${Math.round(v * 100)}</text>`;
     }
     if (sf.mark) { const [mx, my] = sf.mark; out += `<rect class="hl" x="${pl + mx * cw}" y="${pt + my * ch}" width="${cw}" height="${ch}" rx="4" style="stroke-width:2"/>`; }
@@ -278,7 +278,7 @@
       }
     }
     for (const s of series) out += `<path class="hitln" d="${path(s)}" data-tip="${s.tip || esc(s.label || '')}"${attrOf(o, s)}/>`;
-    if (o.pointTips) for (const s of fg.length ? fg : series) for (const q of s.pts) out += `<circle class="hit" cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="8" data-tip="${esc(s.label || '')}${s.label ? ' · ' : ''}${esc(o.xTipFmt ? o.xTipFmt(q[0]) : String(q[0]))}: <b>${esc(yf(q[1]))}</b>"/>`;
+    if (o.pointTips) for (const s of fg.length ? fg : series) for (const q of s.pts) out += `<circle class="hit" cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="8" data-tip="${esc(s.label || '')}${s.label ? ', ' : ''}${esc(o.xTipFmt ? o.xTipFmt(q[0]) : String(q[0]))}: <b>${esc(yf(q[1]))}</b>"/>`;
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'Line chart')}">${out}</svg>`;
   };
 
@@ -368,7 +368,7 @@
       out += `<text x="${pl - 8}" y="${by + bh - 2}" text-anchor="end" class="${r.sel ? 'lbl-strong' : 'lbl'}">${esc(r.lab)}</text>`;
       const lx = v >= 0 ? Math.max(xe, x0) + 5 : Math.min(xe, x0) - 5;
       out += `<text x="${lx.toFixed(1)}" y="${by + bh - 2}" text-anchor="${v >= 0 ? 'start' : 'end'}" class="${r.sel ? 'lbl-strong' : 'lbl'}">${esc(r.disp != null ? r.disp : xf(r.v))}</text>`;
-      out += `<rect class="hitr" x="0" y="${y}" width="${W}" height="${rh}" data-tip="${esc(r.name || r.lab)}: <b>${esc(r.disp != null ? r.disp : xf(r.v))}</b>${avgMode ? ` · ${esc(o.diffFmt ? o.diffFmt(r.v - c0) : xf(r.v - c0))} vs avg` : ''}"${attrOf(o, r)}/>`;
+      out += `<rect class="hitr" x="0" y="${y}" width="${W}" height="${rh}" data-tip="${esc(r.name || r.lab)}: <b>${esc(r.disp != null ? r.disp : xf(r.v))}</b>${avgMode ? `, ${esc(o.diffFmt ? o.diffFmt(r.v - c0) : xf(r.v - c0))} vs avg` : ''}"${attrOf(o, r)}/>`;
     });
     out += `<line class="ax" x1="${x0.toFixed(1)}" x2="${x0.toFixed(1)}" y1="${pt - 2}" y2="${H - pb}"/>`;
     if (avgMode && o.avgLab) out += `<text class="lbl" x="${(x0).toFixed(1)}" y="${H - 1}" text-anchor="middle">${esc(o.avgLab)}</text>`;
@@ -393,7 +393,7 @@
       out += `<text x="${cxp}" y="${by + bh / 2 + 3.3}" text-anchor="middle" style="fill:${APP.textOn(fillc)};font-size:${p >= 0.995 ? 8.5 : 9.5}px;font-weight:700;pointer-events:none">${Math.round(p * 100)}</text>`;
       out += `<text x="${pl - 10}" y="${by + bh - 2}" text-anchor="end" class="lbl">${esc(r.lab)}</text>`;
       out += `<text x="${W - pr + 10}" y="${by + bh - 2}" class="lbl-strong">${esc(r.disp)}</text>`;
-      out += `<rect class="hitr" x="0" y="${y}" width="${W}" height="${rh}" data-tip="${esc(r.lab)}: <b>${esc(r.disp)}</b><br>${Math.round(p * 100)}th percentile${r.sub ? ' · ' + esc(r.sub) : ''}"/>`;
+      out += `<rect class="hitr" x="0" y="${y}" width="${W}" height="${rh}" data-tip="${esc(r.lab)}: <b>${esc(r.disp)}</b><br>${Math.round(p * 100)}th percentile${r.sub ? ', ' + esc(r.sub) : ''}"/>`;
     });
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'Percentile profile')}">${out}</svg>`;
   };
@@ -414,10 +414,10 @@
     rows.forEach((r, i) => {
       const cy = pt + i * rh + rh / 2;
       out += `<line class="trk-l" x1="${pl}" x2="${W - pr}" y1="${cy}" y2="${cy}"/>`;
-      for (const y of r.lost || []) out += `<circle class="tl-lost" cx="${X(y).toFixed(1)}" cy="${cy}" r="3.6" data-tip="${esc(r.name || r.lab)} · ${esc(o.lostLab || 'lost final')} <b>${esc(o.yFmt ? o.yFmt(y) : String(y))}</b>"/>`;
-      for (const y of r.years || []) out += `<circle class="tl-win${r.sel ? ' sel' : ''}" cx="${X(y).toFixed(1)}" cy="${cy}" r="4.4" data-tip="${esc(r.name || r.lab)} · ${esc(o.winLab || 'title')} <b>${esc(o.yFmt ? o.yFmt(y) : String(y))}</b>"/>`;
+      for (const y of r.lost || []) out += `<circle class="tl-lost" cx="${X(y).toFixed(1)}" cy="${cy}" r="3.6" data-tip="${esc(r.name || r.lab)}, ${esc(o.lostLab || 'lost final')} <b>${esc(o.yFmt ? o.yFmt(y) : String(y))}</b>"/>`;
+      for (const y of r.years || []) out += `<circle class="tl-win${r.sel ? ' sel' : ''}" cx="${X(y).toFixed(1)}" cy="${cy}" r="4.4" data-tip="${esc(r.name || r.lab)}, ${esc(o.winLab || 'title')} <b>${esc(o.yFmt ? o.yFmt(y) : String(y))}</b>"/>`;
       out += `<text x="${pl - 8}" y="${cy + 4}" text-anchor="end" class="${r.sel ? 'lbl-strong' : 'lbl'}">${esc(r.lab)}</text><text x="${W - pr + 8}" y="${cy + 4}" class="lbl-strong">${(r.years || []).length}</text>`;
-      out += `<rect class="hitr" x="0" y="${cy - rh / 2}" width="${pl}" height="${rh}" data-tip="${esc(r.name || r.lab)}: <b>${(r.years || []).length}</b> ${esc(o.winLab || 'titles')}${(r.lost || []).length ? ` · ${(r.lost || []).length} lost finals` : ''}"${attrOf(o, r)}/>`;
+      out += `<rect class="hitr" x="0" y="${cy - rh / 2}" width="${pl}" height="${rh}" data-tip="${esc(r.name || r.lab)}: <b>${(r.years || []).length}</b> ${esc(o.winLab || 'titles')}${(r.lost || []).length ? `, ${(r.lost || []).length} lost finals` : ''}"${attrOf(o, r)}/>`;
     });
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'Title timeline')}">${out}</svg>`;
   };
@@ -436,7 +436,7 @@
       r.parts.forEach((v, j) => {
         if (!(v > 0)) return;
         const x = X(acc / tot), w = X((acc + v) / tot) - x; acc += v;
-        out += `<rect class="stk s${j}" x="${(x + 0.5).toFixed(1)}" y="${y}" width="${Math.max(0.5, w - 1).toFixed(1)}" height="${bh}" rx="2" data-tip="${esc(r.name || r.lab)} · ${esc((keys[j] || {}).lab || '')}: <b>${v}</b> (${Math.round(100 * v / tot)}%)"/>`;
+        out += `<rect class="stk s${j}" x="${(x + 0.5).toFixed(1)}" y="${y}" width="${Math.max(0.5, w - 1).toFixed(1)}" height="${bh}" rx="2" data-tip="${esc(r.name || r.lab)}, ${esc((keys[j] || {}).lab || '')}: <b>${v}</b> (${Math.round(100 * v / tot)}%)"/>`;
         if (w > 26) out += `<text x="${(x + w / 2).toFixed(1)}" y="${y + bh / 2 + 4}" text-anchor="middle" class="stk-t">${Math.round(100 * v / tot)}%</text>`;
       });
       out += `<text x="${pl - 8}" y="${y + bh / 2 + 4}" text-anchor="end" class="${r.sel ? 'lbl-strong' : 'lbl'}">${esc(r.lab)}</text><text x="${W - pr + 6}" y="${y + bh / 2 + 4}" class="lbl">${esc(r.tot != null ? r.tot : tot)}</text>`;
@@ -448,7 +448,7 @@
   /* ---------- tooltip + crosshair ---------- */
   let tip;
   function place(e, html) {
-    tip = tip || document.getElementById('tip');
+    tip = tip || document.getElementById('spTip');
     if (!tip) return;
     tip.innerHTML = html; tip.hidden = false;
     const r = tip.getBoundingClientRect();
@@ -471,7 +471,7 @@
       const cur = svg.querySelector('.cursor'); const bx = cfg.pl + (cfg.W - cfg.pl - cfg.pr) * ((best[0] - cfg.x0) / Math.max(1e-9, cfg.x1 - cfg.x0));
       cur.setAttribute('x1', bx); cur.setAttribute('x2', bx); cur.setAttribute('visibility', 'visible');
       const when = cfg.lab === 'time' ? new Date(best[0]).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : cfg.lab === 'play' ? 'Play ' + Math.round(best[0]) : '';
-      place(e, `${when ? esc(when) + '<br>' : ''}${esc(cfg.hA || 'Home')} <b>${pct1(best[1])}</b> · ${esc(cfg.aA || 'Away')} <b>${pct1(1 - best[1])}</b>`);
+      place(e, `${when ? esc(when) + '<br>' : ''}${esc(cfg.hA || 'Home')} <b>${pct1(best[1])}</b>, ${esc(cfg.aA || 'Away')} <b>${pct1(1 - best[1])}</b>`);
       return;
     }
     hide();

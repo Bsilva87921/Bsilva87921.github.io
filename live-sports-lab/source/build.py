@@ -1,91 +1,90 @@
 #!/usr/bin/env python3
-"""Build the Probable Sports Lab page from its source files.
+"""Build the Probable Sports Lab: the lab itself, Learn and the data hub, on the parts it shares with Probable Atlas.
 
-  python3 build.py                 -> dist/index.html (GitHub Pages: loads data/track.json and the shared AI config)
-  python3 build.py --artifact T [--news N] -> dist/sports-lab-artifact.html with the track record T (a track.json)
-                                      and optionally the headlines N (a news.json) embedded,
-                                      for the Claude-hosted copy (no network: snapshot data, Claude through the app)
-  python3 build.py --orig          -> rebuild the original modules only (used to check the split is exact)
-"""
-import json, os, sys
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'src')
-ORIG_JS = ['01-models.js', '02-snapshot.js', '03-core.js', '04-charts.js', '05-tableviz.js', '06-box.js', '07-guide.js',
-           '08-titles.js', '09-stats.js', '10-stats-indiv.js', '11-scenarios.js', '12-views.js']
-def first(*paths):
-    for p in paths:
-        if os.path.isdir(p): return p
-    return paths[0]
-# shared Probable kit (chat, insights, 3D loader) and the 3D overlay styles: working copy, or the repo layout
-ATLAS = first(os.path.join(HERE, '..', 'atlas', 'src'), os.path.join(HERE, '..', '..', 'probable-atlas', 'source', 'src'))
-FX3D = first(os.path.join(HERE, '..', 'fx3d', 'src'), os.path.join(HERE, '..', '..', 'assets', 'probable-3d', 'source', 'src'))
-NEW_JS = ['atlas:photo-meta.js', 'atlas:kit-media.js', '13-track.js', 'atlas:kit-chat.js', '15-chat-sports.js', 'atlas:kit-insights.js', '17-insights.js', 'atlas:kit-3d.js', 'atlas:kit-app.js',
-          'atlas:kit-favs.js', 'atlas:kit-search.js', 'atlas:kit-share.js', 'atlas:kit-story.js', 'atlas:kit-news.js', 'atlas:kit-ux.js', '16-arena.js', '18-app.js', '19-extras.js', '20-bento.js']
-NEW_CSS = ['atlas:kit-fx.css', 'fx3d:px3d.css', 'atlas:kit-x.css', 'fx.css']
-BRIDGE = 'window.CH = CH; window.INS = INS; window.PX3D = PX3D; window.PAPP = PAPP;\n'
+  python3 build.py            pages, bundles and the offline worker, written into live-sports-lab/
+Run probable-atlas/source/build_suite.py first when the shared parts (kit-*.js, atlas-engine.js, glass.css) have changed: the pages load
+that bundle (probable-atlas/kit/atlas.js and atlas.css) and add their own (live-sports-lab/kit). src/sp-conf.js tells the shared parts
+how this site differs; src/01 to 20 are the lab's engine; words/ holds the plain words, the glossary and the lessons."""
+import hashlib, html, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, 'src'); SITE = os.path.dirname(HERE); KIT = os.path.join(SITE, 'kit'); WORDS = os.path.join(HERE, 'words')
+ATLAS = os.path.join(HERE, '..', '..', 'probable-atlas'); sys.path.insert(0, os.path.join(ATLAS, 'source')); sys.dont_write_bytecode = True
+import build_suite as A
+LIVE = 'https://bsilva87921.github.io/live-sports-lab/'; e = html.escape
+ENGINE = ['01-models.js', '02-snapshot.js', '03-core.js', '04-charts.js', '05-tableviz.js', '06-box.js', '07-guide.js', '08-titles.js', '09-stats.js', '10-stats-indiv.js', '11-scenarios.js', '12-views.js', '13-track.js', '15-chat-sports.js', '16-arena.js', '17-insights.js', '18-app.js', '19-extras.js', '20-bento.js']
+read = lambda f, b=SRC: open(os.path.join(b, f), encoding='utf-8').read()
+sha = lambda t: hashlib.sha1(t.encode()).hexdigest()[:8]
 
 
-def read(name):
-    base = SRC
-    if name.startswith('atlas:'): base, name = ATLAS, name[6:]
-    elif name.startswith('fx3d:'): base, name = FX3D, name[5:]
-    with open(os.path.join(base, name), encoding='utf-8') as f:
-        return f.read()
+# ---------- the lab's own styles, kept to the lab: everything inside .sp, over the shared styles, which sit in a layer below ----------
+KEEP = ['svg', 'svg *', 'img', 'picture', 'source', 'canvas', 'video', 'iframe'] + [f'[class*="{p}"]' for p in ('mx-', 'px3d', 'fav-', 'kx-', 'ag-', 'vd-', 'vs-', 'rs-', 'lu-')] + ['.pl', '.pl *', '.pl-x', '.pl-x *', '.pl-t', '.pl-n', '.gl-t', '.gl-q', '.gl-q *', '.xw-b', '.xw-b *', '.sp-cm', '.sp-cm *', '[class*="kx-"] *', '[class*="vd-"] *', '[class*="fav-"] *']
 
 
-def build(orig=False, track=None, artifact=False, news=None):
-    shell = read('shell.html')
-    css = read('style.css')
-    js = '\n'.join(read(n) for n in ORIG_JS)
-    if not orig:
-        css += '\n' + '\n'.join(read(n) for n in NEW_CSS)
-        boot = ''
-        if track is not None:
-            boot += 'window.SPORTS_TRACK = ' + json.dumps(track, separators=(',', ':')).replace('</', '<\\/') + ';\n'
-        parts = []
-        for n in NEW_JS:
-            parts.append(read(n))
-            if n == 'atlas:kit-app.js': parts.append(BRIDGE)
-        if news is not None:   # a headlines snapshot for the saved copy, which cannot fetch the live file
-            boot += 'window.SPORTS_NEWS = ' + json.dumps(news, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/') + ';\n'
-        if artifact: boot += 'window.SPORTS_ARTIFACT = true;\n'
-        js += '\n' + boot + '\n'.join(parts)
-    html = shell.replace('/*STYLE*/', css, 1).replace('/*SCRIPT*/', js, 1)
-    if not orig and not artifact:
-        # the site shares one AI proxy setting with Probable Atlas (window.ATLAS_AI = { endpoint })
-        html = html.replace('<script>', '<script src="../probable-atlas/ai-config.js"></script>\n<script>', 1)
-        # installable app (site only): manifest, icons and iOS home-screen settings
-        pwa = ('<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/sports-apple-180.png">'
-               '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
-               '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sports Lab">')
-        html = html.replace('<meta name="theme-color"', pwa + '\n<meta name="theme-color"', 1)
-    return html
+def scoped(css):
+    frames = re.findall(r'@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', css); css = re.sub(r'@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', '', css)
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'@media\s*\([^{]*\)\s*\{\s*:root(?::not\(\[data-theme="light"\]\))?\s*\{[^{}]*\}\s*\}', '', css); css = re.sub(r'(?<![\w\]) ]):root(?:\[data-theme="dark"\])?\s*\{[^{}]*\}', '', css); css = re.sub(r'(?m)^(?:html,body|body|html)\s*\{[^{}]*\}', '', css)
+    css = re.sub(r'((?:^|[{},])\s*)((?::root|html)(?:\[[^\]]*\]|:not\(\[[^\]]*\]\))*)\s+(?=[^,{])', r'\1\2 & ', css)   # ".x under a theme" keeps its place outside .sp
+    return ':where(.sp) :where(*:not(' + ','.join(KEEP) + ')){all:revert}\n:where(.sp){\n' + css + '\n}\n' + '\n'.join(frames)
+
+
+def styles(): return A.minify(read('skin.css').replace('/*SCOPED*/', scoped(read('style.css') + '\n' + read('fx.css'))) + '\n' + read('sp-learn.css'), 'css')
+
+
+# ---------- pages ----------
+DESC = {'lab': 'Live scores, chances to win and what-ifs for 13 leagues, tennis, golf and UFC, with standings, stats, highlights and every number explained.', 'learn': 'Every sport from zero: how each game works, what the numbers mean, video lessons, short explainers and practice.', 'hub': 'Every league, team and season in numbers: charts, statistics, links and tested forecasts, free to download.'}
+TITLE = {'lab': 'Probable Sports Lab', 'learn': 'Probable Sports Lab Learn', 'hub': 'Probable Sports Lab data hub'}
+BOOT = A.BOOT.replace("localStorage.getItem('atlas-theme')", "localStorage.getItem('probable-theme')")
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316243a'/%3E%3Cg fill='none' stroke='%23b1c6e2' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='9.500'/%3E%3Cpath d='M7 12.700c4 2.300 14 2.300 18 0M7 19.300c4-2.300 14-2.300 18 0M16 6.500v19'/%3E%3C/g%3E%3C/svg%3E"
+FOOT = 'Scores and stats: ESPN public feeds, refreshed while you watch. Not affiliated with any league. Chances are estimates for learning and analysis, not betting advice.'
+REFRESH = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>'
+LAB = f'''<main class="wrap" id="main"><div class="sp sp-live" id="spLive"><div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span>Starting</div><button type="button" class="icon-btn" id="btn-refresh" aria-label="Refresh the scores now">{REFRESH}<span class="lbl">Refresh</span></button><button type="button" class="icon-btn" id="btn-auto" aria-pressed="true">Auto-refresh on</button></div>
+<div class="sp" id="spTop"></div>
+<div class="sp railbar" id="spRail"><div class="rail" id="rail" role="toolbar" aria-label="Filter by league"></div><label class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg><span class="sr">Find a team</span><input id="q" type="search" placeholder="Find a team" autocomplete="off" spellcheck="false"></label></div>
+<div class="sp" id="spViews"><section class="view" id="view-board" aria-label="Scores"></section><section class="view" id="view-stats" aria-label="Stats" hidden></section><section class="view" id="view-lab" aria-label="What if" hidden></section><section class="view" id="view-standings" aria-label="Standings" hidden></section><section class="view" id="view-method" aria-label="How it works" hidden></section></div>
+<section id="view-highlights" aria-label="Highlights" hidden></section><section id="view-news" aria-label="News" hidden></section></main>'''
+
+
+def body(k):
+    t = '<a class="skip" href="#main">Skip to the content</a><div id="agHead"></div><section id="agReel"></section>' + A.BAR.format(scope='') + (LAB if k == 'lab' else '<main class="wrap" id="main"><div class="loading">Loading</div></main>')
+    t += f'<footer class="foot"><div class="wrap"><span><a href="https://bsilva87921.github.io/">Probable Sports Lab by Bruno Silva</a>. {e(FOOT)}</span><span><a href="https://bsilva87921.github.io/#projects">Portfolio</a>, <a href="https://www.linkedin.com/in/brunosilva1987" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/Bsilva87921/bsilva87921.github.io/tree/main/live-sports-lab" target="_blank" rel="noopener">source on GitHub</a></span></div></footer>'
+    return t + A.SHELL_END + ('<div class="sp"><div class="drawer" id="spDrawer" hidden></div><div class="tip" id="spTip" role="tooltip" hidden></div></div>' if k == 'lab' else '')
+
+
+def page(k, slug, run, ver, aver):
+    root = '../' if slug else ''; at = root + '../probable-atlas/kit/'; v = lambda n: f'{root}kit/{n}?v={ver[n]}'; url = LIVE + slug; css = f'{at}atlas.css?v={aver["atlas.css"]}'
+    look = f'<style>@import url("{css}") layer(atlas);</style><link rel="stylesheet" href="{v("sports.css")}">' if k == 'lab' else f'<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{v("pages.css")}">'
+    m = dict(learn=('#2f3a48', '#0d151e', '#d8c6a3', '#5e4a20'), hub=('#2c3741', '#0d151c', '#bbcaac', '#445732')).get(k, ('#293747', '#0b1420', '#b1c6e2', '#1f3f6b')); img = LIVE + 'preview.jpg'
+    head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(TITLE[k])}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
+            f'<meta property="og:title" content="{e(TITLE[k])}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
+            f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{ICON}"><link rel="apple-touch-icon" href="{root}icons/sports-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sports Lab"><meta name="theme-color" content="{m[1]}">'
+            f"{BOOT}<script>window.ATLAS_ROOT='{root}';window.LANG_CONF={{off:1,nocountry:1}}</script>"
+            f'<link rel="preload" as="font" type="font/woff2" href="{at}fonts/libre-caslon-condensed.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{at}fonts/public-sans.woff2" crossorigin>{look}'
+            f'<style>:root{{--t1:{m[0]};--t2:{m[1]};--ad:{m[2]};--al:{m[3]}}}</style><script src="{root}../probable-atlas/ai-config.js"></script>')
+    start = '' if k == 'lab' else f"<script>ATL.start('{k}')</script>"
+    return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(k)}<script src="{v("conf.js")}"></script><script src="{at}atlas.js?v={aver["atlas.js"]}"></script><script src="{v(run)}"></script>{start}<script>LANG.start()</script></body></html>\n'
 
 
 def main():
-    os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
-    args = sys.argv[1:]
-    if '--orig' in args:
-        out = os.path.join(HERE, 'dist', 'orig-rebuilt.html')
-        html = build(orig=True)
-    elif '--artifact' in args:
-        tpath = args[args.index('--artifact') + 1]
-        with open(tpath, encoding='utf-8') as f:
-            track = json.load(f)
-        news = None
-        if '--news' in args:
-            with open(args[args.index('--news') + 1], encoding='utf-8') as f:
-                news = json.load(f)
-        out = os.path.join(HERE, 'dist', 'sports-lab-artifact.html')
-        html = build(track=track, artifact=True, news=news)
-    else:
-        out = os.path.join(HERE, 'dist', 'index.html')
-        html = build()
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(html)
-    print(out, f'{len(html.encode("utf-8")):,} bytes')
+    os.makedirs(KIT, exist_ok=True); aver = {n: sha(read(n, A.KIT)) for n in ('atlas.css', 'atlas.js')}; files = {}
+    import build_words; W = build_words.build()
+    files['sports.css'] = styles(); files.update(W['files']); vers = W['vers']; reels = A.minify('\n'.join(A.read(f) for f in ('kit-film.js',)) + '\n' + read('sp-concepts.js').replace('__TALK__', json.dumps(A.talk(os.path.join(HERE, 'words', 'talk.txt')), ensure_ascii=False, separators=(',', ':'))) + '\n' + A.read('kit-reels.js'), 'js') if os.path.exists(os.path.join(SRC, 'sp-concepts.js')) else read('reels.js', A.KIT); files['reels.js'] = reels
+    names = re.findall(r"^    '([^']+)': \{ q:", read('sp-concepts.js'), re.M) if os.path.exists(os.path.join(SRC, 'sp-concepts.js')) else []
+    files['conf.js'] = A.minify(read('sp-conf.js') + f'\nObject.assign(window.SUITE_CONF,{json.dumps(dict(**(dict(hub=1) if os.path.exists(os.path.join(SRC, 'sp-hub.js')) else dict(hub=0, order=['lab', 'learn'])), learnVer=vers["learn"], readsVer=vers["reads"], reelsVer=sha(reels), concepts=names), ensure_ascii=False)});', 'js')
+    book = f'PLAIN.book({json.dumps(W["book"], ensure_ascii=False, separators=(",", ":"))});'; pre = lambda k: book + (f'PLAIN.data({json.dumps(W["plain"][k], ensure_ascii=False, separators=(",", ":"))});\n' if k in W['plain'] else '\n')
+    files['lab.js'] = A.minify(pre('lab') + '\n'.join(read(f) for f in ENGINE + [f for f in ('sp-video.js', 'sp-cols.js') if os.path.exists(os.path.join(SRC, f))] + ['sp-shell.js']).replace('__COLS__', json.dumps(W.get('cols', {}), ensure_ascii=False, separators=(',', ':'))), 'js')
+    pages = [('lab', '', 'lab.js')]
+    # Learn is the Atlas's own page with this site's words; the data hub is the lab's own
+    run = dict(learn=[read('sp-primer.js'), read('sp-learn.js'), A.read('mod-learn.js')], hub=[read(f) for f in ('sp-hub.js',) if os.path.exists(os.path.join(SRC, f))])
+    for k in ('learn', 'hub'):
+        if run[k]: files[k + '.js'] = A.minify(pre(k) + '\n'.join(run[k]), 'js'); pages.append((k, k + '/', k + '.js'))
+    files['pages.css'] = A.minify(read('sp-learn.css') + (read('sp-hub.css') if os.path.exists(os.path.join(SRC, 'sp-hub.css')) else ''), 'css')
+    ver = {n: vers['learn'] if n in ('glossary.json', 'lessons.json') else sha(t) for n, t in files.items()}
+    for n, t in files.items(): open(os.path.join(KIT, n), 'w', encoding='utf-8').write(t)
+    for k, slug, run in pages: os.makedirs(os.path.join(SITE, slug), exist_ok=True); open(os.path.join(SITE, slug, 'index.html'), 'w', encoding='utf-8').write(page(k, slug, run, ver, aver))
+    # the service worker: a new version whenever anything it keeps has changed
+    shell = ['/live-sports-lab/'] + [f'/live-sports-lab/{s}' for _, s, _ in pages if s] + [f'/live-sports-lab/{x}' for x in ('manifest.webmanifest', 'icons/sports-192.png', 'icons/sports-512.png', 'pics/scout-face.webp')] + [f'/live-sports-lab/kit/{n}?v={ver[n]}' for n in files if n not in ('reads.json',)] + [f'/probable-atlas/kit/{n}?v={aver[n]}' for n in aver] + ['/probable-atlas/kit/fonts/libre-caslon-condensed.woff2', '/probable-atlas/kit/fonts/public-sans.woff2', '/assets/probable-3d/probable-3d.js?v=4', '/probable-atlas/ai-config.js']
+    open(os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8').write(read('sw.js').replace('__V__', 'sports-' + sha(json.dumps(ver, sort_keys=True) + json.dumps(aver, sort_keys=True))).replace('__SHELL__', json.dumps(shell)))
+    print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', [p[0] for p in pages])
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == '__main__': main()

@@ -89,17 +89,17 @@
   function gameMD(g, short) {
     const f = gameFacts(g), sc = kindOf(g.lg) === 'sc', P = APP.predict(g);
     const m = sc ? `**${g.home.name}** vs **${g.away.name}**` : `**${g.away.name}** at **${g.home.name}**`;
-    const when = g.state === 'pre' ? APP.when(g.start) : g.state === 'in' ? 'live · ' + (g.detail || '') : 'final · ' + (g.detail || '');
+    const when = g.state === 'pre' ? APP.when(g.start) : g.state === 'in' ? 'live, ' + (g.detail || '') : 'final, ' + (g.detail || '');
     const R = g.state === 'in' ? f.now : f.pregame, fav = R.home >= R.away ? 'home' : 'away';
     let t = `${m} (${f.league}, ${when})`;
-    if (g.state !== 'pre') t += ` — ${g.away.abbr} ${g.away.score ?? 0}, ${g.home.abbr} ${g.home.score ?? 0}`;
+    if (g.state !== 'pre') t += `: ${g.away.abbr} ${g.away.score ?? 0}, ${g.home.abbr} ${g.home.score ?? 0}`;
     if (g.state === 'post') { t += `. Before the game the lab had ${g[fav].name} at ${pc(R[fav])}${(fav === 'home' ? g.home.winner : g.away.winner) ? ', and they won' : ', so this was an upset'}.`; return t; }
-    t += `.\n\n- **${g.state === 'in' ? 'Now' : 'Win chances'}:** ${g.away.abbr} ${pc(R.away)}${R.draw ? ` · draw ${pc(R.draw)}` : ''} · ${g.home.abbr} ${pc(R.home)}`;
+    t += `.\n\n- **${g.state === 'in' ? 'Now' : 'Win chances'}:** ${g.away.abbr} ${pc(R.away)}${R.draw ? `, draw ${pc(R.draw)}` : ''}, ${g.home.abbr} ${pc(R.home)}`;
     if (g.state === 'in') t += ` (pregame ${g[fav].abbr} ${pc(f.pregame[fav])})`;
     if (short) return t;
     t += `\n- **Expected score:** ${g.away.abbr} ${f.expectedScore.away} – ${f.expectedScore.home} ${g.home.abbr} (${f.expectedScore.unit})`;
     t += `\n- **Built from:** ${f.source}`;
-    if (f.line) t += `\n- **Betting line (${esc(f.line.provider)}):** ${g.home.abbr} ${pc(f.line.home)}${f.line.text ? ' · ' + f.line.text : ''}${Math.abs(f.line.home - f.pregame.home) >= 0.05 ? ` — the model differs by ${Math.round(Math.abs(f.line.home - f.pregame.home) * 100)} points` : ''}`;
+    if (f.line) t += `\n- **Betting line (${esc(f.line.provider)}):** ${g.home.abbr} ${pc(f.line.home)}${f.line.text ? ', ' + f.line.text : ''}${Math.abs(f.line.home - f.pregame.home) >= 0.05 ? `: the model differs by ${Math.round(Math.abs(f.line.home - f.pregame.home) * 100)} points` : ''}`;
     if (f.espnWinProbability) t += `\n- **ESPN's live model:** ${g.home.abbr} ${pc(f.espnWinProbability.home)}`;
     return t;
   }
@@ -131,7 +131,7 @@
       const it = SC.find(kind, p.id); if (!it) { skipped.push(p.id + ' (unknown)'); continue; }
       const side = it.per ? (sideOf(g, p.side) || (it.per === 'bat' ? SC.batting(st) : st.poss || 'home')) : null;
       const lab = SC.label ? SC.label(it, side ? T[side].abbr : '', side ? T[side === 'home' ? 'away' : 'home'].abbr : '', st, cx) : it.lab;
-      const av = SC.avail(it, st, side || 'home', cx); if (av !== true) { skipped.push(lab + ' — ' + String(av).replace(/\{T\}/g, side ? T[side].abbr : '')); continue; }
+      const av = SC.avail(it, st, side || 'home', cx); if (av !== true) { skipped.push(lab + ': ' + String(av).replace(/\{T\}/g, side ? T[side].abbr : '')); continue; }
       if (it.type === 'cond') { conds.push({ id: it.id, side }); applied.push(lab); }
       else if (it.type === 'event') { it.ev(st, side, cx); applied.push(lab); }
       else if (it.type === 'chance') { chance = { it, side, lab }; applied.push(lab); }
@@ -176,7 +176,7 @@
   /* ---------------- built-in analyst ---------------- */
   const GLOSS = {
     'win probability': 'Live win probability re-runs a model of the rest of the game from the current state. Football and basketball use a Brownian-motion model of the score margin (Stern, 1994), with football adding the expected points of the current possession; baseball simulates the rest of the game plate appearance by plate appearance; hockey and soccer treat goals as Poisson processes (with power plays, pulled goalies, red cards and a Dixon–Coles draw correction); tennis chains serve points to games, sets and the match.',
-    'ratings': 'Each team gets a rating in its sport\'s own unit — points, runs or goals per game above an average opponent on a neutral field — from scoring margin (or record through the sport\'s scoring spread), regressed toward average with phantom games. Early in a season NBA and NHL ratings lean on last season. When a betting line exists, the pregame prior blends ratings and line, trusting ratings more as games accumulate (weight = games ÷ (games + K)).',
+    'ratings': 'Each team gets a rating in its sport\'s own unit: points, runs or goals per game above an average opponent on a neutral field, from scoring margin (or record through the sport\'s scoring spread), regressed toward average with phantom games. Early in a season NBA and NHL ratings lean on last season. When a betting line exists, the pregame prior blends ratings and line, trusting ratings more as games accumulate (weight = games ÷ (games + K)).',
     'elo': 'Elo replays a season game by game: the winner takes rating points from the loser, more for an upset and (here) more for a bigger margin, with a home edge. It ends up close to SRS but reacts to recent form.',
     'pythagorean': 'Pythagorean expectation turns points scored and allowed into an expected win rate: PF^x ÷ (PF^x + PA^x), with x = 2.37 in the NFL, 14 in basketball, 1.83 in baseball and 2.05 in hockey. Teams that win more than it predicts have usually been lucky in close games.',
     'srs': 'SRS (Simple Rating System) is a team\'s average margin with the home edge removed plus the average rating of its opponents, solved for all teams at once; the opponents\' part is its strength of schedule.',
@@ -188,7 +188,7 @@
     const k = /elo/.test(q) ? 'elo' : /pythag/.test(q) ? 'pythagorean' : /\bsrs\b|strength of schedule/.test(q) ? 'srs' : /what.?if|scenario|simulat/.test(q) ? 'what-if' : /projection|playoff odds|season sim/.test(q) ? 'projections' : /line|spread|moneyline|betting|market/.test(q) ? 'line' : /rating|power rank|pregame/.test(q) ? 'ratings' : 'win probability';
     return { md: `**${k[0].toUpperCase() + k.slice(1)}.** ${GLOSS[k]}\n\nThe full method, parameters and limits are in *How it works*.`, btn: [['Open How it works', 'method']] };
   }
-  const listMD = gs => gs.map(g => '- ' + gameMD(g, true).replace(/\n\n- /, ' — ').replace(/\*\*Win chances:\*\* |\*\*Now:\*\* /, '')).join('\n');
+  const listMD = gs => gs.map(g => '- ' + gameMD(g, true).replace(/\n\n- /, ': ').replace(/\*\*Win chances:\*\* |\*\*Now:\*\* /, '')).join('\n');
   let lastGameId = null;               // a follow-up like "should they go for it?" refers to the last game discussed
   function intents(raw) {
     const q = norm(raw), lg = leagueIn(q); let F = findGame(raw, lg);
@@ -208,25 +208,25 @@
     }
     if (F.g && has(q, [' what if ', ' what happens if ', ' what happens when ', ' if they ', ' suppose ', ' imagine ', /^ if /])) {
       const m = matchScenarios(raw, F.g);
-      if (!m.length) return { md: `I couldn't match that to the ${kindOf(F.g.lg) === 'sc' ? 'soccer' : lgN(F.g.lg)} scenario library. Open the game and pick from the list — or try wording like "what if ${F.g.home.abbr} scores a touchdown" or "what if ${F.g.away.abbr} loses its best player".`, game: F.g };
+      if (!m.length) return { md: `I couldn't match that to the ${kindOf(F.g.lg) === 'sc' ? 'soccer' : lgN(F.g.lg)} scenario library. Open the game and pick from the list, or try wording like "what if ${F.g.home.abbr} scores a touchdown" or "what if ${F.g.away.abbr} loses its best player".`, game: F.g };
       const r = whatIf(F.g, m);
       if (!r.applied.length) return { md: `That scenario isn't possible in the current game state: ${r.skipped.join('; ')}.`, game: F.g };
       const g = F.g, d = r.after.home - r.before.home;
-      return { md: `**What if: ${r.applied.join(' + ').replace(/\{T\}|\{O\}/g, '')}** in ${g.away.abbr} at ${g.home.abbr}\n\n- ${g.home.abbr}: ${pc(r.before.home)} → **${pc(r.after.home)}** (${d >= 0 ? '+' : ''}${Math.round(d * 100)} points)\n- ${g.away.abbr}: ${pc(r.before.away)} → **${pc(r.after.away)}**${r.after.draw ? `\n- Draw: ${pc(r.after.draw)}` : ''}${r.branches ? '\n\nOutcomes blended by their odds:\n' + r.branches.map(b => `- ${b.outcome} (${pc(b.chance)}): ${g.home.abbr} ${pc(b.homeWin)}`).join('\n') : ''}${m[0].alt.length ? `\n\nRelated scenarios: ${m[0].alt.map(x => x.replace(/\{T\}|\{O\}/g, '…')).join(' · ')}.` : ''}`, game: g, scen: m[0] };
+      return { md: `**What if: ${r.applied.join(' + ').replace(/\{T\}|\{O\}/g, '')}** in ${g.away.abbr} at ${g.home.abbr}\n\n- ${g.home.abbr}: ${pc(r.before.home)} to **${pc(r.after.home)}** (${d >= 0 ? '+' : ''}${Math.round(d * 100)} points)\n- ${g.away.abbr}: ${pc(r.before.away)} to **${pc(r.after.away)}**${r.after.draw ? `\n- Draw: ${pc(r.after.draw)}` : ''}${r.branches ? '\n\nOutcomes blended by their odds:\n' + r.branches.map(b => `- ${b.outcome} (${pc(b.chance)}): ${g.home.abbr} ${pc(b.homeWin)}`).join('\n') : ''}${m[0].alt.length ? `\n\nRelated scenarios: ${m[0].alt.map(x => x.replace(/\{T\}|\{O\}/g, '…')).join(', ')}.` : ''}`, game: g, scen: m[0] };
     }
     if (has(q, [' playoff', ' standings', ' make the ', ' title odds', ' win the league', ' relegat', ' top seed', ' table ', ' division ', ' champion'])) {
       const t = F.teams[0], L = (t && t.lg) || lg || S.lastSpecific || 'nfl';
       if (LG[L].noStandings) return { md: `${lgN(L)} has no standings table in the lab (college football uses the AP / CFP poll; the Champions League is a knockout). Try the Stats center for its history.` };
-      if (t) { const f = teamFacts(t.lg, t.abbr); return { md: `**${f.team}** (${f.league}) — ${f.record || 'no record yet'}${f.powerRank ? ` · power rank ${f.powerRank}` : ''}.${f.projection ? (f.projection.playoffs != null ? `\n\n- **Make the playoffs:** ${pc(f.projection.playoffs)}\n- **Top seed:** ${pc(f.projection.topSeed)}` : `\n\n- **Win the league:** ${pc(f.projection.title)}\n- **Finish top ${LG[t.lg].top || 4}:** ${pc(f.projection.top4)}`) : ''}\n\nFrom 1,600 simulated seasons using current ratings. Change ratings or lock results in *Standings & projections*.`, btn: [['Open Standings & projections', 'standings']] }; }
+      if (t) { const f = teamFacts(t.lg, t.abbr); return { md: `**${f.team}** (${f.league}): ${f.record || 'no record yet'}${f.powerRank ? `, power rank ${f.powerRank}` : ''}.${f.projection ? (f.projection.playoffs != null ? `\n\n- **Make the playoffs:** ${pc(f.projection.playoffs)}\n- **Top seed:** ${pc(f.projection.topSeed)}` : `\n\n- **Win the league:** ${pc(f.projection.title)}\n- **Finish top ${LG[t.lg].top || 4}:** ${pc(f.projection.top4)}`) : ''}\n\nFrom 1,600 simulated seasons using current ratings. Change ratings or lock results in *Standings & projections*.`, btn: [['Open Standings & projections', 'standings']] }; }
       const sim = APP.simTable(L, null, 0, {}), n = LG[L].playoffN, top = LG[L].top || 4;
       const rows = (S.data[L].standings || []).map(r => ({ r, s: sim[r.key] })).filter(x => x.s).map(x => ({ ...x, v: n ? x.s.rank.slice(1, n + 1).reduce((a, b) => a + b, 0) : x.s.rank[1] })).sort((a, b) => b.v - a.v).slice(0, 8);
-      return { md: `**${lgN(L)} — ${n ? 'chance to make the playoffs' : 'chance to win the league'}** (1,600 simulated seasons):\n\n| Team | Record | ${n ? 'Playoffs' : 'Title'} |\n|---|---|---|\n${rows.map(x => `| ${x.r.name} | ${x.r.w}-${x.r.l}${x.r.t ? '-' + x.r.t : ''} | ${pc(x.v)} |`).join('\n')}`, btn: [['Open Standings & projections', 'standings']] };
+      return { md: `**${lgN(L)}: ${n ? 'chance to make the playoffs' : 'chance to win the league'}** (1,600 simulated seasons):\n\n| Team | Record | ${n ? 'Playoffs' : 'Title'} |\n|---|---|---|\n${rows.map(x => `| ${x.r.name} | ${x.r.w}-${x.r.l}${x.r.t ? '-' + x.r.t : ''} | ${pc(x.v)} |`).join('\n')}`, btn: [['Open Standings & projections', 'standings']] };
     }
     if (F.g && !F.teams.length && has(q, [' win ', ' odds', ' chance', ' favored', ' score', ' who '])) return { md: gameMD(F.g), game: F.g };
     if (F.g && F.teams.length) {
       if (F.teams.length === 1 && !has(q, [' win ', ' odds', ' chance', ' favored', ' favorite', ' beat ', ' predict', ' game', ' play', ' score', ' tonight', ' today', ' tomorrow', ' next '])) {
         const t = F.teams[0], f = teamFacts(t.lg, t.abbr);
-        return { md: `**${f.team}** (${f.league})${f.record ? ' — ' + f.record : ''}${f.powerRank ? ` · power rank ${f.powerRank}` : ''}${f.rating ? ` · rating ${f.rating.net > 0 ? '+' : ''}${f.rating.net} ${f.rating.unit} vs an average team (${f.rating.source})` : ''}.\n\n${gameMD(F.g)}`, game: F.g };
+        return { md: `**${f.team}** (${f.league})${f.record ? ': ' + f.record : ''}${f.powerRank ? `, power rank ${f.powerRank}` : ''}${f.rating ? `, rating ${f.rating.net > 0 ? '+' : ''}${f.rating.net} ${f.rating.unit} vs an average team (${f.rating.source})` : ''}.\n\n${gameMD(F.g)}`, game: F.g };
       }
       return { md: gameMD(F.g), game: F.g };
     }
@@ -236,7 +236,7 @@
       const ex = APP.expFor(a.lg, a.abbr, b.abbr, null, { neutral: true }), r = APP.evaluate(a.lg, APP.fixBase(a.lg, APP.baseState(kindOf(a.lg))), ex, { n: 3000, seed: 9 });
       return { md: `They aren't scheduled in the current window, so here is a **neutral-site** projection from current ratings:\n\n- ${a.name}: **${pc(r.pH)}**\n- ${b.name}: **${pc(r.pA ?? 1 - r.pH - (r.pD || 0))}**${r.pD ? `\n- Draw: ${pc(r.pD)}` : ''}\n- Expected score: ${a.abbr} ${ex.eH.toFixed(1)} – ${ex.eA.toFixed(1)} ${b.abbr}\n\nTry any matchup in the *Hypothesis lab*.`, btn: [['Open the Hypothesis lab', 'lab']] };
     }
-    if (F.teams.length === 1 && !F.g) { const t = F.teams[0], f = teamFacts(t.lg, t.abbr); return { md: `**${f.team}** (${f.league})${f.record ? ' — ' + f.record : ''}${f.powerRank ? ` · power rank ${f.powerRank}` : ''}. No game in the current window.` }; }
+    if (F.teams.length === 1 && !F.g) { const t = F.teams[0], f = teamFacts(t.lg, t.abbr); return { md: `**${f.team}** (${f.league})${f.record ? ': ' + f.record : ''}${f.powerRank ? `, power rank ${f.powerRank}` : ''}. No game in the current window.` }; }
     if (has(q, [' upset', ' underdog', ' long shot', ' longshot', ' surprise'])) {
       const live = all.filter(g => g.state === 'in').map(g => ({ g, P: APP.predict(g) })).filter(x => x.P.pre.pH < 0.4 && x.P.now.pH > 0.5 || (x.P.pre.pA ?? 1) < 0.4 && (x.P.now.pA ?? 0) > 0.5);
       const dogs = all.filter(g => g.state === 'pre' && +new Date(g.start) - ref < 36 * 3600e3).map(g => ({ g, P: APP.predict(g) })).filter(x => x.P.src !== 'none').map(x => ({ ...x, d: Math.min(x.P.pre.pH, x.P.pre.pA ?? 1 - x.P.pre.pH) })).sort((a, b) => a.d - b.d).slice(0, 4);
@@ -254,14 +254,14 @@
       const up = all.filter(g => g.state === 'pre' && +new Date(g.start) - ref >= h[0] * 3600e3 && +new Date(g.start) - ref <= h[1] * 3600e3);
       const best = (APP.featuredList ? APP.featuredList(up) : up).slice(0, 8);
       if (!best.length) return { md: `No ${lg ? lgN(lg) + ' ' : ''}games on that slate in the lab's window.` };
-      return { md: `**${up.length} ${lg ? lgN(lg) + ' ' : ''}game${up.length === 1 ? '' : 's'} coming up** — the top-ranked matchups:\n\n${listMD(best)}` };
+      return { md: `**${up.length} ${lg ? lgN(lg) + ' ' : ''}game${up.length === 1 ? '' : 's'} coming up**: the top-ranked matchups:\n\n${listMD(best)}` };
     }
     if (has(q, [' tennis', ' golf', ' ufc', ' pga', ' atp', ' wta', ' fight'])) {
       const t = S.extras || {};
       const parts = [];
       if (/tennis|atp|wta/.test(q) && t.tennis) parts.push('**Tennis:** ' + t.tennis.slice(0, 5).map(m => `${m.a} vs ${m.b}${m.sa && m.sa.length ? ' (' + m.sa.map((x, i) => x + '-' + (m.sb[i] ?? '')).join(' ') + ')' : ''}`).join('; '));
-      if (/golf|pga/.test(q) && t.golf) parts.push(`**Golf — ${t.golf.name}:** ` + (t.golf.players || []).slice(0, 5).map((p, i) => `${i + 1}. ${p.name} ${p.toPar > 0 ? '+' : ''}${p.toPar}${t.golf.win ? ' (' + pc(t.golf.win[i] && t.golf.win[i].p) + ' to win)' : ''}`).join('; '));
-      if (/ufc|fight/.test(q) && t.ufc) { const c = t.ufc.next || t.ufc.last; parts.push(`**UFC — ${c.name}:** ` + c.fights.slice(0, 4).map(f => `${f[0]} vs ${f[1]}${f[3] ? ' — ' + f[3] : ''}`).join('; ')); }
+      if (/golf|pga/.test(q) && t.golf) parts.push(`**Golf: ${t.golf.name}:** ` + (t.golf.players || []).slice(0, 5).map((p, i) => `${i + 1}. ${p.name} ${p.toPar > 0 ? '+' : ''}${p.toPar}${t.golf.win ? ' (' + pc(t.golf.win[i] && t.golf.win[i].p) + ' to win)' : ''}`).join('; '));
+      if (/ufc|fight/.test(q) && t.ufc) { const c = t.ufc.next || t.ufc.last; parts.push(`**UFC: ${c.name}:** ` + c.fights.slice(0, 4).map(f => `${f[0]} vs ${f[1]}${f[3] ? ': ' + f[3] : ''}`).join('; ')); }
       return { md: parts.length ? parts.join('\n\n') : 'Nothing loaded for that sport right now.' };
     }
     return null;
@@ -308,14 +308,14 @@
   }
   function system() {
     const live = APP.allGames().filter(g => g.state === 'in').length;
-    return `You are Ask AI, the analyst built into "Probable Sports Lab", a live multi-sport analytics site by Bruno Silva covering 13 team leagues plus tennis, golf and UFC. Today is ${new Date(nowRef()).toDateString()}; data mode: ${S.mode}${S.mode === 'snapshot' ? ' (a real-data snapshot captured ' + S.capturedAt + ', not live)' : ' (ESPN live feed)'}; ${live} games live.
-Answer questions about games, teams, win probabilities, what-if scenarios, coaching decisions, standings odds and the models. Always use the tools for numbers; never invent scores, odds or records. Say whether a number is pregame or live, and when the model and the betting line differ, say so and why it might (ratings vs market). Mention uncertainty plainly — a 70% favorite loses about 3 times in 10. Keep answers short (under 180 words), lead with the answer, use bullets for lists. Offer to open the game center or a tab when useful (open_view). This is analysis, not betting advice; don't recommend wagers.`;
+    return `You are ${GUIDE.name}, the guide built into "Probable Sports Lab", a live multi-sport analytics site by Bruno Silva covering 13 team leagues plus tennis, golf and UFC. Today is ${new Date(nowRef()).toDateString()}; data mode: ${S.mode}${S.mode === 'snapshot' ? ' (a real-data snapshot captured ' + S.capturedAt + ', not live)' : ' (ESPN live feed)'}; ${live} games live.
+Answer questions about games, teams, win probabilities, what-if scenarios, coaching decisions, standings odds and the models. Always use the tools for numbers; never invent scores, odds or records. Say whether a number is pregame or live, and when the model and the betting line differ, say so and why it might (ratings vs market). Mention uncertainty plainly: a 70% favorite loses about 3 times in 10. Keep answers short (under 180 words), lead with the answer, use bullets for lists. Offer to open the game center or a tab when useful (open_view). This is analysis, not betting advice; don't recommend wagers.`;
   }
   function welcome() {
     const live = APP.allGames().filter(g => g.state === 'in').length;
-    return `<p><b>Ask AI about any game, team or what-if.</b> I read the same live board, ratings and models as this page${live ? ` — ${live} game${live === 1 ? ' is' : 's are'} live right now` : ''}.</p>`;
+    return `<p><b>Hello, I am ${esc(GUIDE.name)}. Ask me about any game, team or what-if.</b> I read the same live board, ratings and models as this page${live ? `: ${live} game${live === 1 ? ' is' : 's are'} live right now` : ''}.</p>`;
   }
-  const adapter = { title: 'Ask AI', placeholder: 'Ask about a game, a team, a what-if, playoff odds…', footer: 'Answers come from this page\'s live data and models. Analysis, not betting advice.', snapshot: !!window.SPORTS_ARTIFACT, welcome, suggestions, answer, tools, system };
+  const adapter = { title: GUIDE.name, ask: GUIDE.ask, face: SUITE.face('lg'), placeholder: 'Ask about a game, a team or a what-if', footer: 'Answers come from this page\'s live data and models. Analysis, not betting advice.', snapshot: !!window.SPORTS_ARTIFACT, welcome, suggestions, answer, tools, system };
   let started = false;
   APP.onRender.push(() => {
     if (!window.CH) return;

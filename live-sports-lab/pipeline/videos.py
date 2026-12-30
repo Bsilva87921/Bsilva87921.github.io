@@ -121,6 +121,7 @@ def main():
     for x in pool.values():
         x['h'] = tidy(x['t']); a = about(x['t'], C[x['c']]['sp'], C[x['c']]['lg']) if fits(x['h'], x['t']) else None; x['m'], x['l'] = a or (None, ''); x['k'] = kind(x['h'], x['t'], x['c'])
         if C[x['c']]['x'] == 2 and x['k'] in 'hf': x['m'] = None
+        if C[x['c']]['x'] == 1: x['m'] = None   # its maker lets it play only on YouTube: the page links to the channel instead, and every clip shown plays right here
     good = lambda x: chk.get(x['i'], [200])[0] == 200; M = {}
     for m in SPORTS:
         L = [x for x in pool.values() if x['m'] == m and good(x)]; lo = [x for x in L if not x['s']]; M[m] = {'v': pick([x for x in lo if x['k'] == 'h'], 34) + pick([x for x in lo if x['k'] == 'b'], 20) + pick([x for x in lo if x['k'] == 'f'], 12) + pick([x for x in lo if x['k'] == 't'], 16), 's': pick([x for x in L if x['s']], 36)}
@@ -134,7 +135,7 @@ def main():
         for i, s in ex.map(ask, ids[:520] + old):
             if s in (200, 400, 401, 403, 404):
                 p = chk.get(i, [200, '', 0]); chk[i] = [s if s == 200 or i not in lessons or p[0] != 200 or (len(p) > 2 and p[2] == 9) else 200, today, 9 if s != 200 else 0]
-    row = lambda x: [x['i'], x['h'], x['c'], x['d'], x['m'], x['l'], x['k']] + ([1] if C[x['c']]['x'] == 1 else []); keepers = lambda L: [row(x) for x in L if chk.get(x['i'], [0])[0] == 200]
+    row = lambda x: [x['i'], x['h'], x['c'], x['d'], x['m'], x['l'], x['k']]; keepers = lambda L: [row(x) for x in L if chk.get(x['i'], [0])[0] == 200]
     M = {m: {k: keepers(L) for k, L in a.items()} for m, a in M.items()}; home = {}
     for k, cap in (('v', 28), ('s', 32)):   # the front page: the newest game clips, one sport after the other
         out, seen, r = [], set(), 0
@@ -145,7 +146,7 @@ def main():
             r += 1
         home[k] = sorted(out, key=lambda x: x[3], reverse=True)
     live = {x[0] for a in M.values() for L in a.values() for x in L}; keep = live | set(lessons) | set(pool); bad = [i for i in lessons if chk.get(i, [200])[0] != 200]
-    J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'ch': {k: [c['n'], 'news'] for k, c in C.items()}, 'm': M, 'home': home, 'bad': bad}
+    J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'ch': {k: [c['n'], 'news'] for k, c in C.items()}, 'm': M, 'home': home, 'yt': {m: [[c['n'], c['id']] for c in C.values() if c['x'] == 1 and c['sp'] == m] for m in SPORTS}, 'bad': bad}
     json.dump({'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-sports-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump(J, open(os.path.join(OUT, 'videos-sports.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump({i: v for i, v in chk.items() if i in keep}, open(os.path.join(OUT, 'video-check-sports.json'), 'w'), separators=(',', ':'))

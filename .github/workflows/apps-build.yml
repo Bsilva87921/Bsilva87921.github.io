@@ -11,6 +11,9 @@ on:
       - ".github/workflows/apps-build.yml"
       # the site files the apps package
       - "live-sports-lab/index.html"
+      - "live-sports-lab/*/index.html"
+      - "live-sports-lab/kit/**"
+      - "live-sports-lab/pics/**"
       - "live-sports-lab/icons/**"
       - "probable-atlas/index.html"
       - "probable-atlas/*/index.html"

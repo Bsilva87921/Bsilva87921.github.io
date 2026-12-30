@@ -86,7 +86,7 @@ const SUITE = (() => {
 
   const language = () => sheet(`<p class="lg-p">The words change at once. Numbers and dates follow your language too. Most of the text is translated by computer, so if something reads oddly, English is the original.</p>${LANG.picker()}`, { title: 'Language', label: 'Language', cls: 'lg' });
   const tile = (m, i, o = {}) => `<a class="ag-mt${m.k === cur ? ' on' : ''}" href="${esc(url(m.k))}"${ext()} style="${vars(m.k)}" data-mt="${m.k}"${m.k === cur ? ' aria-current="page"' : ''}>${pic(m.k, { sizes: o.sizes || '(max-width:760px) 45vw, 220px', pos: `${m.f[0][0]}% ${m.f[0][1]}%` })}<span class="ag-mt-t"><b>${esc(m.name)}</b><small>${esc(m.blurb)}</small></span></a>`;
-  const hubTile = () => ['learn', 'hub'].map(k => tile(EXTRA[k], 0, { sizes: '(max-width:760px) 45vw, 460px' }).replace('class="ag-mt', 'class="ag-mt hubt')).join('');
+  const hubTile = () => (CF.hub === 0 ? ['learn'] : ['learn', 'hub']).map(k => tile(EXTRA[k], 0, { sizes: '(max-width:760px) 45vw, 460px' }).replace('class="ag-mt', 'class="ag-mt hubt')).join('');
   const reelB = () => `<button type="button" class="ag-btn" data-reels="" data-shut>${ui('reel')}Reels</button>`;
   /* every subject as a picture; the menu itself is in kit-nav.js */
   const wall = () => `<div class="ag-mts sm">${CF.nohub ? '' : hubTile()}${MODS.map((m, i) => tile(m, i, { sizes: '(max-width:760px) 45vw, 220px' })).join('')}</div>`, switcher = () => NAV.menu('subjects'), more = () => NAV.menu('sections');

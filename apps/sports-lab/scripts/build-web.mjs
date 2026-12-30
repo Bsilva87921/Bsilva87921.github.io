@@ -1,23 +1,21 @@
-// Copies the live Sports Lab into www/ for the native app: the page, the 3D bundle, the AI settings and icons.
-// Data comes from the network as on the website (ESPN feeds, and the track record from the site).
+// Copies the whole Sports Lab (the lab, Learn and, once it exists, the data hub) into www/ for the native app, keeping the site's folder layout
+// so every link works. The shared parts come from the Atlas's kit. Scores come from ESPN's feeds as on the website; the clips, the news, the
+// track record, the translations and the narrator's voices are read from the live site, which refreshes them on a schedule.
 import fs from 'node:fs';
 import path from 'node:path';
 const HERE = path.dirname(new URL(import.meta.url).pathname), APPDIR = path.resolve(HERE, '..'), SITE = path.resolve(APPDIR, '../..');
-const WWW = path.join(APPDIR, 'www');
+const WWW = path.join(APPDIR, 'www'), LAB = 'live-sports-lab', LIVE = 'https://bsilva87921.github.io/live-sports-lab/';
 fs.rmSync(WWW, { recursive: true, force: true }); fs.mkdirSync(path.join(WWW, 'assets/probable-3d'), { recursive: true });
-let html = fs.readFileSync(path.join(SITE, 'live-sports-lab/index.html'), 'utf8');
-const boot = '<script>window.PROBABLE_NATIVE = true; window.SPORTS_TRACK_URL = "https://bsilva87921.github.io/live-sports-lab/data/track.json"; window.SPORTS_NEWS_URL = "https://bsilva87921.github.io/live-sports-lab/data/news.json";</script>';
-html = html.replace('<script src="../probable-atlas/ai-config.js"></script>', boot + '<script src="ai-config.js"></script>');
-html = html.replace(/<link rel="manifest"[^>]*>/, '');
-// the newspaper typefaces of the news pages travel with the app
-html = html.replaceAll('../probable-atlas/kit/fonts/', 'fonts/'); fs.mkdirSync(path.join(WWW, 'fonts'), { recursive: true });
-for (const f of fs.readdirSync(path.join(SITE, 'probable-atlas/kit/fonts'))) if (!/-ext\./.test(f)) fs.copyFileSync(path.join(SITE, 'probable-atlas/kit/fonts', f), path.join(WWW, 'fonts', f));
-fs.writeFileSync(path.join(WWW, 'index.html'), html);
-fs.copyFileSync(path.join(SITE, 'probable-atlas/ai-config.js'), path.join(WWW, 'ai-config.js'));
-fs.copyFileSync(path.join(SITE, 'assets/probable-3d/probable-3d.js'), path.join(WWW, 'assets/probable-3d/probable-3d.js'));
-// photography (AVIF/WebP sizes, no candidates or tools) and the 3D renders, at the same paths as on the website
-const media = (dir, keep) => { const src = path.join(SITE, dir), dst = path.join(WWW, dir); fs.mkdirSync(dst, { recursive: true });
-  for (const f of fs.readdirSync(src)) if (keep.test(f)) fs.copyFileSync(path.join(src, f), path.join(dst, f)); };
-media('assets/photos', /\.(avif|webp)$/); media('assets/renders', /\.(avif|webp)$/);
-fs.cpSync(path.join(SITE, 'live-sports-lab/icons'), path.join(WWW, 'icons'), { recursive: true });
-console.log('www ready:', fs.readdirSync(WWW).join(', '));
+const boot = `<script>window.PROBABLE_NATIVE = true; window.ATLAS_DATA_BASE = "${LIVE}data/"; window.SPORTS_TRACK_URL = "${LIVE}data/track.json"; window.SPORTS_NEWS_URL = "${LIVE}data/news.json"; window.LANG_BASE = "${LIVE}lang/"; window.VOICE_BASE = "${LIVE}voice/";</script>`;
+let n = 0;
+for (const s of ['', 'learn/', 'hub/']) {
+  const src = path.join(SITE, LAB, s, 'index.html'); if (!fs.existsSync(src)) { if (s === 'hub/') continue; throw new Error('Missing page: ' + src); }
+  const h = fs.readFileSync(src, 'utf8').replace(/<link rel="manifest"[^>]*>/, '').replace('</title>', '</title>' + boot);
+  fs.mkdirSync(path.join(WWW, LAB, s), { recursive: true }); fs.writeFileSync(path.join(WWW, LAB, s, 'index.html'), h); n++;
+}
+const copy = (dir, keep) => { const src = path.join(SITE, dir), dst = path.join(WWW, dir); fs.mkdirSync(dst, { recursive: true }); for (const f of fs.readdirSync(src)) { const p = path.join(src, f); if (fs.statSync(p).isDirectory()) copy(path.join(dir, f), keep); else if (keep.test(f)) fs.copyFileSync(p, path.join(dst, f)); } };
+copy(LAB + '/kit', /\.(css|js|json)$/); copy(LAB + '/pics', /\.(avif|webp)$/); copy(LAB + '/icons', /\.png$/); copy('probable-atlas/kit/fonts', /\.(woff2|txt)$/); copy('assets/photos', /\.(avif|webp)$/); copy('assets/renders', /\.(avif|webp)$/);
+for (const f of ['probable-atlas/kit/atlas.css', 'probable-atlas/kit/atlas.js', 'probable-atlas/ai-config.js', 'assets/probable-3d/probable-3d.js']) fs.copyFileSync(path.join(SITE, f), path.join(WWW, f));
+fs.writeFileSync(path.join(WWW, 'index.html'), `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${LAB}/index.html"><script>location.replace("${LAB}/index.html")</script>`);
+const size = d => fs.readdirSync(d).reduce((t, f) => { const p = path.join(d, f), s = fs.statSync(p); return t + (s.isDirectory() ? size(p) : s.size); }, 0);
+console.log(`www ready: ${n} pages, ${(size(WWW) / 1e6).toFixed(1)} MB`);

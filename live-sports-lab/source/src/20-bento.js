@@ -16,7 +16,7 @@
     { id: 'soccer', name: 'Soccer', photo: 'soccer-ball', lgs: ['epl', 'laliga', 'seriea', 'bund', 'ligue1', 'mls', 'ucl'], pos: '62% 50%' },
     { id: 'tennis', name: 'Tennis', photo: 'tennis-aerial', ex: 'tennis', pos: '50% 50%' },
     { id: 'golf', name: 'Golf', photo: 'golf-flag', ex: 'golf', pos: '62% 62%' },
-    { id: 'mma', name: 'UFC', photo: 'fight-ring', ex: 'ufc', pos: '50% 72%' }
+    { id: 'ufc', name: 'UFC', photo: 'fight-ring', ex: 'ufc', pos: '50% 72%' }
   ];
   const sportOf = id => (SPORTS.find(s => (s.lgs || []).includes(id) || s.ex === id) || {}).id || 'spark';
   APP.sportOf = sportOf;
@@ -27,7 +27,7 @@
     if (sp.ex) {
       const x = S.extras || {};
       if (sp.ex === 'tennis') { const m = x.tennis || []; const live = m.filter(t => t.state === 'in').length; return { live, total: m.length, note: m.length ? `${m.length} featured match${m.length === 1 ? '' : 'es'}` : 'No featured matches right now', per: {} }; }
-      if (sp.ex === 'golf') { const g = x.golf; return { live: g && g.state === 'in' ? 1 : 0, total: g ? 1 : 0, note: g ? g.name + (g.detail ? ' · ' + g.detail : '') : 'No tournament on the board', per: {} }; }
+      if (sp.ex === 'golf') { const g = x.golf; return { live: g && g.state === 'in' ? 1 : 0, total: g ? 1 : 0, note: g ? g.name + (g.detail ? ', ' + g.detail : '') : 'No tournament on the board', per: {} }; }
       const u = x.ufc; return { live: 0, total: u && u.last ? 1 : 0, note: u && u.last ? 'Latest card: ' + u.last.name : 'Next card coming up', per: {} };
     }
     const now = nowRef(), lo = now - 10 * 3600e3, hi = now + 24 * 3600e3;
@@ -49,13 +49,13 @@
     const lgs = sp.ex ? [] : sp.lgs.filter(id => c.per[id]).sort((a, b) => c.per[b] - c.per[a]);
     const shown = sp.ex ? [] : (lgs.length ? lgs : sp.lgs.slice(0, 2)).slice(0, size === 'xl' ? 7 : size === 'wide' ? 5 : 3);
     const chips = sp.ex ? '' : shown.map(id => `<button type="button" class="sb-lg" data-sb-lg="${esc(id)}" aria-label="${esc(lgName(id))}: ${c.per[id] || 0} games">${esc(lgName(id))}${c.per[id] ? `<small>${c.per[id]}</small>` : ''}</button>`).join('');
-    const label = sp.ex ? '' : c.live ? `${c.live} live · ${c.up} in the next 24 h` : c.total ? `${c.up} in the next 24 h · ${c.fin} final` : 'Nothing on today';
+    const label = sp.ex ? '' : c.live ? `${c.live} live, ${c.up} in the next 24 h` : c.total ? `${c.up} in the next 24 h, ${c.fin} final` : 'Nothing on today';
     const sizes = size === 'xl' ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw';
     const go = busiest(sp, c);
     return `<article class="sb-t ${size}" data-sb-go="${esc(go)}" tabindex="0" role="button" aria-label="${esc(sp.name)}: ${sp.ex ? esc(c.note) : `${c.total} games today`}. Show on the board">
       ${M.photo(sp.photo, { alt: '', sizes, pos: sp.pos, widths: [480, 960] })}
       <div class="sb-in">
-        <span class="sb-name mx-glass">${M.icon(sp.id)}<b>${esc(sp.name)}</b>${c.live ? `<i class="sb-live"><span aria-hidden="true"></span>${c.live} live</i>` : ''}</span>
+        <span class="sb-name mx-glass">${M.icon(sp.id === 'ufc' ? 'mma' : sp.id)}<b>${esc(sp.name)}</b>${c.live ? `<i class="sb-live"><span aria-hidden="true"></span>${c.live} live</i>` : ''}</span>
         <div class="sb-foot">
           ${sp.ex ? `<p class="sb-note">${esc(c.note)}</p>` : `<div class="sb-n"><b data-count>${c.total}</b><span>${esc(label)}</span></div>`}
           ${chips ? `<div class="sb-lgs">${chips}</div>` : ''}
@@ -67,11 +67,11 @@
   let sec = null, lastSig = '';
   function build() {
     if (sec) return sec;
-    const rb = document.querySelector('.railbar'); if (!rb) return null;
+    const rb = document.getElementById('spTop'); if (!rb) return null;
     sec = document.createElement('section');
     sec.className = 'wrap sb'; sec.id = 'sportBento'; sec.setAttribute('aria-label', 'Today by sport');
-    sec.innerHTML = `<div class="sb-h"><h2>Today by sport</h2><span class="aside">Busiest first · tap a sport or a league to filter the board</span></div><div class="sb-grid" id="sbGrid"></div>`;
-    rb.parentNode.insertBefore(sec, rb);
+    sec.innerHTML = `<div class="sb-h"><h2>Today by sport</h2><span class="aside">Busiest first, tap a sport or a league to filter the board</span></div><div class="sb-grid" id="sbGrid"></div>`;
+    rb.appendChild(sec);
     const pick = id => {
       const chip = document.querySelector(`#rail .chip[data-lg="${CSS.escape(id)}"]`);
       if (chip) chip.click();

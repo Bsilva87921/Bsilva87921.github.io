@@ -107,7 +107,7 @@
       const seq = order === 'seqrev' ? pts.slice().reverse() : pts;
       if (type === 'line') svg = C.lines([{ key: 'v', label: m.lab, pts: seq.map((p, i) => [i, p.v]), sel: true }], { dots: true, pointTips: true, xFmt: i => (seq[i] ? seq[i].lab : ''), xTipFmt: i => (seq[i] ? seq[i].name : ''), xInt: true, yFmt: fmt, h: 220, aria: m.lab + ' by ' + (vz.getAttribute('data-vz-x') || 'row') });
       else svg = C.cols(seq.map(p => ({ lab: p.lab, v: p.v, sel: p.sel, tip: `${esc(p.name)}: <b>${esc(p.disp)}</b>` })), { base: 0, yFmt: fmt, h: 210, rot: seq.length > 14, aria: m.lab });
-      cap = `${what} · ${order === 'seqrev' ? 'oldest to newest' : 'in table order'}`;
+      cap = `${what}, ${order === 'seqrev' ? 'oldest to newest' : 'in table order'}`;
       return `<div class="vz-cap">${cap}</div>${svg}`;
     }
     const better = (a, b) => m.low ? a.v - b.v : b.v - a.v;
@@ -119,25 +119,25 @@
       const nums = d.numeric; let m2 = nums.find(c => c.lab === s.m2 && c !== m) || nums.find(c => c !== m && c.lab === vz.getAttribute('data-vz-def2')) || nums.find(c => c !== m);
       if (!m2) return '<div class="empty">Scatter needs two numeric columns.</div>';
       const f2 = TICK[m2.fmt] || TICK.num;
-      const sp = d.rows.map((r, i) => ({ x: m.vals[i], y: m2.vals[i], key: r.key, label: r.lab, sel: r.sel, tip: `${esc(r.name)}<br>${esc(m.lab)} <b>${esc(r.cells[m.j].disp)}</b> · ${esc(m2.lab)} <b>${esc(r.cells[m2.j].disp)}</b>` })).filter(p => fin(p.x) && fin(p.y));
+      const sp = d.rows.map((r, i) => ({ x: m.vals[i], y: m2.vals[i], key: r.key, label: r.lab, sel: r.sel, tip: `${esc(r.name)}<br>${esc(m.lab)} <b>${esc(r.cells[m.j].disp)}</b>, ${esc(m2.lab)} <b>${esc(r.cells[m2.j].disp)}</b>` })).filter(p => fin(p.x) && fin(p.y));
       sp.slice().sort((a, b) => m2.low ? a.y - b.y : b.y - a.y).slice(0, 6).forEach(p => { p.emph = true; });
       sp.slice().sort((a, b) => m.low ? a.x - b.x : b.x - a.x).slice(0, 3).forEach(p => { p.emph = true; });
       const mx = sp.reduce((a, p) => a + p.x, 0) / sp.length, my = sp.reduce((a, p) => a + p.y, 0) / sp.length;
       svg = C.scatter(sp, { xLab: m.lab + (m.low ? ' (lower is better)' : ''), yLab: m2.lab + (m2.low ? ' (lower is better, flipped)' : ''), refX: mx, refY: my, invertY: m2.low, xFmt: fmt, yFmt: f2, attr, h: 340, aria: `${m2.lab} versus ${m.lab}` });
-      cap = `${what} (x) vs ${esc(m2.lab)} (y) · dashed lines = averages · labeled: leaders on each axis`;
+      cap = `${what} (x) vs ${esc(m2.lab)} (y), dashed lines = averages, labeled: leaders on each axis`;
       return `<div class="vz-cap">${cap}</div>${svg}`;
     }
     if (type === 'dots') {
       svg = C.dots(shown.map(p => ({ lab: p.lab, name: p.name, v: p.v, disp: p.disp, sel: p.sel, key: p.key })), { avg: mean, avgLab: 'avg ' + fmt(mean), xFmt: fmt, attr, aria: m.lab + ' ranking' });
-      cap = `${what} · ${m.low ? 'lowest (best)' : 'highest'} first${shown.length < ranked.length ? ` · top ${Math.min(N, ranked.length)} of ${ranked.length}` : ''} · dashed line = average`;
+      cap = `${what}, ${m.low ? 'lowest (best)' : 'highest'} first${shown.length < ranked.length ? `, top ${Math.min(N, ranked.length)} of ${ranked.length}` : ''}, dashed line = average`;
     } else if (type === 'avg') {
       svg = C.hbars(shown, { mode: 'avg', center: mean, flip: m.low, fmt, diffFmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)), avgLab: 'average ' + fmt(mean), attr, aria: m.lab + ' versus average' });
-      cap = `${what} versus the average of the ${ranked.length} shown in the table${m.low ? ' · lower is better, so below-average values extend right' : ''}`;
+      cap = `${what} versus the average of the ${ranked.length} shown in the table${m.low ? ', lower is better, so below-average values extend right' : ''}`;
     } else {
       svg = C.hbars(shown, { fmt, attr, aria: m.lab + ' ranking' });
-      cap = `${what} · ${m.low ? 'lowest (best)' : 'highest'} first${shown.length < ranked.length ? ` · top ${Math.min(N, ranked.length)} of ${ranked.length}` : ''}`;
+      cap = `${what}, ${m.low ? 'lowest (best)' : 'highest'} first${shown.length < ranked.length ? `, top ${Math.min(N, ranked.length)} of ${ranked.length}` : ''}`;
     }
-    return `<div class="vz-cap">${cap}${m.desc ? ` <span class="muted">· ${esc(m.desc)}</span>` : ''}</div><div class="vz-scroll">${svg}</div>`;
+    return `<div class="vz-cap">${cap}${m.desc ? `<span class="muted">. ${esc(m.desc)}</span>` : ''}</div><div class="vz-scroll">${svg}</div>`;
   }
 
   function toolbar(vz, s, d, m) {
