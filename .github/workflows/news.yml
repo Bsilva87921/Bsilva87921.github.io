@@ -5,7 +5,7 @@ name: Probable news
 
 on:
   schedule:
-    - cron: "4,34 * * * *"           # twice an hour (GitHub drops some scheduled runs)
+    - cron: "7,22,37,52 * * * *"     # four times an hour, because GitHub drops most of these at busy times
   workflow_run:                      # the other refreshes bring the news along
     workflows: ["Probable Atlas data refresh", "Sports Lab track record", "Probable Atlas module data"]
     types: [completed]
@@ -21,7 +21,7 @@ on:
         default: ""
   push:
     branches: ["main"]
-    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", "probable-atlas/pipeline/videos.py", "live-sports-lab/pipeline/videos.py", "live-sports-lab/source/words/lessons.txt", ".github/workflows/news.yml"]
+    paths: ["probable-atlas/pipeline/fetch_news.py", "probable-atlas/pipeline/fetch_news_mods.py", "probable-atlas/pipeline/fulltext.py", "probable-atlas/pipeline/news_sources.py", "probable-atlas/pipeline/videos.py", "probable-atlas/pipeline/yt_api.py", "live-sports-lab/pipeline/videos.py", "live-sports-lab/source/words/lessons.txt", ".github/workflows/news.yml"]
 
 permissions:
   contents: write
@@ -71,15 +71,17 @@ jobs:
           PREV_DIR: prev
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}   # optional: a free key adds whole Guardian articles
         run: python probable-atlas/pipeline/fetch_news_mods.py || (echo "module news failed; keeping previous files" && cp -n prev/news-m-*.json prev/news-full-*.json prev/news-suite.json out/ 2>/dev/null || true)
-      - name: Fetch video clips and check the lessons
+      - name: Fetch video clips and check that each one may play here
         env:
           OUT_DIR: out
           PREV_DIR: prev
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}     # optional: a free key lets YouTube say exactly which clips play, and where
         run: python probable-atlas/pipeline/videos.py || (echo "videos failed; keeping the previous list" && cp -n prev/videos*.json prev/video-check.json out/ 2>/dev/null || true)
-      - name: Fetch sports highlights and check the sports lessons
+      - name: Fetch sports highlights and check that each one may play here
         env:
           OUT_DIR: out
           PREV_DIR: prev
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python live-sports-lab/pipeline/videos.py || (echo "sports videos failed; keeping the previous list" && cp -n prev/videos-sports*.json prev/video-check-sports.json out/ 2>/dev/null || true)
       - name: Save to news-data branch
         env:

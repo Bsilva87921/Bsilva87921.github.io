@@ -3,7 +3,8 @@
 channels and the broadcasters that hold the rights, and a check that every lesson still plays.
 
 Reads only what YouTube offers for the purpose, with the Atlas's own reader (probable-atlas/pipeline/videos.py): each channel's public
-feed, and oEmbed, which says whether a video may be played on other sites. The videos stay on YouTube and play in its own player.
+feed, and oEmbed, which says whether a video may be played on other sites; with a key, YouTube's Data API as well (yt_api.py). The videos
+stay on YouTube and play in its own player.
 
 Writes OUT_DIR/videos-sports.json:
   {"at", "ch": {key: [name, kind]}, "m": {sport: {"v": [[id, title, channel key, time, sport, league, kind, opens elsewhere], ...], "s": [shorts]}}, "home": {...}, "bad": [lesson ids]}
@@ -111,7 +112,10 @@ def main():
         try: j = json.load(open(os.path.join(PREV, n), encoding='utf-8')); prev, chk = (j, chk) if n == 'videos-sports-all.json' else (prev, j)
         except Exception: pass
     C = {c[0]: dict(n=c[1], id=c[2], sp=c[3], lg=c[4], days=c[5], x=c[6]) for c in CH}; pool = {x[0]: dict(i=x[0], t=x[1], c=x[2], d=x[3], s=x[4]) for x in prev.get('all', []) if x[2] in C}; ok = Counter()
+    far = V.deep(prev)
     def one(j):
+        q = V.Y.uploads('UC' + j[1][16:], j[1][12:16]) if far else None
+        if q: return j[0], True, q
         good, E = V.feed(j[1]); return j[0], good, [dict(e, s=int('UUSH' in j[1])) for e in E]
     with ThreadPoolExecutor(4) as ex: got = list(ex.map(one, [(k, f'playlist_id={p}{c["id"][2:]}') for k, c in C.items() for p in ('UULF', 'UUSH')]))
     for k, good, E in got:
@@ -120,21 +124,16 @@ def main():
     edge = {k: (NOW - timedelta(days=c['days'])).isoformat()[:16] for k, c in C.items()}; pool = {i: x for i, x in pool.items() if x['d'] >= edge[x['c']]}
     for x in pool.values():
         x['h'] = tidy(x['t']); a = about(x['t'], C[x['c']]['sp'], C[x['c']]['lg']) if fits(x['h'], x['t']) else None; x['m'], x['l'] = a or (None, ''); x['k'] = kind(x['h'], x['t'], x['c'])
+        if V.Y.KEY: continue   # with the key YouTube says it clip by clip
         if C[x['c']]['x'] == 2 and x['k'] in 'hf': x['m'] = None
         if C[x['c']]['x'] == 1: x['m'] = None   # its maker lets it play only on YouTube: the page links to the channel instead, and every clip shown plays right here
     good = lambda x: chk.get(x['i'], [200])[0] == 200; M = {}
     for m in SPORTS:
         L = [x for x in pool.values() if x['m'] == m and good(x)]; lo = [x for x in L if not x['s']]; M[m] = {'v': pick([x for x in lo if x['k'] == 'h'], 34) + pick([x for x in lo if x['k'] == 'b'], 20) + pick([x for x in lo if x['k'] == 'f'], 12) + pick([x for x in lo if x['k'] == 't'], 16), 's': pick([x for x in L if x['s']], 36)}
-    # may each one be played here? asked once per video, and again for the lessons, a few dozen a run
-    ids = list(dict.fromkeys(x['i'] for a in M.values() for L in a.values() for x in L if x['i'] not in chk)); lessons = []
+    lessons = []
     try: lessons = [l.lstrip('+').split('|')[0] for l in open(os.path.join(HERE, '..', 'source', 'words', 'lessons.txt'), encoding='utf-8') if l.strip() and l[0] not in '#@']
     except OSError: pass
-    today = NOW.strftime('%Y%m%d'); old = sorted(lessons, key=lambda i: chk.get(i, [0, ''])[1])[:60]
-    def ask(i): s, t = V.get(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={i}&format=json', 2); return i, s
-    with ThreadPoolExecutor(4) as ex:
-        for i, s in ex.map(ask, ids[:520] + old):
-            if s in (200, 400, 401, 403, 404):
-                p = chk.get(i, [200, '', 0]); chk[i] = [s if s == 200 or i not in lessons or p[0] != 200 or (len(p) > 2 and p[2] == 9) else 200, today, 9 if s != 200 else 0]
+    V.playable(chk, list(dict.fromkeys(x['i'] for a in M.values() for L in a.values() for x in L)), lessons, NOW.strftime('%Y%m%d'), 520)
     row = lambda x: [x['i'], x['h'], x['c'], x['d'], x['m'], x['l'], x['k']]; keepers = lambda L: [row(x) for x in L if chk.get(x['i'], [0])[0] == 200]
     M = {m: {k: keepers(L) for k, L in a.items()} for m, a in M.items()}; home = {}
     for k, cap in (('v', 28), ('s', 32)):   # the front page: the newest game clips, one sport after the other
@@ -147,7 +146,7 @@ def main():
         home[k] = sorted(out, key=lambda x: x[3], reverse=True)
     live = {x[0] for a in M.values() for L in a.values() for x in L}; keep = live | set(lessons) | set(pool); bad = [i for i in lessons if chk.get(i, [200])[0] != 200]
     J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'ch': {k: [c['n'], 'news'] for k, c in C.items()}, 'm': M, 'home': home, 'yt': {m: [[c['n'], c['id']] for c in C.values() if c['x'] == 1 and c['sp'] == m] for m in SPORTS}, 'bad': bad}
-    json.dump({'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-sports-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    json.dump({'deep': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if far and not V.Y.off else prev.get('deep', ''), 'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-sports-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump(J, open(os.path.join(OUT, 'videos-sports.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump({i: v for i, v in chk.items() if i in keep}, open(os.path.join(OUT, 'video-check-sports.json'), 'w'), separators=(',', ':'))
     print(f"feeds {dict(ok)}; kept {len(pool)} videos, {sum(1 for x in pool.values() if x['m'])} about a sport; lessons {len(lessons)}, not playable {bad}")

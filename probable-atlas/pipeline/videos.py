@@ -3,7 +3,8 @@
 check that every lesson in the library still plays.
 
 Reads only what YouTube offers for the purpose: each channel's public feed, and oEmbed, which says whether a video may be played on
-other sites. No keys, no page reading. The videos themselves stay on YouTube and play in its own player.
+other sites; with a key, YouTube's Data API as well (yt_api.py), which also knows about countries and age limits. No page reading. The
+videos themselves stay on YouTube and play in its own player. Every clip on the site is asked about again each day.
 
 Writes OUT_DIR/videos.json:
   {"at", "ch": {key: [name, kind]}, "m": {module: {"v": [[id, title, channel key, time], ...], "s": [short ones]}}, "home": {"v", "s"}, "bad": [lesson ids]}
@@ -14,6 +15,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import yt_api as Y
 OUT, PREV, NOW = os.environ.get('OUT_DIR', 'out'), os.environ.get('PREV_DIR', 'prev'), datetime.now(timezone.utc)
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; ProbableAtlas/1.0; +https://bsilva87921.github.io/probable-atlas/)', 'Accept-Language': 'en-US,en;q=0.9'}
 
@@ -135,6 +137,28 @@ def sort_out(items, want_long, want_short):
     return res
 
 
+def playable(chk, shown, lessons, today, cap):
+    """asks YouTube which clips may play here and writes the answers into chk: [status, day, 9 after a failure]. With a key all of them are asked
+    in one go. Without one: the new clips first, then those not asked about today, then a few dozen lessons, one oEmbed question each."""
+    G = Y.check(shown + lessons)
+    for i, (v, sec) in G.items(): p = chk.get(i, [200, '', 0]); chk[i] = [v if v == 200 or i not in lessons or p[0] != 200 or (len(p) > 2 and p[2] == 9) else 200, today, 9 if v != 200 else p[2] if len(p) > 2 and p[2] != 9 else 0]
+    rest = [i for i in shown if i not in G]; new = [i for i in rest if i not in chk][:cap]; again = sorted((i for i in rest if i in chk and chk[i][1] != today), key=lambda i: chk[i][1])[:max(0, cap - len(new))]; old = sorted((i for i in lessons if i not in G), key=lambda i: chk.get(i, [0, ''])[1])[:60]
+    def ask(i): s, t = get(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={i}&format=json', 2); return i, s, t
+    with ThreadPoolExecutor(4) as ex:
+        for i, s, t in ex.map(ask, new + again + old):
+            if s in (200, 400, 401, 403, 404):
+                w = 0
+                try: w = json.loads(t) if s == 200 else 0; w = int(w['height'] > w['width']) if w else 0
+                except Exception: pass
+                p = chk.get(i, [200, '', 0]); chk[i] = [s if s == 200 or i not in lessons or p[0] != 200 or (len(p) > 2 and p[2] == 9) else 200, today, 9 if s != 200 else w]   # a lesson is dropped only when it fails twice in a row
+    no = Counter(chk[i][0] for i in shown if i in chk and chk[i][0] != 200)
+    print(f"may they play here? {len(G)} asked with the key ({Y.spent} units{', the key stopped: ' + Y.off if Y.off else ''}), {len(new)} new, {len(again)} again and {len(old)} lessons through oEmbed; refused {dict(no)}")
+
+
+def deep(prev):   # with a key: are the long lists due? every four hours is plenty
+    t = prev.get('deep', ''); return bool(Y.KEY) and (not t or datetime.fromisoformat(t.replace('Z', '+00:00')) < NOW - timedelta(hours=4))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True); prev, chk = {}, {}
     for n in ('videos-all.json', 'video-check.json'):
@@ -144,7 +168,10 @@ def main():
     jobs = [(k, f'playlist_id={p}{c[2:]}') for k, n, c in NEWS for p in ('UULF', 'UUSH')]
     slow = prev.get('slow', ''); due = not slow or datetime.fromisoformat(slow.replace('Z', '+00:00')) < NOW - timedelta(hours=3)   # public bodies post rarely: every three hours is plenty
     if due: jobs += [(k, 'channel_id=' + c) for k, n, c, m in LEARN]
+    far = deep(prev)
     def one(j):
+        q = Y.uploads('UC' + j[1][16:], j[1][12:16]) if far and 'playlist_id=' in j[1] else None
+        if q: return j[0], True, q
         good, E = feed(j[1]); return j[0], good, [dict(e, s=int('UUSH' in j[1]) if 'playlist' in j[1] else e['s']) for e in E]
     with ThreadPoolExecutor(4) as ex: got = list(ex.map(one, jobs))
     for k, good, E in got:
@@ -156,20 +183,10 @@ def main():
     # a clip stays nine days, or six weeks where fewer are made; public bodies' videos stay four months
     slow_m = {'comm', 'ag', 'hunger', 'wealth'}; pool = {i: x for i, x in pool.items() if x['d'] >= edge[kinds[x['c']]] or (x['d'] >= edge['quiet'] and slow_m & set(x['m']))}
     M = {m: sort_out([x for x in pool.values() if m in x['m'] and chk.get(x['i'], [200])[0] == 200], 46, 40) for m in IS}
-    # may each one be played here? asked once per video, and again for the lessons, a few dozen a run
-    ids = list(dict.fromkeys(x['i'] for a in M.values() for L in a.values() for x in L if x['i'] not in chk)); lessons = []
+    lessons = []
     try: lessons = [l.lstrip('+').split('|')[0] for l in open(os.path.join(HERE, '..', 'source', 'learn', 'lessons.txt'), encoding='utf-8') if l.strip() and l[0] not in '#@']
     except OSError: pass
-    today = NOW.strftime('%Y%m%d'); old = sorted(lessons, key=lambda i: chk.get(i, [0, ''])[1])[:60]
-    def ask(i):
-        s, t = get(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={i}&format=json', 2); return i, s, t
-    with ThreadPoolExecutor(4) as ex:
-        for i, s, t in ex.map(ask, ids[:420] + old):
-            if s in (200, 400, 401, 403, 404):
-                w = 0
-                try: w = json.loads(t) if s == 200 else 0; w = int(w['height'] > w['width']) if w else 0
-                except Exception: pass
-                p = chk.get(i, [200, '', 0]); chk[i] = [s if s == 200 or i not in lessons or p[0] != 200 or (len(p) > 2 and p[2] == 9) else 200, today, 9 if s != 200 else w]   # a lesson is dropped only when it fails twice in a row
+    playable(chk, list(dict.fromkeys(x['i'] for a in M.values() for L in a.values() for x in L)), lessons, NOW.strftime('%Y%m%d'), 420)
     good = lambda x: chk.get(x['i'], [0])[0] == 200
     row = lambda x: [x['i'], x['h'], x['c'], x['d']]
     M = {m: {k: [row(x) for x in L if good(x)] for k, L in a.items()} for m, a in M.items()}
@@ -186,7 +203,7 @@ def main():
     live = {x[0] for a in M.values() for L in a.values() for x in L}; keep = live | set(lessons) | set(pool)
     bad = [i for i in lessons if chk.get(i, [200])[0] != 200]
     J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'slow': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if due else slow, 'ch': {**{k: [n, 'news'] for k, n, _ in NEWS}, **{k: [n, 'learn'] for k, n, _, _ in LEARN}}, 'm': M, 'home': home, 'bad': bad}
-    json.dump({'slow': J['slow'], 'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    json.dump({'slow': J['slow'], 'deep': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if far and not Y.off else prev.get('deep', ''), 'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump(J, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     json.dump({i: v for i, v in chk.items() if i in keep}, open(os.path.join(OUT, 'video-check.json'), 'w'), separators=(',', ':'))
     print(f"feeds {dict(ok)}; kept {len(pool)} videos, {sum(1 for x in pool.values() if x['m'])} in a module; lessons {len(lessons)}, not playable {bad}")
