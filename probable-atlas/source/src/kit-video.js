@@ -2,10 +2,10 @@
    a viewer with the queue beside it, and a small player that keeps going while you read. The clips come from data/videos.json (written
    every half hour by pipeline/videos.py), the lessons from kit/lessons.json. Installed apps reach YouTube through one small page of this
    site (player/), because YouTube wants to know which site is asking. Copies inside Claude cannot hold other sites' players, so there a
-   video opens on YouTube. Reels, the full-screen swipe feed, has its own file that loads when it is first opened. */
+   video opens and plays on the live site (?watch=), as does a clip that somebody shares. Reels, the full-screen swipe feed, has its own file that loads when it is first opened. */
 const VID = (() => {
   const esc = K.esc, HOST = !!window.ATLAS_HOSTED, NAT = !!window.PROBABLE_NATIVE, DATA = () => window.ATLAS_DATA_BASE || (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : '../') + 'data/', LIVE = 'https://bsilva87921.github.io/probable-atlas/';
-  let N = null, np = null; const R = new Map(), url = x => `https://www.youtube.com/${x.s ? 'shorts/' : 'watch?v='}${x.id}`;
+  let N = null, np = null; const R = new Map(), url = x => `https://www.youtube.com/${x.s ? 'shorts/' : 'watch?v='}${x.id}`, link = x => `${SUITE.CF.live || LIVE + 'app/'}?watch=${x.id}`;
   /* clips that YouTube would not play on this device: they are passed over, and not offered again for two weeks */
   const BK = (SUITE.CF.ns || 'atlas') + '-noplay', NO = (() => { try { const j = JSON.parse(localStorage.getItem(BK)) || {}, t = Date.now() - 12096e5; for (const k in j) if (!(j[k] > t)) delete j[k]; return j; } catch (e) { return {}; } })(), off = id => !!NO[id];
   const ban = id => { NO[id] = Date.now(); try { localStorage.setItem(BK, JSON.stringify(Object.fromEntries(Object.entries(NO).sort((a, b) => b[1] - a[1]).slice(0, 300)))); } catch (e) { /* storage blocked */ } };
@@ -22,7 +22,7 @@ const VID = (() => {
   const meta = x => esc(x.ch) + (x.dur ? `, ${time(x.dur)}` : x.d && x.k !== 'lesson' ? `, ${ago(x.d)}` : ''), done = x => window.LEARN && LEARN.seen(x.id);
   /* the still: 16 by 9 from YouTube, or the module's own picture where nothing remote may load */
   function still(x, big) { const m = SUITE.get((x.m || ['home'])[0]).k; if (HOST) return SUITE.pic(m === 'hub' || SUITE.MODS.some(q => q.k === m) ? m : 'home', { sizes: '300px' }); return `<img class="vd-i" src="https://i.ytimg.com/vi/${x.id}/${big ? 'hq720' : 'mqdefault'}.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.naturalWidth<=120&&this.src.includes('hq720')?this.src='https://i.ytimg.com/vi/${x.id}/mqdefault.jpg':this.classList.add('in')" onerror="this.remove()">`; }
-  const tagO = (x, cls) => HOST || x.ext ? `<a class="${cls}" href="${esc(url(x))}" target="_blank" rel="noopener"` : `<button type="button" class="${cls}" data-vd="${esc(x.id)}"`, tagC = x => HOST || x.ext ? '</a>' : '</button>';
+  const tagO = (x, cls) => HOST || x.ext ? `<a class="${cls}" href="${esc(x.ext ? url(x) : link(x))}" target="_blank" rel="noopener"` : `<button type="button" class="${cls}" data-vd="${esc(x.id)}"`, tagC = x => HOST || x.ext ? '</a>' : '</button>';
   const thumb = x => `<span class="vd-t" style="${SUITE.vars((x.m || ['home'])[0])}">${still(x)}${SUITE.ui('play')}${done(x) ? `<em>${SUITE.ui('check')}Watched</em>` : x.ext ? `<em>${SUITE.ui('open')}On YouTube</em>` : ''}</span>`;
   const row = x => { keep(x); return `${tagO(x, 'vd-r')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<span class="vd-x"><b>${esc(x.t)}</b><small>${meta(x)}</small></span>${tagC(x)}`; };
   const card = x => { keep(x); return `${tagO(x, 'vd-c')} aria-label="${esc(`Watch “${x.t}” from “${x.ch}”`)}">${thumb(x)}<b>${esc(x.t)}</b><small>${meta(x)}</small>${tagC(x)}`; };
@@ -65,13 +65,13 @@ const VID = (() => {
     T = document.createElement('div'); T.className = 'vt'; T.setAttribute('role', 'dialog'); T.setAttribute('aria-label', 'Video'); T.hidden = true;
     T.innerHTML = `<div class="vt-bg" data-vt="close"></div><div class="vt-w"><div class="vt-main"><div class="vt-top"><span class="vt-n"></span><button type="button" class="ag-btn sm" data-vt="mini">${SUITE.ui('book')}Keep reading</button><button type="button" class="ag-ib" data-vt="close" aria-label="Close the video">${SUITE.ui('x')}</button></div><div class="vt-p"></div><div class="vt-bar"><button type="button" class="ag-ib" data-vt="prev" aria-label="Previous video">${SUITE.ui('left')}</button><b></b><button type="button" class="ag-ib" data-vt="next" aria-label="Next video">${SUITE.ui('right')}</button><button type="button" class="ag-ib big" data-vt="big" aria-label="Back to the large player">${SUITE.ui('up')}</button><button type="button" class="ag-ib big" data-vt="close" aria-label="Close the video">${SUITE.ui('x')}</button></div><div class="vt-i"></div></div><aside class="vt-q" aria-label="Up next"></aside></div>`;
     document.body.appendChild(T);
-    T.addEventListener('click', e => { const b = e.target.closest('[data-vt]'); if (b) { const a = b.dataset.vt; if (a === 'close') close(); else if (a === 'mini') mini(true); else if (a === 'big') mini(false); else if (a === 'prev') play(step(-1)); else if (a === 'next') play(step(1)); else if (a === 'stay') { clearInterval(nx); nx = 0; info(); } else if (a === 'share') { const x = Q[at]; SHARE.link({ title: x.t, text: `${x.t} (${x.ch})`, url: url(x) }); } else if (a === 'save') { savev(Q[at]); info(); } return; } const v = e.target.closest('[data-vq]'); if (v) play(+v.dataset.vq); });
+    T.addEventListener('click', e => { const b = e.target.closest('[data-vt]'); if (b) { const a = b.dataset.vt; if (a === 'close') close(); else if (a === 'mini') mini(true); else if (a === 'big') mini(false); else if (a === 'prev') play(step(-1)); else if (a === 'next') play(step(1)); else if (a === 'stay') { clearInterval(nx); nx = 0; info(); } else if (a === 'share') { const x = Q[at]; SHARE.link({ title: x.t, text: `${x.t} (${x.ch})`, url: link(x) }); } else if (a === 'save') { savev(Q[at]); info(); } return; } const v = e.target.closest('[data-vq]'); if (v) play(+v.dataset.vq); });
     T.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); T.classList.contains('mini') ? close() : close(); } if (e.key === 'Tab' && !T.classList.contains('mini')) { const f = [...T.querySelectorAll('button,a[href],iframe')].filter(x => x.offsetParent && !x.disabled); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
   }
   const lock = v => document.documentElement.classList.toggle('kx-lock', v);
   function open(x, L, o = {}) {
-    if (typeof x === 'string') x = R.get(x); if (!x) return; keep(x); if (HOST) { const w = window.open(url(x), '_blank', 'noopener'); return w; } if (!T) build(); last = document.activeElement; Q = (L && L.length ? L : [x]).map(keep); at = Math.max(0, Q.findIndex(y => y.id === x.id)); SUITE.closeSheet(); if (window.LEARN) LEARN.shut();
-    T.hidden = false; T.classList.remove('mini'); T.setAttribute('aria-modal', 'true'); requestAnimationFrame(() => T.classList.add('on')); lock(true); play(at, o); $('[data-vt="close"]').focus({ preventScroll: true }); if (window.HAPTIC) HAPTIC.tap();
+    if (typeof x === 'string') x = R.get(x); if (!x) return; keep(x); if (HOST) { const w = window.open(link(x), '_blank', 'noopener'); return w; } if (!T) build(); last = document.activeElement; Q = (L && L.length ? L : [x]).map(keep); at = Math.max(0, Q.findIndex(y => y.id === x.id)); SUITE.closeSheet(); if (window.LEARN) LEARN.shut();
+    T.hidden = false; T.classList.remove('mini'); T.setAttribute('aria-modal', 'true'); requestAnimationFrame(() => T.classList.add('on')); lock(true); play(at, o); $('[data-vt="close"]').focus({ preventScroll: true }); if (window.HAPTIC && !o.link) HAPTIC.tap();
   }
   let sk = null;   // the clip that was passed over, so that the viewer can say so
   function play(i, o = {}) {
@@ -84,7 +84,7 @@ const VID = (() => {
   }
   const step = d => { for (let k = at + d; k >= 0 && k < Q.length; k += d) if (!off(Q[k].id)) return k; return -1; };
   /* clips about the same thing that are not in the queue yet: the same league first, then the same subject */
-  function others(x) { if (!N) return []; const m = (x.m || [])[0], A = N.m[m] ? N.m[m].v.concat(N.m[m].s) : N.home.v, h = new Set(Q.map(y => y.id)), L = A.filter(y => !h.has(y.id) && !off(y.id)); return L.filter(y => x.lg && y.lg === x.lg).concat(L.filter(y => !x.lg || y.lg !== x.lg)).slice(0, 8); }
+  function others(x) { if (!N) return []; const m = (x.m || [])[0], A = N.m[m] ? N.m[m].v.concat(N.m[m].s) : N.home.v, h = new Set(Q.map(y => y.id)), T_ = new Set(Q.concat(x).map(y => y.t)), L = A.filter(y => !h.has(y.id) && !off(y.id) && !T_.has(y.t)); return L.filter(y => x.lg && y.lg === x.lg).concat(L.filter(y => !x.lg || y.lg !== x.lg)).slice(0, 8); }
   function refuse(x) {
     ban(x.id); if (x.k !== 'lesson') { let n = step(1); if (n < 0) { const o = others(x); if (o.length) { n = Q.length; Q = Q.concat(o.map(keep)); } } if (n < 0) n = step(-1); if (n >= 0) { play(n, { sk: x }); return; } }
     fail(x);
@@ -106,13 +106,25 @@ const VID = (() => {
   /* clips that share the most words with a headline */
   function related(t, n = 2) { if (!N) return []; const W = LEARN.norm(t).split(' ').filter(w => w.length > 4), S = new Map(); if (W.length < 2) return []; for (const m in N.m) N.m[m].v.concat(N.m[m].s).forEach(x => { if (x.k !== 'news' || S.has(x.id)) return; const q = ' ' + LEARN.norm(x.t) + ' ', c = W.filter(w => q.includes(' ' + w)).length; if (c >= 2 && c / W.length > 0.24) S.set(x.id, [c, x]); }); return [...S.values()].sort((a, b) => b[0] - a[0]).slice(0, n).map(a => a[1]); }
 
+  /* a link to one clip: ?watch=<its number at YouTube>. The page opens with the clip in the player and more about the same thing after it */
+  const wq = !HOST && typeof location !== 'undefined' && /[?&]watch=([\w-]{11})(?:&|$)/.exec(location.search);
+  if (wq) {
+    try { sessionStorage.setItem((SUITE.CF.ns || 'atlas') + '-open', '1'); } catch (e) { /* storage blocked */ }
+    const go = () => Promise.allSettled([load(), window.LEARN ? LEARN.lessons() : null]).then(() => {
+      const id = wq[1], les = window.LEARN && LEARN.V ? LEARN.V.l.find(x => x.id === id) : null, x = R.get(id) || les || { id, t: 'A shared video', ch: 'YouTube', m: ['home'], k: 'news' };
+      try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) { /* the address stays */ }
+      open(x, [x].concat(les ? LEARN.V.l.filter(y => y.id !== id && y.m.some(m => x.m.includes(m))).slice(0, 8) : others(x)), { link: 1 });
+    });
+    if (document.readyState === 'complete') setTimeout(go, 400); else addEventListener('load', () => setTimeout(go, 400));
+  }
+
   if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
     const t = e.target; if (!t.closest) return; const v = t.closest('[data-vd]'); if (v) { e.preventDefault(); const l = v.closest('[data-vl]'), L = l ? [...l.querySelectorAll('[data-vd]')].map(b => R.get(b.dataset.vd)).filter(Boolean) : null; open(R.get(v.dataset.vd), L); return; }
     const a = t.closest('[data-vsa]'); if (a) { const s = a.parentNode.querySelector('.vs-s,.rs-row'); s.scrollBy({ left: +a.dataset.vsa * Math.max(280, s.clientWidth * 0.82), behavior: 'smooth' }); return; }
     const k = t.closest('[data-vkind]'); if (k) { const el = k.closest('[data-vs]'); ST[el.dataset.vs + el.dataset.vk] = k.dataset.vkind; fillOne(el); return; }
     const r = t.closest('[data-reels]'); if (r) { e.preventDefault(); REELS.open({ mod: r.dataset.reels || null, start: r.dataset.reelat || null }); }
   });
-  return { load, off, ban, HARD, open, close, row, card, shelf, section, fill, arrows, frame, src, still, url, time, keep, get: id => R.get(id), related, saved: list, isSaved: saved, save: savev, both, get N() { return N; }, HOST, meta };
+  return { load, off, ban, HARD, open, close, row, card, shelf, section, fill, arrows, frame, src, still, url, link, time, keep, get: id => R.get(id), related, saved: list, isSaved: saved, save: savev, both, get N() { return N; }, HOST, meta };
 })();
 window.VID = VID;
 
