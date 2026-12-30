@@ -1,146 +1,379 @@
-# What the narrator says in each sports explainer. Same layout as probable-atlas/source/learn/talk.txt.
+# What Eric says in each sports explainer. Same layout as probable-atlas/source/learn/talk.txt: one line is one caption, "-" is the next scene.
 @ First down
-Downs. The one word that makes football click. Ready?
-Your team gets the ball, and four tries to move it ten yards. That's about two parked cars, end to end.
-Three yards. Then two. Then six. That's eleven, so you made it. Brand new four tries. Keep going.
-But if you've used three and you're still short, you usually kick it away. Better to hand it over way down there than right here.
+In football, the team with the ball gets four tries to move it ten yards. Each try is called a down.
+-
+The ball starts on the left. The gold line is ten yards away. That's the goal for now, not the end zone.
+~.5 Get there in four tries or fewer, and you earn four new ones. That's called a first down.
+-
+Let's play it. First down, three yards. Second down, two more.
+~.48 Third down, six yards. That makes eleven, so the ball is past the gold line. First down! Now the count starts over.
+-
+But say it goes badly. A few short plays, and after three tries, the team is still short.
+~.5 It has one try left. If that fails, the other team gets the ball right there. So most teams kick it far away instead.
+-
+So when you hear third and seven, it means: third try, seven yards to go. That's the moment to look up.
 @ Fourth down
-Last try. The whole stadium's holding its breath. What do you do?
-You've got three choices, and not a lot of time to pick one.
-Close to the posts? Kick it through for three points. Far away? Boot it down the field, and make the other team start from way back there.
-Or be brave and go for it. If you only need a yard or two, that's often the smart play. Coaches do it way more than they used to.
+Fourth down is a team's last try. The coach has a few seconds to choose between three things.
+-
+First choice: kick the ball through the posts. That's a field goal, and it's worth three points.
+~.5 Second: punt, which means kicking it far down the field. Third: go for it, and try to keep the ball.
+-
+Close enough to the posts, most teams take the three points. Too far out, they punt.
+A punt gives up the ball. But it makes the other team start a long way back.
+-
+If only a yard or two is missing, going for it is often the better choice. It works more than half the time.
+~.5 And a team that keeps the ball can still score a touchdown. That's why coaches go for it far more than they did twenty years ago.
+-
+But if it fails, the other team takes over right there. That's why the whole stadium stands up.
 @ Point spread
-Seven-point favorite. What does that even mean?
-People think team A is better by about a touchdown. So the question isn't, will they win? It's, will they win by more than seven?
-They win by three. Great, they won! But against the spread, they fell short.
-Think of it as the line where half the people say more, and half say less. It was never meant to guess the exact score.
+A point spread says by how much a team is expected to win. It turns an uneven game into an even question.
+-
+This line shows how the game could end. On the right, team A wins big. On the left, team B does. Zero is a tie.
+~.5 The spread is 7. So A is expected to win by about a touchdown. The question isn't who wins. It's whether A wins by more than 7.
+-
+The game ends, and A wins by 3. The fans are happy. They won!
+~.55 But 3 is less than 7. Against the spread, A fell short. People say that it didn't cover.
+-
+Where does the 7 come from? It's the point where about half of people expect more, and half expect less.
+~.6 It doesn't predict the exact score. Real games can land anywhere on this hill.
+-
+So read a spread as one simple thing: how big a favorite is this team?
 @ Three-pointer
-Why does everybody in the NBA shoot from so far away? It's just math. Easy math.
-Shoot from behind that big arc, and it's worth three. Step inside it, and it's worth two.
-Make thirty-six out of a hundred threes, and you've got a hundred and eight points. From closer in, you'd have to make fifty-four to match that.
-So players either go right to the rim, or way out there. The shots in the middle? They've almost disappeared.
+Why does everybody in the NBA shoot from so far away? They aren't showing off. It's simple math.
+-
+See the big arc? Shoot from outside it, and a basket is worth 3 points. Step inside, and it's worth 2.
+~.75 So a long shot pays one and a half times as much. The question is how much more often you miss.
+-
+NBA players make about 36 out of 100 from out there. 36 times 3 is 108 points.
+~.5 To get 108 points from inside, you'd have to make 54 out of 100. Close to the basket, that works. From the middle, almost nobody can.
+-
+So look where teams shoot now. Each dot is a shot. One crowd is close to the basket. The other is behind the arc.
+~.7 In between, it's almost empty. Those shots are nearly as hard as a three, and only pay two.
+-
+So when a player passes up a shot, and steps back behind the line, now you know. He did the math.
 @ Pace
-Both teams scored a hundred and ten. So they're equally good, right? Not so fast.
-One of them had the ball ninety-five times. The other had it a hundred and ten times. That's fifteen extra chances.
-So make it fair. Give them both a hundred turns. Now it's a hundred and sixteen against a hundred.
-That's why you'll see points per hundred everywhere in here. Playing fast isn't the same as playing well.
+Pace is how many times a team gets the ball in a game. It can make an ordinary team look great.
+-
+Two teams both scored 110 points. Each dot is one turn with the ball. That's called a possession.
+~.55 The slow team had 95 of them. The fast team had 110. That's fifteen extra chances to score.
+-
+So let's be fair, and give both of them 100 turns.
+~.3 The slow team would score 116, and the fast one 100. Same score that night, but the slow team is much better with the ball.
+-
+That's why you'll see points per 100 possessions all over this site. It takes the speed out, so you can compare.
+It works for defense too: how many points does a team give up in 100 turns?
+-
+Fast isn't good, and slow isn't bad. Pace tells you how a team plays. Points per 100 tells you how well.
 @ Pick and roll
-Basketball's oldest trick, and nobody's ever really stopped it.
-You've got the ball, and somebody's in your face. So your big friend comes over and just stands in his way. That's the pick.
-You run past. And your friend turns and runs to the basket. That's the roll.
-Now two defenders have three problems. You shoot, you pass to him, or you throw it outside. Pick your poison.
+The pick and roll is basketball's favorite play. It takes two players, and it's very hard to stop.
+-
+Number 1 has the ball. The red D next to him is his defender, and he can't get past.
+~.5 So number 5, his big teammate, comes over, and stands in the defender's way like a wall. That's the pick.
+-
+Number 1 runs past the wall, and his defender gets stuck.
+~.42 At the same moment, number 5 turns, and runs to the basket. That's the roll.
+-
+Now the other defender is alone, with two players coming at him. If he goes to the ball, pass to number 5.
+~.5 If he stays with number 5, shoot. And if help comes from outside, somebody out there is free.
+-
+Next time, don't follow the ball. Follow the big man who comes out to set the pick. That's where it starts.
 @ Strike zone
-Balls and strikes. It sounds backward, but it's easy.
-Picture a window over the plate, from the knees up to the chest. Throw it through the window, and it's a strike. Miss the window, and it's a ball, as long as the batter leaves it alone.
-But if he swings and misses, it's a strike, wherever it was. His own fault.
-Three strikes, and he sits down. Four balls, and he gets a free walk to first base.
+Balls and strikes decide who wins the battle between the pitcher and the batter. It's simpler than it sounds.
+-
+Picture a window over home plate. It's as wide as the plate, and goes from the batter's knees up to his chest.
+~.35 If the pitch goes through the window, it's a strike. If it misses, and he doesn't swing, it's a ball.
+-
+But if he swings and misses, it's a strike, wherever the pitch was.
+~.5 That's why pitchers throw just outside the window. They want him to chase a bad one.
+-
+Now we count. Three strikes, and the batter is out. Four balls, and he walks to first base for free.
+~.5 Here he has three balls. Then he takes a third strike, and he's out.
+-
+When you hear three and two, that's three balls and two strikes. A full count. The next pitch can settle it, either way.
 @ On-base percentage (OBP)
-Here's the number that changed baseball. And it's about doing nothing.
-Ten times at bat. Three hits, one walk, six outs.
-The old number, batting average, acts like the walk never happened. Three out of nine. Three thirty-three.
-But the walk put him on base! Count it, and it's four out of ten. Four hundred. Teams that noticed this got good players cheap.
+On-base percentage answers one question: how often does a batter get on base, any way he can?
+-
+Here are ten trips to the plate. Three hits, one walk, and six outs.
+~.6 A walk means the pitcher missed the zone four times. So the batter goes to first base for free.
+-
+The old number is batting average. It leaves the walk out, as if it never happened.
+~.3 So it counts three hits in nine tries. That's {.333|three thirty-three}. Good, but not the whole story.
+-
+On-base percentage counts the walk. He got on base four times in ten trips. That's {.400|four hundred}.
+~.6 A man on base can score, and it doesn't matter how he got there.
+-
+In baseball, outs are what you run out of. Players who don't make outs win games, even when they aren't stars.
 @ Offside (hockey)
-Why did the whistle just blow? Probably this.
-See the blue line? Think of it as a front door. The puck has to go in first.
-If a player gets in ahead of the puck, that's rude. Whistle. Offside.
-But once the puck's through, come on in, everybody. That's why they sometimes hover at the door and wait.
+Offside in hockey is one simple rule: the puck goes in first.
+-
+See the thick blue line? Everything to the right of it is the attacking zone, with the goal at the end.
+~.35 Think of the line as a door. Here, the puck goes through first, and the players follow. That's onside. Play goes on.
+-
+Now one attacker is in a hurry. He goes through the door before the puck does.
+~.55 Whistle. That's offside. Play stops, and starts again with a face-off outside the zone.
+-
+Once the puck is in, everybody can come in. But if the puck comes back out, they all have to come out too.
+~.6 That's why players hit the brakes at the blue line, and wait. They're letting the puck go first.
+-
+Without this rule, somebody could stand in front of the goal all night, and wait for a long pass.
 @ Power play
-A power play is hockey's version of the time-out chair.
-Normally it's five against five, plus a goalie on each side.
-Trip somebody, and you go sit in a box for two minutes. Your friends have to manage without you.
-So it's five against four. Loads of room, loads of shots. And still, only about one in five ends in a goal.
+A power play is when one hockey team has more players on the ice than the other. It's the best time to score.
+-
+Normally, it's even. Five skaters on each side, plus a goalie.
+-
+Then somebody breaks a rule. He trips a player, or hits him with his stick.
+~.3 He has to sit in the penalty box for two minutes, and his team can't replace him. So now it's five against four.
+-
+With one defender missing, somebody is always open. The team with five passes the puck around until it finds him.
+~.5 Still, only about one power play in five ends in a goal. And if they score, the man in the box gets to come out early.
+-
+So penalties are expensive. A team that takes five in one night gives away about one goal.
 @ Offside
-Offside. People have been arguing about it in pubs forever. Let's settle it.
-Freeze the picture the second the ball is kicked. Now look for the second-to-last defender. The goalie's usually the very last.
-If the striker's closer to the goal than that defender, and in front of the ball, that's a head start. Offside.
-Level is fine. And running past after the kick is fine. It's only about that one frozen moment.
+Offside stops an attacker from waiting next to the goal for an easy ball. Here's how to see it.
+-
+Blue is attacking, toward the goal on the right. Red is defending. The pale one is the goalie.
+~.4 Find the second-to-last defender. The goalie is usually the last. Now draw a line through that defender. That's the dashed line.
+-
+Freeze the picture at the moment of the pass. The attacker is past the line, and ahead of the ball.
+~.5 That's offside. If he scores, it doesn't count, and the other team gets the ball.
+-
+This time, he's level with the line when the ball is kicked. Level is fine.
+~.35 Then he runs. By the time he gets the ball, he can be far ahead. Only the moment of the pass counts.
+-
+That's why fans argue about it so much. It's one frozen instant, and sometimes it comes down to a shoulder.
 @ Expected goals (xG)
-Your team lost one-nil, and you swear they were better. This number can back you up.
-Not every shot's the same. A penalty goes in nearly eight times out of ten. A hit-and-hope from way out there? About three in a hundred.
-So give every shot its odds, then add them all up. That's expected goals.
-One point six against a half. They should have won. They didn't. That's soccer. But over a whole season, it usually evens out.
+Expected goals, or {xG|x G}, tells you how many goals a team's chances were really worth.
+-
+Not every shot is equal. The big circle is a penalty. It goes in almost eight times out of ten.
+~.6 The small circle is a shot from far out. That one goes in about five times in a hundred.
+-
+So give every shot its chance, based on thousands of similar shots from the past.
+~.35 Then add them all up. Here it comes to {1.6|one point six}. With these chances, a normal team scores one or two goals.
+-
+The other team's chances were worth only half a goal. But look at the score. {0-1|Zero to one}. The team with the better chances lost!
+~.6 That happens. One lucky shot can decide a game. That's soccer.
+-
+Over a whole season, luck evens out, and teams with better chances usually finish higher. So {xG|x G} shows who's really playing well.
 @ Relegation
-Imagine if the worst team in the NFL got kicked out of the NFL. In soccer, that's real.
-The leagues sit on top of each other, like floors in a building.
-When the season ends, the bottom teams get sent downstairs. In England, it's three of them.
-And the best from downstairs move up. So even the teams at the bottom are fighting for their lives until the last day.
+In most soccer leagues around the world, coming last has a price. The worst teams get sent down. That's relegation.
+-
+The leagues are stacked, like floors in a building. The best teams play on the top floor.
+~.6 Right below is the second league. And there are more floors under that one.
+-
+When the season ends, the teams at the bottom move down a floor. In England's top league, it's three of them.
+~.6 That hurts. Less TV money, fewer fans, and the best players often leave.
+-
+But it works the other way too. The best teams from below move up, and take their places. That's promotion.
+~.6 So a small club can climb, floor by floor, if it keeps winning.
+-
+That's why the last day is exciting at both ends. One team plays for the trophy, and another plays to stay up.
 @ Game (tennis)
-Fifteen, thirty, forty. Who came up with that? Never mind. Here's how it works.
-Win a point, you're on fifteen. Another, thirty. Another, forty. One more, and the game's yours.
-If you're both on forty, it's called deuce. Now you've got to win two in a row. And yes, that can take a while.
-Win six games, by two, and you've got a set. Win two sets, and most of the time, that's the match. Go shake hands.
+Tennis has the strangest scoring in sports. But it's only three steps: points make games, games make sets, and sets make the match.
+-
+Start with the points. You don't count one, two, three. You count {15, 30, 40|fifteen, thirty, forty}.
+~.62 Win one more after {40|forty}, and you win the game.
+-
+What if both players reach {40|forty}? That's called deuce. Now you have to win two points in a row.
+~.4 Win the first one, and you have the advantage. Lose the next, and you're back at deuce. This can go on for a while.
+-
+Now the games. Win six of them, and be two ahead, and you've won a set.
+~.55 Win two sets, and you've usually won the match. Here, player A wins two sets to one.
+-
+At the four biggest tournaments, the men need three sets. That's why those matches can last five hours.
 @ Break of serve
-If you only watch for one thing in tennis, watch for this.
-Serving's a huge advantage. On the men's tour, they win about four out of five games when they serve.
-So when the other player wins one of those games, it's a big deal. That's a break.
-And if nobody breaks back, that one game decides the whole set. Six-four. Done.
+If you only watch one thing in tennis, watch this. A break is when you win a game while the other player is serving.
+-
+Serving is a big advantage. You hit first, as hard as you like, and the other player has to react.
+~.5 On the men's tour, the server wins about four games out of five.
+-
+The players take turns serving, one game each. Follow the boxes. A serves, and wins. B serves, and wins. And so on.
+~.72 Then A wins a game on B's serve. That's the break. Now A is ahead, {5-3|five to three}.
+-
+From here, A only has to do the normal thing, and keep winning on serve.
+~.4 B wins one more, and A wins the last one. {6-4|Six to four}. One break decided the whole set.
+-
+So don't worry when your player loses games on the other one's serve. That's normal. Worry when his own serve gets broken.
 @ Par
-Golf's the game where you want the smallest number. Here's the code.
-Every hole has a par. That's how many shots a really good player should need. Three, four or five.
-One better is a birdie. Two better, an eagle. One worse, a bogey. And yes, somebody clearly loved birds.
-So at the end of the day, four under beats one under. Lowest score wins.
+In golf, the lowest score wins. And par is the number that everybody is measured against.
+-
+Par is how many shots an expert should need for a hole. This one is a par 4. Short holes are par 3, long ones are par 5.
+~.25 One long shot. A second one onto the green, the smooth part around the flag. Then two putts. That's four.
+-
+Beat par, and your score gets a bird's name. One shot fewer is a birdie. Two fewer is an eagle.
+~.45 One shot more is a bogey. Two more is a double bogey.
+-
+At the end of the round, you add it all up. Player A is 4 under par, so four shots better than expected.
+~.6 Player B is 1 under. Player C is 2 over. So A wins, because the lowest score wins.
+-
+So in golf, a minus sign is good news. The bigger the minus, the better.
 @ The cut
-Golf has its own version of getting voted off the island.
-On Thursday, more than a hundred players tee off, all dreaming about Sunday.
-Friday night, a line gets drawn. At most big American tournaments, the best sixty-five and ties get to stay.
-Everybody else packs up and goes home. So that little putt on Friday afternoon? It might be the most nervous one all week.
+Most big golf tournaments last four days. But about half the players go home after two. That's the cut.
+-
+On Thursday, well over a hundred players start. Each dot is one of them.
+~.65 Everybody plays two rounds, on Thursday and Friday. That's 36 holes to prove yourself.
+-
+On Friday night, a line is drawn through the list. The best scores are above it, and the rest are below.
+~.6 At most events on the American tour, the best 65 stay. Anybody tied with number 65 stays too.
+-
+The players below the line pack their bags. Most of them win no prize money that week.
+~.6 The others play on Saturday and Sunday, for the trophy and the big checks.
+-
+So that little putt late on Friday matters more than it looks. It can be the difference between a payday and a flight home.
 @ Strokes gained
-How do you tell if a golfer is good at putting, or just lucky? Like this.
-From eight feet away, the pros need one and a half putts on average. Sometimes one, sometimes two.
-So if you sink it in one, you just beat them by half a shot. Take two, and you lost half a shot.
-Do that for every shot, all day long, and you can see exactly where somebody's winning. Or where it's all going wrong.
+Strokes gained tells you which part of a golfer's game is winning shots, and which part is losing them.
+-
+The ball is eight feet from the hole. How many putts does a top player need from there? On average, one and a half.
+~.6 That comes from thousands of real putts. Sometimes it takes one, and sometimes two.
+-
+So if you make it in one, you beat the average by half a shot. That's {+0.5|plus a half}.
+~.55 If you need two, you lost half a shot. {−0.5|Minus a half}.
+-
+Do that for every shot, all day long, and add it up by type.
+~.4 This player gained the most on approach shots, the long ones to the green. And he lost half a shot with the putter.
+-
+Just counting putts isn't fair. If you hit it close, you need fewer putts anyway. Strokes gained looks at where the ball was.
 @ Ten-point must system
-The fight's over, nobody got knocked out, and now three people with pencils decide. How?
-They score each round on its own. The better fighter gets ten. The other one gets nine, or less if it was ugly.
-Three rounds, add it up. Twenty-nine to twenty-eight just means you won two rounds and lost one.
-Then it's a vote. Two out of three judges is enough. If they don't agree, you'll hear the words split decision, and then a lot of booing.
+If nobody gets knocked out, three judges decide the fight. They give points, one round at a time.
+-
+After each round, the judge asks: who was better? That fighter gets 10 points. The other one gets 9.
+~.5 If it was very one-sided, the loser gets 8. The winner must get 10. That's where the name comes from.
+-
+Here's one judge's card after three rounds. Red won the first and the third. Blue won the second.
+~.55 Add it up. 29 for Red, and 28 for Blue. So 29 to 28 just means two rounds against one.
+-
+All three judges do this on their own, and they don't always agree. Two say Red, and one says Blue.
+~.65 Two out of three is enough. Red wins by split decision.
+-
+And when the crowd boos? Often one round was very close, and the judges saw it another way.
 @ Win probability
-Seventy percent to win. So they're going to win, right? Well... not quite.
-Imagine playing tonight's game a hundred times. This team wins about seventy of them.
-But that leaves thirty where they lose. And tonight might be one of those.
-So don't judge it on one game. Take all the seventy percent calls together. If about seven in ten came true, it's a good forecast.
+A team has a 70% chance to win. That sounds like a sure thing. It isn't. Here's what it really means.
+-
+Imagine playing tonight's game 100 times. Each dot is one of those games. The light ones are wins, and the red ones are losses.
+~.65 The team wins about 70 of them. That's what 70% means.
+-
+Now look only at the red ones. Those are 30 games where the favorite loses.
+Tonight gets played once, and it could be any dot. So when a 70% favorite loses, nothing strange happened.
+-
+How do you know if the number was any good? Not from one game.
+~.3 Take all the games where somebody said 70%, and put them together. If about 70 in 100 were won, the forecast was honest.
+-
+Read it like a weather report. With a 30% chance of rain, you might still take an umbrella.
 @ Elo rating
-This one came from chess, and it might be the neatest idea in sports.
-Everybody carries a number. If I'm a hundred points better than you, I should win about sixty-four times in a hundred.
-When we play, the winner takes points from the loser. Beat somebody you should beat, you get a few. Pull off an upset, you get a pile.
-Keep playing, and everybody drifts to where they belong.
+An Elo rating is one number for how good a team is. It goes up when you win, and down when you lose.
+-
+Team A has {1,600|sixteen hundred} points, and team B has {1,500|fifteen hundred}. What counts is the gap.
+~.5 100 points means that A should win about 64 times out of 100. With no gap, it's a coin flip.
+-
+But today, B wins. That's an upset, so 20 points move from A to B.
+~.6 If A had won, it would have gained only about 11, because everybody expected it. Surprises count more.
+-
+After every game, the numbers move a little. Good teams drift up, and weak ones drift down.
+~.6 By the end of the season, every team sits about where it belongs.
+-
+It was invented for chess, by a man named Arpad Elo. Today it's used for football, soccer, tennis and a lot more.
 @ Regression to the mean
-Every April, somebody's having the season of his life. By August... not so much.
-After two weeks, a few players look like superheroes.
-Some of that is talent. And some of it's just luck, balls bouncing the right way. Talent sticks around. Luck doesn't.
-So by the end, most of them slide back toward normal. Nobody broke them. That's just how luck works.
+Every season, somebody starts like a superstar. By the end, he's just good. Here's why.
+-
+Each dot is a player after two weeks. The dashed line is average. The gold dots are the hot starters, far above the rest.
+~.75 The headlines say they've changed their game. Maybe. But wait.
+-
+A hot start is skill plus luck. The ball bounced the right way, and a few lucky ones dropped in.
+~.5 Skill stays. Luck doesn't. Next month, the lucky bounces go to somebody else.
+-
+So look at the end of the season. The gold dots have slid back toward the line.
+~.6 They didn't get worse. The extra luck is gone, and what's left is their real level.
+-
+It works the other way too. A terrible start usually gets better. So don't fall in love after two weeks, and don't give up.
 @ Home edge
-Does home field really matter? Yep. Just less than you'd think.
-In the big American leagues, the home team wins about fifty-four games out of a hundred. Better than a coin flip, but not by much.
-No long flight. Your own bed. Your own crowd yelling. And referees, who are human, and hear that crowd too.
-So in here, the home team starts with a tiny head start. After that, the better team usually decides the rest.
+Does playing at home really help? Yes. But less than most people think.
+-
+Take 100 games in the big American leagues. The home team wins about 54, and the visitors win 46.
+~.6 The dashed line in the middle is a coin flip. So being at home is worth a little, not a lot.
+-
+Why does it help at all? No long trip, and a night in your own bed. A loud crowd on your side.
+~.4 A place you know, down to every corner. And referees are human. With a crowd shouting at them, close calls can tip your way.
+-
+So this lab gives the home team a small head start, a few points, before it works out who should win.
+~.6 After that, the better team decides. A bad team at home is still a bad team.
+-
+When two teams are equal, home can tip it. When they aren't, it usually can't.
 @ Moneyline
-Minus one-fifty. Plus two hundred. Looks like a secret code. Let's crack it.
-Minus means favorite. Minus one-fifty: you'd have to risk a hundred and fifty to win a hundred.
-Plus means underdog. Plus two hundred: risk a hundred, and you'd win two hundred.
-And hiding in there is a chance. Sixty percent for the first one, about a third for the other. That chance is the part we care about here.
+{−150 and +200|Minus one fifty, and plus two hundred}. These odds look like a secret code. Here's how to read them.
+-
+Minus means favorite. It tells you how much you'd have to risk to win $100.
+~.35 So {−150|minus one fifty} means: risk $150 to win $100. The favorite pays less than you put in, because it's more likely to win.
+-
+Plus means underdog. It tells you how much you'd win if you risked $100.
+~.35 So {+200|plus two hundred} means: risk $100 to win $200. It pays more, because it probably won't happen.
+-
+Behind each price is a chance. {−150|Minus one fifty} is 60%. {+200|Plus two hundred} is about 33%.
+~.65 Add up both sides of a real game, and you always get more than 100%. The extra is the bookmaker's cut.
+-
+We only use odds for that hidden chance. It's a quick way to see what thousands of people expect.
 @ Pythagorean expectation
-Ten wins, six losses. Good team? Let's look a little closer.
-They won ten games, each by a single point. Phew. And they lost six, each one by twenty. Ouch.
-Add that up, and they're a hundred and ten points behind. That's not a good team. That's a lucky one.
-So we ask: how many games should they have won with those points? About six. The other four were luck, and luck runs out.
+A team's record can lie. This number checks if the wins were earned, or lucky.
+-
+This team has ten wins and six losses. Looks good, right? Now look at the bars, one for each game.
+~.6 The small green ones are wins, all by a single point. The red ones are losses, and every one of them is by 20.
+-
+Add up all the points. Ten ahead in the wins, and 120 behind in the losses.
+~.55 That makes 110 points behind for the season. Good teams don't look like that.
+-
+So we ask: how many games does a team usually win with points like these? About six, not ten.
+~.6 The other four were mostly luck. And luck in close games doesn't last.
+-
+So this number shows you which teams are better than their record, and which ones are worse.
+The odd name? The first version squared the points, like the rule for triangles you learned in school.
 @ Simulation
-How can a computer know who's making the playoffs? It doesn't. It plays pretend.
-It plays out the rest of the season. Every game's a coin toss, but a bent coin, because some teams are better.
-Then it goes back to today and plays the whole thing again. And again. Thousands of times.
-If a team got in eight thousand two hundred times out of ten thousand, that's an eighty-two percent chance. No crystal ball needed.
+How can a computer know who'll make the playoffs? It can't. So it plays the season, again and again.
+-
+It starts today, and plays every game that's left. Each one is a coin toss, but a loaded coin, because some teams are better.
+~.5 The line goes up with a win, and down with a loss. This time, the team ends above the dashed line. It's in the playoffs.
+-
+But that's only one way it could go. So it goes back to today, and plays everything again. Another line.
+~.3 And again, thousands of times. The green lines make it. The red ones don't.
+-
+Then it just counts. In 10,000 seasons, the team got in 8,200 times.
+~.55 So its chance is 82%. No magic. Just counting.
+-
+Tomorrow, when real games have been played, it starts over from there. That's why the number moves every day.
 @ Brownian-motion model
-Up six. Can you relax yet? Depends on the clock.
-A lead wanders. Up two, down one, up five. Like a dog on a long leash.
-The more time's left, the further it can wander. Up six at halftime of an NBA game? You'll win about three times out of four.
-Up six with two minutes left? Now the leash is short. That's about ninety-nine out of a hundred. Okay, now you can relax. A little.
+Your team is up six. Can you relax yet? That depends on one thing: how much time is left.
+-
+This line is the lead during a game. Above the middle, your team is ahead. Below it, behind.
+~.5 See how it wanders? Up two, down one, up five. Nobody plans it. It's like a dog out for a walk.
+~.8 Scientists call that Brownian motion. It's how tiny grains drift around in water.
+-
+Now it's halftime of an NBA game, and you're up six. From here, the lead can still wander a long way.
+~.6 The green lines are games you win, and the red ones are games you lose. You win about 75% of them.
+-
+Same six points, but now there are two minutes left. There's hardly any time to wander.
+~.5 Now you win about 90% of the time. The other 10% are the wild finishes you never forget.
+-
+So a lead isn't just points. It's points and time together. That's how the live chances on this site work.
 @ Sample size
-Five and oh! They're unstoppable! Or... are they?
-Take a perfectly average team. By pure luck, it'll win its first five games about once in thirty-two tries.
-And in a league with thirty-two teams, that means almost every year, somebody average looks amazing.
-Twenty games tell you a lot more than five. So give it a few weeks before you buy the T-shirt.
+Five wins, no losses! Is that team great? Maybe. Or maybe it's just lucky. It depends on how much you've seen.
+-
+Flip a coin five times. Getting five heads in a row sounds special. But it happens about once in 32 tries.
+~.6 An average team is like that coin. By luck alone, it starts {5-0|five and oh} about once in 32 seasons.
+-
+Now picture a league with 32 average teams. You'd still expect one of them to start {5-0|five and oh}.
+So in most years, some ordinary team looks amazing for a few weeks.
+-
+The red hill is what you know after five games. It's wide. The truth could be almost anywhere.
+~.5 The green one is after 20 games. It's narrow. Now you really know something.
+-
+So give it a few weeks before you buy the T-shirt.
 @ Calibration
-Anybody can make predictions. Here's how you catch the fakers.
-Take every game they called sixty percent. Did that team win about sixty times out of a hundred?
-Now do it for seventy, eighty, ninety. If the dots sit on the line, they're telling you the truth.
-We do this to ourselves, every day, out in the open. It's under How it works. Go check on us.
+Anybody can make predictions. Calibration is how you check if they're any good.
+-
+Take every game where the forecast said 60%. Now count. How often did that team really win?
+~.5 If it's about 60 times out of 100, the forecast was honest. That's one dot on this chart.
+-
+Do the same for 70%, for 80%, and for 90%. Each one gets its own dot.
+~.6 When the dots sit on the dashed line, the chances mean what they say.
+-
+What if they don't? Dots below the line mean it was too sure. It said 80%, but they only won 65 times in 100.
+Dots above the line mean it wasn't sure enough.
+-
+This lab checks itself like that every day, in public. Look under How it works. If we get it wrong, you'll see it.

@@ -1,157 +1,418 @@
-# What the narrator says in each explainer film, the way a person explains it to a friend. "@ Word", then the opening and one line for each of
-# the three drawings. The captions on the screen stay short and exact; this is the spoken side. Numbers must agree with the drawing.
+# What Eric says in each explainer film. He explains: what the thing is, what every part of the picture means, how it works step by step, and
+# why it matters. "@ Word" starts a film. One line is one caption, on the screen while he says it. "-" goes on to the next scene: the opening,
+# the three drawings, and why it matters. "~.5 " in front of a caption: the drawing is half done when it starts. {-150|minus one fifty}: on the
+# screen, and as he says it; plain figures are turned into words by pipeline/voice/studio.cjs. Numbers must agree with the drawing.
 @ Inflation
-Ever feel like your money doesn't go as far as it used to? That's inflation.
-It's when almost everything gets pricier at once. Not just eggs. Eggs, rent, haircuts, gas, all creeping up together.
-Say it's three percent a year. Doesn't sound like much, right? But give it ten years, and your hundred-dollar grocery trip costs a hundred and thirty-four.
-Flip it around: a hundred-dollar bill you hide under the mattress buys only about seventy-four dollars' worth of stuff ten years from now.
+Inflation means prices are going up. Not just one price. Almost all of them, a little at a time.
+-
+Each bar is something people pay for: bread, rent, a bus ride, shoes, a haircut.
+~.42 If only bread costs more, that isn't inflation. That's just bread.
+~.5 But when the whole row climbs together, like this, your money buys less everywhere. That's inflation.
+-
+To measure it, fill one basket with what a family buys, and check its price every year.
+~.05 Say it costs $100, and prices rise 3% a year. Next year, it costs {$103|a hundred and three}.
+~.32 Each rise sits on top of the last. So after ten years, you pay {$134|a hundred and thirty-four} for the very same things.
+-
+Now turn it around. Leave a {$100|hundred-dollar} bill in a drawer for ten years.
+~.12 It still says {$100|a hundred}. But everything costs more, so it only buys what $74 buys today.
+-
+Why care? If your pay rises 3% and prices rise 3%, you're standing still.
+If prices rise faster than your pay, you're falling behind.
 @ Gross domestic product (GDP)
-You hear about GDP on the news all the time. So what is it, really?
-Think of a country as one giant shop. GDP is everything it rang up in a year. Every haircut, every car, every cup of coffee.
-In America, about two thirds of that is just people like you and me buying things. Businesses and the government make up most of the rest.
-And things made abroad don't count. Buy a phone built in another country, and that part goes on their till, not ours.
+GDP is one number for a whole economy. It adds up everything a country makes and sells in a year.
+-
+Think of America as one giant shop, and GDP as everything it rang up. This tower is the bill, split by who paid.
+~.35 The big block at the bottom is households. The gold one is companies. The green one is the government.
+-
+Households pay for about 68 of every 100 dollars. That's you and me, buying food, haircuts and cars.
+Companies pay for about 18, mostly machines and buildings. The government pays for about 17, like roads, schools and defense.
+-
+That's more than 100. Why? Because some of what we buy was made in other countries.
+~.1 So we take imports off, and add what we sell abroad. The red strip is the difference, about 3%.
+-
+When GDP grows, there's usually more work and more income. When it shrinks for months, that's a recession.
+What it doesn't tell you is who gets the money.
 @ Yield curve
-This one sounds scary. It isn't. It's just a picture of what borrowing costs.
-Lend the government money for three months, and it pays you a little interest. Lend it for thirty years, and it pays you something else. Line those up, and that's the curve.
-Usually it goes up. Makes sense: if I'm giving you my money for thirty years, I want more for the wait.
-Now and then it flips, and short loans pay more than long ones. It's an odd sign, and it showed up before most American recessions since the sixties.
+The yield curve is a picture of what the government pays to borrow money. And it can hint at trouble ahead.
+-
+When you buy a government bond, you lend it money, and it pays you interest. That interest is called the yield.
+~.12 Go from left to right. On the left are loans of three months. On the right, loans of thirty years.
+~.5 The higher the line, the more interest that loan pays.
+-
+Most of the time, the line goes up, like this. Short loans pay less, and long loans pay more.
+That makes sense. If your money is gone for thirty years, you want more for the wait.
+-
+Now and then it flips, and short loans pay more than long ones. That's called an inverted yield curve.
+~.6 It often means investors expect a weaker economy later. It came before most US recessions since the 1960s.
+-
+It isn't a crystal ball. The recession can take a year or more to come, and sometimes it doesn't.
+But when the line flips, it's worth paying attention.
 @ Supply and demand
-Who decides what a thing costs? Nobody, really. It's a tug of war.
-When lemonade is cheap, everybody wants some. When it's expensive, everybody wants to sell some.
-Somewhere in the middle, buyers and sellers shake hands. That spot is the price.
-Then a heat wave hits. Suddenly the whole street wants lemonade, and the handshake moves up. Same lemons, higher price.
+Why does a thing cost what it costs? Because two groups pull on the price: the people who buy, and the people who sell.
+-
+Picture a lemonade stand. Higher on this chart means a higher price. Further right means more cups.
+~.2 The blue line is the buyers. It slopes down: when lemonade is cheap, they want a lot. When it's expensive, they want little.
+~.5 The gold line is the sellers. It goes the other way: the higher the price, the more they want to sell.
+-
+The lines cross in one place. There, buyers want exactly as many cups as sellers want to sell.
+That's the price, here 10. Ask for more, and cups are left over. Ask for less, and you run out.
+-
+Now a heat wave hits, and everybody is thirsty. At every price, people want more, so the buyers' line moves up.
+~.6 The crossing moves up with it. More cups get sold, and the price goes from 10 to 13. Same lemons, higher price.
+-
+It works for gas, rent and paychecks too. When a price changes, ask: did the buyers change, or the sellers?
 @ Compounding
-Here's the closest thing to magic in money, and it's just patience.
-You put money away, and it earns a little. Next year, the little bit you earned starts earning too. Money making money, making money.
-Take a thousand dollars at seven percent. If you spend the gains every year, forty years later you've made it to thirty-eight hundred. Not bad.
-But if you never touch the gains? Almost fifteen thousand. Same thousand, same forty years. And most of it shows up right at the end.
+Compounding means your money earns money, and then that money earns money too.
+-
+Say you put $1,000 away, and it grows 7% a year. After one year, you've made $70.
+~.3 If you leave the $70 in, next year you earn 7% on the bigger amount. So you make a little more, about $75.
+~.6 Every year, what's growing is bigger. That's why the line starts to bend upward.
+-
+First, see what happens if you take the $70 out every year, and spend it.
+~.15 The gold line goes up by the same step each time. After 40 years, it adds up to {$3,800|thirty-eight hundred dollars}.
+-
+Now leave everything in. For years, the two lines stay close together. It feels like nothing is happening.
+~.42 Then it takes off. Same $1,000, same 7%, same 40 years, but now it's almost $15,000. Most of that comes near the end.
+-
+That's why starting early matters so much. It can work against you too: a credit card you don't pay off grows the same way.
 @ Recession
-What's a recession? Picture the whole economy catching a bad cold.
-Most years it grows a bit. A few more jobs, a few more sales.
-In a recession, that goes backward for months. People buy less, so shops earn less, so they hire less. And round it goes.
-The good news: it passes. Since nineteen forty-five, they've lasted about ten months in America. The good years in between last much longer.
+A recession is when a whole economy shrinks for months. Not just one company, or one town.
+-
+The line is output, everything people make and sell. In most years, it climbs a little.
+~.45 Shops sell a bit more, companies hire a few more people, and pay creeps up. Small bumps are normal.
+-
+Then something breaks. It could be a bank crisis, a jump in oil prices, or a pandemic. People get nervous, and spend less.
+~.4 So shops earn less, and companies cut jobs. People without jobs spend even less, and round it goes. That's the red part.
+-
+But it ends. Interest rates usually come down, people start buying again, and hiring picks up.
+~.45 Since 1945, recessions in America have lasted about ten months on average. The growth in between lasted several years.
+-
+So a recession hurts, but it isn't forever. What helps is having some savings before it starts.
 @ Diversification
-Your grandmother was right: don't put all your eggs in one basket.
-Buy just one company, and you're riding a roller coaster with no seat belt. One bad headline, and down you go.
-Buy a whole bunch of different ones, and when some drop, others climb. The bumps start to cancel out.
-You can still have a bad year. But your savings no longer hang on one single company. That's all diversification means.
+Diversification means not putting all your money in one place. It's the old rule about eggs and baskets.
+-
+This is one company's stock. Look how it jumps. One bad headline, and it falls hard.
+~.55 If all your savings were in here, one company's bad year would be your bad year.
+-
+Now we add more companies, one line for each. They don't all move together.
+~.4 When people stay home, airlines lose, and streaming services win. One has a bad month, while another has a great one.
+-
+The white line is the average of all eight. That's what you'd feel if you owned a bit of each.
+~.45 It still goes up and down. But the big jumps are gone, because some fall while others rise.
+-
+It can't protect you from everything. In a crash, almost everything falls at once.
+But no single company can sink you. That's the whole point.
 @ Volatility
-Volatility is a fancy word for a bumpy ride.
-It doesn't tell you if a price goes up or down. Only how much it jerks around on the way.
-Look at these two. Same start, same finish. But one is a quiet Sunday drive, and the other one spills your coffee.
-And the bumpier the road, the harder it is to know where you'll end up. Could be great. Could be awful.
+Volatility is how bumpy a price is. Not if it goes up or down, but how much it jumps around on the way.
+-
+Here are two investments. One is calm, and moves a little each day.
+~.4 The red one is wild. It's up, it's down, it's way up, and then it drops. That's high volatility.
+-
+But look where they end. Same start, same finish. If you checked once a year, you couldn't tell them apart.
+If you watched every day, the red one would have cost you some sleep. And if you'd had to sell on a bad day, real money.
+-
+Now look ahead. The narrow fan shows where the calm one could go next. The wide fan is the wild one.
+~.65 Wider doesn't mean worse. It means less certain. It could end much higher, or much lower.
+-
+So before you buy, ask two questions. How much could it earn? And could I sit through the bumps?
 @ Drawdown
-If you've ever checked your savings and felt sick, you've met a drawdown.
-It's how far you've fallen from your best moment. From the top of the hill to the bottom of the ditch.
-And here's the cruel part. Lose half, and you don't need to gain half back. You need to double what's left.
-So before you buy anything, don't just ask how much it makes in a good year. Ask how deep the ditch has been.
+A drawdown is how far something has fallen from its highest point. It answers the question: how bad did it get?
+-
+Follow the line. Your savings climb to $100, and you feel great. That's the peak.
+~.4 Then things go wrong, and you're down to $50. From the peak to the bottom, that's a drawdown of 50%.
+-
+Here's what surprises people. You lost 50%. So do you need to gain 50% to get back?
+~.3 No. Half of $50 is only $25. To get from $50 back to $100, you have to double it. That's a gain of 100%.
+-
+The deeper the hole, the harder the climb. Lose 10%, and you need about 11% to get even. Lose 80%, and you need 400%.
+-
+That's why careful investors ask about the worst fall, not just the average year.
+Ask yourself: if this dropped by half, would I hold on, or would I sell?
 @ Bond yield
-Why do bonds lose value when interest rates go up? Let's make it simple.
-You lend a thousand dollars for ten years, and you get forty a year. Four percent. You're happy.
-Next month, the new ones pay sixty a year. So who's going to buy yours for a thousand? Nobody.
-Unless you knock the price down, to around eight hundred and fifty. It's a seesaw: rates go up, old bonds go down.
+When interest rates go up, old bonds lose value. It sounds strange, but it's just a seesaw.
+-
+A bond is a loan you make. You lend $1,000 for ten years, and you get $40 every year. That never changes.
+$40 on $1,000 is 4%. That's the yield: what you earn in a year, compared with the price.
+-
+Next month, interest rates go up, and new bonds pay $60 a year. Yours still pays $40.
+~.42 Now you want to sell. But nobody gives you $1,000 for $40 a year, when the same money gets them $60.
+-
+So you have to drop the price, to about $853. Now the buyer earns as much as on a new bond, 6% a year.
+~.65 That's the seesaw. Yields go up, prices go down. Yields go down, and old bonds are worth more.
+-
+If you keep your bond to the end, you still get your $1,000 back, as long as the borrower can pay.
+The loss only bites if you have to sell early.
 @ Greenhouse effect
-Ever get into a car that's been sitting in the sun? Then you already get this one.
-Sunlight comes in through the air and warms the ground. Easy.
-The ground wants to send that heat back out. But certain gases catch some of it and toss it back down, like a blanket.
-We need that blanket. Without it, we'd be about sixty degrees Fahrenheit colder. But make it thicker, and it keeps getting warmer.
+The greenhouse effect is how the air keeps our planet warm. Without it, the Earth would be frozen.
+-
+Start with the sun. Its light comes through the air, like light through a window.
+~.45 It hits the ground, and the ground warms up. You can feel it in a parking lot in July.
+-
+Warm ground sends heat back up. Those are the wavy red lines. Some of it escapes into space.
+~.45 But gases like water vapor and carbon dioxide catch part of that heat, and send it back down. Like a blanket.
+-
+We need that blanket. It keeps the Earth about {33 °C (59 °F)|thirty-three degrees Celsius, or fifty-nine Fahrenheit,} warmer.
+~.2 The trouble starts when we burn coal, oil and natural gas. That adds more carbon dioxide, so the blanket gets thicker, and less heat escapes.
+-
+So the greenhouse effect isn't bad. Too much of it is. And part of what we add today stays up there for centuries.
 @ El Niño
-El Niño. Everybody blames it for the weather. Here's what's going on.
-Out in the Pacific, steady winds usually push the warm water over to one side, toward Asia. Like blowing on a bowl of soup.
-Some years, the wind gets lazy, and all that warm water sloshes back toward South America.
-And rain follows warm water. So Peru floods, Indonesia and Australia dry out, and the whole world runs a little hotter.
+El Niño is a change in the Pacific Ocean that shifts the weather around the world. It comes back every few years.
+-
+On the left is Australia. On the right is Peru. Normally, strong winds blow from right to left across the ocean.
+They push the warm water over to the left, so it piles up there. Warm water makes clouds, and clouds make rain.
+-
+In some years, those winds get weak. See how the arrows shrink?
+~.3 Nothing holds the warm water back anymore, so it slides across the ocean, toward South America. That's El Niño.
+-
+The rain moves with the warm water. So Peru can get floods, while Indonesia and Australia can get drought and fires.
+All that warm water also heats the air. That's why El Niño years are often among the hottest ever measured.
+-
+Why care? It moves harvests, food prices and storms. And scientists can often see it coming months ahead.
 @ Yield gap
-Two farms, same size, same corn. One grows several times more. Why?
-Take a field about the size of two football fields. In much of Africa south of the Sahara, it gives around two tons of corn.
-Give that farmer good seed, fertilizer and enough water, and the very same field could give several times that.
-That missing corn is the yield gap. Close it, and you feed a lot more people without cutting down a single tree.
+The yield gap is the difference between what a field grows today, and what it could grow.
+-
+Take one field, about as big as two football fields. That's one hectare. The yield is how much you harvest from it.
+~.4 In much of Africa south of the Sahara, a field like this gives about 2 metric tons of corn. That's the small bar.
+-
+Now give the same farmer better seeds, fertilizer, and water when the plants need it.
+~.45 The same field could give several times more. That's the tall green bar. Same land, same sun.
+-
+Everything between the two bars is the yield gap. It's food that could be there, but isn't.
+~.5 Most farmers know this. What's missing is the money, a good road, or rain at the right time.
+-
+Close the gap, and you feed many more people without cutting down another forest.
 @ Integrated Food Security Phase Classification
-How do you measure something as awful as hunger? Experts use five steps.
-Step one: people have enough. Step five: famine. The higher the step, the worse it is.
-At step three, parents start skipping meals so the kids can eat, or they sell the family's goat. That's when help can't wait.
-Step five is famine. At least one home in five has almost nothing left, and people are dying. That word is never used lightly.
+How do you measure hunger? Experts use a scale with five steps, {the IPC|the I P C}, so that help goes where it's needed most.
+-
+Step one is minimal. People have enough to eat. Step two is stressed. They can eat, but can't pay for much else.
+~.42 Then it gets serious. Step three is crisis. Step four is emergency. And step five is famine.
+-
+From step three on, families need help now. Parents skip meals, so that their children can eat.
+Some sell the goat, or the tools they live from. That gets them through the week, and leaves them with nothing next season.
+-
+Step five is famine. At least one home in five has almost no food, and people are dying of hunger.
+Experts only use that word when the numbers prove it. By then, help is already late.
+-
+So the step to watch is three. Help that comes early costs less, and saves more lives.
 @ Gini index
-How do you put one number on rich and poor? Somebody found a neat trick.
-Put everybody in a line, poorest first, richest last. Then walk down the line and keep adding up what they earn.
-If everyone earned the same, you'd get a perfectly straight line. In real life, it sags, like a hammock.
-The deeper the hammock, the bigger the gap. Zero means we all earn the same. A hundred means one person has it all.
+The Gini index puts one number on how evenly money is shared. Zero is perfectly even. 100 means one person has it all.
+-
+Put everybody in a line, the poorest on the left, the richest on the right. Then walk along, and add up what they earn.
+~.55 If everybody earned the same, the total would grow by the same step each time. You'd get a straight line.
+-
+Real life isn't like that. The first people in line earn little, so the total starts slowly, and jumps at the end.
+~.5 So the line sags, like a hammock. The dashed line is perfectly even. The shaded part in between is the gap.
+-
+The deeper the hammock, the higher the number. Watch it climb when more of the money goes to the richest.
+~.55 Now it's back at 40, close to the United States today. The most equal countries are in the twenties.
+-
+It doesn't tell you if a country is rich or poor, only how the money is split. A poor country can be very equal.
 @ Median
-This trick fools people every single day. Don't let it fool you.
-Nine people sit in a diner. They each earn around fifty thousand. So the average is fifty thousand. Fair enough.
-Then a guy who earns five million walks in for a coffee.
-Suddenly the average is over half a million, and nobody got a raise! The person in the middle still earns the same. That's the median, and it's usually the honest one.
+Average and median sound like the same thing. They aren't, and mixing them up fools people every day.
+-
+Nine people sit in a diner. Each of them earns about $50,000 a year.
+~.5 The average is all their pay added up and shared out. The median is the person in the middle, the white one. Both are $50,000.
+-
+Now the door opens, and in walks somebody who earns $5 million a year.
+~.55 Nobody else got a raise. Nobody's life changed. But watch the two numbers.
+-
+The average jumps to $545,000. That's not what anybody in this room earns.
+~.62 The median hardly moves. The person in the middle still has ordinary pay.
+-
+So when somebody quotes an average income, or an average house price, ask for the median. That's the one in the middle.
 @ Learning curve
-Why do new gadgets start out crazy expensive and end up cheap?
-Same reason your tenth pancake beats your first. The more you make, the better you get at it.
-Solar panels are the champion. Every time the world doubled the number it had ever made, the price dropped by about a fifth.
-Do that ten times, and ninety percent of the price is gone. Hardly anything else gets cheaper that reliably.
+Why do new gadgets start out expensive, and end up cheap? Because people get better at making things by making them.
+-
+Say the first solar panels cost $100 each. Every bar to the right means that twice as many have been made, in total.
+~.4 After one doubling, the price is $80. After the next, $64. Each time, it drops by about a fifth.
+-
+Why? Workers find faster ways. Machines waste less. Factories get bigger, and parts get cheaper.
+~.6 It's like pancakes. Your tenth one beats your first.
+-
+Keep doubling. After ten doublings, that's about a thousand times as many panels, the price is down to $11.
+~.62 That's almost 90% off. Real solar panels have followed this path for nearly fifty years.
+-
+So something that's too expensive today may not stay that way. Batteries are on a path like this too.
 @ Logistic growth
-When something takes off, people think it'll never stop. It always does.
-A new thing starts slow, then everybody's cousin gets one. It doubles, and doubles again.
-But there are only so many kitchens to put a fridge in.
-So the curve bends. Slow, then fast, then flat, like a stretched-out letter S. Cars did it. Phones did it. The internet did it.
+When something takes off, it looks like it'll grow forever. It never does. Here's why.
+-
+A new thing starts slow. Then your neighbor gets one, and your cousin, and everybody talks about it.
+~.5 It doubles, and doubles again. The curve gets steeper and steeper. That's called exponential growth.
+-
+But see the dashed line at the top? That's when everybody already has one.
+A country only has so many kitchens to put a fridge in. The curve can't go through the ceiling.
+-
+So the real curve bends. First it's slow, while few people have one. Then it's fast, while everybody's buying.
+~.6 Then it goes flat, because there's almost nobody left to sell to. It looks like a stretched-out letter S.
+-
+Cars, phones and the internet all did this. So when something shoots up, ask: where's the ceiling, and how close are we?
 @ Neural network
-How does a computer learn? A lot like a kid does: by getting it wrong, a lot.
-Numbers go in one side and get passed along, layer by layer, like a rumor going around a school.
-Every link decides how much to listen to the last one. Some voices get turned up, some get turned down.
-It guesses, it's wrong, it turns the knobs a tiny bit, and tries again. Billions of knobs, over and over, until it gets it right.
+A neural network is a computer program that learns from examples. It's what sits inside today's AI.
+-
+Each dot is a tiny calculator. On the left, a question goes in, turned into numbers. On the right, an answer comes out.
+In between, every dot passes its number on to the next column, like a rumor going through a school.
+-
+But not every line counts the same. The thick lines are loud, and the thin ones are quiet.
+That loudness is called a weight. Everything the network knows is stored in those weights.
+-
+How does it learn? It sees a picture of a cat, and says dog. Wrong. So every weight gets a tiny turn toward the right answer.
+Then it tries the next one. Do that millions of times, with billions of weights, and the right answers start to come out.
+-
+Nobody types in the rules. It finds the patterns by itself. That's why it can do amazing things, and still be wrong and sound sure.
 @ Internally displaced person
-When people run from a war, where do they go? Probably not where you think.
-Picture ten of them. Real people, with bags and kids and a door they may never open again.
-Six of the ten never leave their own country. They end up in the next town, or with a relative.
-The other four cross a border. And most of those stop right next door, hoping to go home soon.
+When war comes, where do people go? Most of them never cross a border.
+-
+Picture everybody who had to run from home, because of war or violence, as just ten people.
+~.5 They have bags, and children, and a door they locked and may never open again.
+-
+The big box is their own country. The small box is everywhere else.
+Six of the ten never leave. They go to the next town, to relatives, or to a camp. They're called internally displaced.
+-
+The other four cross a border. If it isn't safe to go back, they can ask for protection as refugees.
+~.6 Most of them stop right next door, often in a country that's poor itself, and hope to go home soon.
+-
+The word matters. A refugee is protected by international law.
+People who stay inside depend on their own government, even if it's the one they're running from.
 @ Gerrymandering
-Can you win an election with a pencil? Watch this.
-Fifty voters. Thirty like blue, twenty like amber. And there are five seats to win.
-Draw the lines this way, and blue takes every one of them. All five.
-Same people, same votes. Draw them like this, and amber wins three out of five, with fewer votes. That's gerrymandering. The map did the winning.
+Gerrymandering means drawing the voting map so that your side wins. Watch how it's done.
+-
+Here are 50 voters. 30 like blue, and 20 like amber. They'll elect five people, one for each district.
+~.6 If the seats matched the votes, blue would get three, and amber would get two.
+-
+But somebody has to draw the lines. Let's draw them straight across, ten voters in each row.
+~.45 Every row has six blue and four amber. So blue wins all five seats, and amber gets nothing.
+-
+Same people, same votes, new lines. Now most of the blue voters are packed into two districts, and win those easily.
+~.5 In the other three, amber is just ahead. So amber wins three seats out of five, with fewer votes.
+-
+Nobody changed their mind. Only the map changed. That's why it matters so much who gets to draw it.
 @ Herd immunity
-How can a vaccine protect somebody who never got one?
-One sick person walks into a crowd where hardly anybody's protected. It hops from person to person to person.
-Now protect most of that crowd. The bug jumps, and lands on somebody it can't use. Dead end.
-So the baby who's too young for the shot is safer too. For measles, about ninety-five people in a hundred need to be protected.
+How can a vaccine protect somebody who never got one? By leaving the illness nowhere to go.
+-
+The red dot is one sick person. Green dots are vaccinated, and gray ones aren't. Here, hardly anybody is protected.
+~.15 So the illness jumps to the people next to him, and from them to the next. Soon almost everybody has it.
+-
+Now the same crowd, but most people are vaccinated. Again, one person gets sick.
+~.4 The illness tries to jump, and lands on somebody it can't infect. Dead end. It stops almost where it started.
+-
+Look at the gray dots. They still aren't vaccinated. But nobody near them is sick, so they're safer too.
+Those could be newborn babies, or people in cancer treatment who can't get the shot.
+-
+How many people is enough? It depends on the illness. For measles, which spreads very easily, it's about 95 out of 100.
 @ Reproduction number
-Remember hearing about R during the pandemic? It's one simple question.
-If I'm sick, how many people do I pass it on to? That's it. That's R.
-If it's two, I give it to two, they give it to four, then eight. Ten rounds later, that's over a thousand people.
-Get it below one, and every round is smaller than the last, until it just runs out of people. That's the whole game.
+R is the answer to one simple question: if I get sick, how many people do I pass it on to?
+-
+The white dot is the first sick person. He gives it to two others. So here, R is 2.
+~.7 It's an average. Some people infect nobody, and a few infect many.
+-
+Now each of those two infects two more. That makes four. Then eight. Then sixteen.
+~.65 Doubling sounds slow, but it isn't. Ten rounds in, there are more than a thousand new cases in one round.
+-
+Now bring R below 1. Here, ten sick people infect only six or seven others.
+~.45 So every round is smaller than the one before, until the outbreak fades out.
+-
+That's what washing hands, staying home and vaccines are for. They don't have to stop every case. They just have to get R under 1.
 @ Base rate
-Your test comes back positive, and it's right ninety-five percent of the time. Should you panic? Hold on.
-Take a thousand people. Only ten of them are really sick.
-The test finds nearly all ten. But it also gets it wrong for about fifty healthy people.
-So that's sixty scared people, and only ten are sick. When something's rare, most alarms are false ones. That's why doctors test twice.
+Your test is positive, and the test is 95% right. So you're probably sick, right? Not so fast.
+-
+Here are 1,000 people, one dot each. The illness is rare. Only ten of them really have it. Those are the red dots.
+~.7 Now we test everybody. The test is right 95 times out of 100.
+-
+It finds nearly all ten of the sick people. Good.
+~.12 But 990 people are healthy, and for 5% of them, the test is wrong. That's about 50 false alarms, the gold dots.
+-
+So about 60 people get a positive test. Only ten of them are sick.
+If you're one of the 60, your real chance of being ill is about one in six. Not 95%.
+-
+When something is rare, most alarms are false ones. That's why doctors don't panic. They test again.
 @ Normal distribution
-That hump you see in every statistics book? It's just luck, piling up.
-Take lots of little coin flips and add them up. Most of the time you land near the middle. Way out at the edges? Hardly ever.
-About two out of three land close to the average. Ninety-five in a hundred land within two steps of it.
-People's heights work like that. The stock market doesn't. Its crazy days come far more often than this hump says they should.
+This hump is called the bell curve. You see it wherever lots of small, random things add up.
+-
+Flip a coin 100 times, and count the heads. Then do it again, and again. Each result adds a little to one of these bars.
+~.5 You'll almost always land near 50. Getting 80 heads hardly ever happens. So the middle piles up, and the edges stay empty.
+-
+In the narrow band around the middle, you find about 68 of every 100 results.
+~.5 Make the band twice as wide, and you have about 95 of them. So most results land close to the middle.
+-
+People's heights work like this. Most of us are close to average, and very few are giants.
+~.4 But look at the edges, in red. Stock markets and floods don't follow the curve. Their extreme days come far more often.
+-
+So the bell curve is a great tool for everyday things. Just don't trust it with disasters.
 @ Correlation
-Two things go up together. Does one cause the other? Careful.
-Every dot is a country. When the dots are all over the place, knowing one number tells you nothing about the other.
-When they line up like this, it does. The tighter the line, the stronger the link.
-But a link isn't a reason. On days when more ice cream is sold, more people drown. Ice cream isn't dangerous. It's just summer.
+Correlation tells you if two things move together. It doesn't tell you why. That's where people go wrong.
+-
+Every dot is one country. How far right it sits is one number. How high it sits is another.
+~.6 Here the dots are all over the place. Knowing one number tells you nothing about the other. The correlation is zero.
+-
+Now the dots line up. When one number is high, the other is usually high too.
+~.55 The tighter they hug a line, the closer the correlation gets to 1. At 1, they'd sit exactly on it.
+-
+Now a trick question. On days when people buy more ice cream, more people drown. Is ice cream dangerous?
+~.6 No. It's summer. The heat makes people buy ice cream, and it makes them go swimming.
+-
+So when two things rise together, stop and ask: does one cause the other, or is something else moving both?
 @ Percentile
-Percentile. You may remember it from the baby's doctor.
-Imagine a hundred readings standing in a row, smallest to biggest.
-If today's is at the eighty-fourth spot, it beats eighty-four of them. That's all it means.
-So near fifty is an ordinary day. Near zero or near a hundred? That's rare. Pay attention.
+A percentile tells you where you stand in line. You may know it from a baby's checkup.
+-
+Take 100 readings, like the temperature on 100 different days. Line them up, from the lowest to the highest.
+~.6 Each thin bar is one day. The cold days are on the left, and the hot ones are on the right.
+-
+Now find today. It's the white bar, and it stops at spot number 84.
+~.7 That's the 84th percentile. It means that today is hotter than 84 of those 100 days. That's all it means.
+-
+If today slides back to the 50th, it's right in the middle. A completely ordinary day.
+~.46 Near zero, or near 100, it's rare. It hardly ever gets that low, or that high.
+-
+That's why you see percentiles all over the Atlas. They answer the question behind every number: is this normal?
 @ Moving average
-Some numbers jump around like a toddler on sugar. Here's how you calm them down.
-Day by day, it's up, it's down, it's up again, and you can't tell where it's going.
-So instead of one day, take the average of the days around it. Then move along one, and do it again.
-The wiggles vanish, and you see the direction. The only catch: it notices a turn a little late.
+A moving average calms a jumpy line, so that you can see where it's really going.
+-
+This is something measured every day. It could be your weight, the weather, or a stock price.
+~.55 It jumps around so much that one bad day can scare you, and one good day can fool you.
+-
+So don't look at one day. Take all the days inside the shaded window, and work out their average. That's one point on the gold line.
+~.4 Then move the window one day to the right, and do it again. Point by point, you get the whole gold line.
+-
+The little jumps cancel out, and the direction shows: up, then down, then up again.
+There's one catch. It looks back, so it notices a turn a little late.
+-
+Use it when you care about the direction, not the last day. The longer the window, the calmer the line, and the later it turns.
 @ Logarithmic scale
-Here's a chart trick that hides, or reveals, almost anything.
-On a normal chart, things that keep doubling look flat forever, and then, boom, they explode.
-On this other kind, every step up means ten times more. One, ten, a hundred, a thousand.
-And look: steady growth turns into a straight line. The steeper it is, the faster it's growing. No more fake explosions.
+A log scale is a different kind of ruler. It makes fast growth easy to read.
+-
+This is a normal chart. Every line on it adds the same amount: 2,500, then 5,000, then 7,500.
+~.45 Something that grows steadily looks flat for ages, and then it seems to explode. But nothing exploded. It grew at the same speed all along.
+-
+Now we change the ruler. Every line is worth ten times more than the one below it. 1, 10, 100, 1,000.
+~.6 And look what happens to the curve. It turns into a straight line.
+-
+That's the trick. On a log scale, a straight line means steady growth, like 7% every year.
+If it gets steeper, growth is speeding up. If it bends over, growth is slowing down.
+-
+So before you read a chart, look at the numbers on the side. If they go 10, 100, 1,000, it's a log scale.
 @ Prediction interval
-When somebody gives you one exact number for the future, smile and nod.
-That number's only their middle guess. Nobody knows the exact one.
-What you want is the shaded part around it. That's where things will probably land. And the further out you look, the wider it gets.
-If it says eighty percent, it should be wrong one time in five. If it's never wrong, somebody's cheating.
+Nobody knows the future. A good forecast tells you how much it doesn't know.
+-
+The solid line is what already happened. The dashed line is the forecast, the best guess for what comes next.
+~.75 But it's only the middle guess. If somebody gives you one exact number, they left out the most important part.
+-
+Here's that part: the band. It shows where the real number will probably land.
+~.4 See how it gets wider? Tomorrow is easier to guess than next year. The further ahead you look, the less you know.
+-
+Say the band is built to be right 80% of the time. So out of ten results, about eight should land inside. Those are the green dots.
+~.6 And about two should land outside, the red ones. That isn't a mistake. That's an honest forecast.
+-
+So when you hear a forecast, don't just ask for the number. Ask how wide the band is.
 @ Contango
-Contango. Sounds like a dance. It's about oil.
-You can buy oil right now, or you can agree today on a price for oil that shows up months from now.
-If later costs more, that's contango. There's plenty of oil around, so nobody's rushing.
-If right now costs more, that's backwardation. People want it today, because there isn't enough to go around.
+Oil has more than one price. There's a price for today, and one for every month ahead. When later costs more, that's contango.
+-
+Each dot is a price you can agree on right now. The first one is for oil today. The last one is for oil in a year.
+~.6 Some airlines do this. They fix a price early, so they know what their fuel will cost.
+-
+When the line goes up, later costs more than today. That's contango.
+~.45 It often means there's plenty of oil right now. Somebody has to store it, and tanks cost money, so later is more expensive.
+-
+When the line goes down, today costs more than later. That's called backwardation.
+~.6 It often means buyers are in a hurry. Oil is scarce now, and they'll pay extra to get it today.
+-
+So the shape tells you something that the price alone doesn't: is there too much oil right now, or too little?
