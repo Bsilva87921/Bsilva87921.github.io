@@ -74,7 +74,7 @@ def main():
     files['lab.js'] = A.minify(pre('lab') + '\n'.join(read(f) for f in ENGINE + [f for f in ('sp-video.js', 'sp-cols.js') if os.path.exists(os.path.join(SRC, f))] + ['sp-shell.js']).replace('__COLS__', json.dumps(W.get('cols', {}), ensure_ascii=False, separators=(',', ':'))), 'js')
     pages = [('lab', '', 'lab.js')]
     # Learn is the Atlas's own page with this site's words; the data hub is the lab's own
-    run = dict(learn=[read('sp-primer.js'), read('sp-learn.js'), A.read('mod-learn.js')], hub=[read(f) for f in ('sp-hub.js',) if os.path.exists(os.path.join(SRC, f))])
+    run = dict(learn=[read('sp-primer.js'), read('sp-learn.js'), A.read('mod-learn.js')], hub=[read(f) for f in ('sp-hub.js', 'sp-hub-2.js', 'sp-hub-3.js') if os.path.exists(os.path.join(SRC, f))])
     for k in ('learn', 'hub'):
         if run[k]: files[k + '.js'] = A.minify(pre(k) + '\n'.join(run[k]), 'js'); pages.append((k, k + '/', k + '.js'))
     files['pages.css'] = A.minify(read('sp-learn.css') + (read('sp-hub.css') if os.path.exists(os.path.join(SRC, 'sp-hub.css')) else ''), 'css')

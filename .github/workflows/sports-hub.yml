@@ -8,7 +8,7 @@ on:
     - cron: "17 10 * * *"
   push:
     branches: [main]
-    paths: ['live-sports-lab/pipeline/hub*.mjs', 'live-sports-lab/source/words/metrics.txt', '.github/workflows/sports-hub.yml']
+    paths: ['live-sports-lab/pipeline/hub*.mjs', 'live-sports-lab/source/words/numbers.txt', 'live-sports-lab/source/src/02-snapshot.js', '.github/workflows/sports-hub.yml']
 
 permissions:
   contents: write

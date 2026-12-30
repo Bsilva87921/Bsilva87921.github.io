@@ -1,0 +1,241 @@
+# The numbers of the Sports Lab's data hub, one line each. The build (pipeline/hub-build.mjs) works them out from ESPN's season totals.
+# id | name | unit | better | topic | formula | what it means, for someone new to the sport
+# unit: n0 n1 n2 numbers with that many decimals, p0 p1 percent, r3 like .300, s1 with a plus or minus sign. better: + higher, - lower, 0 neither
+# formula: {category.stat} is the team's own total, {opp.category.stat} its opponents', {st.stat} comes from the standings, G is games played
+@ football
+win | Share of games won | p0 | + | Results | {win}*100 | Out of 100 games, how many the team would win at this pace. A tie counts as half.
+pf | Points scored a game | n1 | + | Scoring | or({passing.totalPoints},{st.pointsFor})/G | How many points the team puts up in a normal game.
+pa | Points allowed a game | n1 | - | Defense | or({opp.passing.totalPoints},{st.pointsAgainst})/G | How many points the other team gets in a normal game.
+pd | Points margin a game | s1 | + | Results | (or({passing.totalPoints},{st.pointsFor})-or({opp.passing.totalPoints},{st.pointsAgainst}))/G | Points scored minus points allowed. Above zero means that the team usually wins the scoreboard.
+ypg | Yards gained a game | n0 | + | Moving the ball | or({passing.netTotalYards},{passing.totalYards})/G | How far the offense moves the ball in a game.
+ypp | Yards gained on each play | n2 | + | Moving the ball | or({passing.netTotalYards},{passing.totalYards})/({passing.passingAttempts}+{rushing.rushingAttempts}+or({passing.sacks},0)) | How far one normal play goes. Five or six yards is good.
+fd | First downs a game | n1 | + | Moving the ball | {miscellaneous.firstDowns}/G | How often the team earns a fresh set of four tries.
+td3 | Third downs kept alive | p1 | + | Moving the ball | {miscellaneous.thirdDownConvs}/{miscellaneous.thirdDownAttempts}*100 | On third down, usually the last safe try, how often the team gets the yards it needs.
+td4 | Fourth downs kept alive | p1 | + | Moving the ball | {miscellaneous.fourthDownConvs}/{miscellaneous.fourthDownAttempts}*100 | When the team gambles on its last try, how often it works.
+go4 | Fourth-down gambles a game | n2 | 0 | Moving the ball | {miscellaneous.fourthDownAttempts}/G | How often the team goes for it on its last try instead of kicking.
+pyg | Passing yards a game | n0 | + | Passing | or({passing.netPassingYards},{passing.passingYards})/G | Yards gained by throwing the ball.
+ypa | Yards for each throw | n2 | + | Passing | {passing.passingYards}/{passing.passingAttempts} | How far one throw goes on average, counting the misses. Seven or more is good.
+cmp | Throws that are caught | p1 | + | Passing | {passing.completions}/{passing.passingAttempts}*100 | Out of 100 throws, how many are caught by a teammate.
+ptd | Touchdown passes a game | n2 | + | Passing | {passing.passingTouchdowns}/G | Throws that end in a touchdown.
+int | Throws given away a game | n2 | - | Passing | {passing.interceptions}/G | Throws caught by the other team, called interceptions.
+ska | Times its passer is tackled a game | n2 | - | Passing | {passing.sacks}/G | How often the quarterback is brought down before he can throw, called a sack.
+ryg | Rushing yards a game | n0 | + | Running | {rushing.rushingYards}/G | Yards gained by running with the ball.
+ypc | Yards for each run | n2 | + | Running | {rushing.rushingYards}/{rushing.rushingAttempts} | How far one run goes. Four and a half is good.
+rtd | Touchdown runs a game | n2 | + | Running | {rushing.rushingTouchdowns}/G | Runs that end in a touchdown.
+runs | Plays that are runs | p1 | 0 | Running | {rushing.rushingAttempts}/({rushing.rushingAttempts}+{passing.passingAttempts}+or({passing.sacks},0))*100 | Out of 100 plays, how many are runs instead of throws.
+yag | Yards allowed a game | n0 | - | Defense | or({opp.passing.netTotalYards},{opp.passing.totalYards})/G | How far the other team moves the ball in a game.
+yap | Yards allowed on each play | n2 | - | Defense | or({opp.passing.netTotalYards},{opp.passing.totalYards})/({opp.passing.passingAttempts}+{opp.rushing.rushingAttempts}+or({opp.passing.sacks},0)) | How far one normal play of the other team goes.
+pya | Passing yards allowed a game | n0 | - | Defense | or({opp.passing.netPassingYards},{opp.passing.passingYards})/G | Yards the other team gains by throwing.
+rya | Rushing yards allowed a game | n0 | - | Defense | {opp.rushing.rushingYards}/G | Yards the other team gains by running.
+yca | Yards allowed for each run | n2 | - | Defense | {opp.rushing.rushingYards}/{opp.rushing.rushingAttempts} | How far one run of the other team goes.
+t3a | Third downs allowed | p1 | - | Defense | {opp.miscellaneous.thirdDownConvs}/{opp.miscellaneous.thirdDownAttempts}*100 | On third down, how often the other team gets the yards it needs.
+skd | Sacks made a game | n2 | + | Defense | {opp.passing.sacks}/G | How often the defense brings down the quarterback before he can throw.
+ind | Throws picked off a game | n2 | + | Defense | {opp.passing.interceptions}/G | Throws of the other team that the defense catches.
+tka | Balls taken away a game | n2 | + | Turnovers | ({opp.passing.interceptions}+{opp.general.fumblesLost})/G | How often the team steals the ball, by catching a throw or picking up a drop.
+gva | Balls given away a game | n2 | - | Turnovers | ({passing.interceptions}+{general.fumblesLost})/G | How often the team loses the ball to the other side.
+tod | Turnover margin a game | s1 | + | Turnovers | ({opp.passing.interceptions}+{opp.general.fumblesLost}-{passing.interceptions}-{general.fumblesLost})/G | Balls taken away minus balls given away.
+pny | Penalty yards a game | n0 | - | Discipline | {miscellaneous.totalPenaltyYards}/G | Yards lost by breaking the rules.
+pns | Penalties a game | n1 | - | Discipline | {miscellaneous.totalPenalties}/G | How often the team is punished for breaking the rules.
+fgp | Field goals made | p1 | + | Kicking | {kicking.fieldGoalsMade}/{kicking.fieldGoalAttempts}*100 | Out of 100 kicks for three points, how many go in.
+fga | Field goals tried a game | n2 | 0 | Kicking | {kicking.fieldGoalAttempts}/G | How often the team settles for a kick worth three points.
+f50 | Field goals from 50 yards or more, a season | n1 | + | Kicking | {kicking.fieldGoalsMade50}/G*17 | Very long kicks that went in, for a season of 17 games.
+npt | Yards gained by a punt | n1 | + | Kicking | {punting.netAvgPuntYards} | When the team gives the ball away on purpose, how far back it pushes the other side.
+pnt | Punts a game | n1 | - | Kicking | {punting.punts}/G | How often the team gives up and kicks the ball away.
+kry | Yards for each kick return | n1 | + | Kicking | {returning.kickReturnYards}/{returning.kickReturns} | How far the team runs back a kickoff.
+pry | Yards for each punt return | n1 | + | Kicking | {returning.puntReturnYards}/{returning.puntReturns} | How far the team runs back a punt.
+hw | Home games won | p0 | + | Results | {home}*100 | Out of 100 home games, how many it would win at this pace.
+rw | Away games won | p0 | + | Results | {road}*100 | Out of 100 away games, how many it would win at this pace.
+@ basketball
+win | Share of games won | p0 | + | Results | {win}*100 | Out of 100 games, how many the team would win at this pace.
+pf | Points scored a game | n1 | + | Scoring | {offensive.points}/G | How many points the team puts up in a normal game.
+pa | Points allowed a game | n1 | - | Defense | {opp.offensive.points}/G | How many points the other team gets in a normal game.
+pd | Points margin a game | s1 | + | Results | ({offensive.points}-{opp.offensive.points})/G | Points scored minus points allowed.
+ort | Points for each 100 chances | n1 | + | Scoring | {offensive.points}/poss()*100 | How well a team uses its turns with the ball. It is fairer than points a game, because some teams simply play faster.
+drt | Points allowed for each 100 chances | n1 | - | Defense | {opp.offensive.points}/oposs()*100 | How well a team stops the other side, however fast the game is.
+pace | Chances a game | n1 | 0 | Style | (poss()+oposs())/2/G | How many turns with the ball a team gets. More means a faster game.
+efg | Shooting, threes counted fairly | p1 | + | Shooting | ({offensive.fieldGoalsMade}+0.5*{offensive.threePointFieldGoalsMade})/{offensive.fieldGoalsAttempted}*100 | The share of shots that go in, with a three counted as one and a half shots, because it is worth more.
+fg | Shots made | p1 | + | Shooting | {offensive.fieldGoalsMade}/{offensive.fieldGoalsAttempted}*100 | Out of 100 shots, how many go in.
+tp | Threes made | p1 | + | Shooting | {offensive.threePointFieldGoalsMade}/{offensive.threePointFieldGoalsAttempted}*100 | Out of 100 shots from far away, worth three points, how many go in.
+tpa | Threes tried a game | n1 | 0 | Shooting | {offensive.threePointFieldGoalsAttempted}/G | How often the team shoots from far away.
+tpr | Shots that are threes | p1 | 0 | Shooting | {offensive.threePointFieldGoalsAttempted}/{offensive.fieldGoalsAttempted}*100 | Out of 100 shots, how many are tried from three-point range.
+tpm | Threes made a game | n1 | + | Shooting | {offensive.threePointFieldGoalsMade}/G | Shots from far away that go in.
+ft | Free throws made | p1 | + | Shooting | {offensive.freeThrowsMade}/{offensive.freeThrowsAttempted}*100 | Out of 100 free shots after a foul, how many go in.
+fta | Free throws earned a game | n1 | + | Shooting | {offensive.freeThrowsAttempted}/G | How often the team is given free shots because it was fouled.
+reb | Rebounds a game | n1 | + | Rebounds | ({offensive.offensiveRebounds}+{defensive.defensiveRebounds})/G | How often the team grabs the ball after a missed shot.
+orb | Own misses recovered | p1 | + | Rebounds | {offensive.offensiveRebounds}/({offensive.offensiveRebounds}+{opp.defensive.defensiveRebounds})*100 | Out of 100 of its own missed shots, how many the team gets back for a second try.
+drb | Other team's misses secured | p1 | + | Rebounds | {defensive.defensiveRebounds}/({defensive.defensiveRebounds}+{opp.offensive.offensiveRebounds})*100 | Out of 100 misses by the other team, how many this team grabs.
+ast | Assists a game | n1 | + | Passing | {offensive.assists}/G | Passes that lead straight to a basket.
+asr | Baskets that came from a pass | p1 | + | Passing | {offensive.assists}/{offensive.fieldGoalsMade}*100 | Out of 100 baskets, how many were set up by a teammate.
+tov | Balls lost a game | n1 | - | Turnovers | {offensive.turnovers}/G | How often the team loses the ball before it can shoot.
+tvr | Chances lost | p1 | - | Turnovers | {offensive.turnovers}/poss()*100 | Out of 100 turns with the ball, how many end without a shot because the ball was lost.
+stl | Steals a game | n1 | + | Defense | {defensive.steals}/G | How often the team takes the ball away.
+ftv | Balls the other team loses a game | n1 | + | Defense | {opp.offensive.turnovers}/G | How often the other side loses the ball.
+blk | Blocks a game | n1 | + | Defense | {defensive.blocks}/G | Shots of the other team that are knocked away.
+ofg | Shooting allowed, threes counted fairly | p1 | - | Defense | ({opp.offensive.fieldGoalsMade}+0.5*{opp.offensive.threePointFieldGoalsMade})/{opp.offensive.fieldGoalsAttempted}*100 | The share of shots the other team makes, with threes counted as one and a half.
+otp | Threes allowed | p1 | - | Defense | {opp.offensive.threePointFieldGoalsMade}/{opp.offensive.threePointFieldGoalsAttempted}*100 | Out of 100 threes by the other team, how many go in.
+pfl | Fouls a game | n1 | - | Discipline | {general.fouls}/G | How often the team breaks the contact rules.
+hw | Home games won | p0 | + | Results | {home}*100 | Out of 100 home games, how many it would win at this pace.
+rw | Away games won | p0 | + | Results | {road}*100 | Out of 100 away games, how many it would win at this pace.
+@ baseball
+win | Share of games won | p0 | + | Results | {win}*100 | Out of 100 games, how many the team would win at this pace.
+rs | Runs scored a game | n2 | + | Scoring | {batting.runs}/G | How many times the team gets a player all the way around the bases in a game.
+ra | Runs allowed a game | n2 | - | Pitching | {st.pointsAgainst}/G | How many runs the other team scores in a game.
+rd | Runs margin a game | s1 | + | Results | ({batting.runs}-{st.pointsAgainst})/G | Runs scored minus runs allowed.
+hr | Home runs a game | n2 | + | Hitting | {batting.homeRuns}/G | Balls hit out of the park. Everyone on base scores.
+avg | Batting average | r3 | + | Hitting | {batting.hits}/{batting.atBats} | How often a batter gets a hit. .300 means three times in ten, which is very good.
+obp | How often batters reach base | r3 | + | Hitting | {batting.onBasePct} | Hits and walks together. .330 means that a third of batters get on base.
+slg | Power of the hits | r3 | + | Hitting | {batting.slugAvg} | Bases gained for each turn at bat, so a home run counts four times as much as a single.
+ops | Hitting, all in one number | r3 | + | Hitting | {batting.OPS} | Getting on base plus power. Above .750 is a good team.
+bb | Walks earned a game | n2 | + | Hitting | {batting.walks}/G | How often batters get a free base after four bad pitches.
+so | Strikeouts of its batters a game | n2 | - | Hitting | {batting.strikeouts}/G | How often batters are out after three strikes, without hitting the ball.
+h | Hits a game | n2 | + | Hitting | {batting.hits}/G | Balls hit so that the batter reaches base safely.
+xbh | Hits for two or more bases a game | n2 | + | Hitting | ({batting.doubles}+{batting.triples}+{batting.homeRuns})/G | Doubles, triples and home runs.
+sb | Bases stolen a game | n2 | + | Running | {batting.stolenBases}/G | How often a runner takes the next base while the ball is being pitched.
+era | Earned runs allowed for nine innings | n2 | - | Pitching | {pitching.ERA} | How many runs a pitching staff gives up in a full game, not counting errors. Under 4 is good.
+whip | Batters who reach base each inning | n2 | - | Pitching | {pitching.WHIP} | Walks and hits allowed for each inning. Under 1.25 is good.
+sop | Strikeouts by its pitchers a game | n2 | + | Pitching | {pitching.strikeouts}/G | How often its pitchers get a batter out without the ball being put in play.
+bbp | Walks given up a game | n2 | - | Pitching | {pitching.walks}/G | How often its pitchers give a free base.
+hrp | Home runs allowed a game | n2 | - | Pitching | {pitching.homeRuns}/G | Balls hit out of the park against its pitchers.
+oav | Batting average against it | r3 | - | Pitching | {pitching.opponentAvg} | How often batters get a hit against its pitchers.
+kbb | Strikeouts for each walk | n2 | + | Pitching | {pitching.strikeouts}/{pitching.walks} | How well its pitchers control the ball. Above three is very good.
+cg | Games finished by one pitcher, a season | n1 | 0 | Pitching | {pitching.completeGames}/G*162 | How often a single pitcher lasts the whole game. This was normal once and is rare now.
+sho | Games without allowing a run, a season | n1 | + | Pitching | {pitching.shutouts}/G*162 | Games in which the other team never scored, for a season of 162 games.
+sv | Close wins saved, a season | n1 | + | Pitching | {pitching.saves}/G*162 | Narrow wins that a late pitcher protected.
+err | Fielding mistakes a game | n2 | - | Fielding | {fielding.errors}/G | Easy plays that went wrong, called errors.
+hw | Home games won | p0 | + | Results | {home}*100 | Out of 100 home games, how many it would win at this pace.
+rw | Away games won | p0 | + | Results | {road}*100 | Out of 100 away games, how many it would win at this pace.
+@ hockey
+win | Share of points won | p1 | + | Results | {win}*100 | A win is worth two points and a loss in overtime one. This is the share of all points the team took.
+gf | Goals scored a game | n2 | + | Scoring | or({st.pointsFor},{offensive.goals})/G | How many goals the team scores in a normal game.
+ga | Goals allowed a game | n2 | - | Goalkeeping | or({st.pointsAgainst},{defensive.goalsAgainst})/G | How many goals the other team scores in a normal game.
+gd | Goals margin a game | s1 | + | Results | (or({st.pointsFor},{offensive.goals})-or({st.pointsAgainst},{defensive.goalsAgainst}))/G | Goals scored minus goals allowed.
+sf | Shots a game | n1 | + | Shooting | {offensive.shotsTotal}/G | How often the team shoots at the goal.
+sa | Shots allowed a game | n1 | - | Defense | {defensive.shotsAgainst}/G | How often the other team shoots at the goal.
+sfr | Share of all shots | p1 | + | Shooting | {offensive.shotsTotal}/({offensive.shotsTotal}+{defensive.shotsAgainst})*100 | Out of 100 shots by both teams, how many are this team's. Above 50 means it has the puck more.
+shp | Shots that go in | p1 | + | Shooting | {offensive.goals}/{offensive.shotsTotal}*100 | Out of 100 shots, how many are goals. Around ten is normal.
+svp | Shots saved | p1 | + | Goalkeeping | {defensive.saves}/{defensive.shotsAgainst}*100 | Out of 100 shots by the other team, how many the goalkeeper stops. Above 91 is good.
+pdo | The luck number | n1 | 0 | Luck | {offensive.goals}/{offensive.shotsTotal}*100+{defensive.saves}/{defensive.shotsAgainst}*100 | Shots that go in plus shots saved. It nearly always drifts back to 100, so far above it usually means good luck.
+ppp | Goals with an extra player | p1 | + | Special teams | {offensive.powerPlayGoals}/{offensive.powerPlayOpportunities}*100 | When the other team has a player in the penalty box, how often this team scores.
+pkp | Penalties survived | p1 | + | Special teams | {defensive.penaltyKillPct} | When this team is a player short, how often it does not allow a goal.
+ppo | Chances with an extra player a game | n2 | + | Special teams | {offensive.powerPlayOpportunities}/G | How often the other team is punished, which leaves it a player short.
+pim | Penalty minutes a game | n1 | - | Discipline | {penalties.penaltyMinutes}/G | Time its players spend in the penalty box.
+sho | Games without allowing a goal, a season | n1 | + | Goalkeeping | {defensive.shutouts}/G*82 | Games in which the other team never scored, for a season of 82 games.
+hw | Home games won | p0 | + | Results | {home}*100 | Out of 100 home games, how many it would win at this pace.
+rw | Away games won | p0 | + | Results | {road}*100 | Out of 100 away games, how many it would win at this pace.
+@ soccer
+win | Points a game | n2 | + | Results | {win} | A win is worth three points and a draw one. Two points a game usually wins a league.
+wsh | Games won | p0 | + | Results | {st.wins}/G*100 | Out of 100 games, how many it would win at this pace.
+dsh | Games drawn | p0 | 0 | Results | {st.ties}/G*100 | Out of 100 games, how many end level.
+lsh | Games lost | p0 | - | Results | {st.losses}/G*100 | Out of 100 games, how many it would lose at this pace.
+gf | Goals scored a game | n2 | + | Attack | {st.pointsFor}/G | How many goals the team scores in a normal game.
+ga | Goals allowed a game | n2 | - | Defense | {st.pointsAgainst}/G | How many goals the other team scores in a normal game.
+gd | Goals margin a game | s1 | + | Results | ({st.pointsFor}-{st.pointsAgainst})/G | Goals scored minus goals allowed.
+gls | Goals in its games | n2 | 0 | Style | ({st.pointsFor}+{st.pointsAgainst})/G | Goals by both teams together. A high number means open, lively games.
+gsh | Share of the goals | p1 | + | Results | {st.pointsFor}/({st.pointsFor}+{st.pointsAgainst})*100 | Out of 100 goals in its games, how many the team scored.
+@ golf
+win | Tournaments finished in the top ten | p0 | + | Results | {general.topTenFinishes}/{general.tournamentsPlayed}*100 | Out of 100 tournaments, how many the player would finish among the best ten.
+sc | Strokes for a round | n2 | - | Scoring | {general.scoringAverage} | How many hits a player needs for 18 holes. Lower is better, and 70 is excellent.
+bir | Birdies a round | n2 | + | Scoring | {general.birdiesPerRound} | Holes finished with one stroke fewer than expected.
+dd | Length of the first shot, in yards | n0 | + | Long game | {general.yardsPerDrive} | How far the ball goes from the tee.
+da | First shots that land on the fairway | p1 | + | Long game | {general.driveAccuracyPct} | How often the first shot stays on the short grass.
+gir | Greens reached in time | p1 | + | Approach | {general.greensInRegPct} | How often the ball is on the green early enough for two putts and par.
+put | Putts for each hole | n2 | - | Putting | {general.strokesPerHole} | How many taps the player needs once the ball is on the green.
+sav | Escapes from the sand | p1 | + | Short game | {general.savePct} | Out of 100 times in a bunker, how often the player still saves par.
+cut | Tournaments that were not cut short | p0 | + | Results | {general.cutsMade}/{general.tournamentsPlayed}*100 | The weaker half goes home after two rounds. This is how often the player stayed.
+wn | Tournaments won | n0 | + | Results | {general.wins} | First places in the season.
+mny | Prize money, in millions of dollars | n2 | + | Results | {general.amount}/1000000 | What the player earned in tournaments in the season.
+ev | Tournaments played | n0 | 0 | Results | {general.tournamentsPlayed} | How many tournaments the player entered.
+# ---- players: the same columns, but the formula is one season total of the player. The topic is the kind of player it is about
+@@ football
+passing.passingYards | Passing yards | n0 | + | Passing | s | Yards gained by throwing the ball.
+passing.passingTouchdowns | Touchdown passes | n0 | + | Passing | s | Throws that ended in a touchdown.
+passing.interceptions | Throws given away | n0 | - | Passing | s | Throws caught by the other team.
+passing.completionPct | Throws that are caught | p1 | + | Passing | s | Out of 100 throws, how many are caught by a teammate.
+passing.yardsPerPassAttempt | Yards for each throw | n1 | + | Passing | s | How far one throw goes, counting the misses.
+passing.QBRating | Passer rating | n1 | + | Passing | s | One number for how well he throws. 100 is very good and 158.3 is perfect.
+rushing.rushingYards | Rushing yards | n0 | + | Running | s | Yards gained by running with the ball.
+rushing.rushingTouchdowns | Touchdown runs | n0 | + | Running | s | Runs that ended in a touchdown.
+rushing.yardsPerRushAttempt | Yards for each run | n1 | + | Running | s | How far one run goes.
+receiving.receptions | Catches | n0 | + | Catching | s | Throws that he caught.
+receiving.receivingYards | Receiving yards | n0 | + | Catching | s | Yards gained by catching the ball.
+receiving.receivingTouchdowns | Touchdown catches | n0 | + | Catching | s | Catches that ended in a touchdown.
+receiving.receivingYardsAfterCatch | Yards after the catch | n0 | + | Catching | s | Yards he ran once the ball was in his hands.
+defensive.totalTackles | Tackles | n0 | + | Defense | s | Times he helped to bring down the player with the ball.
+defensive.sacks | Sacks | n1 | + | Defense | s | Times he brought down the quarterback before the throw.
+defensive.tacklesForLoss | Tackles behind the line | n0 | + | Defense | s | Tackles that cost the other team yards.
+defensiveinterceptions.interceptions | Throws picked off | n0 | + | Defense | s | Throws of the other team that he caught.
+defensive.passesDefended | Throws broken up | n0 | + | Defense | s | Throws that he touched or knocked away.
+scoring.totalPoints | Points | n0 | + | Scoring | s | Points from touchdowns and kicks.
+@@ basketball
+offensive.avgPoints | Points a game | n1 | + | Scoring | s | How much the player scores in a normal game.
+general.avgRebounds | Rebounds a game | n1 | + | Rebounds | s | Missed shots that the player grabs.
+offensive.avgAssists | Assists a game | n1 | + | Passing | s | Passes that lead straight to a basket.
+defensive.avgSteals | Steals a game | n1 | + | Defense | s | Balls taken from the other team.
+defensive.avgBlocks | Blocks a game | n1 | + | Defense | s | Shots of the other team knocked away.
+offensive.fieldGoalPct | Shots made | p1 | + | Shooting | s | Out of 100 shots, how many go in.
+offensive.threePointFieldGoalPct | Threes made | p1 | + | Shooting | s | Out of 100 shots from far away, how many go in.
+offensive.avgThreePointFieldGoalsMade | Threes made a game | n1 | + | Shooting | s | Shots from far away that go in, for each game.
+offensive.freeThrowPct | Free throws made | p1 | + | Shooting | s | Out of 100 free shots, how many go in.
+offensive.avgTurnovers | Balls lost a game | n1 | - | Passing | s | Times the player loses the ball.
+general.avgMinutes | Minutes a game | n1 | 0 | Playing time | s | How long the player is on the court.
+general.doubleDouble | Double-doubles | n0 | + | All-round | s | Games with ten or more in two of these: points, rebounds, assists, steals and blocks.
+general.tripleDouble | Triple-doubles | n0 | + | All-round | s | Games with ten or more in three of them. That is rare.
+@@ baseball
+batting.homeRuns | Home runs | n0 | + | Hitting | s | Balls hit out of the park.
+batting.RBIs | Runs batted in | n0 | + | Hitting | s | Runs that scored because of the player's hits.
+batting.avg | Batting average | r3 | + | Hitting | s | How often the player gets a hit. .300 is three times in ten.
+batting.OPS | Hitting, all in one number | r3 | + | Hitting | s | Getting on base plus power. Above .900 is a star.
+batting.hits | Hits | n0 | + | Hitting | s | Times the player reached base by hitting the ball.
+batting.runs | Runs scored | n0 | + | Hitting | s | Times the player went all the way around.
+batting.stolenBases | Bases stolen | n0 | + | Hitting | s | Times the player took a base while the ball was being pitched.
+batting.walks | Walks earned | n0 | + | Hitting | s | Times the player got a free base.
+batting.strikeouts | Times struck out | n0 | - | Hitting | s | Times the player was out after three strikes.
+batting.WARBR | Extra wins, as a hitter | n1 | + | Hitting | s | How many wins the team would lose with an average stand-in instead, called WAR. Above five is a star.
+pitching.ERA | Earned runs for nine innings | n2 | - | Pitching | s | Runs given up in a full game, not counting errors. Under 3 is excellent.
+pitching.strikeouts | Strikeouts as a pitcher | n0 | + | Pitching | s | Batters the pitcher sent back without the ball being put in play.
+pitching.wins | Wins as a pitcher | n0 | + | Pitching | s | Games the pitcher is credited with winning.
+pitching.WHIP | Batters on base each inning | n2 | - | Pitching | s | Walks and hits given up for each inning. Under 1.10 is excellent.
+pitching.innings | Innings pitched | n1 | + | Pitching | s | How much the pitcher worked.
+pitching.WARBR | Extra wins, as a pitcher | n1 | + | Pitching | s | How many wins the team would lose with an average stand-in instead.
+@@ hockey
+offensive.points | Points | n0 | + | Scoring | s | Goals plus assists.
+offensive.goals | Goals | n0 | + | Scoring | s | Goals the player scored.
+offensive.assists | Assists | n0 | + | Scoring | s | Passes that led to a goal.
+general.plusMinus | Plus and minus | s0 | + | Impact | s | Goals by the team minus goals by the other side while the player was on the ice.
+offensive.shotsTotal | Shots | n0 | + | Shooting | s | Shots at the goal.
+offensive.shootingPct | Shots that go in | p1 | + | Shooting | s | Out of 100 shots, how many are goals.
+offensive.powerPlayGoals | Goals with an extra player | n0 | + | Scoring | s | Goals while the other team had a player in the penalty box.
+offensive.gameWinningGoals | Winning goals | n0 | + | Scoring | s | Goals that turned out to decide the game.
+penalties.penaltyMinutes | Penalty minutes | n0 | - | Discipline | s | Time the player spent in the penalty box.
+@@ soccer
+goalsLeaders | Goals | n0 | + | Scoring | s | Goals the player scored in the season.
+assistsLeaders | Assists | n0 | + | Passing | s | Passes that led straight to a goal.
+# the sports without teams: the build fills these from the rankings, the ratings and the lists of champions, not from season totals
+@ tennis
+rk | World ranking | n0 | - | Now | NaN | The place on the official world list. Number one is the best.
+pts | Ranking points | n0 | + | Now | NaN | Points earned in the tournaments of the past 52 weeks. Going further in a bigger tournament brings more.
+elo | Strength rating | n0 | + | Now | NaN | A rating that goes up after a win and down after a loss, more so against strong opponents. The very best are above 2,100.
+hard | Strength on hard courts | n0 | + | Surfaces | NaN | The same rating for hard courts, the surface of the Australian Open and the US Open.
+clay | Strength on clay | n0 | + | Surfaces | NaN | The same rating for clay, the slow red surface of the French Open.
+grass | Strength on grass | n0 | + | Surfaces | NaN | The same rating for grass, the fast surface of Wimbledon.
+slams | Grand Slam titles | n0 | + | Career | NaN | Wins at the four biggest tournaments since 1968: the Australian Open, the French Open, Wimbledon and the US Open.
+fin | Grand Slam finals | n0 | + | Career | NaN | How often the player reached the last match of one of the four biggest tournaments.
+finw | Grand Slam finals won | p0 | + | Career | NaN | Out of 100 such finals, how many the player won.
+tit | Titles this season | n0 | + | Now | NaN | Tournaments won on the tour this season.
+@ ufc
+win | Share of fights won | p0 | + | Results | NaN | Out of 100 professional fights, how many the fighter won. A draw counts as half.
+fts | Professional fights | n0 | 0 | Results | NaN | How many fights the fighter has had, in the UFC and before it.
+fin | Wins before the final bell | p0 | + | Results | NaN | Out of 100 wins, how many came by knockout or by making the other give up, without needing the judges.
+kos | Wins by knockout | p0 | 0 | Results | NaN | Out of 100 wins, how many ended with the other fighter unable to go on.
+slpm | Strikes landed a minute | n2 | + | Striking | NaN | Punches, kicks, elbows and knees that land, for each minute of fighting.
+sacc | Strikes that land | p0 | + | Striking | NaN | Out of 100 strikes thrown, how many hit.
+sapm | Strikes taken a minute | n2 | - | Striking | NaN | How often the fighter gets hit, for each minute of fighting.
+net | Strike margin a minute | s2 | + | Striking | NaN | Strikes landed minus strikes taken. Above zero means that the fighter usually hits more than he or she gets hit.
+sdef | Strikes avoided | p0 | + | Striking | NaN | Out of 100 strikes thrown at the fighter, how many miss.
+td | Takedowns in 15 minutes | n2 | + | Wrestling | NaN | How often the fighter brings the other one down to the floor. Three rounds are 15 minutes.
+tdacc | Takedowns that work | p0 | + | Wrestling | NaN | Out of 100 tries to bring the other one down, how many work.
+tddef | Takedowns stopped | p0 | + | Wrestling | NaN | Out of 100 tries by the other fighter, how many are stopped.
+sub | Submission tries in 15 minutes | n2 | + | Wrestling | NaN | How often the fighter tries a hold that makes the other one give up.
+age | Age | n0 | 0 | Body | NaN | Years, on the day the list was made.
+ht | Height, in inches | n0 | 0 | Body | NaN | 72 inches are six feet, or 183 centimeters.
+reach | Reach, in inches | n0 | 0 | Body | NaN | From fingertip to fingertip with both arms stretched out. A long reach lets a fighter hit from further away.

@@ -1,8 +1,8 @@
-football: pace of play, safety, target, targets, snap, punt, blitz, drive, drives, possession, takeaways, giveaways, havoc, catch rate, sack, sacks
+football: pace of play, rb, safety, target, targets, snap, punt, blitz, drive, drives, possession, takeaways, giveaways, havoc, catch rate, sack, sacks
 basketball: pace, possession, usage, efficiency, bonus, screen, transition
-baseball: inning, innings, strikeout, strikeouts, walk rate, bullpen, sequencing, slugging, closer
+baseball: sv, inning, innings, strikeout, strikeouts, walk rate, bullpen, sequencing, slugging, closer
 hockey: period, assist, icing, faceoff, puck
 soccer: draw, draws, offside, relegation, promotion, set piece, clean sheet
-tennis: set, sets, serve, ace, aces, surface, clay, seeding, slams, masters
-golf: par, birdie, bogey, eagle, rough, green, stroke, strokes, bunker, putting, fairway, the cut, majors
+tennis: point, set, sets, serve, ace, aces, surface, clay, seeding, slams, masters
+golf: par, birdie, birdies, bogey, bogeys, eagle, eagles, rough, green, stroke, strokes, bunker, putting, fairway, the cut, majors
 ufc: round, rounds, submission, takedown, decision, striking, grappling, divisions

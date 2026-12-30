@@ -58,13 +58,21 @@ window.SUITE_CONF = (() => {
         ['#tabs', 'Six ways to learn', 'Start shows each sport step by step. Words explains every term. The rest is videos, courses, books and games.'],
         ['#main .card', 'Pick a sport and read one card', 'Each card shows the field, how points are scored and what to watch.'],
         [ph ? '.ag-dock .ask' : '.ag-ask', `Ask ${G} anything`, 'Use your own words, such as "What is offside?"', ph ? 22 : 0],
+        [ph ? '.ag-dock [data-dock="more"]' : '.ag-switch', 'The menu goes everywhere', 'Every sport, every section and the settings.']],
+      hub: (ph, G) => [
+        ['#agFind', 'Every number we keep', 'Every league and tour, season by season. The boxes count what is inside.'],
+        ['.sh-lg', 'Pick a league', 'The whole page follows. Swipe the row to see the rest.'],
+        ['#tabs', 'Ten plain questions', 'What wins? Who was lucky? Who will finish on top? Each part answers one of them.'],
+        ['.sh-facts', 'Start with these facts', 'Tap one to see the chart it comes from.'],
+        ['#main .gl-t', 'Tap an underlined word', 'You see what it means, with a picture and a short lesson when there is one.'],
+        [ph ? '.ag-dock .ask' : '.ag-ask', `Ask ${G} anything`, 'Use your own words, such as "Who was lucky in baseball?"', ph ? 22 : 0],
         [ph ? '.ag-dock [data-dock="more"]' : '.ag-switch', 'The menu goes everywhere', 'Every sport, every section and the settings.']]
     },
-    glSkip: '.trow,.card-foot,.card-top,.board,.hteam,.railbar,.tbl,.xrow,.lock,.legend,.quick,.scen,.arena,.sb,.fpick,.hero .side,.tiles,.howto,.kv,.probs,.cmp',
+    glSkip: '.sh-bars,.sh-lk,.sh-fc,.sh-ch,.sh-lg,.cy-bar,.an-pick,.trow,.card-foot,.card-top,.board,.hteam,.railbar,.tbl,.xrow,.lock,.legend,.quick,.scen,.arena,.sb,.fpick,.hero .side,.tiles,.howto,.kv,.probs,.cmp',
     /* where the lab's own pages keep their headings, notes and numbers, for the plain-words layer */
     heads: ',.sp .panel:not(.tile)>.eyebrow:first-child,.sp .ptool>b,.sp .xcard>h3',
     plain: {
-      panel: 'spDrawer', skip: '.card,.arena,.sb,.dr-head,.photo-credits', heads: ',.sp .panel:not(.tile)>.eyebrow:not([data-pl]),.sp .ptool>b:not([data-pl]),.sp .chart-side>.eyebrow:not([data-pl])', tab: r => r.id === 'spDrawer' ? 'game' : null,
+      panel: 'spDrawer', skip: '.sp .card,.arena,.sb,.dr-head,.photo-credits', heads: ',.sp .panel:not(.tile)>.eyebrow:not([data-pl]),.sp .ptool>b:not([data-pl]),.sp .chart-side>.eyebrow:not([data-pl])', tab: r => r.id === 'spDrawer' ? 'game' : null,
       note(h) { const s = h.closest('.sec-h,.ptool'), a = s && s.querySelector(':scope > .aside,:scope > .note'); return a && !a.querySelector('button,select,input,a') && a.textContent.trim() ? a : null; },
       after(h) { return h.closest('.sec-h') || h.closest('.ptool') || h; },
       tiles: [['.sp .tile', '.eyebrow', '.val'], ['.sp .prob', '.k', '.v', 'end'], ['.sp .kv>div', '.k', '.v', 'end'], ['.sp .tk', 'span', 'b', 'end'], ['.sp .res', '.k', '.v', 'end'], ['.sp .range', '.rl', null, 'end'], ['.sp .fset>.lbl,.sp .fset>label.eyebrow,.sp .fset>span.eyebrow', null, null, 'end']]

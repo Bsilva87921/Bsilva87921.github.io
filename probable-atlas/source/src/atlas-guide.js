@@ -134,7 +134,7 @@ const GUIDEA = (() => {
       if (s) return R_(trend(D.s(s.id), D) + (why(q) ? await headlines(D.s(s.id).n) : ''));
       if (ot) { const r = await other(ot, q); if (r) return r; }
       if (/\b(now|today|happening|summary|overview|matter|matters|key|important|insight|insights|brief|this week)\b/.test(n)) return R_(now());
-      return R_(P(`I could not match that to this page's data, so here is what stands out now. You can name a country, a measure, or ask for a forecast.`) + items(L(), 4));
+      return R_(P(DEF.miss || `I could not match that to this page's data, so here is what stands out now. You can name a country, a measure, or ask for a forecast.`) + items(L(), 4));
     }
     /* the same data as tools, for Claude */
     const iso = (s, D) => { const u = String(s || '').toUpperCase(); return D.ct[u] ? u : places(String(s), D)[0]; };

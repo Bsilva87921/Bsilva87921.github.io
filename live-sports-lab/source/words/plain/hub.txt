@@ -1,3 +1,181 @@
 ! what: This is every number the Sports Lab keeps: how each league, team and season has done, with charts, statistics and tested forecasts.
 ! why: One season can fool you. Twenty of them show what is normal, what is rare and what is likely to come next.
+! head: A value is one number for one team in one season, such as the points a game that a team scored in 2020.
 ! words: Correlation; Percentile; Regression to the mean; Backtest
+! tab.over: One league at a glance, and the list of all of them.
+! tab.teams: Everything about one of them, beside any other.
+! tab.comp: Several teams or players on one chart.
+! tab.wins: Which numbers go together with winning.
+! tab.luck: Who won more than they deserved, and who less.
+! tab.next: A tested guess at where every team will finish.
+! tab.game: How the sport itself has changed over the years.
+! tab.recs: Every champion, and the best and worst seasons on file.
+! tab.players: The players of this season, and the best of every year.
+! tab.data: Downloads, and what every number means.
+? What wins games in this league? | wins ~ What goes with winning the most
+? Which teams were just lucky? | luck ~ Who was lucky?
+? Who will finish on top? | next ~ Where each team may finish
+? How good is my team, really? | teams ~ Side by side
+? Can I put several teams on one chart? | comp ~ Which teams, and what?
+? How has the game changed? | game ~ What changed the most
+? Who has won the most titles? | recs ~ Who won it most often?
+? Who had the best season ever? | recs ~ The best seasons on file
+? Which players lead the league? | players ~ Players of
+? In which sport does luck decide the most? | over ~ Where does skill count the most?
+? Can I download the numbers? | data ~ What each number means
+@ over
+= / in numbers$/
+One league at a time. The boxes below hold the facts worth knowing first.
+> Tap a box to see the chart behind it. To change the league, tap another name in the row above.
+= Where does skill count the most?
+In some sports the better team nearly always ends up ahead. In others, luck has a bigger say.
+> A longer bar means more skill and less luck.
+* It tells you how far you can trust the table after one season.
+= What we keep for each league
+How many seasons, teams and numbers we have for every league.
+> Tap a name to switch the whole page to that league.
+= World rankings
+The official list of the best players, renewed every week.
+@ teams
+= Side by side
+Two teams, with one number in each row.
+> The dots show where each one stands among all teams of its season. Further right is better.
+* You see at once what a team is good at, and where it is weak.
+= Season by season
+One number of this team through the years.
+> The dashed line is the average team. It shows whether this one was better or worse than most.
+= /^Every season of /
+Its whole history here, newest season first.
+$ Record | Games won, then games lost. A third number counts the ties.
+$ Rank | Its place in the league that season.
+$ Prize money | What the player earned in tournaments that season, in millions of dollars.
+= Grand Slam titles added up
+How the two careers grew. Each step up is one more title at one of the four biggest tournaments.
+= Their Grand Slam finals
+Every final the two of them played, newest first.
+= Their time as champion
+Every belt the two of them held, and for how long.
+$ How long | The time between winning the belt and losing it, or until now.
+$ Defenses | How many times the champion fought for the belt and kept it.
+@ comp
+= Which players?
+Choose up to six. Tap the x to take one out.
+= /^Which .*, and what\?$/
+Choose who to compare, and which number.
+> Tap the x to take one out. Use the list under them to add another.
+= The comparison
+One line for each, from the oldest season to the newest.
+> Too many zigzags? Tap “Average of 3 seasons” for calmer lines.
+= In numbers
+The same thing as a table: the best year, the worst year and the average.
+@ wins
+= What goes with winning the most
+Every number we have, sorted by how closely it goes together with winning.
+> A long bar means that teams good at this usually win. A short bar means that it makes little difference.
+* It shows what to watch if you want to know who is really good.
+= One number up close
+Teams that were good at this, beside teams that were bad at it.
+> If the first bar is much longer than the second, this number goes with winning.
+= What lasts into the next season?
+Some things stay with a team. Others change from year to year, like the weather.
+> A long bar means that whoever is good at it now will probably be good at it next year too.
+= For experts
+The exact figures behind the bars.
+@ luck
+= Who was lucky?
+A team can win many games by a hair. Then its record looks better than its play.
+> Bars to the right: more than the scores earned. Bars to the left: less.
+* Lucky teams usually slip back the next season, and unlucky ones usually climb.
+= Does luck last?
+What happened to lucky and unlucky teams one season later.
+= How much is skill, how much is luck?
+If every game were a coin toss, some teams would still win more than others. What goes beyond that is skill.
+= The luckiest seasons on file
+The records that were the furthest above what the scores earned.
+$ Got | What the team really had at the end of that season.
+$ Earned | What its scores would normally have brought.
+= The unluckiest seasons on file
+The records that were the furthest below what the scores earned.
+$ Got | What the team really had at the end of that season.
+$ Earned | What its scores would normally have brought.
+@ next
+= /^Where each (team|player) may finish$/
+Our guess for everybody, best first.
+> The dot is the guess. The light bar around it is where eight in ten should end up.
+* A guess with a range is more honest than one number.
+= How good is this guess?
+We went back in time and made the same guess for past seasons, without looking at how they ended.
+> The shorter the bar, the closer the guess came to what really happened.
+= How it works
+What the guess looks at, step by step.
+@ game
+= One number over the years
+How the whole league has changed at one thing.
+> The dark line is the average team. Half of all teams are inside the light area.
+= What changed the most
+The first seasons we have, against the newest ones.
+> A plus means more of it now. A minus means less. Neither is good or bad.
+= Is anybody able to win?
+How many different players win the four biggest tournaments within five years.
+> When the line is high, the race is open. When it is low, a few stars take everything.
+= Which years belonged to a few?
+How much of each decade the three best players took for themselves.
+= First-time champions
+New names on the list, decade by decade.
+= New champions, year by year
+How many fighters won a belt in each year.
+= How long does a champion last?
+The time between winning the belt and losing it, on average.
+> A longer bar means champions who stayed on top for longer.
+= How does it end?
+Most champions lose the belt in a fight. Some give it up or have it taken away.
+@ recs
+= Who won it most often?
+The names with the most titles, best first.
+> A longer bar means more titles. The small line under a name says when the last one came.
+= Titles added up, year by year
+How the most successful ones collected their titles.
+> A steep line means many titles in a short time.
+= Every champion
+The whole list, newest first.
+> Type a name or a year to find one.
+$ Beat | Who lost the final.
+$ Second | Who came in second.
+$ How long | The time between winning the belt and losing it, or until now.
+$ Defenses | How many times the champion fought for the belt and kept it.
+= The best at each tournament
+The most titles that anybody has won at each of the four biggest tournaments.
+= So close, so often
+Who lost the most finals.
+= / seasons on file$/
+Every season of every team, sorted by one number.
+> Tap “Best” or “Worst” to turn the list around. Tap a team to see its whole season.
+@ players
+= /^Players of /
+Everybody who has played enough to count this season.
+> Tap a heading to sort by it. The buttons on top show other kinds of numbers.
+= Two players side by side
+Pick any two players of this season.
+> Further right is better, measured against all players of the league.
+= The best player of each season
+Who led the league each year, and with what mark.
+= Who is on top
+The newest world ranking.
+= Where the top 100 come from
+How many of the best hundred players each country has.
+= How old the top 100 are
+How many of the best hundred players are in each age group.
+= Who is the best on each surface?
+Tennis is played on hard courts, clay and grass. The ball bounces differently on each, so some players like one much more than the others.
+> The longer the bar, the stronger the player on that surface.
+= Everybody on file
+All fighters in one list. The buttons on top show other kinds of numbers.
+= How old are they?
+How many fighters are in each age group.
+@ data
+= /^Download /
+All numbers of this league in one file, for Excel or Google Sheets.
+= What each number means
+Every number in one sentence, for somebody new to the sport.
+= How it is made
+Where the numbers come from, and what we do with them.
