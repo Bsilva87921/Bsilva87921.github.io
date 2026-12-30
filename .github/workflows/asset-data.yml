@@ -1,0 +1,37 @@
+# Finance: every stock, fund, index, future, currency and coin. Five mornings a week it reads the open price dataset "yahoo-finance-data"
+# (Defeat Beta, ODC-BY 1.0) and the other markets in pipeline/assets/world.txt, and saves small files to the branch asset-data, which every
+# deploy copies into the site. The page loads one small file for each asset a visitor opens.
+name: Every stock and asset
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 6 * * 2-6"
+  push:
+    branches: [main]
+    paths: ['probable-atlas/pipeline/assets/**', '.github/workflows/asset-data.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asset-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q duckdb numpy
+      - name: Collect
+        run: |
+          git fetch -q --depth 1 origin atlas-data && git show FETCH_HEAD:markets.json > /tmp/markets.json
+          mkdir -p out && python probable-atlas/pipeline/assets/fetch_assets.py out - /tmp/markets.json
+          du -sh out; test "$(python -c "import json;print(len(json.load(open('out/index.json'))['s']))")" -gt 8000
+      - name: Save to the asset-data branch
+        run: |
+          cd out && git init -q -b asset-data && git config user.name Claude && git config user.email noreply@anthropic.com && git add -A && git commit -qm "Every stock and asset $(date -u +%F)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" asset-data

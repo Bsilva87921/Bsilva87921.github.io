@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Every stock, fund, index, future, currency and coin that the Finance page can open.
+
+  fetch_assets.py <out folder> <last result, or -> <markets.json for the calendar>
+
+US and Hong Kong listings come from the open dataset "yahoo-finance-data" by Defeat Beta (ODC-BY 1.0), the rest (world.txt) from the same
+Yahoo Finance prices the markets job reads. What it writes, for the branch asset-data:
+  index.json      the list: symbol, name, kind, industry, country, currency, last price and date, and a few figures for the screener
+  h/<k>.bin       daily returns up to the end of last year (they never change), r/<k>.bin: this year's. Eight or so symbols to a file.
+  f/<k>.json      sales, profit, cash and debt of US companies, five years and the last quarters
+A return is the day's change with dividends put back, as a logarithm times 10,000 in two bytes. Days are US trading days since 1990; a
+market that was closed that day keeps its price."""
+import concurrent.futures as cf, datetime as dt, json, math, os, re, struct, sys, threading, time, urllib.parse, urllib.request
+import duckdb
+import numpy as np
+OUT, PREV, MK = sys.argv[1], sys.argv[2], sys.argv[3]; HERE = os.path.dirname(os.path.abspath(__file__)); TMP = os.environ.get('TMPDIR_ASSETS', '/tmp/assets'); os.makedirs(TMP, exist_ok=True)
+HF = 'https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/'; UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'}; SH = 2048; T0 = time.time()
+log = lambda *a: print(f'[{time.time() - T0:5.0f}s]', *a, flush=True); DAY = 86400; B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
+
+
+def get(u, tries=3, timeout=60):
+    for k in range(tries):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=timeout).read()
+        except Exception as e:
+            err = e
+            if getattr(e, 'code', 0) in (400, 404): break
+            time.sleep(2 + 6 * k)
+    raise RuntimeError(f'{u[:90]}: {err}')
+
+
+def big(path):
+    f = os.path.join(TMP, path.replace('/', '_'))
+    if not os.path.exists(f):
+        for k in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(HF + path, headers=UA), timeout=120) as r, open(f + '.part', 'wb') as o:
+                    while (b := r.read(1 << 20)): o.write(b)
+                os.replace(f + '.part', f); break
+            except Exception as e: log('again', path, str(e)[:80]); time.sleep(5 + 10 * k)
+        else: raise RuntimeError('could not load ' + path)
+        log(path, f'{os.path.getsize(f) / 1e6:.0f} MB')
+    return f
+
+
+shard = lambda s: (lambda h: h % SH)(__import__('functools').reduce(lambda h, c: ((h ^ c) * 16777619) & 0xffffffff, s.encode(), 2166136261))
+ordn = lambda iso: (dt.date.fromisoformat(iso) - dt.date(1970, 1, 1)).days; iso = lambda o: (dt.date(1970, 1, 1) + dt.timedelta(days=int(o))).isoformat()
+# ------------------------------------------------------------------ the calendar
+mk = json.load(open(MK))['cal']; c = [ordn(mk['d0'])]
+for ch in mk['g']: c.append(c[-1] + B36.index(ch))
+db = duckdb.connect(); db.execute("SET threads=4; SET preserve_insertion_order=false; SET memory_limit='10GB'"); P = big('US/stock_prices.parquet')
+spy = [r[0] for r in db.execute(f"SELECT DISTINCT epoch(CAST(report_date AS DATE))::BIGINT // 86400 d FROM '{P}' WHERE symbol IN ('SPY', 'AAPL') ORDER BY 1").fetchall()]; c += [d for d in spy if d > c[-1]]
+CAL = np.array(c, np.int64); N = len(CAL); Y0 = int(iso(CAL[-1])[:4]); H = int(np.searchsorted(CAL, ordn(f'{Y0}-01-01'))) - 1; log('calendar', iso(CAL[0]), iso(CAL[-1]), N, 'history to', iso(CAL[H]), 'dataset to', iso(spy[-1]))
+miss = [iso(d) for d in spy if d >= CAL[0] and d not in set(c)][:8]; log('days in the prices but not in the calendar:', miss)
+# ------------------------------------------------------------------ names
+KIND = [('w', r'\bwarrants?\b|\brights?\b|\bunits?\b(?! of| trust)'), ('p', r'preferred|depositary shares? .*(interest|series)|\bnotes? due|% .*(notes|debentures|bonds)|subordinated')]
+def clean(n):
+    n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return n.strip(' ,-')
+DIR = {}
+try:
+    for l in get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt').decode('latin1').splitlines()[1:]:
+        f = l.split('|')
+        if len(f) < 9 or f[7] == 'Y': continue
+        DIR[re.sub(r'\$', '-P', f[1]).replace('.', '-').rstrip('-')] = (f[2], f[5] == 'Y', f[3])
+except Exception as e: log('directory', e)
+log('listed in the directory', len(DIR))
+try: TK = json.load(open(big('US/company_tickers.json')))
+except Exception as e: TK = {}; log('tickers', e)
+tk = list(TK.values()) if isinstance(TK, dict) else TK; log('tickers', len(tk), str(tk[:1])[:300]); NM = {}
+for r in tk:
+    if isinstance(r, dict):
+        s = r.get('symbol') or r.get('ticker') or ''; n = r.get('title') or r.get('name') or r.get('company_name') or ''
+        if s and n: NM[s.replace('.', '-')] = n
+prof = {}
+for reg in ('US', 'HK'):
+    try:
+        f = big(f'{reg}/stock_profile.parquet'); log(reg, 'profile', db.execute(f"DESCRIBE SELECT * FROM '{f}'").fetchall()[:14])
+        for s, ct, ind, sec, emp in db.execute(f"SELECT symbol, country, industry, sector, full_time_employees FROM '{f}'").fetchall(): prof[s] = (ct or '', ind or '', sec or '', emp or 0)
+    except Exception as e: log('profile', reg, e)
+# ------------------------------------------------------------------ prices of US and Hong Kong listings
+A, SER = [], {}   # A: rows of the list; SER: symbol -> (first day, returns)
+def series(d, px, div):
+    """days and closing prices (dividends on those days) -> first calendar day, returns in ten-thousandths, last price, its day"""
+    k = np.isfinite(px) & (px > 0); d, px, div = d[k], px[k], div[k]
+    if len(px) < 30: return None
+    lr = np.log((px[1:] + div[1:]) / px[:-1]); bad = np.where((np.abs(lr[:-1]) > 1.2) & (np.abs(lr[:-1] + lr[1:]) < 0.35))[0] + 1   # one wrong price: up and straight back
+    if len(bad): k = np.ones(len(px), bool); k[bad] = False; d, px, div = d[k], px[k], div[k]; lr = np.log((px[1:] + div[1:]) / px[:-1])
+    L = np.concatenate([[0], np.cumsum(lr)]); a = int(np.searchsorted(CAL, d[0])); b = int(np.searchsorted(CAL, d[-1], side='right')) - 1
+    if a > b or b - a < 25: return None
+    ix = np.searchsorted(d, CAL[a:b + 1], side='right') - 1; q = np.rint(L[ix] * 1e4).astype(np.int64); r = np.diff(q)
+    if len(r) and np.abs(r).max() > 32000:   # a jump too large for two bytes is spread over the next days
+        c = 0; o = []
+        for v in r: v += c; w = max(-32000, min(32000, int(v))); c = v - w; o.append(w)
+        r = np.array(o)
+    return a, r.astype(np.int16), float(px[-1]), int(d[-1]), int(len(bad))
+
+
+def listings(reg):
+    f = P if reg == 'US' else big('HK/stock_prices.parquet'); dv = big(f'{reg}/stock_dividend_events.parquet')
+    try: sp = big(f'{reg}/stock_split_events.parquet'); log(reg, 'splits', db.execute(f"SELECT * FROM '{sp}' WHERE symbol IN ('AAPL','NVDA','0700.HK') LIMIT 6").fetchall())
+    except Exception as e: log(e)
+    db.execute(f"CREATE OR REPLACE TABLE ids AS SELECT symbol, (row_number() OVER (ORDER BY symbol))::INTEGER - 1 id FROM (SELECT DISTINCT symbol FROM '{f}')"); S = [r[0] for r in db.execute('SELECT symbol FROM ids ORDER BY id').fetchall()]
+    D = {}
+    for i, d, a in db.execute(f"SELECT i.id, epoch(CAST(report_date AS DATE))::BIGINT // 86400, amount::DOUBLE FROM '{dv}' v JOIN ids i USING (symbol) WHERE amount > 0").fetchall(): D.setdefault(i, []).append((d, a))
+    q = db.execute(f"SELECT i.id id, (epoch(CAST(p.report_date AS DATE))::BIGINT // 86400)::INTEGER d, p.close::DOUBLE c, p.volume::DOUBLE v FROM '{f}' p JOIN ids i USING (symbol) WHERE p.report_date >= '1989-12-01' ORDER BY 1, 2").fetchnumpy(); I, d, px, vo = q['id'], np.asarray(q['d']).astype(np.int64), np.ma.filled(q['c'], np.nan).astype(float), np.ma.filled(q['v'], 0).astype(float)
+    cut = np.searchsorted(I, np.arange(len(S) + 1)); log(reg, len(S), 'symbols', len(I), 'prices, last day', iso(d.max())); last, old, short, fixed = d.max(), 0, 0, 0
+    for i, s in enumerate(S):
+        a, b = cut[i], cut[i + 1]
+        if b - a < 30: short += 1; continue
+        if last - d[b - 1] > 21: old += 1; continue
+        di, dd = np.zeros(b - a), D.get(i, [])
+        for x, am in dd:
+            j = a + np.searchsorted(d[a:b], x)
+            if j < b and d[j] - x < 6 and am < px[j] * 0.6: di[j - a] += am
+        z = series(d[a:b], px[a:b], di)
+        if not z: short += 1; continue
+        fixed += z[4]; SER[s] = z[:2]; tv = float(np.nanmedian(px[max(a, b - 60):b] * vo[max(a, b - 60):b])); dy = sum(am for x, am in dd if x > last - 366); n, etf, ex = DIR.get(s, ('', False, '')); pr = prof.get(s, ('', '', '', 0)); nm = clean(n) or NM.get(s) or s; k = 'e' if etf else 's'
+        if not etf:
+            for t, rx in KIND:
+                if re.search(rx, n, re.I): k = 'o'; break
+            if k == 's' and not pr[2] and not pr[1] and re.search(r'\b(fund|trust|etf|etn)\b', n + ' ' + nm, re.I): k = 'e'
+        A.append(dict(s=s, n=nm, k=k, sec=pr[2], ind=pr[1], ct=pr[0] or ('Hong Kong' if reg == 'HK' else ''), cur='HKD' if reg == 'HK' else 'USD', p=z[2], d=z[3], tv=tv, dv=dy))
+    log(reg, 'kept', len([1 for x in A if (x['cur'] == 'HKD') == (reg == 'HK')]), 'too short', short, 'no longer traded', old, 'single wrong prices left out', fixed)
+
+
+listings('US')
+try: listings('HK')
+except Exception as e: log('HK', type(e).__name__, e)
+# ------------------------------------------------------------------ the rest of the world, one call a symbol
+SUF = dict(L='United Kingdom', DE='Germany', PA='France', AS='Netherlands', BR='Belgium', SW='Switzerland', MI='Italy', MC='Spain', CO='Denmark', ST='Sweden', OL='Norway', HE='Finland', T='Japan', HK='Hong Kong', SS='China', SZ='China', KS='South Korea', TW='Taiwan', NS='India', AX='Australia', SI='Singapore', TO='Canada', SA='Brazil', MX='Mexico', BA='Argentina', JO='South Africa', SR='Saudi Arabia', IS='Turkey', TA='Israel', JK='Indonesia', BK='Thailand', KL='Malaysia', PS='Philippines', WA='Poland', LS='Portugal')
+W, g = [], None
+for l in open(os.path.join(HERE, 'world.txt'), encoding='utf-8'):
+    l = l.strip()
+    if not l or l[0] == '#': continue
+    if l[0] == '@': g = l[2:].split('|')
+    else: W += [(s, g[0], g[1]) for s in l.split()]
+have = {a['s'] for a in A}; W = [w for w in W if w[0] not in have]; gate, tick = threading.Semaphore(3), [0]
+def chart(w):
+    s, k, grp = w; r = None
+    with gate:
+        for host in ('query2', 'query1'):
+            try:
+                time.sleep(0.12); j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s, safe='')}?period1=631152000&period2={int(time.time()) + DAY}&interval=1d&includeAdjustedClose=true", tries=2, timeout=40)); r = j['chart']['result'][0]; break
+            except Exception as e: err = e
+    tick[0] += 1
+    if tick[0] % 200 == 0: log(tick[0], 'of', len(W))
+    if not r or not r.get('timestamp'): return s, None, str(err)[:80] if not r else 'empty'
+    m = r['meta']; off = m.get('gmtoffset') or 0; d = (np.array(r['timestamp'], np.int64) + off) // DAY; cl = np.array([np.nan if x is None else x for x in r['indicators']['quote'][0]['close']], float); vo = np.array([x or 0 for x in r['indicators']['quote'][0].get('volume') or [0] * len(d)], float); aj = (r['indicators'].get('adjclose') or [{}])[0].get('adjclose'); aj = cl if not aj else np.array([np.nan if x is None else x for x in aj], float)
+    u, ix = np.unique(d[::-1], return_index=True); ix = len(d) - 1 - ix; z = series(u, aj[ix], np.zeros(len(u)))
+    if not z: return s, None, f'only {np.isfinite(aj).sum()} prices'
+    ok = np.isfinite(cl); return s, dict(z=z, p=float(cl[ok][-1]), n=m.get('longName') or m.get('shortName') or s, cur=m.get('currency') or '', tv=float(np.nanmedian((cl * vo)[-60:])), k=k, g=grp), ''
+bad = []
+with cf.ThreadPoolExecutor(3) as ex:
+    for (s, k, grp), (s2, r, e) in zip(W, ex.map(chart, W)):
+        if not r: bad.append((s, e)); continue
+        SER[s] = r['z'][:2]; suf = s.rsplit('.', 1)[1] if '.' in s and k in 'wi' else ''; A.append(dict(s=s, n=clean(r['n']), k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=r['cur'], p=r['p'], d=r['z'][3], tv=r['tv'], dv=0, g=grp))
+log('world', len(W), 'asked,', len(bad), 'without an answer:', bad[:60])
+# ------------------------------------------------------------------ figures for the screener
+FX = {a['s'][3:6]: a['p'] for a in A if a['k'] == 'x' and a['s'].startswith('USD')}; FX.update({a['s'][:3]: 1 / a['p'] for a in A if a['k'] == 'x' and a['s'][3:6] == 'USD'}); FX['USD'] = 1; FX['GBp'] = FX.get('GBP', 0.75) * 100; FX['ZAc'] = FX.get('ZAR', 18) * 100; FX['ILA'] = FX.get('ILS', 3.6) * 100
+sh, eps = {}, {}
+try: sh = dict(db.execute(f"SELECT symbol, arg_max(shares_outstanding, report_date)::DOUBLE FROM '{big('US/stock_shares_outstanding.parquet')}' GROUP BY 1").fetchall())
+except Exception as e: log('shares', e)
+try: eps = {s: (d, float(v)) for s, d, v in db.execute(f"SELECT symbol, max(report_date), arg_max(tailing_eps, report_date)::DOUBLE FROM '{big('US/stock_tailing_eps.parquet')}' WHERE tailing_eps IS NOT NULL GROUP BY 1").fetchall()}
+except Exception as e: log('eps', e)
+sp0, spr = SER['^GSPC'] if '^GSPC' in SER else SER['SPY']; SPX = np.full(N, np.nan); SPX[sp0:sp0 + len(spr) + 1] = np.concatenate([[0], np.cumsum(spr.astype(np.int64))]) / 1e4
+wk = np.arange(N - 1, 0, -5)[:157][::-1]
+def stats(a):
+    s0, r = SER[a['s']]; L = np.concatenate([[0], np.cumsum(r.astype(np.int64))]) / 1e4; e = s0 + len(r); g = lambda n: (math.exp(L[-1] - L[-1 - n]) - 1) * 100 if len(L) > n else None; o = dict(d1=g(1), m1=g(21), m6=g(126), y1=g(252)); y0 = H - s0
+    o['yt'] = (math.exp(L[-1] - L[y0]) - 1) * 100 if 0 <= y0 < len(L) else None
+    for y in (3, 5, 10): v = g(252 * y); o[f'y{y}'] = ((1 + v / 100) ** (1 / y) - 1) * 100 if v is not None else None
+    x = np.diff(L)[-252:]; o['vo'] = float(x.std() * math.sqrt(252) * 100) if len(x) > 120 else None; hi = np.maximum.accumulate(L); o['dd'] = (math.exp(L[-1] - hi[-1]) - 1) * 100; o['md'] = float((np.exp(L - hi)).min() - 1) * 100; w = wk[(wk >= s0) & (wk <= e)]
+    if len(w) > 60: x, y = np.diff(L[w - s0]), np.diff(SPX[w]); k = np.isfinite(y); v = y[k].var(); o['be'] = float(np.cov(x[k], y[k])[0, 1] / v) if v else None
+    if a['k'] in 'se' and a['p'] > 0 and a['dv']: o['dy'] = a['dv'] / a['p'] * 100
+    q = eps.get(a['s'])
+    if q and a['k'] == 's' and q[1] and ordn(str(q[0])[:10]) > CAL[-1] - 270: o['pe'] = a['p'] / q[1] if q[1] > 0 else -1
+    if a['k'] == 's' and sh.get(a['s']): o['mc'] = sh[a['s']] * a['p'] / 1e6
+    return o
+for a in A: a['z'] = stats(a); a['usd'] = a['tv'] / FX.get(a['cur'], 1e9 if a['cur'] else 1)
+A.sort(key=lambda a: (-(a['z'].get('mc') or 0) * 0 - a['usd'])); log('figures done;', len(A), 'assets')
+# ------------------------------------------------------------------ write
+for f in ('h', 'r', 'f'): os.makedirs(os.path.join(OUT, f), exist_ok=True)
+B = {}
+for a in A: B.setdefault(shard(a['s']), []).append(a['s'])
+def put(folder, k, parts):
+    head = json.dumps({s: [int(a), len(r)] for s, a, r in parts}, separators=(',', ':')).encode(); head += b' ' * (-(len(head) + 4) % 2); open(os.path.join(OUT, folder, f'{k}.bin'), 'wb').write(struct.pack('<I', len(head)) + head + b''.join(r.astype('<i2').tobytes() for _, _, r in parts))
+for k, S in B.items():
+    h, n = [], []
+    for s in sorted(S):
+        a, r = SER[s]; m = max(0, min(len(r), H - a))
+        if a < H: h.append((s, a, r[:m]))
+        n.append((s, max(a, H), r[m:]))
+    if h: put('h', k, h)
+    put('r', k, n)
+size = lambda f: sum(os.path.getsize(os.path.join(OUT, f, x)) for x in os.listdir(os.path.join(OUT, f))) / 1e6; log('history', f"{size('h'):.0f} MB in {len(os.listdir(os.path.join(OUT, 'h')))} files, this year {size('r'):.1f} MB")
+def col(key, dp): return [None if a['z'].get(key) is None or not math.isfinite(a['z'][key]) else (round(a['z'][key], dp) if dp else int(round(a['z'][key]))) for a in A]
+def idx(vals): u = sorted(set(vals)); m = {v: i for i, v in enumerate(u)}; return u, [m[v] for v in vals]
+sig = lambda v: float(f'{v:.5g}'); secs, si = idx([a['sec'] for a in A]); inds, ii = idx([a['ind'] for a in A]); cts, ci = idx([a['ct'] for a in A]); curs, ui = idx([a['cur'] for a in A])
+IX = dict(at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), cal=dict(d0=mk['d0'], n=N, last=iso(CAL[-1]), h=H, g=''.join(B36[int(x)] for x in np.diff(CAL)[-400:])), sh=SH, s=[a['s'] for a in A], n=[a['n'] for a in A], k=''.join(a['k'] for a in A), sec=secs, si=si, ind=inds, ii=ii, ct=cts, ci=ci, cur=curs, ui=ui, p=[sig(a['p']) for a in A], ld=[int(CAL[-1] - a['d']) for a in A], a0=[int(SER[a['s']][0]) for a in A])
+json.dump(IX, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+SC = dict(at=IX['at'], **{k: col(k, dp) for k, dp in (('d1', 1), ('m1', 1), ('m6', 0), ('yt', 1), ('y1', 0), ('y3', 1), ('y5', 1), ('y10', 1), ('vo', 0), ('dd', 0), ('md', 0), ('be', 2), ('dy', 1), ('pe', 1), ('mc', 0))}, em=[prof.get(a['s'], (0, 0, 0, 0))[3] or None for a in A]); json.dump(SC, open(os.path.join(OUT, 'screen.json'), 'w'), separators=(',', ':'))
+log('index', os.path.getsize(os.path.join(OUT, 'index.json')) // 1024, 'KB, screener', os.path.getsize(os.path.join(OUT, 'screen.json')) // 1024, 'KB')
+# ------------------------------------------------------------------ the companies' own figures
+try:
+    st = big('US/stock_statement.parquet'); log('statement', db.execute(f"SELECT finance_type, period_type, count(*), count(DISTINCT symbol) FROM '{st}' GROUP BY 1, 2 ORDER BY 3 DESC").fetchall()); log('items', [r[0] for r in db.execute(f"SELECT item_name, count(DISTINCT symbol) n FROM '{st}' GROUP BY 1 ORDER BY n DESC LIMIT 90").fetchall()]); log('sample', db.execute(f"SELECT * FROM '{st}' WHERE symbol = 'AAPL' AND item_name IN ('total_revenue', 'net_income_common_stockholders') ORDER BY report_date DESC LIMIT 12").fetchall())
+    WANT = dict(total_revenue='r', gross_profit='g', operating_income='o', net_income_common_stockholders='n', net_income='n2', diluted_eps='e', free_cash_flow='f', total_debt='d', cash_cash_equivalents_and_short_term_investments='c', cash_and_cash_equivalents='c2', stockholders_equity='q', common_stock_equity='q2')
+    F = {}; keep = {a['s'] for a in A if a['k'] == 's'}
+    for s, d, it, v, per in db.execute(f"SELECT symbol, report_date, item_name, item_value::DOUBLE, period_type FROM '{st}' WHERE item_name IN ({','.join(repr(x) for x in WANT)}) AND item_value IS NOT NULL AND report_date >= '{Y0 - 7}'").fetchall():
+        if s in keep and re.match(r'\d{4}-\d\d', str(d)): F.setdefault(s, {}).setdefault('a' if per.startswith('ann') else 'q', {}).setdefault(str(d)[:7], {})[WANT[it]] = v
+    G, nc = {}, 0
+    for s, J in F.items():
+        o = {}
+        for per, m in (('a', 5), ('q', 9)):
+            ds = sorted(d for d, x in J.get(per, {}).items() if 'r' in x or 'n' in x or 'n2' in x)[-m:]
+            if len(ds) < 2: continue
+            q = dict(d=ds)
+            for k, alt in (('r', 0), ('g', 0), ('o', 0), ('n', 'n2'), ('e', 0), ('f', 0), ('d', 0), ('c', 'c2'), ('q', 'q2')):
+                v = [J[per][d].get(k, J[per][d].get(alt)) for d in ds]
+                if any(x is not None for x in v): q[k] = [None if x is None else round(x, 2) if k == 'e' else round(x / 1e6, 1 if abs(x) < 1e8 else 0) for x in v]
+            q['t' if 'd' in q and isinstance(q['d'][0], str) else 'd'] = q.get('d'); o[per] = q
+        if o: G.setdefault(shard(s), {})[s] = o; nc += 1
+    for k, o in G.items(): json.dump(o, open(os.path.join(OUT, 'f', f'{k}.json'), 'w'), separators=(',', ':'))
+    log('companies with their own figures', nc, f"{size('f'):.1f} MB")
+except Exception as e: log('statements', type(e).__name__, e)
+# ------------------------------------------------------------------ is it right? a few against Yahoo's own adjusted prices
+for s in ('AAPL', 'T', 'KO', 'NVDA', 'TSLA', 'GE', 'SPY', 'BRK-B', 'XOM', 'F', 'QQQ', '0700.HK', '0005.HK'):
+    if s not in SER: log('check', s, 'missing'); continue
+    q = chart((s, 'w', ''))[1]
+    if not q: continue
+    a, r = SER[s]; b, t = q['z'][0], q['z'][1]; m = min(len(r), len(t), 2520); x, y = r[-m:].astype(int).sum() / 1e4, t[-m:].astype(int).sum() / 1e4; log('check', s, f'ten years: {math.exp(x):.3f} times, Yahoo {math.exp(y):.3f}; from {iso(CAL[a])} and {iso(CAL[b])}')
+log('kinds', {k: sum(a['k'] == k for a in A) for k in 'seoifxc'}, 'countries', len(cts)); log('first in the list', [(a['s'], a['n'], a['ct']) for a in A[:25]])
