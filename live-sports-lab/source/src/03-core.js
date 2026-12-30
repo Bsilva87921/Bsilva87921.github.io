@@ -99,6 +99,8 @@
   function loadStatic() {
     if (Object.keys(TEAMS).length) return;
     parseTeams();
+    /* names of teams and people stay as they are when the page is read in another language */
+    if (typeof LANG !== 'undefined' && LANG.names) { for (const lg in TEAMS) LANG.names(Object.entries(TEAMS[lg]).flatMap(([ab, t]) => [ab, t.name, shortName(t, lg)])); const all = (o, L) => { if (typeof o === 'string') { if (/^\p{Lu}[\p{L}.'’&-]* \p{L}/u.test(o) && o.length < 40 && !/\d|weight|pound/i.test(o)) L.push(o); } else if (o && typeof o === 'object') for (const k in o) all(o[k], L); return L; }; LANG.names(all(SNAPSHOT.titles, [])); LANG.names(all(SNAPSHOT.indiv, [])); LANG.names(all(SNAPSHOT.stats, [])); }
     for (const [lg, T] of Object.entries(TEAMS)) for (const [ab, t] of Object.entries(T)) if (t.color) S.colors[lg + '|' + ab] = t.color;
     for (const [lg, str] of Object.entries(SNAPSHOT.priors)) {
       const rows = str.split(';').map(e => { const [abbr, w, l] = e.split('|'); return { abbr, w: +w, l: +l }; });
@@ -147,7 +149,7 @@
   /* ---------- ESPN live ---------- */
   async function fetchJSON(url, ms) {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || 9000);
-    try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+    try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const js = await r.json(); if (typeof LANG !== 'undefined' && LANG.scan) LANG.scan(js); return js; }
     finally { clearTimeout(t); }
   }
   function ymd(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }

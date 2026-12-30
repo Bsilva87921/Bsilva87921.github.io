@@ -1,0 +1,22 @@
+# Languages of the Sports Lab, every day. See lang-run.yml. Changing pipeline/lang/run-sports.txt starts a round.
+name: Languages Sports Lab
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 16 * * *"
+  push:
+    branches: [main]
+    paths: ['probable-atlas/pipeline/lang/run-sports.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: languages-sports
+  cancel-in-progress: false
+
+jobs:
+  sports:
+    uses: ./.github/workflows/lang-run.yml
+    with: { app: sports, parallel: 4 }

@@ -1,0 +1,102 @@
+# One round of translating for one site, called by lang.yml (the Atlas) and lang-sports.yml (the Sports Lab): read every sentence the site can
+# show, compare what is translated with the English, translate the new ones with an open model on GitHub's machines, check them and put them
+# in the packs the pages fetch (branch lang-data, copied into each deploy). A language is offered on the site once nearly everything has
+# passed the check (pipeline/lang/ready.cjs). No outside service and no cost.
+name: One round of translating
+
+on:
+  workflow_call:
+    inputs:
+      app: { type: string, required: true }
+      parallel: { type: number, default: 13 }
+
+permissions:
+  contents: write
+
+env:
+  APP: ${{ inputs.app }}
+  MODEL: https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ3_S.gguf
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      n: ${{ steps.plan.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Put the data in place, as a deploy does
+        run: |
+          mkdir -p probable-atlas/data live-sports-lab/data news-tmp old
+          for b in atlas-data modules-data; do git fetch -q --depth=1 origin $b && git archive FETCH_HEAD | tar -x -C probable-atlas/data; done
+          git fetch -q --depth=1 origin sports-data && git archive FETCH_HEAD track.json | tar -x -C live-sports-lab/data || true
+          git fetch -q --depth=1 origin news-data && git archive FETCH_HEAD | tar -x -C news-tmp || true
+          cp news-tmp/news-atlas.json probable-atlas/data/news.json; cp news-tmp/news-sports.json live-sports-lab/data/news.json || true; cp news-tmp/videos-sports.json live-sports-lab/data/videos.json || true; cp news-tmp/news-m-*.json news-tmp/news-suite.json news-tmp/videos.json probable-atlas/data/ || true
+          git fetch -q --depth=1 origin sports-hub-data && git archive FETCH_HEAD page | tar -x --strip-components=1 -C live-sports-lab/data || true
+          git fetch -q --depth=1 origin asset-data && mkdir -p probable-atlas/data/a && git archive FETCH_HEAD | tar -x -C probable-atlas/data/a || true
+          git fetch -q --depth=1 origin lang-data && git archive FETCH_HEAD | tar -x -C old || true
+          node probable-atlas/pipeline/modules/insights.cjs probable-atlas/data | tail -1; node probable-atlas/pipeline/modules/hub.cjs probable-atlas/data | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - name: Read every sentence
+        run: |
+          (python3 -m http.server 8123 >/dev/null 2>&1 &); sleep 1; mkdir -p inv-$APP; C="python3 probable-atlas/pipeline/lang/crawl.py http://127.0.0.1:8123"
+          if [ $APP = atlas ]; then ($C atlas inv-atlas/inv-a.json econ learn hub &) ; ($C atlas inv-atlas/inv-b.json fin comm wx ag home &) ; ($C atlas inv-atlas/inv-c.json hunger wealth tech conflict &) ; $C atlas inv-atlas/inv-d.json pol health pulse; for i in $(seq 120); do [ "$(ls inv-atlas/narr-*.json 2>/dev/null | wc -l)" -ge 4 ] && break; sleep 10; done; fi
+          if [ $APP = sports ]; then ($C sports inv-sports/inv-a.json lab &) ; ($C sports inv-sports/inv-b.json learn &) ; $C sports inv-sports/inv-c.json hub; for i in $(seq 200); do [ "$(ls inv-sports/narr-*.json 2>/dev/null | wc -l)" -ge 3 ] && break; sleep 10; done; fi; ls -la inv-$APP
+      # the lines the narrator reads aloud: the Narrator job picks them up from the branch
+      - name: Save the narrator's lines
+        run: |
+          git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for a in $APP; do ls inv-$a/narr-*.json >/dev/null 2>&1 && node -e "const fs=require('fs'),d='inv-$a/',m=new Map();for(const f of fs.readdirSync(d))if(/^narr-/.test(f))for(const [k,s] of JSON.parse(fs.readFileSync(d+f)))if(!m.has(s))m.set(s,k);fs.writeFileSync('narr-$a.json',JSON.stringify([...m].map(([s,k])=>[k,s]),null,0));console.log('$a',m.size,'lines')" || true; done
+          for i in 1 2 3 4 5; do rm -rf nd; git clone -q --depth 1 --branch lang-data "$U" nd 2>/dev/null || { mkdir nd; git -C nd init -q -b lang-data; git -C nd remote add origin "$U"; }
+            for a in $APP; do [ -s narr-$a.json ] && mkdir -p nd/$a && cp narr-$a.json nd/$a/narr.json; done; git -C nd add -A; git -C nd commit -qm "The narrator's lines" || break; git -C nd push -q origin lang-data && break; sleep $((i * 7)); done
+      # a translation that says something else than its English sentence goes out and is made again
+      - name: Compare what is translated with the English
+        continue-on-error: true
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q sentence-transformers
+          for a in $APP; do if [ "$(ls inv-$a | wc -l)" -gt 0 ] && [ -d old/$a/all ]; then node probable-atlas/pipeline/lang/plan.cjs $a inv-$a old/$a/all plan/$a > /dev/null && python3 probable-atlas/pipeline/lang/check.py plan/$a/all.json old/$a/all; fi; done
+      - name: Plan the work
+        id: plan
+        run: |
+          a=$APP; node probable-atlas/pipeline/lang/plan.cjs $a inv-$a old/$a/all plan/$a
+          if [ -d old/$a/all ]; then node -e "const fs=require('fs'),o={};for(const x of JSON.parse(fs.readFileSync('plan/$a/all.json')))o[x.i]=x.k;fs.writeFileSync('old/$a/all/_en.json',JSON.stringify(o))"; node probable-atlas/pipeline/lang/ready.cjs plan/$a old/$a; for f in old/$a/all/??.json; do l=$(basename $f .json); node probable-atlas/pipeline/lang/packs.cjs $a plan/$a/all.json plan/$a/hand.json old none old $l; done; fi
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; rm -rf nd && git clone -q --depth 1 --branch lang-data "$U" nd && if [ -d old/$a/all ]; then mkdir -p nd/$a; cp -r old/$a/. nd/$a/; cp narr-$a.json nd/$a/narr.json 2>/dev/null || true; fi && git -C nd add -A && git -C nd commit -qm "Checked against the English" && git -C nd push -q origin lang-data || true
+          node -e "const fs=require('fs');const L=JSON.parse(fs.readFileSync('plan/$APP/plan.json')).sort((a,b)=>a.part-b.part).slice(0,250);fs.appendFileSync(process.env.GITHUB_OUTPUT,'plan='+JSON.stringify({include:L})+'\nn='+L.length+'\n');console.log(L.length,'parts')"
+      - uses: actions/upload-artifact@v4
+        with: { name: "plan-${{ inputs.app }}", path: plan, retention-days: 3 }
+
+  translate:
+    needs: collect
+    if: needs.collect.outputs.n != '0'
+    name: ${{ matrix.id }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.parallel }}
+      matrix: ${{ fromJSON(needs.collect.outputs.plan) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "plan-${{ inputs.app }}", path: plan }
+      - uses: actions/cache@v4
+        id: lc
+        with: { path: llama.cpp/build/bin, key: llama-arm-1 }
+      - if: steps.lc.outputs.cache-hit != 'true'
+        run: git clone -q --depth 1 https://github.com/ggml-org/llama.cpp lc && mkdir -p llama.cpp && cd lc && cmake -B ../llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16 -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF >/dev/null && cmake --build ../llama.cpp/build -j 4 --target llama-server 2>&1 | tail -1
+      - run: curl -sSL --retry 5 -o model.gguf "$MODEL" && ls -la model.gguf
+      - name: Translate
+        run: mkdir -p parts && python3 probable-atlas/pipeline/lang/translate.py plan/${{ inputs.app }}/todo-${{ matrix.id }}.json ${{ matrix.lang }} parts/${{ matrix.id }}.json 300 || (tail -30 srv.log; exit 1)
+      - name: Add it to the packs
+        if: always()
+        run: |
+          [ -s parts/${{ matrix.id }}.json ] || exit 0; git config --global user.name Claude; git config --global user.email noreply@anthropic.com; U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf ld; git clone -q --depth 1 --branch lang-data "$U" ld 2>/dev/null || { mkdir ld; git -C ld init -q -b lang-data; git -C ld remote add origin "$U"; }
+            node probable-atlas/pipeline/lang/packs.cjs ${{ inputs.app }} plan/${{ inputs.app }}/all.json plan/${{ inputs.app }}/hand.json ld parts ld ${{ matrix.lang }}
+            git -C ld add -A; git -C ld commit -qm "${{ inputs.app }} ${{ matrix.id }}"; git -C ld push -q origin lang-data && break; sleep $((RANDOM % 20 + i * 5))
+          done

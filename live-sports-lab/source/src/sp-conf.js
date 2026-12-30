@@ -17,7 +17,7 @@ window.SUITE_CONF = (() => {
   ];
   mods.forEach(m => { m.slug = '#sport-' + m.k; });
   const neutral = { a: ['#b1c6e2', '#1f3f6b'], t: ['#293747', '#0b1420'] }, extra = {
-    lab: Object.assign({ k: 'lab', slug: '', name: 'Sports Lab', full: 'Live Sports Lab', blurb: 'Live scores, chances to win and what-ifs for 13 leagues, tennis, golf and UFC', q: 'Which games are close right now?', f: [[62, 50, 1.3], [67, 24, 1.9], [56, 72, 1.9], [84, 72, 2.1]] }, neutral),
+    lab: Object.assign({ k: 'lab', slug: '', name: 'Sports Lab', full: 'Live Sports Lab', blurb: 'Live scores, chances to win and what-ifs for 13 leagues, tennis, golf and UFC', q: 'Which games are close right now?', f: [[68, 50, 1.3], [69, 28, 1.9], [60, 70, 1.9], [84, 70, 2.1]] }, neutral),
     home: Object.assign({ k: 'home', slug: '', name: 'Scores', full: 'Probable Sports Lab', blurb: 'Every sport on one page', q: 'Which games are close right now?', f: [[62, 50, 1.3]] }, neutral),
     hub: { k: 'hub', slug: 'hub/', name: 'Data hub', full: 'Sports data hub', a: ['#bbcaac', '#445732'], t: ['#2a3848', '#0c1520'], blurb: 'Every league, team and season in numbers', q: 'What stands out in the numbers?', f: [[68, 48, 1.4], [88, 22, 1.9], [46, 58, 2.0], [70, 50, 1.8]] },
     learn: { k: 'learn', slug: 'learn/', name: 'Learn', full: 'Learn the games', a: ['#d8c6a3', '#5e4a20'], t: ['#2c384a', '#0d1520'], blurb: 'Every sport from zero, every word explained', q: 'How does a touchdown work?', f: [[66, 48, 1.4], [66, 38, 1.9], [44, 74, 2.0], [86, 68, 2.0]] },

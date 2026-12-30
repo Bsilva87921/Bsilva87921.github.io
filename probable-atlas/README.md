@@ -12,7 +12,7 @@ the approach of the [Probable Sports Lab](../live-sports-lab/).
 | Learn | [learn/](https://bsilva87921.github.io/probable-atlas/learn/) | 797 words explained, 442 short lessons from established teachers, 31 half-minute explainers, thirteen courses and quizzes | Definitions written for this site; lessons play in YouTube's player |
 | Data hub | [hub/](https://bsilva87921.github.io/probable-atlas/hub/) | Every metric in the twelve subjects (about 880) with its chart, some thirty statistics, its links to the others, a tested forecast and a download; 201 countries side by side; a register of every model | Written from the modules' own data at each deploy |
 | Economics | [/](https://bsilva87921.github.io/probable-atlas/) | 214 economies and 52 US series: growth, inflation, jobs, debt, recession odds, a GDP nowcast | World Bank, IMF, FRED |
-| Finance | [finance/](https://bsilva87921.github.io/probable-atlas/finance/) | 61 markets and 34 rate series, regimes, volatility, correction risk, portfolio lab | Yahoo Finance, FRED, Shiller, Kenneth French |
+| Finance | [finance/](https://bsilva87921.github.io/probable-atlas/finance/) | 61 markets and 34 rate series, regimes, volatility, correction risk, portfolio lab, and a page for any of about 18,700 stocks, funds, currencies, coins and futures, which every tool accepts | Yahoo Finance (partly through Defeat Beta's open dataset), FRED, Shiller, Kenneth French, Nasdaq Trader |
 | Commodities | [commodities/](https://bsilva87921.github.io/probable-atlas/commodities/) | Energy, metals, farm goods, water and critical minerals | World Bank Pink Sheet, USGS, EIA, Energy Institute |
 | Weather | [weather/](https://bsilva87921.github.io/probable-atlas/weather/) | Climate records, El Niño, storms, and a forecast for any place | NASA, NOAA, NSIDC, Copernicus, Open-Meteo, EM-DAT |
 | Agriculture | [agriculture/](https://bsilva87921.github.io/probable-atlas/agriculture/) | Harvests, stocks, trade, yields and drought in the breadbaskets | USDA, FAO, US Drought Monitor, NASA POWER |
@@ -36,6 +36,13 @@ Nothing is left out of the Atlas to make it simple. The simple version sits on t
 - **Each subject in one minute.** A box at the top says what the subject is, why it matters, which words to know, and what people ask.
   A question goes straight to the card that answers it.
 - **Tap any underlined word** for its meaning, today's figure and a short lesson. **Listen** reads an explanation aloud.
+- **A narrator who explains.** The explainer films are told in plain words by three natural voices that take turns. The voices are made by
+  computer, and the narrator's settings say so.
+- **Pick a country anywhere.** Every tool with country data takes one, and Compare sets countries, stocks or metrics side by side.
+- **Your language.** Eleven languages besides English are being added. A language appears in the settings by itself once nearly everything a
+  reader meets has been translated and compared with the English (see *Languages*).
+- **Where it comes from.** Every card has *Cite*, with its sources, the date and the reference in APA, MLA or Chicago style. Every subject has a
+  list of recommended reads, checked against library records, and Learn has the full list of sources with their terms.
 - **You always know where you are.** The header names the subject and the card on the screen, and opens one menu with every card,
   section and subject. Back returns to the place you left, scroll and all. Each section ends with the next one, and a nine-step tour
   shows the way round.
@@ -60,6 +67,26 @@ length, their signs, their glossary words and every question's link before they 
   headline, a summary and a link. Who is read and on what terms is in [`pipeline/news_sources.py`](pipeline/news_sources.py). **Search** (`/` or Ctrl K), **follows** and alerts,
   keyboard shortcuts (`?`), share cards, pull to refresh, and everything still when the device asks for less motion.
 - **Works offline** after the first visit, and installs as an app. The App Store and Google Play projects are in [`apps/atlas`](../apps/atlas/).
+
+## Every stock and asset
+`pipeline/assets/fetch_assets.py` collects about 18,700 stocks, funds, currencies, coins and futures (`.github/workflows/asset-data.yml`, on
+trading days) and keeps them on the branch `asset-data`: one small file for each, loaded when somebody opens it. US and Hong Kong prices and the
+yearly figures of the companies come from the open dataset [yahoo-finance-data](https://huggingface.co/datasets/defeatbeta/yahoo-finance-data)
+by Defeat Beta (ODC-BY 1.0), which collects them from Yahoo Finance; names of US listings come from Nasdaq Trader's symbol directory. The live
+chart is TradingView's own widget in a frame. Yahoo's prices are for personal, noncommercial use: the site shows them for learning and never
+offers them as a download. A paid version of the site would need a licensed price feed.
+
+## Videos
+`pipeline/videos.py` reads the feeds of newsrooms and public bodies and asks YouTube whether each clip may play on other sites; what may not is left
+out, and every clip on the shelves is asked again once a day (`pipeline/yt_api.py`). With a free YouTube Data API key in the repository secret
+`YOUTUBE_API_KEY` it also learns about age limits and countries. The player has a second way to play and passes over a clip that will not start.
+
+## Languages
+`source/src/kit-lang.js` swaps each sentence on the screen for its translation before the browser paints it. Numbers, dates, countries, cities and
+names are taken out first, so one translation serves every day's figures. The nightly job (`.github/workflows/lang.yml`, `lang-sports.yml`) reads
+every sentence the pages can show, translates new ones with an open model on GitHub's machines, compares each translation with the English using a
+second model, and makes again what does not say the same. `pipeline/lang/ready.cjs` decides which languages are offered. Films and *Listen* get
+their other-language voices (an open model, [`voice.yml`](../.github/workflows/voice.yml)) from checked text only.
 
 ## The data hub
 `pipeline/modules/hub.cjs` runs every module's own page code in Node, finds each series and country table, gives it a plain name and a
@@ -92,7 +119,9 @@ The page runs the same code (`source/src/hub-core.js`) when a metric is opened, 
 | Shared kit | `source/src/kit-*.js`: statistics (OLS, probit, AUC, Brier, k-means, PCA), SVG charts, tables, chat, search, share cards |
 | Data | `pipeline/`: `fetch_econ.py`, `fetch_markets.py`, `modules/*.py` (ten modules), `fetch_news.py`, `fetch_news_mods.py`; every failed source keeps its last good copy |
 | Insights file | `pipeline/modules/insights.cjs` runs every module's own logic without a browser and writes `data/insights.json` at each deploy |
-| Schedule | `.github/workflows/atlas-data.yml`, `atlas-modules.yml`, `news.yml`; data sits on single-commit branches and `deploy-site.yml` publishes it |
+| Reads, sources, citations | `source/learn/reads.txt`, `sources.txt`, `wiki.txt`, `build_reads.py`; `src/kit-cite.js` |
+| Narrator | `source/learn/talk.txt` (what is said), `pipeline/voice/`, `src/kit-voice.js` |
+| Schedule | `.github/workflows/atlas-data.yml`, `atlas-modules.yml`, `asset-data.yml`, `news.yml`, `lang.yml`, `voice.yml`; data sits on single-commit branches and `deploy-site.yml` publishes it |
 
 No frameworks beyond three.js. Every model runs in the browser on published data. Educational: not investment, medical or policy advice.
 

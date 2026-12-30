@@ -39,6 +39,7 @@ jobs:
           cp news-tmp/news-m-*.json news-tmp/news-suite.json news-tmp/news-full-*.json news-tmp/videos.json probable-atlas/data/ 2>/dev/null || true
           cp news-tmp/news-full-gu-a.json news-tmp/news-full-sports.json live-sports-lab/data/ 2>/dev/null || true
           if git fetch --depth=1 origin lang-data; then mkdir -p lang-tmp && git archive FETCH_HEAD | tar -x -C lang-tmp && rm -rf lang-tmp/*/all; [ -d lang-tmp/atlas ] && mv lang-tmp/atlas probable-atlas/lang; [ -d lang-tmp/sports ] && mv lang-tmp/sports live-sports-lab/lang; fi || true
+          for d in probable-atlas live-sports-lab; do mkdir -p $d/lang; [ -f $d/lang/ready.json ] || echo '{"on":[]}' > $d/lang/ready.json; done
           if git fetch --depth=1 origin voice-data; then mkdir -p voice-tmp && git archive FETCH_HEAD | tar -x -C voice-tmp && rm -rf voice-tmp/*/script voice-tmp/*/last.json; [ -d voice-tmp/atlas ] && mv voice-tmp/atlas probable-atlas/voice; [ -d voice-tmp/sports ] && mv voice-tmp/sports live-sports-lab/voice; fi || true
           # every stock and asset (pipeline/assets) and the Sports Lab's data hub: small files that the pages load one at a time
           if git fetch --depth=1 origin asset-data; then mkdir -p probable-atlas/data/a && git archive FETCH_HEAD | tar -x -C probable-atlas/data/a || true; fi

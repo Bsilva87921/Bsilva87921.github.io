@@ -1,9 +1,25 @@
 # Probable: Live Sports Lab
 
 A live multi-sport analytics dashboard by Bruno Silva: real-time scores across 13 leagues (NFL, college football, MLB, NBA, WNBA,
-NHL, the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, MLS and the Champions League) plus tennis, UFC and golf, with in-game win probabilities, season projections, a what-if lab, a stats center and championship histories.
+NHL, the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, MLS and the Champions League) plus tennis, UFC and golf, with in-game win probabilities, season projections, a what-if lab, a stats center and championship histories, a Learn hub that teaches every sport from zero, highlight videos,
+and a data hub for 17 leagues and tours. It shares its design, guide, narrator and rules with [Probable Atlas](../probable-atlas/).
 
 **Live:** https://bsilva87921.github.io/live-sports-lab/ · light/dark switch · installable as an app
+
+## Three pages
+- **The lab** ([/](https://bsilva87921.github.io/live-sports-lab/)): today's games, news, highlights, standings, stats, what if and how it works.
+- **Learn** ([learn/](https://bsilva87921.github.io/live-sports-lab/learn/)): each sport from zero (the field, the scoreboard, what to watch for),
+  286 words explained, 87 lessons from established teachers, courses, practice and recommended reads with citations.
+- **Data hub** ([hub/](https://bsilva87921.github.io/live-sports-lab/hub/)): about 335,000 numbers on 17 leagues and tours. Every team, season and
+  player on file, what goes with winning, luck and skill, how the game changed, champions, forecasts with their past misses, a comparison of any
+  teams or players, and downloads. Its guide is Scout. `pipeline/hub-build.mjs` rebuilds the files every day
+  (`.github/workflows/sports-hub.yml`) from ESPN's public statistics and leaves out what does not add up. Champions, tennis ratings and UFC
+  title fights are kept by hand (as of September 2026).
+
+**Highlights** come from the leagues' and broadcasters' own channels, as long as they allow it: the job asks YouTube whether a clip may play on
+other sites and leaves out what may not. The NFL, LaLiga, Ligue 1, UEFA and FIFA do not allow it, so those sports show clips from broadcasters.
+
+Every card has one plain sentence, "How to read this", words to tap, *Listen* and *Cite*, as in the Atlas.
 
 ## Sports Lab 2.0
 - **3D scoreboard carousel.** A turning ring of game cards above the board: each card shows the league, the clock or
@@ -70,10 +86,11 @@ league. The pipeline keeps its archive and log on the single-commit `sports-data
 ## How it's built
 | Piece | Where |
 |---|---|
+| Learn, data hub, pictures | `source/src/sp-*.js`, `source/words/` (every plain sentence, word, lesson and read), `source/tools/pics` |
 | Page | `source/src/shell.html`, `style.css`, `fx.css`, and the numbered modules: models (01), snapshot (02), live core (03), charts (04–05), box scores (06), guide (07), titles (08), stats (09–10), scenarios (11), views (12), track record (13), Ask AI (15), scoreboard carousel (16), insights (17), app (18), news, follows, search, briefing and share (19) |
 | Shared Probable kit | Ask AI chat, Insights bar, 3D loader, install support, follows and alerts, search, briefing stories, share cards, news and small touches from [`probable-atlas/source/src/kit-*`](../probable-atlas/source/src/) |
 | 3D | [`assets/probable-3d`](../assets/probable-3d/): the scoreboard carousel, loaded on demand |
-| Build | `python3 source/build.py` writes `source/dist/index.html` (copy it to `index.html`); `--artifact track.json` builds the self-contained Claude-hosted copy |
+| Build | `python3 probable-atlas/source/build_suite.py` first, then `python3 live-sports-lab/source/build.py`: the three pages, `kit/` and `sw.js` |
 | Data | ESPN's public scoreboard, summary, standings and news JSON, fetched in the browser; the track record and the news file from the scheduled pipelines |
 | App shell | `manifest.webmanifest`, `sw.js` (network first with short timeouts, cached copy offline), `icons/` |
 

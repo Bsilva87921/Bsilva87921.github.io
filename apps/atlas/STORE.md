@@ -14,7 +14,11 @@ Probable Atlas shows how the world is doing, in twelve subjects anyone can follo
 
 - Made for a first-time reader: each subject in one minute, the questions people ask with a direct way to each answer, "How to read this" under every chart, and a tour that shows you around. Prefer the experts' wording? One switch brings it back.
 - Learn: 797 words explained, 442 short lessons, half-minute explainers and quizzes. Tap any underlined word to see what it means.
+- Explainers told by a narrator: half-minute films that explain one idea in plain words. The voices are made by computer.
 - Reels: short films drawn from today's numbers, news clips and lessons. Swipe to move on.
+- Any stock or asset: about 18,700 stocks, funds, currencies, coins and futures, each with its chart, its risk and how the business is doing.
+- Pick any country in every tool, and compare two or more side by side.
+- Sources and citations on every card, and recommended reads for every subject.
 - Never lost: the top bar says where you are, one menu holds every card, section and subject, and Back returns to the place you left.
 - Economics, Finance, Commodities, Weather, Agriculture, Hunger, Wealth, Technology, Conflict, Politics, Health, and World Pulse, one reading of risk drawn from all the others.
 - The data hub: every metric in the app, about 880, each with a chart, its statistics, what it moves with and a forecast tested against the past, plus a page for 201 countries.

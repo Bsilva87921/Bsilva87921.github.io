@@ -6,6 +6,9 @@ World Bank, Worldwide Governance Indicators|https://www.worldbank.org/en/publica
 International Monetary Fund, World Economic Outlook|https://www.imf.org/en/Publications/WEO|Forecasts of growth, prices and debt|Free to use with credit
 World Bank, Commodity Price Data (The Pink Sheet)|https://www.worldbank.org/en/research/commodity-markets|Prices of raw materials since 1960|CC BY 4.0
 Yahoo Finance|https://finance.yahoo.com/|Share, fund, currency and futures prices|Personal, noncommercial use
+Defeat Beta, yahoo-finance-data|https://huggingface.co/datasets/defeatbeta/yahoo-finance-data|Prices of every stock and fund you can look up, and the yearly figures of the companies, collected from Yahoo Finance|ODC-BY 1.0
+Nasdaq Trader, symbol directory|https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs|The names of all shares and funds listed in the United States|See the terms on its site
+TradingView|https://www.tradingview.com/widget/|The live chart of one stock or asset, in a frame of its own|See the terms on its site
 Robert Shiller, Yale University|https://shillerdata.com/|US stock prices, earnings and valuation since 1871|Free to use with credit
 Kenneth French, Dartmouth College|https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html|Returns by size, value and other factors since 1926|See the terms on its site
 US Energy Information Administration|https://www.eia.gov/|Oil and gas stocks, output and prices|US government work

@@ -1,17 +1,21 @@
-# Store listing · Probable Sports Lab
+# Store listing: Probable Sports Lab
 
 - **Name:** Probable Sports Lab
-- **Subtitle (iOS, 30 chars):** Live odds, what-ifs and 3D
+- **Subtitle (iOS, 30 chars):** Every sport, explained live
 - **Category:** Sports (secondary: Education)
 - **Age rating:** 4+ / Everyone (no gambling: analysis only, no wagering)
-- **Privacy:** Data not collected · Policy: https://bsilva87921.github.io/apps/privacy.html
+- **Privacy:** Data not collected. Policy: https://bsilva87921.github.io/apps/privacy.html
 - **Keywords (iOS):** win probability,sports analytics,live scores,NFL,NBA,MLB,NHL,soccer,what if,standings,projections
-- **Short description (Play, 80 chars):** Live win probabilities for 13 leagues, a 3D scoreboard, news and an AI analyst.
+- **Short description (Play, 80 chars):** Live win chances, highlights, lessons and data for every sport, in plain words.
 
 **Description**
 
 Probable Sports Lab turns every live game into a win probability you can question.
 
+• New to a sport? Learn starts each one from zero: the field, the scoreboard, what to watch for, with short lessons and practice.
+• Highlights for every sport, playing in the app.
+• Data hub: about 335,000 numbers on 17 leagues and tours. Compare any teams or players, see what wins, what is luck, and who should finish first.
+• Every card in one plain sentence, words you can tap, and sources you can cite.
 • Live board for 13 leagues — NFL, college football, NBA, WNBA, MLB, NHL, the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, MLS and the Champions League — plus tennis, golf and UFC.
 • 3D scoreboard: a turning ring of live game cards with the score, the clock and each team's chance to win; tap one to open the game.
 • Follow your teams: their games come first, and you get alerts when they start, go down to the wire and finish.

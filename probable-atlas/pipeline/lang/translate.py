@@ -5,12 +5,13 @@ placeholders and marks, a sensible length, nothing left out. What fails is tried
   translate.py <todo.json> <language> <out.json> [minutes]"""
 import json, os, re, subprocess, sys, time, urllib.request as U
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from leak import leak
 TODO, LANG, OUT = sys.argv[1:4]; MINS = float(sys.argv[4]) if len(sys.argv) > 4 else 300; HERE = os.path.dirname(os.path.abspath(__file__)); T0 = time.time(); PAR = int(os.environ.get('PAR', '4'))
 NAME, STYLE = json.load(open(f'{HERE}/style.json', encoding='utf-8'))[LANG]; NOTES = [l.rstrip('\n').split('\t') for l in open(f'{HERE}/notes.tsv', encoding='utf-8') if '\t' in l]
 I = json.load(open(TODO, encoding='utf-8')); done = {}; bad = {}
 SYS = f"""You translate a public data website, Probable, from English into {NAME}. Its readers are ordinary people with no background in the subject. Write the way a careful native editor would for a good newspaper: simple, natural, correct, never word for word. {STYLE}
 Rules:
-- Items in braces such as {{n0}}, {{d1}} or {{c2}} stand for numbers (n), dates (d), months (m), weekdays (w), times (t), countries (c) and quoted names (q). Keep every one exactly as written, each once, in the place the {NAME} sentence needs it. Keep signs next to them such as %, $, +, − and °C.
+- Items in braces such as {{n0}}, {{d1}} or {{c2}} stand for numbers (n), dates (d), months (m), weekdays (w), times (t), countries (c), quoted names (q), names of teams and people (p) and cities (g). Keep every one exactly as written, each once, in the place the {NAME} sentence needs it. Keep signs next to them such as %, $, +, − and °C.
 - Tags such as <0>…</0> mark bold or linked words. Keep every tag, around the words that carry the same meaning.
 - Short items are headings, buttons, labels or table columns: translate them as such, short.
 - Keep names of teams, companies, products, people, institutions' short names and ticker symbols. Use the usual {NAME} abbreviation where there is one (GDP, IMF, UN).
@@ -34,6 +35,7 @@ def why(s, t):
     x, y = len(MARK.sub('', s)), len(MARK.sub('', t)); lo, hi = (0.12, 1.9) if CJK else (0.35, 2.6)
     if x > 24 and not lo < y / x < hi: return 'length'
     if re.search(r'[{}]', MARK.sub('', t)): return 'braces'
+    if leak(s, t): return 'part of the request'
     if LANG in ('ru', 'zh', 'ja', 'ko', 'hi', 'ar') and x > 40 and len(re.findall(r'[A-Za-z]{4,}', MARK.sub('', t))) > 0.4 * len(re.findall(r'[A-Za-z]{4,}', MARK.sub('', s))): return 'still English'
     return ''
 

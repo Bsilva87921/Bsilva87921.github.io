@@ -57,7 +57,7 @@ def page(k, slug, run, ver, aver):
     head = (f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(TITLE[k])}</title><meta name="description" content="{e(DESC[k])}"><link rel="canonical" href="{url}">'
             f'<meta property="og:title" content="{e(TITLE[k])}"><meta property="og:description" content="{e(DESC[k])}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{ICON}"><link rel="apple-touch-icon" href="{root}icons/sports-apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sports Lab"><meta name="theme-color" content="{m[1]}">'
-            f"{BOOT}<script>window.ATLAS_ROOT='{root}';window.LANG_CONF={{off:1,nocountry:1}}</script>"
+            f"{BOOT}<script>window.ATLAS_ROOT='{root}';window.LANG_CONF={{nocountry:1}}</script>"
             f'<link rel="preload" as="font" type="font/woff2" href="{at}fonts/libre-caslon-condensed.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{at}fonts/public-sans.woff2" crossorigin>{look}'
             f'<style>:root{{--t1:{m[0]};--t2:{m[1]};--ad:{m[2]};--al:{m[3]}}}</style><script src="{root}../probable-atlas/ai-config.js"></script>')
     start = '' if k == 'lab' else f"<script>ATL.start('{k}')</script>"

@@ -22,7 +22,7 @@ const NAV = (() => {
   }
   const label = () => { const T = SUITE.parts.find(t => t[0] === tab); return T ? T[1] : ''; }, home = () => SUITE.cur === 'home', name = () => home() ? SUITE.WORD.home : SUITE.get(SUITE.cur).name;
   function paint() {
-    const w = $('agWay'); if (!w) return; const x = spot(); at = x; const a = `${name()}${label() ? ', ' + label() : ''}`, b = x ? x.t : label() || 'Top of the page', s = w.querySelector('small'), t = w.querySelector('b'), bk = w.querySelector('[data-nav="back"]'); if (s.textContent !== a) s.textContent = a; if (t.textContent !== b) t.textContent = b; if (bk) bk.hidden = !can();
+    const w = $('agWay'); if (!w) return; const x = spot(); at = x; const tr = v => window.LANG ? LANG.t(v) : v, a = `${tr(name())}${label() ? ', ' + tr(label()) : ''}`, b = x ? x.t : tr(label() || 'Top of the page'), s = w.querySelector('small'), t = w.querySelector('b'), bk = w.querySelector('[data-nav="back"]'); if (s.textContent !== a) s.textContent = a; if (t.textContent !== b) t.textContent = b; if (bk) bk.hidden = !can();
   }
   /* where the reader was: at the last scroll, or at the click that led away, whichever says it better */
   let raf = 0, keep_ = 0, cy = 0, ct = -1e9; const onScroll = () => { if (!moving) { y = scrollY; clearTimeout(keep_); keep_ = setTimeout(store, 420); } if (raf) return; raf = setTimeout(() => { raf = 0; paint(); }, 90); }, left = () => performance.now() - ct < 1600 ? cy : y;
