@@ -1,4 +1,4 @@
-! what: Hard words, made easy. Every word the Atlas uses is explained here, with short lessons, half-minute explainers and quizzes.
+! what: Hard words, made easy. Every word the Atlas uses is explained here, with short lessons, one-minute explainers and quizzes.
 ! why: Once you know a few words, the rest of the Atlas is easy to read.
 ! head: Look up a word, watch a short lesson or test yourself.
 ! words: Gross domestic product (GDP); Inflation; Interest rate; Forecast; Median

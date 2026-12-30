@@ -13,8 +13,8 @@
 Probable Atlas shows how the world is doing, in twelve subjects anyone can follow. Every chart comes with one plain sentence that says what it shows, and every key number with one that says what it means. Everything is there for the expert too: live public data, forecasts that show their own track record, and sources on every page.
 
 - Made for a first-time reader: each subject in one minute, the questions people ask with a direct way to each answer, "How to read this" under every chart, and a tour that shows you around. Prefer the experts' wording? One switch brings it back.
-- Learn: 797 words explained, 442 short lessons, half-minute explainers and quizzes. Tap any underlined word to see what it means.
-- Explainers told by a narrator: half-minute films that explain one idea in plain words. The voices are made by computer.
+- Learn: 797 words explained, 442 short lessons, one-minute explainers and quizzes. Tap any underlined word to see what it means.
+- Explainers that teach: one-minute films that take one idea step by step, in plain words, with one calm voice and drawings that come alive. The voice is made by computer.
 - Reels: short films drawn from today's numbers, news clips and lessons. Swipe to move on.
 - Any stock or asset: about 18,700 stocks, funds, currencies, coins and futures, each with its chart, its risk and how the business is doing.
 - Pick any country in every tool, and compare two or more side by side.

@@ -9,7 +9,7 @@ the approach of the [Probable Sports Lab](../live-sports-lab/).
 | Subject | Page | What it covers | Main sources |
 |---|---|---|---|
 | Home | [app/](https://bsilva87921.github.io/probable-atlas/app/) | Questions people ask and where they are answered, today's insight from each subject, one country across all twelve on a 3D globe, the daily five, what you follow and saved, the news | `insights.json`, written at each deploy |
-| Learn | [learn/](https://bsilva87921.github.io/probable-atlas/learn/) | 797 words explained, 442 short lessons from established teachers, 31 half-minute explainers, thirteen courses and quizzes | Definitions written for this site; lessons play in YouTube's player |
+| Learn | [learn/](https://bsilva87921.github.io/probable-atlas/learn/) | 797 words explained, 442 short lessons from established teachers, 31 one-minute explainers, thirteen courses and quizzes | Definitions written for this site; lessons play in YouTube's player |
 | Data hub | [hub/](https://bsilva87921.github.io/probable-atlas/hub/) | Every metric in the twelve subjects (about 880) with its chart, some thirty statistics, its links to the others, a tested forecast and a download; 201 countries side by side; a register of every model | Written from the modules' own data at each deploy |
 | Economics | [/](https://bsilva87921.github.io/probable-atlas/) | 214 economies and 52 US series: growth, inflation, jobs, debt, recession odds, a GDP nowcast | World Bank, IMF, FRED |
 | Finance | [finance/](https://bsilva87921.github.io/probable-atlas/finance/) | 61 markets and 34 rate series, regimes, volatility, correction risk, portfolio lab, and a page for any of about 18,700 stocks, funds, currencies, coins and futures, which every tool accepts | Yahoo Finance (partly through Defeat Beta's open dataset), FRED, Shiller, Kenneth French, Nasdaq Trader |
@@ -36,8 +36,11 @@ Nothing is left out of the Atlas to make it simple. The simple version sits on t
 - **Each subject in one minute.** A box at the top says what the subject is, why it matters, which words to know, and what people ask.
   A question goes straight to the card that answers it.
 - **Tap any underlined word** for its meaning, today's figure and a short lesson. **Listen** reads an explanation aloud.
-- **A narrator who explains.** The explainer films are told in plain words by three natural voices that take turns. The voices are made by
-  computer, and the narrator's settings say so.
+- **One calm voice that explains.** In each explainer film Eric takes one idea step by step: what every part of the drawing is, what it
+  does, and why it matters. The words on the screen are his words and light up as he says them, and the drawing moves with them. His voice is
+  made by computer, and the narrator's settings say so.
+- **Effects that follow the drawing, and no music.** A line that draws itself carries a point of light, a number lands with a few sparks and a
+  soft touch, and light sweeps by when the scene changes. The sounds stay far below the voice and can be switched off with one tap.
 - **Pick a country anywhere.** Every tool with country data takes one, and Compare sets countries, stocks or metrics side by side.
 - **Your language.** Eleven languages besides English are being added. A language appears in the settings by itself once nearly everything a
   reader meets has been translated and compared with the English (see *Languages*).
@@ -112,7 +115,7 @@ The page runs the same code (`source/src/hub-core.js`) when a metric is opened, 
 | Shell, reel, engine, guide | `source/src/kit-suite.js`, `kit-reel.js`, `atlas-engine.js`, `atlas-guide.js`; look in `glass.css` |
 | Modules | `source/src/mod-*.js`: each defines its finding, readings, insights, models with backtests, lab, evidence cards, history and answers |
 | Plain words, start box, tour, navigation | `source/learn/plain/*.txt`, `learn/build_plain.py`, `src/kit-plain.js`, `kit-nav.js`, `plain.css` |
-| Glossary, lessons, videos, Reels | `source/learn/terms`, `lessons.txt`, `metrics.txt`, `build_learn.py`; `src/kit-learn.js`, `kit-learnui.js`, `kit-video.js`, `kit-reels.js`, `kit-film.js`, `kit-concepts.js`; `pipeline/videos.py` |
+| Glossary, lessons, videos, Reels | `source/learn/terms`, `lessons.txt`, `metrics.txt`, `build_learn.py`; `src/kit-learn.js`, `kit-learnui.js`, `kit-video.js`, `kit-reels.js`, `kit-film.js`, `kit-fx.js` (light, motion and sounds), `kit-concepts.js`; `pipeline/videos.py` |
 | Data hub | `source/src/hub-core.js`, `mod-hub*.js`, `hub.css`; the job is `pipeline/modules/hub.cjs` with `hub-find.js` and `hub-build.js` |
 | Economics, Finance | `econ-*.js`, `views-*.js`, `app.js`; `fin-*.js` |
 | Home | `source/src/home.html`, `home.js`, `home.css` |
@@ -120,7 +123,7 @@ The page runs the same code (`source/src/hub-core.js`) when a metric is opened, 
 | Data | `pipeline/`: `fetch_econ.py`, `fetch_markets.py`, `modules/*.py` (ten modules), `fetch_news.py`, `fetch_news_mods.py`; every failed source keeps its last good copy |
 | Insights file | `pipeline/modules/insights.cjs` runs every module's own logic without a browser and writes `data/insights.json` at each deploy |
 | Reads, sources, citations | `source/learn/reads.txt`, `sources.txt`, `wiki.txt`, `build_reads.py`; `src/kit-cite.js` |
-| Narrator | `source/learn/talk.txt` (what is said), `pipeline/voice/`, `src/kit-voice.js` |
+| Narrator | `source/learn/talk.txt` (what is said in the films, line by line, and how far the drawing is by then), `pipeline/voice/` (`studio.json` lists Eric's recordings, `studio.cjs` cuts them), `src/kit-voice.js` |
 | Schedule | `.github/workflows/atlas-data.yml`, `atlas-modules.yml`, `asset-data.yml`, `news.yml`, `lang.yml`, `voice.yml`; data sits on single-commit branches and `deploy-site.yml` publishes it |
 
 No frameworks beyond three.js. Every model runs in the browser on published data. Educational: not investment, medical or policy advice.

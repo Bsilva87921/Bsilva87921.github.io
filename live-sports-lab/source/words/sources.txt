@@ -16,7 +16,7 @@ Alex Korolkoff, Nick Jio, Markus Spiske, Wuilmar Matias-Morales, Yente Van Eynde
 Team colors and names||Used only to say which team is meant. They belong to the teams|All rights with the teams
 Charts, courts, fields, films and icons||Drawn by the site's own code|Made for the lab
 @ Voice and languages|The voices are made by computer. The translations are made by a computer too and checked by rules, so they can be wrong.
-ElevenLabs, through vidIQ|https://elevenlabs.io/|Chris, Eric and Roger, the voices of the explainer films in English|Made for this site
+ElevenLabs, through vidIQ|https://elevenlabs.io/|Eric, the voice of the explainer films in English|Made for this site
 Qwen3-TTS, Alibaba|https://github.com/QwenLM/Qwen3-TTS|The narrator in ten languages|Apache 2.0
 Kokoro, hexgrad|https://huggingface.co/hexgrad/Kokoro-82M|The narrator in Hindi|Apache 2.0
 Chatterbox, Resemble AI|https://github.com/resemble-ai/chatterbox|The narrator in Arabic|MIT

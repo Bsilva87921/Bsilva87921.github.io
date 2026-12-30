@@ -1,4 +1,4 @@
-! what: This is where you learn the games. Every word on the site is explained here, with video lessons, half-minute films, a course for each sport and a quiz.
+! what: This is where you learn the games. Every word on the site is explained here, with video lessons, one-minute films, a course for each sport and a quiz.
 ! why: Sports are more fun when you know what you are looking at. Nobody is born knowing what a third down is.
 ! words: Win probability; Touchdown; Offside; Break of serve
 ! tab.start: Something new every day, and the quickest way in.
@@ -19,6 +19,6 @@ Each sport from zero, one short lesson after another.
 = Practice
 Short games to check what you know.
 = Explainers
-One idea each, in half a minute.
+One idea each, explained step by step in about a minute.
 = Reels
 Short films to swipe through.

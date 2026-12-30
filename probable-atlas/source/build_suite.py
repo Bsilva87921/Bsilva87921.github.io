@@ -21,14 +21,14 @@ JS = ['kit-core.js', 'kit-lang.js', 'kit-voice.js', 'kit-stats.js', 'kit-charts.
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-any.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
-REELS = ['kit-film.js', 'kit-concepts.js', 'kit-reels.js']   # the film engine, the explainers and the full-screen feed, fetched when first wanted
+REELS = ['kit-fx.js', 'kit-film.js', 'kit-concepts.js', 'kit-reels.js']   # light and sound effects, the film engine, the explainers and the full-screen feed, fetched when first wanted
 HUB = ['mod-hub.js', 'mod-hub-2.js', 'mod-hub-4.js', 'mod-hub-3.js']   # their statistics, hub-core.js, come with the shared bundle; the data job runs that file too
 # what each page says about itself to search engines and link previews
 DESC = {
     'econ': 'Live economics for 214 economies: growth, inflation, jobs and debt, with tested forecasts, a what-if lab and an AI guide.', 'fin': 'Live markets since 1990: stocks, bonds, rates and crypto, with tested forecasts, a portfolio lab and an AI guide.',
     'comm': 'Prices for 60 raw materials, supply risk for 37 minerals, energy and water by country, and a lab for supply shocks.', 'wx': 'Forecasts for any city, warming, carbon dioxide, sea ice and storms, and a lab for the path of emissions.', 'ag': 'Harvests, stocks and prices for ten crops, weather in 16 farm regions, and a lab for a failed harvest.',
     'hunger': 'Who goes hungry, where it is rising, an early-warning map you can adjust, and what works.', 'wealth': 'Who owns what, poverty in 172 economies, and where your own income falls in the world.', 'tech': 'AI models, patents, research and how fast technology spreads, with forecasts you can check.', 'conflict': 'Wars, displacement, forecasts of violence and where humanitarian money falls short.',
-    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One number for how strained the world is, drawn from twelve subjects, and how a shock in one spreads to the rest.', 'learn': 'Nearly 800 words from economics, markets, climate, health and politics explained in plain language, with video lessons, half-minute explainers, courses and quizzes.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
+    'pol': 'Democracy in 170 countries, elections ahead, Congress since 1879 and policy uncertainty.', 'health': 'Longer lives, outbreaks, drug trials and what health spending buys, country by country.', 'pulse': 'One number for how strained the world is, drawn from twelve subjects, and how a shock in one spreads to the rest.', 'learn': 'Nearly 800 words from economics, markets, climate, health and politics explained in plain language, with video lessons, one-minute explainers, courses and quizzes.', 'hub': 'Every metric in Probable Atlas, nearly 900 in all, each with a chart, statistics, links and a tested forecast, free to download.', 'home': 'The world in twelve live dashboards: economy, markets, resources, climate, food, wealth, technology, conflict, politics and health.'}
 FOOT = {
     'econ': 'Data: World Bank, IMF World Economic Outlook, FRED (Federal Reserve Bank of St. Louis). Analytical and educational, not investment or policy advice.', 'fin': 'Data: Yahoo Finance, FRED (Federal Reserve Bank of St. Louis), Robert Shiller (Yale), Kenneth French (Dartmouth). Educational analytics, not investment advice.',
     'comm': 'Data: World Bank, USGS, EIA, Yahoo Finance, Our World in Data. Educational, not investment advice.', 'wx': 'Data: NOAA, NASA, Open-Meteo, Our World in Data, EM-DAT. For safety decisions, follow your national weather service.', 'ag': 'Data: USDA, FAO, World Bank, Open-Meteo. Educational, not trading advice.', 'hunger': 'Data: FAO, World Bank, UNICEF, WHO, IPC, Our World in Data. If you need food in the United States, call 211.',
@@ -49,14 +49,17 @@ def minify(text, kind):
     return r.stdout.decode()
 
 
-def talk(path):
-    """what the narrator says in the explainer films: "@ Word", then the opening and a line for each drawing"""
+def talk(path, spoken=False):
+    """what he says in the explainer films. "@ Word" starts a film; a line is one caption, and "-" goes on to the next scene: the opening, the
+    drawings, and why it matters. "~.5 " in front of a caption: the drawing is half done when it starts. {$134|a hundred and thirty-four}: on
+    the screen, and as he says it"""
     F, k = {}, None
     for l in open(path, encoding='utf-8'):
         l = l.strip()
         if not l or l[0] == '#': continue
-        if l[0] == '@': k = l[2:]; F[k] = []
-        else: F[k].append(l)
+        if l[0] == '@': k = l[2:]; F[k] = [[]]; continue
+        if l == '-': F[k].append([]); continue
+        m = re.match(r'~(\.?\d*) ', l); t = l[m.end():] if m else l; t = re.sub(r'\{([^|}]*)\|([^}]*)\}', r'\2' if spoken else r'\1', t); F[k][-1].append([t, float(m[1])] if m else [t])
     return F
 
 
