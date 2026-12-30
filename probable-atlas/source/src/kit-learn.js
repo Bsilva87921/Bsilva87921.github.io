@@ -30,22 +30,27 @@ const LEARN = (() => {
       byT.forEach((L, q) => byT.set(q, L.sort((a, b) => (a[1] - b[1]) || (b[0].core - a[0].core) || ((a[0].dur || 600) - (b[0].dur || 600))).map(x => x[0]))); return (V = { l, by: new Map(l.map(x => [x.id, x])), byT });
     }).catch(e => { vp = null; throw e; }));
   }
+  /* what the narrator says about each number (tell.txt), for the films and for the box on a measure's page */
+  let tp = null, TL = null; const tells = () => tp || (tp = get('tell.json').then(j => { for (const m in j.m) j.m[m].forEach(e => { e.rx = new RegExp(e.r, 'i'); }); return (TL = j); }).catch(e => { tp = null; throw e; })), tell = (m, n) => TL ? (TL.m[m] || []).concat(TL.m['*'] || []).find(e => e.rx.test(n)) || null : null;
   /* the short list of every measure and its latest value */
-  const live = () => hp || (hp = fetch(DATA() + 'hub-s.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => { H = []; for (const m in j.m) j.m[m].forEach(r => H.push({ id: m + '.' + r[0], m, n: r[1], v: r[3], d: r[4], c: r[5], y: r[6] })); return H; }).catch(e => { hp = null; throw e; }));
+  const live = () => hp || (hp = fetch(DATA() + 'hub-s.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(j => { H = []; for (const m in j.m) j.m[m].forEach(r => H.push({ id: m + '.' + r[0], m, n: r[1], v: r[3], d: r[4], c: r[5], y: r[6], w: r[7] })); return H; }).catch(e => { hp = null; throw e; }));
 
   /* ================= what a measure means ================= */
   const MC = new Map();
   function metric(m, name) { if (!G) return null; const k = m + '|' + name; if (MC.has(k)) return MC.get(k); let o = null; for (const r of G.x) { if (r.m !== m && r.m !== '*') continue; const q = r.rx.exec(name); if (q) { o = { t: r.t, s: r.s.replace(/\$1(?!\d)/g, q[1] || ''), any: r.m === '*' }; break; } } MC.set(k, o); return o; }
   const UNIT = u => { let q; if (!u) return ''; if ((q = /^(\d{4}(?:–\d\d(?:\d\d)?)?) = 100/.exec(u))) return `100 is the average of ${q[1]}.`; if (/^\$\/mt|^\$\/t$/.test(u)) return 'The price is for one metric ton.'; if (u === 'ppm') return 'Parts per million: out of a million molecules of air, how many are this gas.'; if (u === 'ppb') return 'Parts per billion: out of a billion molecules of air, how many are this gas.'; if (/PPP|intl/.test(u)) return 'In dollars that buy the same in every country.'; if (/std/.test(u)) return 'Counted in standard deviations from the average.'; return ''; };
   const chip = i => { const t = G.t[i]; return `<button type="button" class="gl-c" data-gl="${i}" style="${SUITE.vars(modOf(t.m))}">${esc(t.n)}</button>`; };
-  /* a card for a measure's own page and its drawer; empty until the glossary is here, then filled in place */
+  /* a card for a measure's own page and its drawer; empty until the glossary is here, then filled in place. With a script for it: what it is,
+     today's figure in a plain sentence, how to read the line, why it matters, and the film. o.id: the measure, such as econ.UNRATE. o.key and
+     o.film: its name in the scripts and its film, where they differ (Sports Lab) */
   function what(m, name, u, o = {}) {
-    const inner = () => { const q = metric(m, name); if (!q) return ''; const L = V && q.t.map(i => (V.byT.get(i) || [])[0]).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 1); return `<h3>What it means</h3><p>${esc(q.s)}${UNIT(u) ? ' ' + esc(UNIT(u)) : ''}</p><div class="gl-cs">${q.t.map(chip).join('')}</div>${L && L.length && window.VID ? `<div class="gl-l">${L.map(x => VID.row(x)).join('')}</div>` : ''}`; };
-    const id = K.uid('glw'); if (!G || !V) lessons().then(() => { const el = document.getElementById(id); if (el) { el.innerHTML = inner(); el.hidden = !el.innerHTML; } }).catch(() => { }); const h = G ? inner() : ''; return `<section class="gl-what ${o.cls || ''}" id="${id}"${h || !G ? '' : ' hidden'} data-nogl>${h}</section>`;
+    const flat = s => esc(s.replace(/ \/ /g, ' ')), part = (h, s) => s ? `<div><h4>${h}</h4><p>${s}</p></div>` : '';
+    const inner = () => { const q = metric(m, name) || { t: [], s: '' }, t = tell(m, o.key || name), e = o.id && H ? H.find(x => x.id === o.id) : null; if (o.only ? !t : !q.s && !t) return ''; const L = V && q.t.map(i => (V.byT.get(i) || [])[0]).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 1); return `<h3>What it means</h3><p>${t ? flat(t.hook) : esc(q.s)}${UNIT(u) ? ' ' + esc(UNIT(u)) : ''}</p>${t ? `<div class="gl-3">${part('Right now', e && e.w ? esc(e.w) : '')}${part('How to read the line', flat(t.read))}${part('Why it matters', flat(t.why).replace(/^Why care\? (.)/, (_, c) => c.toUpperCase()))}</div>` : ''}<div class="gl-cs">${t && e && e.w ? `<button type="button" class="ag-btn sm" data-reels="${m}" data-reelat="d:${esc(o.film || o.id)}">${SUITE.ui('play')}Watch it explained</button>` : ''}${q.t.map(chip).join('')}</div>${L && L.length && window.VID ? `<div class="gl-l">${L.map(x => VID.row(x)).join('')}</div>` : ''}`; };
+    const id = K.uid('glw'), need = [!G || !V ? lessons() : 0, TL ? 0 : tells(), o.id && !H ? live() : 0].filter(Boolean); if (need.length) Promise.allSettled(need).then(() => { const el = document.getElementById(id); if (el) { el.innerHTML = inner(); el.hidden = !el.innerHTML; } }); const h = G ? inner() : ''; return `<section class="gl-what ${o.cls || ''}" id="${id}"${h || !G ? '' : ' hidden'} data-nogl>${h}</section>`;
   }
 
   /* the same for a measure known only by its id */
-  function whatId(m, id, o = {}) { const k = K.uid('glx'), put_ = () => { const el = document.getElementById(k), e = H && H.find(x => x.id === m + '.' + id); if (!el) return; if (e) el.outerHTML = what(m, e.n, '', o); else el.remove(); }; live().then(put_, put_); return `<div id="${k}"></div>`; }
+  function whatId(m, id, o = {}) { const k = K.uid('glx'), put_ = () => { const el = document.getElementById(k), e = H && H.find(x => x.id === m + '.' + id); if (!el) return; if (e) el.outerHTML = what(m, e.n, '', Object.assign({ id: m + '.' + id }, o)); else el.remove(); }; live().then(put_, put_); return `<div id="${k}"></div>`; }
 
   /* ================= underlining ================= */
   let on = true; try { on = localStorage.getItem('atlas-gl') !== 'off'; } catch (e) { /* storage blocked */ }
@@ -156,6 +161,6 @@ const LEARN = (() => {
   if (typeof document !== 'undefined' && document.addEventListener && typeof window !== 'undefined' && window.fetch) bind();
   /* terms used in a longer text, most used first: for the end of a news article, whose own text is never changed */
   function inText(s, n = 6) { const c = new Map(); hits(s, '').forEach(h => c.set(h[2], (c.get(h[2]) || 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]); }
-  return { load, lessons, live, metric, best, since, what, whatId, open, find, search, entries, answer, tools, chip, toggle, paint, hits, inText, known, level, grade, saw, watched, seen, score, streak, norm, get on() { return on; }, get G() { return G; }, get V() { return V; }, get H() { return H; }, get state() { return st(); }, NAMES, modOf, shut };
+  return { load, lessons, live, tells, tell, metric, best, since, what, whatId, open, find, search, entries, answer, tools, chip, toggle, paint, hits, inText, known, level, grade, saw, watched, seen, score, streak, norm, get on() { return on; }, get G() { return G; }, get V() { return V; }, get H() { return H; }, get state() { return st(); }, NAMES, modOf, shut };
 })();
 window.LEARN = LEARN;

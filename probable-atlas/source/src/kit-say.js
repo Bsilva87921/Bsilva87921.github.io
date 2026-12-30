@@ -1,0 +1,20 @@
+/* Probable · one figure in a plain sentence. The words are in learn/tell.txt (Sports Lab: words/tell.txt), in the lines that start with "$":
+   "About {n} of every 100 workers are looking for a job." This puts today's figures in. The films use it, and so does the data job, which
+   writes the finished sentence next to every measure it is about (pipeline/modules/hub.cjs, live-sports-lab/pipeline/hub-build.mjs). */
+const SAY = (() => {
+  /* {n} today, {y} a year ago, {f} the first reading, {hi} and {lo} the extremes, {mid} the middle one, {top} the
+     highest country, with + - * / ( ), mort(rate), abs() and pos(); {n:1} one decimal. Texts: {v} the latest value, {full} with its unit in words, {yv} a
+     year ago, {fv} the first, {hiv} the highest, {s0} {a} {loa} the first date, the latest and that of the lowest, {topn} {topv} the country at
+     the top, {base} the years that count as 100. {?n<0:one|other} chooses between two endings. */
+  const FN = { abs: Math.abs, mort: r => { const i = r / 1200; return 300000 * i / (1 - (1 + i) ** -360); }, pos: v => Math.max(0, v) }, grp = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function calc(s, V) { const t = s.match(/\d+\.?\d*(?:e\d+)?|[a-z]+|[-+*/()]/g) || []; let i = 0; const prim = () => { const q = t[i++]; if (q === '(') { const v = sum(); i++; return v; } if (q === '-') return -prim(); if (/^\d/.test(q)) return +q; if (t[i] === '(' && FN[q]) { i++; const v = sum(); i++; return FN[q](v); } return V[q] == null ? NaN : V[q]; }, prod = () => { let v = prim(); while (t[i] === '*' || t[i] === '/') v = t[i++] === '*' ? v * prim() : v / prim(); return v; }, sum = () => { let v = prod(); while (t[i] === '+' || t[i] === '-') v = t[i++] === '+' ? v + prod() : v - prod(); return v; }; return sum(); }
+  const nice = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; if (a >= 1e12) return s + trim(a / 1e12) + ' trillion'; if (a >= 1e9) return s + trim(a / 1e9) + ' billion'; if (a >= 1e6) return s + trim(a / 1e6) + ' million'; if (a >= 1000) return s + grp(a >= 1e5 ? Math.round(a / 1000) * 1000 : Math.round(a)); return s + (a >= 10 ? String(Math.round(a)) : a >= 1 ? trim(a) : String(+a.toPrecision(a < 0.095 ? 1 : 2))); }, trim = a => a >= 100 ? grp(a) : String(+a.toFixed(1));
+  function put(s, V) {
+    let bad = false, i; while ((i = s.indexOf('{?')) >= 0) { let d = 0, j = i, m = -1; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && !--d) break; else if (s[j] === '|' && d === 1) m = j; } const [, a, o, b, y] = /^\{\?([^:<>]+)([<>])([^:]+):([\s\S]*)$/.exec(s.slice(i, m)), p = calc(a, V.n), q = calc(b, V.n); s = s.slice(0, i) + ((o === '<' ? p < q : p > q) ? y : s.slice(m + 1, j)) + s.slice(j + 1); }
+    const t = s.replace(/\{([^}]+)\}/g, (_, e) => { if (V.t[e] != null) return V.t[e]; const [a, d] = e.split(':'), v = calc(a, V.n); if (!isFinite(v)) { bad = true; return ''; } return d == null ? nice(v) : (v < 0 ? '−' : '') + grp(Math.abs(v), +d); }); return bad ? '' : t.replace(/−\$|\$−/g, '−$').replace(/(\d) (°|kilos|km)/g, '$1\u00a0$2').trim();
+  }
+  const short = s => (s.length > 13 ? s.replace(/^(\S+(?: ×? ?10\S+)?).*$/, '$1') : s), year = s => (String(s).match(/\d{4}/) || [s])[0];
+  const values = r => { const L = r.p[r.p.length - 1], a = r.p.map(q => q[1]); return { n: { n: L[1], y: r.yb ? r.yb[0] : NaN, f: r.p[0][1], hi: Math.max(...a), lo: Math.min(...a), mid: (r.Q || quant(r))[20], top: r.t ? r.t[0][1] : NaN }, t: { v: r.k || short(r.v), full: r.v, base: (/\(([^()]+) = 100\)/.exec(r.v) || [])[1] || r.s0, topn: r.t ? r.t[0][0] : '', topv: r.t ? short(r.t[0][2]) : '', yv: r.yb ? short(r.yb[1]) : '', fv: r.f0 ? short(r.f0) : '', s0: r.s0, a: r.a, ch: r.y || '', hiv: short(r.hi[1]), lov: short(r.lo[1]), hia: r.hi[2], loa: r.lo[2] } }; };
+  const quant = r => { const a = r.p.map(q => q[1]).sort((x, y) => x - y); return Array.from({ length: 41 }, (_, i) => a[Math.round(i / 40 * (a.length - 1))]); };
+  return { calc, put, nice, grp, short, year, values, quant };
+})();

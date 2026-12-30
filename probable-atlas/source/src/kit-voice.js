@@ -30,8 +30,19 @@ const VOICE = (() => {
     load(l).then(next); return { stop: () => { if (cur === me) stop(); }, pause() { if (cur !== me) return; held = true; if (dev) stop(); else if (au) au.pause(); }, resume() { if (cur !== me || !held) return; held = false; if (!dev && au && au.src) au.play().catch(() => { }); }, get on() { return cur === me; } };
   }
   /* a film waits for its narrator: each scene lasts at least as long as its line (a tight one, exactly as long). A film with recordings is read
-     from them alone, so the voice never changes on the way; one with none at all is read by the device. s.b: when each caption is said. */
-  function fit(F, on = true) { const has = F.scenes.some(s => s.say && !s.quiet && clip(s.say)); F.own = has; F.scenes.forEach(s => { if (s.d0 == null) s.d0 = s.d; const c = on && s.say ? clip(s.say) : null; s.b = c && c.b ? c.b.map(t => t / rate) : null; s.d = c ? s.tight ? c.d / rate + 0.3 : Math.max(s.d0, c.d / rate + 0.65) : on && TTS && s.say && !s.quiet && !has ? Math.max(s.d0, s.say.length / 13.5 / rate + 0.6) : s.d0; }); return F; }
+     from them alone, so the voice never changes on the way; one with none at all is read by the device, or by nobody when F.hush is set.
+     s.b: when each caption is said. A scene that is said in several recordings (s.say is a list) also has s.o, when each of them starts. */
+  function fit(F, on = true) {
+    const parts = s => Array.isArray(s.say) ? s.say : s.say ? [s.say] : [], has = F.scenes.some(s => !s.quiet && parts(s).some(q => clip(q))), guess = L => { const all = L.reduce((a, q) => a + q.length + 10, 0); let a = 0; return L.map(q => { const t = a / all; a += q.length + 10; return t; }); }; F.own = has || !!F.hush;
+    F.scenes.forEach(s => {
+      if (s.d0 == null) s.d0 = s.d; const P = parts(s); s.o = s.b = null; s.mute = false;
+      if (P.length > 1) {
+        const C = on ? P.map(q => clip(q)) : [], N = []; (s.caps || []).forEach((q, i) => { if (!i || q[2]) N.push([]); N[N.length - 1].push(q[0]); }); if (!C.length || !C.every(Boolean)) { s.mute = true; s.d = s.d0; return; }
+        let t = 0; s.o = []; s.b = []; C.forEach((c, k) => { const L = N[k] || [P[k]], d = c.d / rate; s.o.push(t); (c.b && c.b.length === L.length ? c.b.map(x => x / rate) : guess(L).map(x => x * d)).forEach(x => s.b.push(t + x)); t += d + 0.24; }); s.d = t + 0.08; return;
+      }
+      const c = on && P.length ? clip(P[0]) : null; s.b = c && c.b ? c.b.map(t => t / rate) : null; s.d = c ? s.tight ? c.d / rate + 0.3 : Math.max(s.d0, c.d / rate + 0.65) : on && TTS && P.length && !s.quiet && !F.own ? Math.max(s.d0, P[0].length / 13.5 / rate + 0.6) : s.d0;
+    }); return F;
+  }
   /* while the lines are being collected for recording (pipeline/lang/crawl.py) */
   const LOG = typeof window !== 'undefined' && window.LANG_COLLECT ? new Map() : null, note = (k, P) => { if (LOG) for (const p of P) { const s = squeeze(p); if (/[a-z]{2}/i.test(s) && !LOG.has(s)) LOG.set(s, k); } };
   const set = { lang(l) { lang = l; put(KEY + '-lang', l); stop(); load(); }, rate(r) { rate = r; put(KEY + '-rate', String(r)); } };

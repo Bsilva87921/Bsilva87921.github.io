@@ -101,7 +101,7 @@ def hosted(data, out):
 def main():
     os.makedirs(KIT, exist_ok=True); aver = {n: sha(read(n, A.KIT)) for n in ('atlas.css', 'atlas.js')}; files = {}
     import build_words; W = build_words.build()
-    files['sports.css'] = styles(); files.update(W['files']); vers = W['vers']; reels = A.minify('\n'.join(A.read(f) for f in ('kit-fx.js', 'kit-film.js')) + '\n' + read('sp-concepts.js').replace('__TALK__', json.dumps(A.talk(os.path.join(HERE, 'words', 'talk.txt')), ensure_ascii=False, separators=(',', ':'))) + '\n' + A.read('kit-reels.js'), 'js') if os.path.exists(os.path.join(SRC, 'sp-concepts.js')) else read('reels.js', A.KIT); files['reels.js'] = reels
+    files['sports.css'] = styles(); files.update(W['files']); vers = W['vers']; reels = A.minify('\n'.join(A.read(f) for f in ('kit-fx.js', 'kit-film.js', 'kit-say.js', 'kit-metric.js')) + '\n' + read('sp-concepts.js').replace('__TALK__', json.dumps(A.talk(os.path.join(HERE, 'words', 'talk.txt')), ensure_ascii=False, separators=(',', ':'))) + '\n' + A.read('kit-reels.js'), 'js') if os.path.exists(os.path.join(SRC, 'sp-concepts.js')) else read('reels.js', A.KIT); files['reels.js'] = reels
     names = re.findall(r"^    '([^']+)': \{ q:", read('sp-concepts.js'), re.M) if os.path.exists(os.path.join(SRC, 'sp-concepts.js')) else []
     files['conf.js'] = A.minify(read('sp-pics.js') + read('sp-conf.js') + f'\nObject.assign(window.SUITE_CONF,{json.dumps(dict(**(dict(hub=1) if os.path.exists(os.path.join(SRC, 'sp-hub.js')) else dict(hub=0, order=['lab', 'learn'])), learnVer=vers["learn"], readsVer=vers["reads"], reelsVer=sha(reels), concepts=names), ensure_ascii=False)});', 'js')
     book = f'PLAIN.book({json.dumps(W["book"], ensure_ascii=False, separators=(",", ":"))});'; pre = lambda k: book + (f'PLAIN.data({json.dumps(W["plain"][k], ensure_ascii=False, separators=(",", ":"))});\n' if k in W['plain'] else '\n')
@@ -112,7 +112,7 @@ def main():
     for k in ('learn', 'hub'):
         if run[k]: files[k + '.js'] = A.minify(pre(k) + '\n'.join(run[k]), 'js'); pages.append((k, k + '/', k + '.js'))
     files['pages.css'] = A.minify(read('sp-learn.css') + (read('sp-hub.css') if os.path.exists(os.path.join(SRC, 'sp-hub.css')) else ''), 'css')
-    ver = {n: vers['learn'] if n in ('glossary.json', 'lessons.json') else sha(t) for n, t in files.items()}
+    ver = {n: vers['learn'] if n in ('glossary.json', 'lessons.json', 'tell.json') else sha(t) for n, t in files.items()}
     for n, t in files.items(): open(os.path.join(KIT, n), 'w', encoding='utf-8').write(t)
     for k, slug, run in pages: os.makedirs(os.path.join(SITE, slug), exist_ok=True); open(os.path.join(SITE, slug, 'index.html'), 'w', encoding='utf-8').write(page(k, slug, run, ver, aver))
     # the service worker: a new version whenever anything it keeps has changed

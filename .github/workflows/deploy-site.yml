@@ -57,7 +57,7 @@ jobs:
         id: hub
         run: |
           D=probable-atlas/data
-          echo "key=hub-$(date -u +%Y%m%d)-$(cat $D/countries.json $D/m-*.json $D/world.json $D/us.json $D/markets.json $D/markets-long.json probable-atlas/pipeline/modules/hub*.* probable-atlas/pipeline/modules/node-page.cjs probable-atlas/kit/atlas.js probable-atlas/kit/econ.js probable-atlas/kit/fin.js probable-atlas/kit/mod-*.js | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
+          echo "key=hub-$(date -u +%Y%m%d)-$(cat $D/countries.json $D/m-*.json $D/world.json $D/us.json $D/markets.json $D/markets-long.json probable-atlas/pipeline/modules/hub*.* probable-atlas/pipeline/modules/node-page.cjs probable-atlas/kit/atlas.js probable-atlas/kit/tell.json probable-atlas/source/src/kit-say.js probable-atlas/kit/econ.js probable-atlas/kit/fin.js probable-atlas/kit/mod-*.js | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
       - name: Take the finished hub files
         id: hubfiles
         uses: actions/cache@v4

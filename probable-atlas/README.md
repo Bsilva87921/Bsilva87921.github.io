@@ -39,6 +39,10 @@ Nothing is left out of the Atlas to make it simple. The simple version sits on t
 - **One calm voice that explains.** In each explainer film Eric takes one idea step by step: what every part of the drawing is, what it
   does, and why it matters. The words on the screen are his words and light up as he says them, and the drawing moves with them. His voice is
   made by computer, and the narrator's settings say so.
+- **Every number explained, not just shown.** A film about a number says what it counts, shows today's figure as an everyday picture (4 of 100
+  people, a price tag, a tank), puts it next to its own past, says how to read the line, how countries differ, what may come next and why it
+  matters. The same words stand on the number's page, with today's figure in one plain sentence. They are in
+  [`source/learn/tell.txt`](source/learn/tell.txt); a line never holds a figure that changes.
 - **Effects that follow the drawing, and no music.** A line that draws itself carries a point of light, a number lands with a few sparks and a
   soft touch, and light sweeps by when the scene changes. The sounds stay far below the voice and can be switched off with one tap.
 - **Pick a country anywhere.** Every tool with country data takes one, and Compare sets countries, stocks or metrics side by side.
@@ -115,7 +119,7 @@ The page runs the same code (`source/src/hub-core.js`) when a metric is opened, 
 | Shell, reel, engine, guide | `source/src/kit-suite.js`, `kit-reel.js`, `atlas-engine.js`, `atlas-guide.js`; look in `glass.css` |
 | Modules | `source/src/mod-*.js`: each defines its finding, readings, insights, models with backtests, lab, evidence cards, history and answers |
 | Plain words, start box, tour, navigation | `source/learn/plain/*.txt`, `learn/build_plain.py`, `src/kit-plain.js`, `kit-nav.js`, `plain.css` |
-| Glossary, lessons, videos, Reels | `source/learn/terms`, `lessons.txt`, `metrics.txt`, `build_learn.py`; `src/kit-learn.js`, `kit-learnui.js`, `kit-video.js`, `kit-reels.js`, `kit-film.js`, `kit-fx.js` (light, motion and sounds), `kit-concepts.js`; `pipeline/videos.py` |
+| Glossary, lessons, videos, Reels | `source/learn/terms`, `lessons.txt`, `metrics.txt`, `build_learn.py`; `src/kit-learn.js`, `kit-learnui.js`, `kit-video.js`, `kit-reels.js`, `kit-film.js`, `kit-metric.js` and `kit-say.js` (films about a number, from `source/learn/tell.txt`), `kit-fx.js` (light, motion and sounds), `kit-concepts.js`; `pipeline/videos.py` |
 | Data hub | `source/src/hub-core.js`, `mod-hub*.js`, `hub.css`; the job is `pipeline/modules/hub.cjs` with `hub-find.js` and `hub-build.js` |
 | Economics, Finance | `econ-*.js`, `views-*.js`, `app.js`; `fin-*.js` |
 | Home | `source/src/home.html`, `home.js`, `home.css` |

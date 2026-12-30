@@ -1,0 +1,1258 @@
+## What the narrator says about a number. How it works: build_tell.py. A line that is used twice is recorded once, so the same thing is
+## said with the same words wherever that fits.
+@ .
+now = Here's the latest number, and under it, what it means in plain words.
+row = Now line up every reading on record, from the lowest to the highest. The bright one is the latest.
+top = The latest one is the highest on record.
+high5 = The latest one is close to the highest on record.
+high = The latest one is higher than most of them.
+mid = The latest one is somewhere in the middle. Nothing unusual.
+low = The latest one is lower than most of them.
+low5 = The latest one is close to the lowest on record.
+bottom = The latest one is the lowest on record.
+up = And within a year, it went up.
+down = And within a year, it came down.
+flat = And within a year, it hardly moved.
+up10 = And within ten years, it went up.
+down10 = And within ten years, it came down.
+flat10 = And within ten years, it hardly moved.
+line = This line shows how it moved over the years. The dot at the right end is the latest number.
+where = It isn't the same everywhere. Here are the countries with the highest numbers, and below them, the lowest.
+next = And what comes next? The dashed line is a forecast, and the shaded part is where it could land. / We tested the method on the past. It came closer than guessing that nothing changes.
+unsure = And what comes next? We tested several methods on the past. None did better than guessing that nothing changes. / So the honest answer is a range. That's the shaded part.
+since = The first bar is when this record began. / The second bar is the latest number.
+
+@ econ
+= ^US federal debt
+? How much does the US government owe?
+: The US government spends more than it collects, and it borrows the rest. All of that borrowing together is the federal debt.
+# bars | Everything the country makes in a year = 100 = $100 | What the government owes = n = ${n}
++ Is it a lot? Say the country makes $100 in a year. That's the first bar. / The second bar is what the government owes. If it's taller, the debt is bigger than a whole year of work.
+~ When the line climbs, the debt is growing faster than the country. When it falls, the country is catching up.
+* Why care? The government pays interest on all of it. That money can't go to roads, schools or lower taxes.
+$ For every $100 the country makes in a year, the government owes ${n}.
+
+= ^US real GDP growth
+? Is the US economy growing?
+: GDP is the value of everything a country makes in a year. This shows how quickly it grows, after price rises are taken out.
+# grow | The economy now | After a year at this speed
++ Say the economy makes $100 worth of things today. / The second bar is where it would be after a year at this speed.
+~ When the line falls below zero, the economy is shrinking. If that goes on for months, it's usually a recession.
+* Why care? When the economy grows, companies hire and pay goes up. When it shrinks, people lose their jobs.
+$ At this speed, $100 of output would turn into ${100+n:2} within a year.
+
+= ^US 30-year mortgage rate
+? What does it cost to borrow for a home?
+: Most Americans buy a home with a loan that they pay back over 30 years. The mortgage rate is the interest on it.
+# bars | What you borrow = 300000 = $300,000 | What you pay back in 30 years = mort(n)*360 = ${mort(n)*360:0}
++ Say you borrow $300,000. That's the first bar. / The second bar is everything you pay back over 30 years. The extra height is interest.
+~ When the line climbs, the same house costs more every month. When it falls, more people can afford one.
+* Why care? A home is the biggest thing most families ever buy. One point more or less changes the payment for 30 years.
+$ On a $300,000 loan, that's about ${mort(n):0} a month.
+
+= ^US home prices
+? What does a home cost, compared with before?
+: This index follows the same homes each time they're sold. So it shows real price changes, and not just bigger or fancier houses.
+# bars | A home in January 2000 = 100 = $100,000 | The same home now = n = ${n*1000:0}
++ Take a home that cost $100,000 in January 2000. That's the first bar. / The second bar is what the same home would cost now.
+~ The line mostly climbs. The big dip after 2006 is the housing crash, when millions of families lost their homes.
+* Why care? If you own a home, a climbing line makes you richer. If you want to buy one, it runs away from you.
+$ A home that cost $100,000 in January 2000 would cost about ${n*1000:0} now.
+
+= ^US yield curve
+? Is a long loan paying more than a short one?
+: The government borrows money for a few months, and for many years. The yield curve compares the interest on the two.
+# gap | Interest on a ten-year loan | Interest on a short loan
++ One shelf is the short loan. The other one is the ten-year loan. / The arrow is the difference. Normally the long loan pays more, because you wait longer for your money.
+~ When the line drops below zero, the short loan pays more than the long one. That's upside down, and it's rare.
+* Why care? It turned upside down before most US recessions since the 1960s. It's one of the oldest warning signs there is.
+$ The ten-year loan pays {abs(n):2} points {?n<0:less|more} than the short one.
+
+= ^US unemployment rate
+? How many people can't find a job?
+: The unemployment rate counts people who want a job, are looking for one, and don't have it.
+# some | 100 | person | Looking for a job | Has a job
++ Picture 100 people who want to work. / The bright ones have no job. The others do.
+~ When the line shoots up, companies are letting people go. That's what the tall peaks are.
+* Why care? When few people are looking, it's easier to find work and to ask for a raise. When many are, it's the other way around.
+$ About {n} of every 100 people who want a job don't have one.
+
+= ^US job openings
+? How many jobs are waiting for someone?
+: At the end of each month, companies are asked how many jobs they're trying to fill. This is the total.
+# dots | person | one open job | open jobs | n*1000
++ Each figure stands for a group of jobs that nobody is doing yet. / The more figures there are, the more workers can choose.
+~ When the line climbs, companies are fighting over workers. When it falls, they're hiring less.
+* Why care? Lots of open jobs give you power. You can ask for more, or walk away to something better.
+$ About {n*1000} jobs are open in the US.
+
+= ^US Sahm rule
+? Is a US recession starting?
+: The Sahm rule is a simple alarm. It watches whether unemployment has climbed from its lowest point of the past year.
+# bars | The alarm goes off here = 0.5 = 0.50 | Now = pos(n) = {n:2}
++ The first bar is the alarm. / The second bar is where we are now. If it gets as tall as the first one, a recession has usually begun.
+~ Look at the tall spikes. Nearly all of them are recessions. In between, the line stays low.
+* Why care? Recessions are usually announced months after they start. This is one of the quickest ways to notice.
+$ The alarm goes off at 0.50. The latest reading is {n:2}.
+
+= ^US consumer sentiment
+? How do Americans feel about money?
+: Every month, researchers ask families simple questions. Are you better off than a year ago? Is this a good time to buy something big?
+# dial | Gloomy | Cheerful | lo | hi
++ Read it like a dial. On the left, people are as gloomy as they've ever been. On the right, as cheerful as ever. / The needle shows where we are.
+~ When the line falls, people are worried. That often happens when prices jump, even if jobs are easy to find.
+* Why care? Worried people spend less. When millions do that at the same time, shops and factories feel it.
+$ It stands at {n}. The middle reading since {s0} is {mid}.
+
+= ^US core (CPI|PCE)
+? How much have prices gone up?
+: This follows the prices of almost everything people buy, except food and energy. Those two jump around so much that they hide the trend.
+# grow | A year ago | Now | 100*n/y
++ Take a basket of shopping that cost $100 a year ago. / The part on top is what the same basket costs extra now.
+~ The line almost never falls. Look at how steep it is. The steeper it gets, the faster money loses its value.
+* Why care? The Federal Reserve watches this when it decides on interest rates. So it ends up in the price of your loan, too.
+$ What cost $100 a year ago costs about ${100*n/y:2} now.
+
+= ^US fed funds rate
+? What does the Federal Reserve do with interest rates?
+: Banks lend each other money overnight. The Federal Reserve steers the interest on those loans, and almost every other rate follows it.
+# grow | What you borrow | What you owe after a year
++ Say you borrow $100 at this rate. / The part on top is the interest for one year.
+~ The Federal Reserve raises the rate to slow prices down. It cuts the rate when the economy needs help.
+* Why care? This one number moves what you pay on a credit card or a car, and what your savings earn.
+$ At this rate, borrowing $100 for a year costs ${n:2}.
+
+= ^Inflation, consumer prices
+? How fast are prices rising around the world?
+: Inflation tells you how much more the same shopping costs than a year ago.
+# grow | A year ago | Now
++ Take a basket of shopping that cost $100 a year ago. / The part on top is what the same basket costs extra now.
+~ The higher the line, the faster prices rise. When it falls, prices still go up, only more slowly.
+* Why care? If prices rise faster than your pay, you can buy a little less every year.
+$ What cost $100 a year ago costs about ${100+n:2} now.
+
+= ^Real GDP growth$
+? How fast is the world economy growing?
+: Add up everything the whole world makes in a year. This shows how much bigger it got, after price rises are taken out.
+# grow | The year before | The latest year
++ Say the world made $100 worth of things one year. / The second bar is what it made the year after.
+~ In most years, the line is above zero. The deep dips are years when almost every country was in trouble at the same time.
+* Why care? When the whole world grows, it's easier for every country to sell things and to create jobs.
+$ For every $100 made the year before, the world made ${100+n:2}.
+
+= ^Population$
+? How many people are there?
+: This simply counts everybody who lives in the world, and in each country.
+# dots | person | one person | people
++ Each figure stands for a huge group of people. / Together, they're everybody alive.
+~ The line still climbs, but not as steeply as before. Families almost everywhere have fewer children.
+* Why care? More people need more food, homes and jobs. Where there are fewer, the question is who looks after the old.
+$ About {n} people live on Earth.
+
+= ^Access to electricity
+? How many people have electricity?
+: Flip a switch, and there's light. This counts how many people in the world can do that at home.
+# some | 100 | person | Has electricity at home | Lives without it
++ Picture the whole world as 100 people. / The bright ones have electricity at home. The others live in the dark after sunset.
+~ The line climbs almost every year. Most of the people who are still waiting live in Africa.
+* Why care? Without power there's no fridge for medicine, no light to study by, and no way to charge a phone.
+$ Of every 100 people in the world, about {n} have electricity at home.
+
+@ econ fin
+= ^(US )?\d+-(month|year) Treasury yield
+? What does the US government pay to borrow?
+: When the government needs money, it sells bonds. People who buy them lend it money, and get interest. That interest is the yield.
+# grow | What you lend | What you have after a year
++ Say you lend the government $100. / The part on top is the interest for one year.
+~ When the line climbs, lenders want more for their money. Often that's because they expect prices to rise.
+* Why care? Lending to the US counts as very safe. So every riskier loan, from a mortgage to a car, usually costs more than this.
+$ Lend the government $100, and you earn about ${n:2} in a year.
+
+@ fin
+= ^(S&P 500 index|Dow Jones|Russell 2000)
+? How are American companies doing?
+: A stock index follows a whole basket of companies. When their shares rise, the index rises.
+# grow | Put in a year ago | Worth now | 100*n/y
++ Say you put $100 into this index a year ago. / The second bar is what it would be worth now, without dividends.
+~ Over many years, the line climbs. On the way it has fallen hard, sometimes by half. Nobody rings a bell before that.
+* Why care? If you save for retirement in the US, part of your money is almost surely in these companies.
+$ $100 put in a year ago would be worth about ${100*n/y:0} now, without dividends.
+
+= ^Nasdaq Composite
+? How are technology companies doing?
+: The Nasdaq follows thousands of companies. The giants of technology, like Apple and Nvidia, count the most.
+# grow | Put in a year ago | Worth now | 100*n/y
++ Say you put $100 into this index a year ago. / The second bar is what it would be worth now, without dividends.
+~ It climbs faster than the rest of the market, and it falls harder. After the year 2000, it lost more than three quarters of its value.
+* Why care? When people get excited about new technology, you see it here first. The same goes for when they get scared.
+$ $100 put in a year ago would be worth about ${100*n/y:0} now, without dividends.
+
+= ^US stocks since 1871
+? What did US stocks do in 150 years?
+: This line goes back to 1871. It follows big US companies through wars, crashes, booms and everything in between.
+# steps | The index | The index
++ The numbers are too big to draw as bars. So on these stairs, every step is ten times more than the one before. / Count the steps to see how far it has come.
+~ On this chart too, each step up multiplies the value. The big dips are 1929, the 1970s, 2000 and 2008.
+* Why care? It shows two things at once. Being patient paid off, and some waits were longer than ten years.
+$ The index is about {n/f} times as high as in {s0}.
+
+= ^US stock valuation
+? Are US stocks expensive?
+: When you buy a share, you buy a slice of a company's profit. This shows how many years of profit you pay for.
+# dots | coin | one year of profit | years of profit
++ Each coin is one year of profit. We take the average of ten years, so that one good year can't fool you. / The more coins, the dearer the stocks.
+~ The line was very high in 1929, in 2000 and in 2021. After each of those, stocks fell.
+* Why care? A high number doesn't tell you when stocks will fall. But the ten years after it have usually been poorer ones.
+$ Big US companies cost about {n} years of their average profit.
+
+= ^VIX \(
+? How scared is the stock market?
+: The VIX is called the fear gauge. It shows how wildly people expect stock prices to swing over the next month.
+# dial | Calm | Panic | lo | hi
++ Read it like a dial. On the left, markets are fast asleep. On the right, they panic, like in 2008 and 2020. / The needle shows where we are.
+~ The line is low most of the time, and then it jumps. It sinks back slowly, once people calm down.
+* Why care? When the needle swings to the right, stock prices can jump or drop a lot from one day to the next.
+$ Under 20 is calm, and over 30 is fear. The latest reading is {n}.
+
+= ^Bitcoin$
+? What is one bitcoin worth?
+: Bitcoin is digital money that no bank or government runs. Its price is simply what the next buyer will pay.
+# grow | Put in a year ago | Worth now | 100*n/y
++ Say you bought $100 worth of it a year ago. / The second bar is what you'd have now.
+~ On this chart, each step up multiplies the price. It has soared many times, and it has lost more than half several times, too.
+* Why care? There's no profit and no rent behind the price, only what people believe. That's why it can double or halve within months.
+$ $100 of bitcoin bought a year ago is worth about ${100*n/y:0} now.
+
+= ^US dollar index
+? How strong is the dollar?
+: This compares the dollar with the money of other big economies, above all Europe, Japan and Britain.
+# bars | March 1973 = 100 | Now = n
++ In 1973, the dollar counted as 100. That's the first bar. / The second bar is now. If it's taller, a dollar buys more abroad than it did then.
+~ When the line climbs, trips abroad and foreign goods get cheaper for Americans. When it falls, they get dearer.
+* Why care? Oil and many other things are sold in dollars. When the dollar gets stronger, the rest of the world pays more for them.
+$ It stands at {n}, where 100 is the level of March 1973.
+
+= ^Yen per US\$
+? How many yen do you get for a dollar?
+: An exchange rate is the price of one country's money in another country's money.
+# swap | $1 | ¥{n}
++ You hand over one dollar. / This is how many yen you get back.
+~ When the line climbs, a dollar buys more yen, so the yen is getting weaker. When it falls, the yen is getting stronger.
+* Why care? A weak yen makes Japan cheap to visit, and its cars and games cheap to buy. For people in Japan, imports get dearer.
+$ $100 gets you about {n*100:0} yen.
+
+= ^\d+-year real yield
+? What does money earn after inflation?
+: Some US bonds make up for rising prices. So their yield shows what savers really earn on top of inflation.
+# grow | What you lend | What it can buy a year later
++ Say you lend $100 for a year. / The second bar shows how much it can buy a year later, after price rises are taken out.
+~ When the line is below zero, savers lose a little every year, even though they get interest. That happened in 2012 and in 2020.
+* Why care? When safe savings really pay, fewer people want stocks, houses or gold. So their prices come under pressure.
+$ After inflation, $100 lent for a year grows to about ${100+n:2}.
+
+= ^(High-yield|Investment-grade|Aaa corporate) spread
+? How worried are people who lend to companies?
+: Companies pay more interest than the government, because they can go broke. The spread is that extra interest.
+# gap | What companies pay | What the government pays
++ One shelf is what the government pays. The other is what companies pay. / The arrow is the extra.
+~ When the line jumps, lenders are scared that companies won't pay them back. When it's low, they're relaxed.
+* Why care? Scared lenders stop lending. Then companies cut jobs, and the trouble spreads.
+$ These companies pay {n:2} points more than the government.
+
+= ^(UK FTSE|Germany DAX|France CAC|Euro Stoxx|Japan Nikkei|Hong Kong|China Shanghai|India Nifty|South Korea|Australia ASX|Canada S&P|Brazil Bov|Mexico IPC)
+? How are companies in other countries doing?
+: Every big economy has its own stock index. It follows the largest companies whose shares are traded there.
+# grow | Put in a year ago | Worth now | 100*n/y
++ Say you put $100 into this index a year ago. / The second bar is what it would be worth now, if the exchange rate had stayed the same.
+~ When the line climbs, people expect these companies to earn more. When it falls, they expect less, or they need their cash.
+* Why care? Put several countries side by side, and you see where investors are hopeful, and where they aren't.
+$ $100 from a year ago would be about ${100*n/y:0} now, at the same exchange rate.
+
+@ fin comm
+= ^Gold (futures|\()
+? Why do people buy gold?
+: Gold pays no interest and makes no profit. People buy it because it has kept its value for thousands of years.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ The line climbs when people are worried about prices, wars or banks. When they feel safe, they look elsewhere.
+* Why care? Gold tells you how nervous the world is. But it can also fall for years, so it isn't as safe as it sounds.
+$ One ounce, about as heavy as a slice of bread, costs {v}.
+
+@ comm pulse
+= ^(World Bank index: energy|Energy prices \(IMF\))
+? Is energy getting more expensive?
+: This puts the prices of oil, gas and coal around the world into one number.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The spikes are years when something went wrong with the supply, like a war or a boycott.
+* Why care? Energy is inside everything: driving, heating, plastic, food. When it gets dearer, everything else follows.
+$ What cost $100 in {base} costs about ${n} now.
+
+= ^(World Bank index: all commodities|All commodity prices)
+? Are raw materials getting more expensive?
+: Oil, metals, wheat, cotton: everything we make starts with things like these. This puts all of their prices into one number.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The line climbs when the world wants more than mines, wells and fields can give.
+* Why care? Raw materials come first. The prices in the shops follow some months later.
+$ What cost $100 in {base} costs about ${n} now.
+
+@ comm ag pulse
+= ^(World Bank index: food|FAO Food Price Index|Food prices \(IMF\))
+? Is food getting more expensive around the world?
+: This puts the world prices of wheat, corn, sugar, cooking oil and other food into one number.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The tall peaks are years when harvests failed, or when a war got in the way. In 2022, grain and cooking oil both shot up.
+* Why care? In rich countries, shopping gets dearer. In poor ones, where food takes half of a family's money, people skip meals.
+$ What cost $100 in {base} costs about ${n} now.
+
+@ comm
+= ^World Bank index: (base metals|metals and minerals)
+? Are metals getting more expensive?
+: Copper, aluminum, tin: metals like these are in every wire, car and can. This puts their prices into one number.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The line climbs when the world builds a lot, and when mines can't keep up.
+* Why care? Metals go into things first. So when builders and factories slow down, you often see it here early.
+$ What cost $100 in {base} costs about ${n} now.
+
+@ comm econ fin
+= ^(Crude oil, |WTI crude|Brent crude|US oil price)
+? What does a barrel of oil cost?
+: Oil is sold by the barrel. One barrel holds 42 gallons.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ The price jumps when less oil comes out of the ground, or when people fear that it will. It falls when the world slows down.
+* Why care? Gasoline is made from it. Trucks, ships and planes burn it. So sooner or later, it's in the price of almost everything.
+$ That's about ${n/42:2} for each gallon of crude oil.
+
+@ comm fin
+= ^(Natural gas, US|Henry Hub)
+? What does natural gas cost?
+: Natural gas heats about half of all American homes. It also makes more of the country's electricity than anything else.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ The line jumps in cold winters, when everybody heats at the same time. In mild ones, it sinks.
+* Why care? When gas gets dearer, your heating bill follows, and so does your power bill.
+$ {?n<y:It's {100-100*n/y:0}% cheaper than a year ago.|It's {100*n/y-100:0}% dearer than a year ago.}
+
+= ^Copper (futures|\(daily)
+? Why do people watch the price of copper?
+: Copper carries electricity. It's in every wire, every phone and every car, and electric cars need even more of it.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ When the line climbs, the world is building a lot, or the mines can't dig fast enough.
+* Why care? Traders call it Doctor Copper. When its price falls, that's often a sign that the economy is getting weaker.
+$ There are about 180 pounds of copper in an electric car. At this price, that's ${n*180:0} worth.
+
+@ comm
+= ^Lumber$
+? What does the wood for a house cost?
+: Most American homes are built around a wooden frame. This is the price of that wood.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ When the line climbs, builders want more boards than the sawmills can cut. When it falls, fewer homes are being built.
+* Why care? Dearer wood makes every new home dearer, and every new deck, too.
+$ A typical new house needs about 16,000 board feet of it. At this price, that's ${n*16:0}.
+
+= ^Cocoa$
+? Why does chocolate get more expensive?
+: Chocolate starts as cocoa beans. Most of them grow on small farms in West Africa.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ The giant peak came in 2024, when bad weather and sick trees ruined harvests in Ghana and Ivory Coast.
+* Why care? Chocolate makers pass it on. They raise the price, or they make the bar smaller.
+$ One kilo of cocoa beans costs ${n:2}.
+
+= ^Coffee, arabica
+? What do coffee beans cost?
+: Arabica is the finer kind of coffee bean. More than half of the world's coffee is arabica, and Brazil grows the most.
+# bars | A year ago = y = {yv} | Now = n = {v}
++ This is what it cost a year ago. / And this is what it costs now.
+~ One frost or drought in Brazil is enough to send the line up. A good harvest brings it down again.
+* Why care? In a café, the beans are only a small part of what you pay. At the supermarket, you feel it much more.
+$ {?n>50:The beans for one cup cost about {n*0.033:0} cents.|One kilo of beans costs ${n:2}.}
+
+= ^US natural gas in storage
+? Is there enough gas for the winter?
+: In summer, companies pump natural gas into old gas fields deep underground. In winter, they take it out again.
+# tank | The most in store since this record began
++ Think of it as one big tank. The top is the most it held since this record began. / The level is what's in there now.
+~ See how the line goes up and down, like breathing? It fills up until fall, and empties until spring.
+* Why care? If the tank is low before a cold winter, prices jump, and heating gets dearer.
+$ The country burns about 90 billion cubic feet a day. So this alone would last about {n/90} days.
+
+= ^US strategic petroleum reserve
+? How much oil does the US keep for emergencies?
+: The US stores crude oil in huge salt caves near the Gulf coast. It's meant for emergencies, like a war or a hurricane.
+# tank | The most in store since this record began
++ Think of it as one big tank. The top is the most it held since this record began. / The level is what's in there now.
+~ When the line falls, oil was sold or used. When it climbs, the government is buying oil to fill it up again.
+* Why care? If a big supplier suddenly stops, this oil buys time. The less there is, the less time it buys.
+$ The country uses about 20 million barrels a day. So this alone would last about {n/20} days.
+
+= ^US crude oil production
+? How much oil does the US pump?
+: This is how much crude oil comes out of the ground in the US every day.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line climbs when drilling pays off. The deep hole in 2020 is when nobody was driving, and oil was almost free.
+* Why care? The US pumps more oil than any other country. So what happens in Texas moves prices everywhere.
+$ That's about {n*1000000*42/343000000:1} gallons a day for every person in the US.
+
+= ^Renewables, share of energy
+? How much of the world's energy is renewable?
+: Wind, sun and water never run out. This is their share of all the energy the world uses, for power, heat and driving.
+# some | 100 | dot | From wind, sun, water and other renewables | From oil, coal, gas and nuclear
++ Picture all the energy the world uses as 100 dots. / The bright ones come from renewables. The others don't.
+~ For a long time, the line hardly moved. Since about 2010 it has been climbing, mostly thanks to wind and sun.
+* Why care? Burning oil, coal and gas warms the planet. The more dots light up, the less of that we need.
+$ About {n} of every 100 units of energy come from renewables.
+
+@ wx
+= ^El Niño index
+? Is El Niño here?
+: El Niño starts in the Pacific Ocean, near the equator. This shows how much warmer or colder than normal the water there is.
+# thermo | Normal sea temperature | That's {abs(n)*1.8:1} °F {?n<0:colder|warmer}.
++ The dashed line is normal. / The column shows how far we are from it.
+~ When the line stays half a degree above normal, that's El Niño. Half a degree below is its cold sister, La Niña.
+* Why care? It moves the rain around the world. Some places flood, others dry out, and the whole planet gets a bit warmer.
+$ The water is {abs(n)*1.8:1} °F {?n<0:colder|warmer} than normal.
+
+= ^World CO₂ emissions from fossil
+? How much CO₂ do we put into the air?
+: Every time we burn coal, oil or gas, a gas called CO₂ goes up into the air. This adds it all up for the whole world.
+# dots | dot | one tonne | tonnes | n*1000000
++ Each mark stands for a mountain of gas. / Together, they're what the world put into the air in one year.
+~ The line climbs with every factory, car and power station we add. It dips when the world stands still, like in 2020.
+* Why care? CO₂ stays in the air for hundreds of years, and it holds on to heat. So every year adds to the one before.
+$ That's about {n*1000000/8230000000:1} tonnes for every person on Earth.
+
+= ^Carbon dioxide at Mauna Loa$
+? How much CO₂ is in the air?
+: On top of a volcano in Hawaii, scientists have measured the air since 1958. This is how much CO₂ they find.
+# bars | Before the age of coal = 280 | Now = n = {n}
++ Before people burned coal and oil, there were about 280 parts of CO₂ in a million parts of air. / This is how many there are now.
+~ It climbs every single year. The little waves are plants. They take in CO₂ in summer, and give it back in winter.
+* Why care? CO₂ works like a blanket around the Earth. The thicker it gets, the warmer it gets underneath.
+$ There's about {(n/280-1)*100:0}% more CO₂ in the air than before the age of coal.
+
+= ^Methane, global
+? What about methane?
+: Methane is another gas that traps heat. It comes from cows, rice fields, landfills and leaking gas wells.
+# bars | Before the age of coal = 720 | Now = n = {n:0}
++ Before the age of coal, there were about 720 parts of methane in a billion parts of air. / This is how many there are now.
+~ Around the year 2000, the line went flat. Then it started climbing again, and scientists still argue about why.
+* Why care? Methane traps far more heat than CO₂, but it's gone after about ten years. So cutting it helps quickly.
+$ There's about {n/720:1} times as much methane in the air as before the age of coal.
+
+= ^Arctic sea ice extent
+? How much ice is left at the North Pole?
+: The sea around the North Pole is frozen. Satellites measure how far the ice reaches.
+# bars | The United States, to compare = 9.8 = 9.8M km² | Sea ice now = n = {n:1}M km²
++ The first bar is the size of the whole United States. / The second bar is the ice on the Arctic sea right now.
+~ The ice grows every winter and melts every summer. But the summers leave less and less behind.
+* Why care? White ice throws sunlight back into space. Dark water soaks it up. So less ice means even more warming.
+$ The ice covers an area about {n/9.83:1} times the size of the United States.
+
+= ^Global mean sea level
+? How fast is the sea rising?
+: Satellites measure the height of the oceans all around the world. This shows how it has changed since 1993.
+# thermo | The sea in 1993 | That's {n-f:0} millimeters. | #7fb4d8 | f | +{(n-f)/25.4:1} inches
++ The dashed line is where the sea was in 1993. / The column shows how far it has come up since then.
+~ It climbs almost without a break. Warm water takes up more room, and ice on land is melting into it.
+* Why care? An inch sounds like nothing. But it comes on top of every storm, and hundreds of millions of people live by the sea.
+$ Counted from 1993, the sea has come up about {(n-f)/25.4:1} inches.
+
+= ^Global temperature vs
+? How much warmer is the world?
+: This compares the temperature of the whole planet with what was normal between 1951 and 1980.
+# thermo | Normal: the average of 1951 to 1980 | That's {abs(n)*1.8:1} °F {?n<0:colder|warmer}.
++ The dashed line is normal. / The column shows how far we are from it.
+~ Single months jump up and down. Look at the direction over many years instead. It points up.
+* Why care? A degree sounds small. For a whole planet, it means more heat waves, heavier rain and higher seas.
+$ The latest month was {abs(n)*1.8:1} °F {?n<0:colder|warmer} than normal.
+
+= ^CO₂ emissions per person
+? How much CO₂ does one person cause?
+: Take all the CO₂ a country puts into the air in a year, and split it among everybody who lives there.
+# bars | The world = n = {v} | {topn} = top = {topv}
++ The first bar is the average in the world. / The second bar is the country at the top of the list.
+~ Some years ago, the line stopped climbing. There are more of us now, but each one causes about the same as before.
+* Why care? It shows who has the most to cut. A small country can still burn a lot for each person.
+$ One person causes about {n:1} tonnes a year, about as much as one car does.
+
+= ^Natural disasters a year: (all|extreme|flood|drought|wildfire)
+? Are there more natural disasters than before?
+: This counts the disasters that killed people, hurt many, or made a country ask for help.
+# dots | dot | one disaster | disasters
++ Each mark is one disaster in a single year. / Count them, and you have the number for the whole world.
+~ Until about the year 2000, the line climbed steeply. Part of that is real. Part of it is that we hear about more of them now.
+* Why care? Warmer air holds more water, so storms bring more rain. Good warnings decide how many people get hurt.
+$ That's about one every {365/n} days.
+
+= : average daily high$
+? Is this city getting warmer?
+: This takes the warmest temperature of each day in the year, and averages them.
+# bars | {s0} = f*1.8+32 = {f*1.8+32:0} °F | Now = n*1.8+32 = {n*1.8+32:0} °F
++ The first bar is when this record began. / The second bar is the latest number.
+~ Single years jump up and down. Look at the direction over many decades instead.
+* Why care? Stone and asphalt hold on to heat, so cities are warmer than the land around them. That makes hot nights harder on people.
+$ On an average day, it gets up to {n*1.8+32:0} °F.
+
+= : days at 90 °F
+? How many days are really hot here?
+: This counts the days in a year when it got to 90 °F or more. That's about 32 °C.
+# days | Days at 90 °F or more
++ Here's a whole year, with one square for every day. / The bright ones were really hot.
+~ When the line climbs, summers are getting longer and harder.
+* Why care? On days like that, working outside gets dangerous. Old people and babies need a cool place.
+$ That's about {n/3.65:0} of every 100 days.
+
+@ ag
+= ^FAO meat
+? Is meat getting more expensive?
+: This puts the world prices of beef, pork, chicken and lamb into one number.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The line climbs when animal feed gets dearer, or when a disease hits the herds. New animals take time to grow.
+* Why care? As people earn more, they eat more meat. So this ends up in the shopping of almost everybody.
+$ What cost $100 in {base} costs about ${n} now.
+
+= ^FAO sugar
+? What is happening to the price of sugar?
+: Most of the world's sugar is pressed from sugar cane. Brazil grows the most, and India comes next.
+# bars | The average of {base} = 100 = $100 | Now = n = ${n}
++ Say it all cost $100 back then. That's the first bar. / The second bar is what the same things cost now.
+~ The line jumps when it's too dry in Brazil or India. It also follows oil, because sugar cane can be turned into fuel.
+* Why care? Sugar is in far more than sweets. It's in bread, sauces and drinks, so its price ends up in many places.
+$ What cost $100 in {base} costs about ${n} now.
+
+= ^US area in (extreme )?drought
+? How dry is the US?
+: Every week, experts draw a map of where it has been too dry for too long. This is the share of the country in drought.
+# some | 100 | dot | In drought | Not in drought
++ Picture the country as 100 pieces of land. / The bright ones are in drought. The others aren't.
+~ Drought builds up slowly, and it can last for years. The worst stretch on this chart was in 2012.
+* Why care? Dry fields mean smaller harvests, thin cattle, low rivers and more wildfires.
+$ About {n} of every 100 acres are in {?hi<50:extreme |}drought.
+
+= ^World (corn|rice|wheat|soybean) production
+? How big is the world's harvest?
+: A few crops feed most of the world, directly or as food for animals. This is how much of one of them farmers bring in each year.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line climbs because better seeds, water and fertilizer get more out of the same field. The dips are bad harvests.
+* Why care? There are many more of us than sixty years ago. Without harvests like these, there wouldn't be enough to eat.
+$ That's about {n*1000/8230000000} kilos for every person on Earth.
+
+= ^World .+ stocks at the end of the season
+? How much is left in the world's pantry?
+: Before each new harvest comes in, somebody counts what's left of the old one. That's the world's reserve.
+# tank | The most ever left over
++ Think of it as one big storehouse. The top is the most that was ever left over. / The level is what's left now.
+~ When the line falls, the world used more than it grew. When it climbs, the storehouse fills up again.
+* Why care? When the storehouse is full, a bad harvest does little harm. When it's low, prices jump.
+$ What's left is {n/hi*100:0}% of the most there ever was.
+
+= ^(Cereal|Wheat|Corn \(maize\)|Rice|Soybean) yield
+? How much food does one field give?
+: The yield is how much grain comes off one piece of land. Here the piece is a hectare, about two and a half acres.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line climbs because of better seeds, fertilizer and water. It hasn't climbed everywhere, and that's where hunger is worst.
+* Why care? If each field gives more, we can feed more people without cutting down forests for new land.
+$ One field gives about {n/f:1} times as much as in {s0}.
+
+= ^Fertilizer use
+? How much fertilizer do farmers use?
+: Plants need food, too. Fertilizer gives them the things that soil runs out of first.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line climbed for decades, and harvests climbed with it. When fertilizer gets too dear, farmers use less, and harvests suffer.
+* Why care? About half of the world's people eat thanks to it. But too much of it washes into rivers and harms them.
+$ Farmers use about {n/f:1} times as much on each field as in {s0}.
+
+= ^Farming, share of jobs
+? How many people work on a farm?
+: Not long ago, most people in the world were farmers. This is the share of all workers who still are.
+# some | 100 | person | Works on a farm | Does something else
++ Picture 100 workers from all over the world. / The bright ones work on a farm. The others don't.
+~ The line falls year after year. Machines do more of the work, and people move to towns.
+* Why care? In the poorest countries, many families still live from their own field. One bad harvest, and they have nothing.
+$ About {n} of every 100 workers work on a farm.
+
+@ ag hunger
+= ^(Food|Crop) production index
+? Does the world grow more food every year?
+: This puts everything that farmers grow for food into one number.
+# bars | The average of {base} = 100 | Now = n
++ A few years back, the harvest counted as 100. That's the first bar. / The second bar is now. If it's taller, farmers grow more than they did then.
+~ It climbs in most years, all over the world. Where it doesn't, there's usually war or drought.
+* Why care? The world grows enough to feed everybody. When people go hungry, they mostly can't pay for food, or can't reach it.
+$ Farmers grow {abs(n-100):0}% {?n<100:less|more} than in {base}.
+
+@ hunger
+= ^Undernourished, share
+? How many people don't get enough to eat?
+: Undernourished means that somebody gets less food than a body needs, day after day, for at least a year.
+# some | 100 | person | Doesn't get enough to eat | Gets enough
++ Picture the whole world as 100 people. / The bright ones don't get enough to eat. The others do.
+~ For many years, the line fell. That was real progress. Around 2020 it turned and went up, after COVID and new wars.
+* Why care? There's enough food in the world. People go hungry because they can't pay for it, or because a war keeps it away.
+$ About {n} of every 100 people in the world don't get enough to eat.
+
+= ^People undernourished
+? How many people go hungry?
+: This counts everybody in the world who gets less food than a body needs, day after day.
+# dots | person | one person | people
++ Each figure stands for a large group of people. / Together, they're everybody who goes hungry.
+~ For many years, the line fell. That was real progress. Around 2020 it turned and went up, after COVID and new wars.
+* Why care? There's enough food in the world. People go hungry because they can't pay for it, or because a war keeps it away.
+$ That's about one in every {8230000000/n} people on Earth.
+
+= ^Children under 5 stunted
+? How many children are too small for their age?
+: When a small child doesn't get enough good food for years, the body stops growing as it should. Doctors call that stunted.
+# some | 100 | person | Too small for their age | Growing as they should
++ Picture 100 children under five, from all over the world. / The bright ones are too small for their age.
+~ The line has been falling for a long time. More children get good food, clean water and care.
+* Why care? It isn't only about height. The brain grows in those years, too, and what's lost never fully comes back.
+$ About {n} of every 100 children under five are too small for their age.
+
+= ^Children under 5 wasted
+? How many children are far too thin?
+: Wasted means that a child is far too thin for its height. It happens quickly, when there's suddenly too little to eat.
+# some | 100 | person | Far too thin | A healthy weight for their height
++ Picture 100 children under five, from all over the world. / The bright ones are far too thin.
+~ For the whole world, the line moves slowly. In one place, a war or a drought can double it within months.
+* Why care? These children can die of a simple cold. But the right food brings most of them back within weeks.
+$ About {n} of every 100 children under five are far too thin.
+
+= ^Cannot afford a healthy diet
+? How many people can't pay for healthy food?
+: A healthy diet needs more than rice or bread. It needs vegetables, fruit, beans and some protein, and that costs more.
+# some | 100 | person | Can't afford healthy food | Can afford it
++ Picture 100 people in a typical country. / The bright ones can't afford to eat healthy food.
+~ The line falls when people earn more, or when healthy food gets cheaper. When food prices jump, it turns up again.
+* Why care? If rice is all you can pay for, your stomach is full, but your body still doesn't get what it needs.
+$ In a typical country, about {n} of every 100 people can't afford a healthy diet.
+
+= ^Cost of a healthy diet
+? What does it cost to eat healthy?
+: This is the price of the cheapest food that still gives a person everything the body needs for one day.
+# bars | The poverty line, for everything = 3 = $3.00 | Healthy food alone = n = ${n:2}
++ People who have less than $3 a day, for everything, count as very poor. That's the first bar. / The second bar is what healthy food alone costs.
+~ The line climbs when food gets dearer. Vegetables, fruit and fish cost much more than rice or corn.
+* Why care? For billions of people, eating healthy isn't about knowing better. It's about having the money.
+$ Healthy food for one person costs at least ${n:2} a day.
+
+= ^Moderate or severe food insecurity
+? Who has to worry about the next meal?
+: Researchers ask people whether they had to eat less, skip meals or go without food because they ran out of money.
+# some | 100 | person | Had to worry about food | Didn't have to
++ Picture 100 people in a typical country. / The bright ones had to worry about food in the past year.
+~ The line climbed after 2019, when many people lost their pay, and food got dearer.
+* Why care? Hunger starts long before people starve. It starts with a smaller plate, and with parents who say they've already eaten.
+$ In a typical country, it's about {n} of every 100 people.
+
+= ^Food supply per person
+? Is there enough food for everybody?
+: Take all the food in the world, turn it into calories, and share it evenly. This is what each person would get for one day.
+# bars | What a person needs = 2300 = 2,300 | What there is = n = {n:0}
++ The first bar is about what a person needs in a day. / The second bar is what there is, if we shared it evenly.
+~ The line has climbed for more than sixty years, even though there are many more of us now.
+* Why care? There's more than enough for everybody. But it isn't shared evenly, and a lot of it ends up in the trash.
+$ Shared evenly, everybody would get about {n:0} calories a day.
+
+= ^Global Hunger Index
+? How bad is hunger, all things together?
+: This score puts three things together: people who eat too little, children who don't grow as they should, and children who die young.
+# dial | No hunger | Extremely alarming | 0 | 50
++ Read it like a dial. Zero means no hunger at all. Above 35 is alarming. / The needle shows a typical country.
+~ When the line falls, things are getting better. It fell quickly until about 2016, and much more slowly since then.
+* Why care? One number can hide a lot. This one looks at children, too, and they suffer first.
+$ Under 10 is low, and over 20 is serious. A typical country stands at {n}.
+
+= ^Famine deaths by decade: World
+? Are famines getting rarer?
+: In a famine, so little food reaches a place that many people die. This counts those deaths, ten years at a time.
+# bars | The worst ten years = hi = {hiv} | The latest = n = {v}
++ The first bar is the worst ten years on record. / The second bar is the latest.
+~ The highest point is around 1960, when a famine in China killed tens of millions of people. Since then, the line has come down a long way.
+* Why care? Today, bad weather alone hardly ever causes a famine. Wars do, and people who block the food.
+$ That's {n/hi*100:0}% of the worst ten years on record.
+
+@ wealth
+= ^Living on less than \$3 a day
+? How many people live on almost nothing?
+: The World Bank draws a line at $3 a day. Below it, a person can hardly pay for food, clothes and a roof.
+# some | 100 | person | Lives on less than $3 a day | Has more than that
++ Picture 100 people. / The bright ones live on less than $3 a day, and that has to pay for everything.
+~ When the line falls, people are getting out of the deepest poverty. Since 1990, that has happened to more than a billion.
+* Why care? On $3 a day, you can't save for a doctor or a bad harvest. One piece of bad luck, and there's no food.
+$ {?n<1:Fewer than 1|About {n}} of every 100 people live on less than $3 a day.
+
+= ^US household debt payments
+? How much of their pay goes to loans?
+: Most families have loans: for the house, the car, the credit card. This is the part of their income that goes to paying them back.
+# some | 100 | coin | Goes to loans | Left for everything else
++ Picture $100 of income after taxes. / The bright coins go to loans. The rest is for everything else.
+~ The line was highest in 2007, right before the big crash. After that, it came down a lot.
+* Why care? When too much of a paycheck is already spoken for, one lost job or one big bill can sink a family.
+$ Out of every $100 of income, about ${n} goes to paying back loans.
+
+= ^US personal saving rate
+? How much do Americans save?
+: Take what people earn after taxes, and subtract what they spend. The saving rate is what's left.
+# some | 100 | coin | Saved | Spent
++ Picture $100 of income after taxes. / The bright coins are saved. The rest is spent.
+~ The giant spike is 2020, when there was nowhere to go, and the government sent checks. After that, people used up their savings.
+* Why care? Savings are a cushion. Without one, a broken car or a lost job quickly turns into debt.
+$ Out of every $100 they have after taxes, people put away about ${n:2}.
+
+= ^US median household income
+? What does a normal American family earn?
+: Line up all US households by what they earn, and pick the one right in the middle. Half earn more, and half earn less.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ Price rises are already taken out. After 1999, it took until about 2016 before the middle was better off again.
+* Why care? An average is pulled up by a few very rich people. The middle shows how ordinary families are doing.
+$ That's about ${n/12:0} a month, before taxes.
+
+= ^(US )?Gini index
+? How unequal are incomes?
+: The Gini index is one number for how evenly income is shared in a country.
+# dial | Everybody has the same | One person has everything | 0 | 100
++ Read it like a dial. At zero, everybody has the same. At 100, one person has everything. / The needle shows where we are.
+~ When the line climbs, the rich are pulling away from the rest. When it falls, people are getting closer together.
+* Why care? Two countries can be equally rich on average, and still feel completely different to live in. This shows why.
+$ Most countries are between 25 and 50. This one stands at {n}.
+
+= ^US wealth share: top 0\.1%
+? How much do the very richest own?
+: Wealth is everything you own, minus what you owe. This is the part that belongs to the richest one in every thousand families.
+# some | 100 | coin | Owned by the richest 0.1% | Owned by everybody else
++ Picture everything Americans own as 100 coins. / The bright ones belong to one family in a thousand.
+~ When stock prices climb, this line climbs, too. The richest own most of the stocks.
+* Why care? Money brings influence. The more of it a few people have, the more their voice counts.
+$ One family in a thousand owns about ${n} of every $100.
+
+= ^US wealth share: bottom 50%
+? What does the poorer half of America own?
+: Take the half of US families that own the least. This is their part of everything the country owns.
+# some | 100 | coin | Owned by the poorer half | Owned by the richer half
++ Picture everything Americans own as 100 coins. / The bright ones belong to one half of the country. The rest belongs to the other half.
+~ After the crash of 2008, the line almost touched zero. Many families owed more on their homes than the homes were worth.
+* Why care? If you own nothing, you live from paycheck to paycheck, and you can't help your children get started.
+$ Half of all families together own about ${n:2} of every $100.
+
+= ^US housing affordability
+? Can a normal family afford a home?
+: This compares what a normal family earns with what it needs to buy a normal home.
+# bars | Just enough = 100 | What a normal family has = n = {n:0}
++ The first bar is exactly enough. / The second bar is what a normal family has. If it's shorter, the home is out of reach.
+~ The line falls when homes or loans get dearer. It climbs when pay goes up, or when interest rates come down.
+* Why care? If a normal family can't buy a normal home, young people rent for longer, and start later.
+$ A normal family earns {n:0}% of what it needs to buy a normal home.
+
+= ^Income share of the richest 1%
+? How much does the top 1% earn?
+: Line up everybody by income. This is the part of all income that goes to the richest one in every hundred.
+# some | 100 | coin | Goes to the richest 1% | Goes to the other 99%
++ Picture everything people earn as 100 coins. / The bright ones go to one person in a hundred. The rest is for the other 99.
+~ When the line climbs, the rich are pulling away from the rest. When it falls, people are getting closer together.
+* Why care? The more goes to the top, the less is left to raise everybody else's pay.
+$ Out of every $100 earned, about ${n} goes to the richest 1%.
+
+= ^Median income or spending a day
+? What does the person in the middle live on?
+: Line up everybody in a country from poorest to richest. This is what the person in the middle has for one day.
+# bars | The line for the deepest poverty = 3 = $3.00 | The person in the middle = n = ${n:2}
++ The first bar is the line for the deepest poverty, $3 a day. / The second bar is the person in the middle.
+~ When the line climbs, life gets better for ordinary people, and not just for the rich.
+* Why care? An average is pulled up by a few very rich people. The middle shows how ordinary families are doing.
+$ In a typical country, the person in the middle lives on ${n:2} a day.
+
+@ tech
+= ^Notable AI models
+? How quickly is AI moving?
+: Every year, companies and universities bring out new AI models. This counts the ones that really mattered.
+# dots | dot | one model | models
++ Each mark is one important AI model from the latest year. / Twenty years ago, there were only a handful in a whole year.
+~ For years, the line was almost flat. After about 2012, computers got strong enough, and it shot up.
+* Why care? Each new model can do things the last one couldn't. That changes jobs, schools, and what you can trust online.
+$ That's about one new model every {365/n} days.
+
+= ^Computing used to train
+? How much computing does the biggest AI model need?
+: An AI model learns by doing a huge number of small sums. This counts the sums behind the largest model of each year.
+# steps | The largest model | The largest model
++ The numbers are too big to draw as bars. So on these stairs, every step is ten times more than the one before. / Count the steps to see how far it has come.
+~ On this chart too, each step up multiplies the number. A straight climb here means that it grows faster and faster.
+* Why care? More computing has usually made better models. It also takes more chips, more power and more money.
+$ That's about {n/f} times as much as for the largest model of {s0}.
+
+= ^Private investment in AI: (World|United States)
+? How much money goes into AI?
+: Investors put money into companies and hope that they'll grow. This is what goes into AI companies in a year.
+# bars | A year before = y = {yv} | The latest year = n = {v}
++ The first bar is a year before. / The second bar is the latest.
+~ Ten years ago, the line was still low. Then everybody wanted to be part of it.
+* Why care? So much money builds data centers and creates jobs. If the profits don't come, a lot of it is lost.
+$ That's about ${n/365} every day.
+
+= ^Price of a solar panel
+? Why did solar panels get so cheap?
+: In the 1970s, solar panels were so expensive that they were mostly used in space. This is their price for each watt of power.
+# steps | One watt | One watt
++ The price fell so far that bars can't show it. On these stairs, every step is ten times less. / Count the steps to see how far it has come.
+~ On this chart too, each step down divides the price. It hardly ever stops falling, because factories get better with every panel.
+* Why care? The sun is now one of the cheapest ways to make electricity. That changes what countries build.
+$ At this price, a big 400-watt panel for a roof costs about ${n*400:0}.
+
+= ^Solar power capacity
+? How much solar power is there?
+: This adds up all the solar panels on roofs and in fields. One gigawatt is about as strong as a big nuclear reactor, as long as the sun shines.
+# bars | A year before = y = {yv} | The latest year = n = {v}
++ The first bar is a year before. / The second bar is the latest.
+~ The line doesn't just climb. It bends upward. So more panels are added each year than the year before.
+* Why care? A panel makes power for 25 years or more, and it never needs any fuel.
+$ In full sun, that's as strong as about {n} big nuclear reactors.
+
+= ^Electric share of new cars
+? How many new cars are electric?
+: This looks at all the cars people bought in a year, and counts how many of them can be plugged in.
+# some | 100 | car | Can be plugged in | Runs only on gasoline or diesel
++ Picture 100 new cars. / The bright ones can be plugged in. The others can't.
+~ For years, almost nobody bought one. Then the line bent upward. New things often spread like that: slowly at first, and then quickly.
+* Why care? A car stays on the road for 15 years or more. So what people buy today decides how much oil we burn later.
+$ About {n} of every 100 new cars can be plugged in.
+
+= ^Cost of reading a human genome
+? What does it cost to read your genes?
+: Your genome is the full set of instructions for your body, written in three billion letters.
+# steps | Reading one genome | Reading one genome
++ The price fell so far that bars can't show it. On these stairs, every step is ten times less. / Count the steps to see how far it has come.
+~ Around 2008, the line drops like a stone. That's when new machines could read millions of pieces at the same time.
+* Why care? When it's cheap, doctors can look for the cause of a rare disease, or find the cancer drug that fits.
+$ In {s0} it cost {fv}. In {a} it cost about ${n:0}.
+
+= ^New papers on arXiv
+? How much new science is there?
+: Scientists put their new papers online, where everybody can read them for free. This counts them.
+# dots | dot | one paper | papers
++ Each mark stands for a stack of new papers. / Together, they're everything that came in, all the way to the latest count.
+~ The line climbs faster and faster. In fields like AI, more comes in every day than anybody can read.
+* Why care? Some of these ideas end up in your phone, your car or your doctor's office a few years later.
+$ That's about {n/30} new papers every day.
+
+= ^New research papers
+? How much new science is there?
+: Scientists put their new papers online, where everybody can read them for free. This counts them.
+# dots | dot | one paper | papers
++ Each mark stands for a stack of new papers. / Together, they're everything that came in, all the way to the latest count.
+~ The line climbs faster and faster. In fields like AI, more comes in every day than anybody can read.
+* Why care? Some of these ideas end up in your phone, your car or your doctor's office a few years later.
+$ That's about {n/365} new papers every day.
+
+= ^Objects launched into space: (World|United States|China)
+? How crowded is it getting up there?
+: Satellites give us maps, weather reports, television and internet. This counts how many objects go up in a year.
+# dots | dot | one object | objects
++ Each mark stands for things sent into space in the latest year. / Most of them are small satellites that bring the internet.
+~ For about sixty years, the line stayed low. Then rockets learned to land and fly again, and it shot up.
+* Why care? More satellites bring the internet to places without cables. They also make crashes up there more likely.
+$ That's about {n/365} every day.
+
+= ^Internet users
+? How many people are online?
+: This counts everybody who used the internet at least once in the past three months.
+# some | 100 | person | Online | Not online
++ Picture the whole world as 100 people. / The bright ones use the internet. The others don't.
+~ The line climbs year after year. But the last ones are the hardest to reach. They're often poor, or live far from any town.
+* Why care? Jobs, banks, schools and doctors are moving online. Whoever isn't there gets left out.
+$ About {n} of every 100 people in the world are online.
+
+= ^Price of computer storage: (memory|hard disk)
+? What does it cost to store data?
+: Every photo and every message has to be kept somewhere. This is the price of one terabyte, enough for about 250,000 photos.
+# steps | One terabyte | One terabyte
++ The price fell so far that bars can't show it. On these stairs, every step is ten times less. / Count the steps to see how far it has come.
+~ On this chart too, each step down divides the price. It has been falling like that for more than sixty years.
+* Why care? Cheap storage is why your phone can keep every photo, and why companies can keep everything about you.
+$ In {s0}, the same space would have cost ${f}.
+
+= ^Speed of the fastest supercomputer
+? How fast is the fastest computer?
+: Supercomputers fill whole halls. They work out the weather, new medicines, and what goes on inside stars.
+# steps | The fastest computer | The fastest computer
++ The numbers are too big to draw as bars. So on these stairs, every step is ten times more than the one before. / Count the steps to see how far it has come.
+~ On this chart too, each step up multiplies the number. A straight climb here means that it grows faster and faster.
+* Why care? What fills a hall today fits in your pocket some decades later. It has always gone that way.
+$ It's about {n/f} times as fast as the fastest one of {s0}.
+
+@ conflict
+= ^Refugees under
+? How many people had to flee their country?
+: A refugee had to leave their country because of war or persecution, and can't safely go back.
+# dots | person | one person | people
++ Each figure stands for a large group of people. / Together, they're everybody the refugee agency of the United Nations looks after.
+~ When the line jumps, a war has usually started somewhere. It comes down slowly, because few people can go home soon.
+* Why care? Most refugees stay in a country next door, which is often poor itself. Without help, neither side can manage for long.
+$ That's about one in every {8230000000/n} people on Earth.
+
+= ^People displaced inside
+? Who lost their home, but not their country?
+: Not everybody who flees crosses a border. These people had to leave home because of war, and are still in their own country.
+# dots | person | one person | people
++ Each figure stands for a large group of people. / Together, they're everybody who had to flee inside their own country.
+~ When the line jumps, a war has usually started somewhere. It comes down slowly, because few people can go home soon.
+* Why care? They often live in tents or with relatives, close to the fighting. Help has a hard time reaching them there.
+$ That's about one in every {8230000000/n} people on Earth.
+
+= ^Asylum-seekers
+? How many people are waiting for an answer?
+: Somebody who asks another country for safety is an asylum-seeker, until that country says yes or no.
+# dots | person | one person | people
++ Each figure stands for a large group of people. / Together, they're everybody who is waiting, or needs protection in another way.
+~ The line climbs when more people flee, and when offices need years to decide.
+* Why care? While they wait, many can't work, and they can't plan. For some, that goes on for years.
+$ That's about one in every {8230000000/n} people on Earth.
+
+= ^Nuclear warheads: World
+? How many nuclear weapons are there?
+: Nine countries have nuclear weapons. This counts the warheads, which are the parts that explode.
+# bars | The most there ever were = hi = {hiv} | Now = n = {v}
++ The first bar is the most there ever were. / The second bar is now.
+~ The peak came in the 1980s, during the cold war. Then both sides agreed to take most of them apart.
+* Why care? There are far fewer than there used to be. What's left could still destroy every big city on Earth.
+$ That's {n/hi*100:0}% of the most there ever were.
+
+= ^Deaths in wars involving a state
+? How many people die in wars?
+: This counts people killed in fighting where at least one side is the army of a government.
+# dots | person | one person | people
++ Each figure stands for a group of people who were killed in one year. / Together, they're all that could be counted. The real number is higher.
+~ The highest point is 2022, with the wars in Ethiopia and Ukraine. After it comes down, it can jump again at any time.
+* Why care? Behind every number is somebody's family. And a war far away can still change the price of food and fuel.
+$ That's about {n/365} people every day.
+
+= ^Civil conflicts$
+? How many wars are going on?
+: When a government fights a group inside its own country, that's called a civil conflict.
+# dots | dot | one conflict | conflicts
++ Each mark is one conflict that was going on in the latest year. / Smaller fights, with fewer than 25 dead, aren't counted.
+~ After about 1990, the line came down. Since about 2010, it has been high again.
+* Why care? Wars like these last long, and they spread. The neighbors get the refugees, the weapons and the fear.
+$ {n} of them were going on at the same time.
+
+= ^Wars between states
+? How many countries are fighting each other?
+: Most wars today are fought inside a country. This counts the rarer kind, when one state fights another.
+# dots | dot | one conflict | conflicts
++ Each mark is one conflict that was going on in the latest year. / Smaller fights, with fewer than 25 dead, aren't counted.
+~ After about 1990, the line was close to zero for years. Many people hoped that this kind of war was over.
+* Why care? When states fight, they use everything they have, from tanks to missiles. That makes these wars very deadly.
+$ {n} of them were going on in the latest year.
+
+= ^Geopolitical risk index
+? How much is war in the news?
+: Computers read the big newspapers every day, and count the stories about wars, threats and terror.
+# bars | Normal = 100 | Now = n
++ The first bar is normal. / The second bar is now. If it's taller, there's more of it in the news than usual.
+~ The tallest peaks are September 11 and the war in Iraq. In 2022, Ukraine sent it up again.
+* Why care? When the news is full of threats, companies wait and see, and oil and gold often get dearer.
+$ There are {abs(n-100):0}% {?n<100:fewer|more} stories like that than usual.
+
+= ^Military spending, share of GDP
+? How much does the world spend on its armies?
+: Take $100 that the world makes in a year. This is how much of it goes to soldiers, weapons and fuel for tanks.
+# some | 100 | coin | Goes to the military | Goes to everything else
++ Picture $100 that the world makes. / The bright coins go to the military. The rest is for everything else.
+~ After the cold war, the line came down, and countries spent the money on other things. Lately it has been climbing again.
+* Why care? Being safe costs money. So does everything else, and each dollar can be spent only once.
+$ Of every $100 the world makes, about ${n:2} goes to the military.
+
+@ pol
+= ^Countries: liberal democracies
+? How many countries are really free?
+: In a liberal democracy, people choose their government in fair elections. Courts and newspapers are free to say no to it.
+# some | 179 | dot | Liberal democracy | Something else
++ Each dot is a country. / The bright ones are liberal democracies.
+~ For two hundred years the line climbed, with dark breaks in between. After about 2009, it came down.
+* Why care? Where courts and newspapers are free, a bad government can be stopped, and voted out.
+$ {n} of 179 countries.
+
+= ^Countries: electoral autocracies
+? Can a country vote and still not be free?
+: Yes. In an electoral autocracy people do vote, but it isn't fair. The ones in power control the courts, the police or the news.
+# some | 179 | dot | Votes, but not freely | Something else
++ Each dot is a country. / The bright ones hold elections that aren't free and fair.
+~ Around 1990, the line shot up. Many rulers learned that it looks better to hold an election and win it.
+* Why care? From the outside, it looks like a democracy. That makes it harder to see, and harder to change.
+$ {n} of 179 countries.
+
+= ^Countries: autocratizing
+? In how many countries is freedom shrinking?
+: Autocratizing means that a country is getting less free, step by step. This counts the countries where that's happening.
+# some | 179 | dot | Getting less free | Not getting less free
++ Each dot is a country. / The bright ones are getting less free.
+~ In the 1990s the line was low. Since then, freedom has been shrinking in more and more places.
+* Why care? It hardly ever happens overnight. First come the judges, then the news, then the elections.
+$ {n} of 179 countries.
+
+= ^(US|Global) economic policy uncertainty$
+? How unsure are people about what comes next?
+: Computers read newspapers, and count the stories about politics, the economy and doubt, all in one article.
+# bars | Normal = 100 | Now = n
++ The first bar is normal. / The second bar is now. If it's taller, there's more of it in the news than usual.
+~ The line jumps before elections, in a crisis, and when governments change the rules overnight.
+* Why care? When companies don't know what's coming, they wait. They don't build, and they don't hire.
+$ That's about {n/100:1} times as much as normal.
+
+= ^Distance between the parties
+? How far apart are the two US parties?
+: Every vote in Congress is on record. So you can measure how differently the average Democrat and the average Republican vote.
+# dial | Close together | Far apart | lo | hi
++ Read it like a dial. On the left, the parties are as close as they've ever been. On the right, as far apart as ever. / The needle shows where we are.
+~ From the 1930s to the 1970s, the two often voted together. Since then, the line has climbed almost without a break.
+* Why care? When nobody crosses over, little gets done. And each new majority undoes what the last one did.
+$ It stands at {n:2}. The lowest on record was {lo:2}, in {loa}.
+
+= ^US executive orders
+? How often does the president sign alone?
+: An executive order is an order that the president signs alone. Congress doesn't vote on it.
+# dots | dot | one order | orders
++ Each mark is one order signed in the latest year. / Count them, and you see how often it happened.
+~ The line jumps when a new president moves in. That's when they want to change things quickly.
+* Why care? Orders work right away. But the next president can cancel them with another signature.
+$ That's about one every {365/n} days.
+
+= ^(Liberal|Electoral) democracy index
+? How free is the world?
+: Experts in every country answer hundreds of questions about elections, courts and rights. This turns the answers into one number.
+# dial | Not free at all | As free as it gets | 0 | 1
++ Read it like a dial. Zero means no freedom at all, and one means as free as it gets. / The needle shows where we are.
+~ The line climbed after 1945, and again around 1990. In recent years, it has gone down.
+* Why care? It decides whether you can vote your leaders out, say what you think, and get a fair trial.
+$ On a scale from 0 to 1, the world stands at {n:2}.
+
+= ^Freedom of expression
+? Can people say what they think?
+: This looks at whether people can speak freely, whether newspapers can print what they find out, and whether artists are left alone.
+# dial | Not free at all | As free as it gets | 0 | 1
++ Read it like a dial. Zero means no freedom at all, and one means as free as it gets. / The needle shows where we are.
+~ The line climbed after 1945, and again around 1990. In recent years, it has gone down.
+* Why care? When people can't speak, mistakes stay hidden. And the ones in power hear only what they want to hear.
+$ On a scale from 0 to 1, the world stands at {n:2}.
+
+= ^Women in (national )?parliament
+? How many lawmakers are women?
+: About half of all people are women. This shows how many of the seats in the world's parliaments they have.
+# some | 100 | person | Held by women | Held by men
++ Picture 100 seats in the world's parliaments. / The bright ones are held by women.
+~ The line climbs, but slowly. If it goes on like this, it'll take decades to reach half.
+* Why care? Laws on work, health and family touch everybody. So it matters who's in the room.
+$ About {n} of every 100 seats are held by women.
+
+@ health
+= ^Child mortality
+? How many children die before they turn five?
+: This is one of the saddest numbers here, and also one of the most hopeful. It's the share of children who don't reach their fifth birthday.
+# some | 100 | person | Don't reach their fifth birthday | Live to see it
++ Picture 100 newborn babies. / The bright ones don't reach their fifth birthday.
+~ The line has been falling for a long time. Vaccines, clean water and better food did that.
+* Why care? More than half of these deaths could be prevented with simple, cheap care.
+$ That's about one child in every {100/n}.
+
+= ^US drug overdose deaths
+? How many Americans die of an overdose?
+: This counts the people in the US who died of a drug overdose within twelve months.
+# bars | The worst twelve months = hi = {hiv} | The latest twelve months = n = {v}
++ The first bar is the worst twelve months on record. / The second bar is the latest.
+~ The line climbed steeply when fentanyl arrived, a drug far stronger than heroin. After 2023, it came down.
+* Why care? It's one of the main causes of death for younger adults in America. And addiction can be treated.
+$ That's about {n/365} people every day.
+
+= ^US measles cases
+? Why is measles back?
+: Measles spreads more easily than almost any other disease. Without the vaccine, nine out of ten people near a sick person catch it.
+# bars | A year before = y = {yv} | The latest year = n = {v}
++ The first bar is a year before. / The second bar is the latest.
+~ In 2000, the US had beaten measles. When the line jumps, too many children in one place had missed their shots.
+* Why care? Measles can blind, harm the brain or kill. Two shots protect almost everybody for life.
+$ {?n<y:That's fewer than the year before.|That's about {n/y:1} times as many as the year before.}
+
+= ^Flu, COVID-19 and RSV
+? How sick is America right now?
+: Flu, COVID and a virus called RSV come back every winter. This shows how many emergency room visits are because of them.
+# some | 100 | person | Has one of the three | Came for something else
++ Picture 100 people who come into an emergency room. / The bright ones have one of the three.
+~ The line looks like waves. It climbs when people sit indoors together, and sinks in spring.
+* Why care? When the wave is high, waiting rooms are full, and old people and babies are most at risk.
+$ About {n} of every 100 emergency room visits are because of one of the three.
+
+= ^(World vaccination, one-year-olds|Children vaccinated)
+? How many children get their shots?
+: Vaccines teach a body to fight a disease before it comes. This is the share of one-year-olds who got this one.
+# some | 100 | person | Vaccinated | Not vaccinated
++ Picture 100 one-year-olds from all over the world. / The bright ones got the vaccine. The others didn't.
+~ Over the years, the line climbed. In 2020 and 2021 it slipped, because many clinics were closed.
+* Why care? When nearly everybody is protected, a disease can't find its way to the ones who aren't.
+$ About {n} of every 100 children got it.
+
+= ^Adults with obesity
+? How many adults weigh far too much?
+: Obesity means carrying so much extra weight that it becomes a danger to health.
+# some | 100 | person | With obesity | Without
++ Picture 100 adults from all over the world. / The bright ones have obesity.
+~ The line climbs in almost every country, rich and poor. Cheap, sugary food is everywhere, and many jobs mean sitting.
+* Why care? It makes diabetes, heart disease and some cancers more likely, and that's hard on families and hospitals.
+$ About {n} of every 100 adults in the world have obesity.
+
+= ^Health spending per person
+? How much is spent on health?
+: Take everything that's spent on doctors, hospitals and medicine in a year, and split it among all people.
+# bars | The world = n = {v} | {topn} = top = {topv}
++ The first bar is the average in the world. / The second bar is the country at the top of the list.
+~ The line climbs because we live longer, and because medicine can do more than it used to.
+* Why care? More money doesn't always mean better health. Some countries spend half as much, and their people live longer.
+$ That's about ${n/12:0} a month for each person.
+
+= ^Life expectancy$
+? How long do people live?
+: This is how many years a baby born today would live, if nothing changed from now on.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line climbs because fewer children die, and because we can treat more diseases. The dent around 2021 is COVID.
+* Why care? It's the shortest answer to a big question: are people's lives getting better?
+$ A baby born today can expect to live about {n} years.
+
+= ^Maternal deaths
+? How dangerous is it to have a baby?
+: This counts the women who die because of a pregnancy or a birth, for every 100,000 babies born.
+# bars | {s0} = f = {fv} | Now = n = {v}
++ The first bar is when this record began. / The second bar is the latest number.
+~ The line has come down a lot. Where a midwife and a hospital are close by, it's now very rare.
+* Why care? Almost all of these deaths could be prevented. What's missing is trained help, close enough and in time.
+$ That's about one death for every {100000/n} births.
+
+= ^Universal health coverage index
+? Can people see a doctor when they need one?
+: This score looks at whether people get the basics: vaccines, a safe birth, treatment for infections, and medicine for the heart.
+# dial | Hardly any care | Care for everybody | 0 | 100
++ Read it like a dial. Zero means that nobody gets these things, and 100 means that everybody does. / The needle shows where we are.
+~ When the line climbs, more people get the care they need. For the world, it climbed quickly until about 2015, and more slowly after that.
+* Why care? Getting care is one thing. Paying for it is another, and one hospital bill can ruin a family.
+$ On a scale from 0 to 100, it stands at {n}.
+
+@ pulse
+= ^World Pulse$
+? How tense is the world right now?
+: The World Pulse puts eleven signals into one number, from markets and food prices to wars and the weather.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, several things are getting worse at the same time. When it falls, things are calming down.
+* Why care? One bad number is news for a day. Many of them together change prices, jobs and plans.
+$ On a scale from 0 to 100, the world stands at {n}. 50 is a normal month.
+
+= ^World Pulse: markets
+? How nervous are the markets?
+: This mixes two signals: how wildly stock prices are expected to swing, and how hard it is to borrow money.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, the pressure is building up. When it falls, things are calming down.
+* Why care? When investors get nervous, savings lose value, and companies put off their plans.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: energy
+? Is energy under pressure?
+: This mixes the prices of oil, gas and coal with how quickly they're climbing.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, the pressure is building up. When it falls, things are calming down.
+* Why care? Energy is inside everything: driving, heating, plastic, food. When it gets dearer, everything else follows.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: food
+? Is food under pressure?
+: This mixes the world prices of food with how quickly they're climbing.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, the pressure is building up. When it falls, things are calming down.
+* Why care? In rich countries, shopping gets dearer. In poor ones, where food takes half of a family's money, people skip meals.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: climate
+? Is the climate out of balance?
+: This mixes three things: how warm the world is, how far the Pacific Ocean is from normal, and how dry the US is.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, the pressure is building up. When it falls, things are calming down.
+* Why care? Heat, floods and dry fields don't stay in the weather report. They end up in food prices and insurance bills.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: war
+? How close does war feel?
+: This follows how much newspapers write about wars, and about threats of war.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ When the line climbs, the pressure is building up. When it falls, things are calming down.
+* Why care? When the news is full of threats, companies wait and see, and oil and gold often get dearer.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: health
+? Is there a wave of sickness?
+: This follows how many people come to US emergency rooms with flu, COVID or a virus called RSV.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ The line looks like waves. It climbs when people sit indoors together, and sinks in spring.
+* Why care? When the wave is high, waiting rooms are full, and old people and babies are most at risk.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^World Pulse: shipping
+? Are goods getting stuck?
+: This follows shipping prices, waiting times and orders around the world. It shows whether goods flow freely or get stuck.
+# dial | Calm | Tense | 0 | 100
++ Read it like a dial. Zero is very calm, 50 is normal, and 100 is as tense as it gets. / The needle shows where we are.
+~ The giant peak is 2021, when ships waited for weeks outside the harbors.
+* Why care? When goods get stuck, shelves go empty, and prices go up. You may remember it from 2021.
+$ On a scale from 0 to 100, it stands at {n}. 50 is a normal month.
+
+= ^US freight volumes
+? How much stuff is on the move?
+: Everything you buy came on a truck, a train, a ship or a plane. This measures how much the US moves in a month.
+# bars | The year 2000 = 100 | Now = n
++ In 2000, it counted as 100. That's the first bar. / The second bar is now. If it's taller, more is on the move.
+~ When the line sinks, shops and factories are ordering less. That often happens before the rest of the economy slows down.
+* Why care? Nobody ships things for fun. Full trucks mean that people are buying.
+$ The US moves {abs(n-100):0}% {?n<100:less|more} than in 2000.
+
+= ^Global supply-chain pressure
+? Are goods getting stuck?
+: This follows shipping prices, waiting times and orders around the world. It shows whether goods flow freely or get stuck.
+# thermo | Normal | {?n<0:Goods flow more easily than usual.|Goods get stuck more than usual.}
++ The dashed line is normal. / The column shows how far we are from it.
+~ The giant peak is 2021, when ships waited for weeks outside the harbors.
+* Why care? When goods get stuck, shelves go empty, and prices go up. You may remember it from 2021.
+$ Zero is normal. {?n<0:Below zero, goods flow more easily than usual.|Above zero, goods get stuck more than usual.}
+
+= ^China goods exports
+? How much does China sell to the world?
+: China makes more things than any other country. This is what it sells to the rest of the world in one month.
+# bars | A year before = y = {yv} | The latest month = n = {v}
++ The first bar is a year before. / The second bar is the latest.
+~ The line climbed steeply after 2001, when China joined the big trade club of the world.
+* Why care? If China sells more, shops everywhere get cheaper goods. Factories in other countries have a harder time.
+$ That's about ${n/30} every day.
+
+= ^US national activity
+? Is the US economy running hot or cold?
+: This puts 85 different numbers about jobs, factories, sales and homes into one.
+# thermo | Normal growth | {?n<0:Slower than normal.|Faster than normal.}
++ The dashed line is normal. / The column shows how far we are from it.
+~ Above zero, the economy grows faster than normal. When the line falls far below, there's usually a recession.
+* Why care? One number can mislead you. When 85 of them point the same way, it's worth listening.
+$ Zero is normal. The latest month was {?n<0:a bit slower|a bit faster} than that.

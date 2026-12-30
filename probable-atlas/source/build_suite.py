@@ -9,7 +9,7 @@ Economics and Finance keep their own engines (build lists below); modules 3 to 1
 the shared engine (src/atlas-engine.js). Names, colours and web addresses come from src/kit-suite.js."""
 import hashlib, html, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn'))
-import build_learn, build_reads, build_plain
+import build_learn, build_reads, build_plain, build_tell
 R = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(R, 'src'); SITE = os.path.dirname(R); KIT = os.path.join(SITE, 'kit')
 read = lambda f: open(f if os.path.isabs(f) else os.path.join(SRC, f), encoding='utf-8').read()
 PX3D = os.path.join(R, '..', '..', 'assets', 'probable-3d', 'source', 'src', 'px3d.css')
@@ -21,7 +21,7 @@ JS = ['kit-core.js', 'kit-lang.js', 'kit-voice.js', 'kit-stats.js', 'kit-charts.
 ECON = ['econ-data.js', 'econ-models.js', 'views-live.js', 'views-ind.js', 'views-models.js', 'views-whatif.js', 'views-reco.js', 'views-hist.js', 'econ-chat.js', 'globe-geo.js', 'econ-fx.js', 'econ-x.js', 'app.js']
 FIN = ['fin-data.js', 'fin-models.js', 'fin-port.js', 'fin-live.js', 'fin-markets.js', 'fin-any.js', 'fin-modview.js', 'fin-lab.js', 'fin-reco.js', 'fin-hist.js', 'fin-chat.js', 'fin-fx.js', 'fin-x.js', 'fin-app.js']
 HOME = ['globe-geo.js', 'home.js']
-REELS = ['kit-fx.js', 'kit-film.js', 'kit-concepts.js', 'kit-reels.js']   # light and sound effects, the film engine, the explainers and the full-screen feed, fetched when first wanted
+REELS = ['kit-fx.js', 'kit-film.js', 'kit-say.js', 'kit-metric.js', 'kit-concepts.js', 'kit-reels.js']   # light and sound effects, the film engine, the explainers and the full-screen feed, fetched when first wanted
 HUB = ['mod-hub.js', 'mod-hub-2.js', 'mod-hub-4.js', 'mod-hub-3.js']   # their statistics, hub-core.js, come with the shared bundle; the data job runs that file too
 # what each page says about itself to search engines and link previews
 DESC = {
@@ -79,20 +79,20 @@ def bundle():
     os.makedirs(os.path.join(KIT, 'fonts'), exist_ok=True)
     sha = lambda t: hashlib.sha1(t.encode()).hexdigest()[:8]; gloss, less, _ = build_learn.build(); reads, left = build_reads.build(os.path.join(R, 'learn'), lessons=channels(less), clips=clips(os.path.join(R, '..', 'pipeline', 'videos.py')));
     if left: print(len(left), 'reads left out:', [x for x in left if x[1] != 'not checked'][:12])
-    reels = minify('\n'.join(read(f) for f in REELS).replace('__TALK__', json.dumps(talk(os.path.join(R, 'learn', 'talk.txt')), ensure_ascii=False, separators=(',', ':'))), 'js'); learn = sha(gloss + less)
+    reels = minify('\n'.join(read(f) for f in REELS).replace('__TALK__', json.dumps(talk(os.path.join(R, 'learn', 'talk.txt')), ensure_ascii=False, separators=(',', ':'))), 'js'); tell = build_tell.build(); learn = sha(gloss + less + tell)
     names = re.findall(r"^    '([^']+)': \{ q:", read('kit-concepts.js'), re.M); fill = lambda t: t.replace('__READS_VER__', sha(reads)).replace('__LEARN_VER__', learn).replace('__REELS_VER__', sha(reels)).replace('__CONCEPTS__', json.dumps(names, ensure_ascii=False))
     # the plain words: each page's own set goes at the top of that page's script; the questions of every page go into the shared bundle
     terms = {t['n'] for t in build_learn.terms()[0]}; plain, _ = build_plain.build(terms); book = json.dumps({k: {'q': P['s']['q'], 'what': P['s'].get('what', ''), 'tab': P['s']['tab']} for k, P in plain.items()}, ensure_ascii=False, separators=(',', ':'))
     pre = lambda k: f'PLAIN.data({json.dumps(plain[k], ensure_ascii=False, separators=(",", ":"))});\n' if k in plain else ''
     css = minify('\n'.join(read(f) for f in CSS).replace('__FONTS__', 'fonts/'), 'css'); js = minify(fill('\n'.join(read(f) for f in JS)) + f'\nPLAIN.book({book});' + '\nObject.assign(window,{K,C,T,U,R,S,CH,INS,PX3D,PAPP,MEDIA,NEWS,SRCH,FAV,ALERT,HAPTIC,SHARE,UX,ATL,GUIDEA});', 'js')
-    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify(pre('econ') + '\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify(pre('fin') + '\n'.join(read(f) for f in FIN), 'js'), 'reels.js': reels, 'glossary.json': gloss, 'lessons.json': less, 'reads.json': reads}
+    files = {'atlas.css': css, 'atlas.js': js, 'econ.js': minify(pre('econ') + '\n'.join(read(f) for f in ECON), 'js'), 'fin.js': minify(pre('fin') + '\n'.join(read(f) for f in FIN), 'js'), 'reels.js': reels, 'glossary.json': gloss, 'lessons.json': less, 'tell.json': tell, 'reads.json': reads}
     if all(os.path.exists(os.path.join(SRC, f)) for f in HOME + ['home.html']): files['home.js'] = minify(pre('home') + '\n'.join(read(f) for f in HOME), 'js')
     for m in mods():
         p = os.path.join(SRC, f"mod-{m['k']}.js")
         if os.path.exists(p): files[f"mod-{m['k']}.js"] = minify(pre(m['k']) + ('\n'.join(read(f) for f in HUB) if m['k'] == 'hub' else read(p)), 'js')
     ver = {}
     for n, t in files.items():
-        ver[n] = learn if n in ('glossary.json', 'lessons.json') else sha(t)
+        ver[n] = learn if n in ('glossary.json', 'lessons.json', 'tell.json') else sha(t)
         with open(os.path.join(KIT, n), 'w', encoding='utf-8') as f: f.write(t)
     return files, ver
 
