@@ -133,26 +133,70 @@ for l in open(os.path.join(HERE, 'world.txt'), encoding='utf-8'):
     if not l or l[0] == '#': continue
     if l[0] == '@': g = l[2:].split('|')
     else: W += [(s, g[0], g[1]) for s in l.split()]
-have = {a['s'] for a in A}; W = [w for w in W if w[0] not in have]; gate, tick = threading.Semaphore(3), [0]
+US = {a['s'] for a in A if a['cur'] == 'USD'}; W = [w for w in W if w[0] not in US]; W0, END, tick = {w[0] for w in W}, T0 + 60 * float(os.environ.get('WORLD_MINUTES', '35')), [0]; day = lambda x: x.toordinal() - 719163
+import yfinance as yf
 def chart(w):
-    s, k, grp = w; r = None
-    with gate:
-        for host in ('query2', 'query1'):
-            try:
-                time.sleep(0.12); j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s, safe='')}?period1=631152000&period2={int(time.time()) + DAY}&interval=1d&includeAdjustedClose=true", tries=2, timeout=40)); r = j['chart']['result'][0]; break
-            except Exception as e: err = e
-    tick[0] += 1
-    if tick[0] % 200 == 0: log(tick[0], 'of', len(W))
-    if not r or not r.get('timestamp'): return s, None, str(err)[:80] if not r else 'empty'
-    m = r['meta']; off = m.get('gmtoffset') or 0; d = (np.array(r['timestamp'], np.int64) + off) // DAY; cl = np.array([np.nan if x is None else x for x in r['indicators']['quote'][0]['close']], float); vo = np.array([x or 0 for x in r['indicators']['quote'][0].get('volume') or [0] * len(d)], float); aj = (r['indicators'].get('adjclose') or [{}])[0].get('adjclose'); aj = cl if not aj else np.array([np.nan if x is None else x for x in aj], float)
+    """the whole history of one symbol from Yahoo Finance, through the same library the markets job uses"""
+    s, k, grp = w; tick[0] += 1; err = 'no time left'
+    if tick[0] % 100 == 0: log(tick[0], 'of', len(W))
+    for t in range(2):
+        if time.time() > END: return s, None, 'no time left'
+        try:
+            T = yf.Ticker(s); df = T.history(start='1990-01-01', interval='1d', auto_adjust=False, actions=False)
+            if df is None or len(df) < 30: raise RuntimeError('empty')
+            m = T.history_metadata or {}; d = np.array([day(x.date()) for x in df.index], np.int64); cl = df['Close'].to_numpy(float); aj = df['Adj Close'].to_numpy(float) if 'Adj Close' in df else cl; vo = df['Volume'].to_numpy(float) if 'Volume' in df else np.zeros(len(d)); break
+        except Exception as e: err = f'{type(e).__name__} {e}'; time.sleep(3 + 6 * t)
+    else: return s, None, err[:80]
     u, ix = np.unique(d[::-1], return_index=True); ix = len(d) - 1 - ix; z = series(u, aj[ix], np.zeros(len(u)))
     if not z: return s, None, f'only {np.isfinite(aj).sum()} prices'
     ok = np.isfinite(cl); return s, dict(z=z, p=float(cl[ok][-1]), n=m.get('longName') or m.get('shortName') or s, cur=m.get('currency') or '', tv=float(np.nanmedian((cl * vo)[-60:])), k=k, g=grp), ''
-bad = []
-with cf.ThreadPoolExecutor(3) as ex:
+# what the last run saved, for a symbol that does not answer today
+OLD = {}
+if PREV != '-' and os.path.exists(os.path.join(PREV, 'index.json')):
+    try:
+        j = json.load(open(os.path.join(PREV, 'index.json'))); OLD = {s: i for i, s in enumerate(j['s'])}; OJ = j
+        def old(s):
+            out = []
+            for f in 'hr':
+                p = os.path.join(PREV, f, f'{shard(s)}.bin')
+                if not os.path.exists(p): continue
+                b = open(p, 'rb').read(); n = struct.unpack('<I', b[:4])[0]; h = json.loads(b[4:4 + n]); o = 0
+                for k, (a, m) in h.items():
+                    if k == s: out.append((a, np.frombuffer(b, '<i2', m, 4 + n + 2 * o)))
+                    o += m
+            return (out[0][0], np.concatenate([x[1] for x in out])) if out else None
+        log('the last run had', len(OLD))
+    except Exception as e: log('last run', e); OLD = {}
+bad, kept = [], 0; have = {a['s']: a for a in A}
+with cf.ThreadPoolExecutor(4) as ex:
     for (s, k, grp), (s2, r, e) in zip(W, ex.map(chart, W)):
-        if not r: bad.append((s, e)); continue
-        SER[s] = r['z'][:2]; suf = s.rsplit('.', 1)[1] if '.' in s and k in 'wi' else ''; A.append(dict(s=s, n=clean(r['n']), k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=r['cur'], p=r['p'], d=r['z'][3], tv=r['tv'], dv=0, g=grp))
+        suf = s.rsplit('.', 1)[1] if '.' in s and k in 'wi' else ''
+        if not r:
+            if s in have: continue
+            i = OLD.get(s); q = old(s) if i is not None else None
+            if q and len(q[1]) > 25: kept += 1; SER[s] = q; A.append(dict(s=s, n=OJ['n'][i], k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=OJ['cur'][OJ['ui'][i]], p=OJ['p'][i], d=ordn(OJ['cal']['last']) - OJ['ld'][i], tv=1e6, dv=0, g=grp))
+            else: bad.append((s, e))
+            continue
+        SER[s] = r['z'][:2]
+        if s in have: have[s].update(p=r['p'], d=r['z'][3], tv=r['tv']); continue   # a big Hong Kong company: the same, with this week's prices
+        A.append(dict(s=s, n=clean(r['n']), k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=r['cur'], p=r['p'], d=r['z'][3], tv=r['tv'], dv=0, g=grp))
+log('kept from the last run', kept)
+try:   # the open dataset's Hong Kong file can be weeks old: add the days since, a hundred symbols at a time
+    HK = [a for a in A if a['cur'] == 'HKD' and a['s'] not in W0 and CAL[-1] - a['d'] > 4]; n = 0
+    for k in range(0, len(HK), 100):
+        if time.time() > END + 600: break
+        B_ = HK[k:k + 100]; t0 = min(a['d'] for a in B_); df = yf.download([a['s'] for a in B_], start=iso(t0 - 6), interval='1d', auto_adjust=False, group_by='ticker', threads=4, progress=False)
+        for a in B_:
+            try: x = df[a['s']].dropna(subset=['Close'])
+            except KeyError: continue
+            if len(x) < 2: continue
+            d = np.array([day(q.date()) for q in x.index], np.int64); aj = x['Adj Close'].to_numpy(float); i = np.searchsorted(d, a['d'], side='right') - 1
+            if i < 0 or i == len(d) - 1: continue
+            s0, r = SER[a['s']]; L0 = int(r.astype(np.int64).sum()); e = s0 + len(r); b = int(np.searchsorted(CAL, d[-1], side='right')) - 1
+            if b <= e: continue
+            ix = np.searchsorted(d, CAL[e + 1:b + 1], side='right') - 1; q = np.rint(np.log(aj[np.maximum(ix, i)] / aj[i]) * 1e4).astype(np.int64); SER[a['s']] = (s0, np.concatenate([r, np.clip(np.diff(np.concatenate([[0], q])), -32000, 32000).astype(np.int16)])); a['p'] = float(x['Close'].iloc[-1]); a['d'] = int(d[-1]); n += 1
+    log('Hong Kong brought up to date:', n, 'of', len(HK))
+except Exception as e: log('Hong Kong top-up', type(e).__name__, e)
 log('world', len(W), 'asked,', len(bad), 'without an answer:', bad[:60])
 # ------------------------------------------------------------------ figures for the screener
 FX = {a['s'][3:6]: a['p'] for a in A if a['k'] == 'x' and a['s'].startswith('USD')}; FX.update({a['s'][:3]: 1 / a['p'] for a in A if a['k'] == 'x' and a['s'][3:6] == 'USD'}); FX['USD'] = 1; FX['GBp'] = FX.get('GBP', 0.75) * 100; FX['ZAc'] = FX.get('ZAR', 18) * 100; FX['ILA'] = FX.get('ILS', 3.6) * 100
@@ -211,11 +255,11 @@ try:
         for per, m in (('a', 5), ('q', 9)):
             ds = sorted(d for d, x in J.get(per, {}).items() if 'r' in x or 'n' in x or 'n2' in x)[-m:]
             if len(ds) < 2: continue
-            q = dict(d=ds)
+            q = dict(t=ds)
             for k, alt in (('r', 0), ('g', 0), ('o', 0), ('n', 'n2'), ('e', 0), ('f', 0), ('d', 0), ('c', 'c2'), ('q', 'q2')):
                 v = [J[per][d].get(k, J[per][d].get(alt)) for d in ds]
                 if any(x is not None for x in v): q[k] = [None if x is None else round(x, 2) if k == 'e' else round(x / 1e6, 1 if abs(x) < 1e8 else 0) for x in v]
-            q['t' if 'd' in q and isinstance(q['d'][0], str) else 'd'] = q.get('d'); o[per] = q
+            o[per] = q
         if o: G.setdefault(shard(s), {})[s] = o; nc += 1
     for k, o in G.items(): json.dump(o, open(os.path.join(OUT, 'f', f'{k}.json'), 'w'), separators=(',', ':'))
     log('companies with their own figures', nc, f"{size('f'):.1f} MB")

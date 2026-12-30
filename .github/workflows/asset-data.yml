@@ -26,11 +26,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q duckdb numpy
+      - run: pip install -q duckdb numpy yfinance
       - name: Collect
         run: |
           git fetch -q --depth 1 origin atlas-data && git show FETCH_HEAD:markets.json > /tmp/markets.json
-          mkdir -p out && python probable-atlas/pipeline/assets/fetch_assets.py out - /tmp/markets.json
+          mkdir -p out prev; git fetch -q --depth 1 origin asset-data && git archive FETCH_HEAD | tar -x -C prev || true
+          python probable-atlas/pipeline/assets/fetch_assets.py out prev /tmp/markets.json
           du -sh out; test "$(python -c "import json;print(len(json.load(open('out/index.json'))['s']))")" -gt 8000
       - name: Save to the asset-data branch
         run: |
