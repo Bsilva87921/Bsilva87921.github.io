@@ -34,7 +34,12 @@ window.SUITE_CONF = (() => {
     mark: `<svg class="ag-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.2"/><path d="${ball}"/></svg>`,
     drawMark(c, x, y, r, ink) { const k = r / 13.2; c.translate(x - 16 * k, y - 16 * k); c.scale(k, k); c.lineWidth = 1.8; c.strokeStyle = ink; c.beginPath(); c.arc(16, 16, 13.2, 0, 7); c.stroke(); c.stroke(new Path2D(ball)); },
     tabic: { board: 'now', standings: 'table', stats: 'dist', lab: 'lab', highlights: 'video', news: 'news', learn: 'cap', hub: 'hub', method: 'book', places: 'cap' },
-    url(m, o, root) { const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; if (m.k === 'learn' || m.k === 'hub') return root + m.slug + IX + q + at(o); if (m.slug[0] === '#') return root + IX + q + (o.tab ? `#${o.tab}` : m.slug); return (root + IX || './') + q + (at(o) || (root || IX || q ? '' : '#board')); },
+    url(m, o, root) {
+      if (window.ATLAS_HOSTED) {   /* the copy inside Claude is one page: #lab, #learn and #hub, and a sport is a place on the lab */
+        const hx = s => [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2, '0')).join(''), k = m.k === 'learn' || m.k === 'hub' ? m.k : 'lab'; if (k === 'lab' && m.slug[0] === '#' && !o.tab && !o.ask) return document.documentElement.dataset.mod === 'lab' ? m.slug : '#lab--at-' + hx(m.slug.slice(1));
+        return '#' + k + (o.ask ? '--ask-' + hx(o.ask) : o.at ? '--at-' + hx(o.at) : o.tab ? '--tab-' + o.tab : '');
+      }
+      const q = o.ask ? '?ask=' + encodeURIComponent(o.ask) : ''; if (m.k === 'learn' || m.k === 'hub') return root + m.slug + IX + q + at(o); if (m.slug[0] === '#') return root + IX + q + (o.tab ? `#${o.tab}` : m.slug); return (root + IX || './') + q + (at(o) || (root || IX || q ? '' : '#board')); },
     /* the guided tour: what to light up, a title and a sentence */
     tour: {
       lab: (ph, G) => [

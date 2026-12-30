@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build the Probable Sports Lab: the lab itself, Learn and the data hub, on the parts it shares with Probable Atlas.
 
-  python3 build.py            pages, bundles and the offline worker, written into live-sports-lab/
+  python3 build.py                             pages, bundles and the offline worker, written into live-sports-lab/
+  python3 build.py --hosted <data dir> <out>   the copy inside Claude: the three pages in one, with the data saved beside it
 Run probable-atlas/source/build_suite.py first when the shared parts (kit-*.js, atlas-engine.js, glass.css) have changed: the pages load
 that bundle (probable-atlas/kit/atlas.js and atlas.css) and add their own (live-sports-lab/kit). src/sp-conf.js tells the shared parts
 how this site differs; src/01 to 20 are the lab's engine; words/ holds the plain words, the glossary and the lessons."""
-import hashlib, html, json, os, re, sys
+import hashlib, html, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, 'src'); SITE = os.path.dirname(HERE); KIT = os.path.join(SITE, 'kit'); WORDS = os.path.join(HERE, 'words')
 ATLAS = os.path.join(HERE, '..', '..', 'probable-atlas'); sys.path.insert(0, os.path.join(ATLAS, 'source')); sys.dont_write_bytecode = True
 import build_suite as A
@@ -64,6 +65,38 @@ def page(k, slug, run, ver, aver):
     return f'<!doctype html><html lang="en" data-mod="{k}"><head>{head}</head><body>{body(k)}<script src="{v("conf.js")}"></script><script src="{at}atlas.js?v={aver["atlas.js"]}"></script><script src="{v(run)}"></script>{start}<script>LANG.start()</script></body></html>\n'
 
 
+def hosted(data, out):
+    """One folder to publish as an artifact. Nothing outside it loads there, so the board shows the saved games, videos open on YouTube, and
+    the news keeps only what may be shown whole and a few headlines."""
+    shutil.rmtree(out, ignore_errors=True)
+    for d in ('kit/fonts', 'pics', 'data', 'photos'): os.makedirs(os.path.join(out, d))
+    for n in ('atlas.js', 'atlas.css'): shutil.copy(os.path.join(A.KIT, n), os.path.join(out, 'kit', n))
+    for f in os.listdir(KIT): shutil.copy(os.path.join(KIT, f), os.path.join(out, 'kit', f))
+    for f in os.listdir(os.path.join(A.KIT, 'fonts')): shutil.copy(os.path.join(A.KIT, 'fonts', f), os.path.join(out, 'kit/fonts', f))
+    for f in os.listdir(os.path.join(SITE, 'pics')):
+        if f.endswith('.webp'): shutil.copy(os.path.join(SITE, 'pics', f), os.path.join(out, 'pics', f))
+    top = os.path.join(SITE, '..', 'assets'); shutil.copy(os.path.join(top, 'probable-3d/probable-3d.js'), out)
+    for f in os.listdir(os.path.join(top, 'photos')):
+        if re.match(r'(stadium-lights-\d+|(baseball-night|basketball-hoop|fight-ring|golf-flag|hockey-play|soccer-ball|tennis-aerial)-(480|960))\.webp$', f): shutil.copy(os.path.join(top, 'photos', f), os.path.join(out, 'photos', f))
+    full = {}
+    for f in sorted(os.listdir(data)):
+        if f.startswith('news-full-') and f.endswith('.json'): full.update({i: r for i, r in json.load(open(os.path.join(data, f), encoding='utf-8'))['a'].items() if not r.get('px')})
+    for f in sorted(os.listdir(data)):
+        if not f.endswith('.json') or f.startswith('news-full-'): continue
+        j = json.load(open(os.path.join(data, f), encoding='utf-8'))
+        if f == 'news.json':
+            W = [{q: v for q, v in x.items() if q != 'img'} for x in j['items'] if x.get('fx') and x['id'] in full][:30]; H = [{q: v for q, v in x.items() if q != 'img'} for x in j['items'] if not x.get('fx')][:40]
+            j['items'] = sorted(W + H, key=lambda x: x.get('d') or '', reverse=True); json.dump({'a': {x['id']: full[x['id']] for x in W}}, open(os.path.join(out, 'data/news-full-sports.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+        json.dump(j, open(os.path.join(out, 'data', f), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    tone = lambda k: dict(learn=['#2c384a', '#0d1520', '#d8c6a3', '#5e4a20'], hub=['#2a3848', '#0c1520', '#bbcaac', '#445732']).get(k, ['#293747', '#0b1420', '#b1c6e2', '#1f3f6b'])
+    look = lambda k: '<style>@import url("kit/atlas.css") layer(atlas);</style><link rel="stylesheet" href="kit/sports.css">' if k == 'lab' else '<link rel="stylesheet" href="kit/atlas.css"><link rel="stylesheet" href="kit/pages.css">'
+    P = {k: {'h': look(k) + body(k) + '<script src="kit/conf.js"></script>', 'r': k + '.js', 's': '' if k == 'lab' else f"<script>ATL.start('{k}')</script>", 'c': tone(k)} for k in ('lab', 'learn', 'hub') if os.path.exists(os.path.join(KIT, k + '.js'))}
+    js = A.HOSTED.replace("window.ATLAS_HOSTED = true;", "window.ATLAS_HOSTED = true; window.LANG_CONF = { nocountry: 1 }; window.PROBABLE_PHOTOS_URL = 'photos/';").replace('/*PAGES*/', json.dumps(P, ensure_ascii=False).replace('</', '<\\/')).replace('/*FIRST*/', 'lab')
+    about = DESC['lab'] + ' This page also holds Learn, which teaches every sport from zero, and a data hub for 17 leagues and tours, with Scout, a guide that answers from the data.'
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(TITLE["lab"])}</title>\n<meta name="claude:search" content="{e(about[:590])}">\n{BOOT}</head><body>{js}</body></html>\n')
+    n = [os.path.join(r, f) for r, _, fs in os.walk(out) for f in fs]; print('hosted copy:', len(n), 'files,', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB')
+
+
 def main():
     os.makedirs(KIT, exist_ok=True); aver = {n: sha(read(n, A.KIT)) for n in ('atlas.css', 'atlas.js')}; files = {}
     import build_words; W = build_words.build()
@@ -87,4 +120,6 @@ def main():
     print('bundle', {n: round(len(t.encode()) / 1024) for n, t in files.items()}, 'KB; pages', [p[0] for p in pages])
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    main()
+    if '--hosted' in sys.argv: i = sys.argv.index('--hosted'); hosted(sys.argv[i + 1], sys.argv[i + 2])

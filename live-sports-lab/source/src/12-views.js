@@ -1089,7 +1089,7 @@
     APP.loadStatic();
     const ok = await APP.probe();
     if (ok) { S.mode = 'live'; S.cache.clear(); await APP.refreshLive(true); }
-    else if (!S.capturedAt) APP.loadSnapshot();
+    else if (!S.capturedAt) { if (!(await APP.loadSaved())) APP.loadSnapshot(); }
     else S.mode = 'snapshot';
     const lives = LEAGUES.map(l => [l.id, liveCount(l.id)]).sort((a, b) => b[1] - a[1]);
     S.lastSpecific = S.lastSpecific || (lives[0][1] ? lives[0][0] : 'nfl');

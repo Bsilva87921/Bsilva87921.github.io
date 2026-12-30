@@ -170,10 +170,16 @@ function replay(ar) {
   return { sum, rows };
 }
 
+/* ---------- the board as it stands now: what the page shows while the live feeds cannot be reached ---------- */
+function saveBoard() {
+  const L = {}; let n = 0; for (const l of APP.LEAGUES) { const d = S.data[l.id]; L[l.id] = { games: d.games, standings: d.standings, priors: d.priors, priorsByName: d.priorsByName }; n += d.games.length; }
+  if (n < 5) { console.log('board not saved:', n, 'games; the last one stays'); try { fs.copyFileSync(path.join(PREV, 'board.json'), path.join(OUT, 'board.json')); } catch (e) { /* none yet */ } return; } const t = JSON.stringify({ at: new Date().toISOString(), L, x: S.extras }); fs.writeFileSync(path.join(OUT, 'board.json'), t); console.log('board saved:', n, 'games,', Math.round(t.length / 1024), 'KB');
+}
+
 /* ---------- prospective log: what the live board showed before each game ---------- */
 async function prospective() {
   const log = readJSON(path.join(PREV, 'log.json'), { games: {} });
-  if (!OFFLINE) { await APP.refreshLive(false); }
+  if (!OFFLINE) { await APP.refreshLive(false); saveBoard(); }
   const now = Date.now();
   for (const g of APP.allGames()) {
     const e = log.games[g.id];

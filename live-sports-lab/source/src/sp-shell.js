@@ -14,7 +14,7 @@
   }
   function sport(k, stay) {   // one sport: its busiest league, or its own page for tennis, golf and UFC
     const m = SUITE.get(k); if (!m.lgs && !m.ex) return; const n = id => ((S.data[id] || {}).games || []).filter(g => g.state === 'in').length * 50 + ((S.data[id] || {}).games || []).length; S.league = m.ex || m.lgs.slice().sort((a, b) => n(b) - n(a))[0]; if (S.league !== 'all') S.lastSpecific = S.league; S.q = ''; const q = $('q'); if (q) q.value = '';
-    if (!stay) go('board'); setTimeout(() => { const r = $('spRail'); if (r) scrollTo({ top: Math.max(0, r.getBoundingClientRect().top + scrollY - NAV.cover() - 6), behavior: calm() ? 'auto' : 'smooth' }); }, ch_(stay));
+    if (!stay) go('board'); else setTimeout(draw, 0); setTimeout(() => { const r = $('spRail'); if (r) scrollTo({ top: Math.max(0, r.getBoundingClientRect().top + scrollY - NAV.cover() - 6), behavior: calm() ? 'auto' : 'smooth' }); }, ch_(stay));
   }
   const ch_ = s => s ? 700 : 260;
   APP.shell = { go, sport, tabs: TABS };

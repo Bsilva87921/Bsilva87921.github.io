@@ -107,6 +107,22 @@
       S.data[lg].priorsByName = priorNets(lg, rows).byName;
     }
   }
+  // pregame → capture history for games in progress at capture time
+  function captured() {
+    for (const d of Object.values(S.data)) for (const g of d.games) if (g.state === 'in') {
+      g.capture = true; const P = APP.predict(g); S.hist.set(g.id, [[+new Date(g.start), P.pre.pH], [+new Date(S.capturedAt), P.now.pH]]);
+    }
+  }
+  /* while the live feeds cannot be reached: the board as the last scheduled run saw it (pipeline/track.mjs, twice an hour); the
+     snapshot built into the page is the last resort */
+  async function loadSaved() {
+    try {
+      const j = await fetchJSON((window.ATLAS_DATA_BASE || 'data/') + 'board.json', 7000); if (!j || !j.L || !(+new Date(j.at) > +new Date(SNAPSHOT.capturedAt))) return false;
+      loadStatic(); for (const l of LEAGUES) { const d = j.L[l.id]; if (d) Object.assign(S.data[l.id], d, { stVer: (S.data[l.id].stVer || 0) + 1, ratings: null }); }
+      for (const l of LEAGUES) for (const g of S.data[l.id].games) for (const t of [g.home, g.away]) if (t.color) S.colors[l.id + '|' + t.abbr] = t.color;
+      Object.assign(S.extras, j.x); S.capturedAt = j.at; S.mode = 'snapshot'; captured(); return true;
+    } catch (e) { return false; }
+  }
   function loadSnapshot() {
     loadStatic();
     for (const l of LEAGUES) Object.assign(S.data[l.id], { games: [], standings: [], priors: null, stVer: (S.data[l.id].stVer || 0) + 1, ratings: null });
@@ -140,10 +156,7 @@
     S.extras.golf = null;
     S.capturedAt = SNAPSHOT.capturedAt;
     S.mode = 'snapshot';
-    // pregame → capture history for games in progress at capture time
-    for (const d of Object.values(S.data)) for (const g of d.games) if (g.state === 'in') {
-      const P = APP.predict(g); S.hist.set(g.id, [[+new Date(g.start), P.pre.pH], [+new Date(S.capturedAt), P.now.pH]]);
-    }
+    captured();
   }
 
   /* ---------- ESPN live ---------- */
@@ -372,6 +385,7 @@
     await Promise.allSettled(tasks);
   }
   async function probe() {
+    if (window.ATLAS_HOSTED) return false;   // nothing outside the page can be reached there
     try { await loadLeagueLive(LG.nfl); return true; }
     catch (e) { try { await loadLeagueLive(LG.mlb); return true; } catch (e2) { return false; } }
   }
@@ -402,7 +416,7 @@
     const lg = LG[g.lg];
     return fetchJSON(ESPN + lg.path + '/summary?event=' + encodeURIComponent(g.id), 10000);
   }
-  Object.assign(APP, { loadSnapshot, loadStatic, probe, refreshLive, loadSummary, fetchJSON, TEAMS, parseStandings, parseEvent, priorNets, recOf, ESPN, ESPN2, num });
+  Object.assign(APP, { loadSnapshot, loadSaved, loadStatic, probe, refreshLive, loadSummary, fetchJSON, TEAMS, parseStandings, parseEvent, priorNets, recOf, ESPN, ESPN2, num });
 
   /* ---------- model glue ---------- */
   function ratingsFor(lgId) {
