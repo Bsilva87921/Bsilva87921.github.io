@@ -19,4 +19,4 @@ concurrency:
 jobs:
   atlas:
     uses: ./.github/workflows/lang-run.yml
-    with: { app: atlas, parallel: 13 }
+    with: { app: atlas, parallel: 10 }
