@@ -37,7 +37,7 @@ free|wx,comm|2|Sustainable Energy: Without the Hot Air|MacKay, David J. C.|2008|
 web|wx|2|Climate Change 2023: Synthesis Report|Intergovernmental Panel on Climate Change|2023|Intergovernmental Panel on Climate Change|https://www.ipcc.ch/report/ar6/syr/|What thousands of studies say together. Start with the summary for policymakers.
 paper|wx|3|The quiet revolution of numerical weather prediction|Bauer, Peter; Thorpe, Alan; Brunet, Gilbert|2015|Nature|10.1038/nature14956|How forecasts gained about one day of skill every ten years.
 @ ag
-book|ag|1|The Omnivore's Dilemma|Pollan, Michael|2006|Penguin Press||Follows four meals back to the fields they came from.
+book|ag|1|The Omnivore's Dilemma|Pollan, Michael|2006|Penguin Press|9781594200823|Follows four meals back to the fields they came from.
 book|ag,comm|1|How the World Really Works|Smil, Vaclav|2022|Viking||How food, energy and materials really get made, in numbers.
 book|ag|2|An Edible History of Humanity|Standage, Tom|2009|Walker||Ten thousand years of history, told through food.
 book|ag,hunger|2|The Wizard and the Prophet|Mann, Charles C.|2018|Alfred A. Knopf||Two scientists, two answers to one question: how do we feed ten billion people?
@@ -55,7 +55,7 @@ web|hunger|1|Hunger and Undernourishment|Ritchie, Hannah; Rosado, Pablo; Roser, 
 book|wealth,hub|1|Factfulness|Rosling, Hans; Rosling, Ola; Rosling Rönnlund, Anna|2018|Flatiron Books||Ten habits that make the world look worse than the data says.
 book|wealth|1|The Great Escape: Health, Wealth, and the Origins of Inequality|Deaton, Angus|2013|Princeton University Press||How much of the world escaped poverty and early death, and who was left behind.
 book|wealth|2|Global Inequality: A New Approach for the Age of Globalization|Milanovic, Branko|2016|Harvard University Press||Who gained from globalization and who did not, in one famous chart.
-book|wealth|3|Capital in the Twenty-First Century|Piketty, Thomas|2013|Harvard University Press||Two centuries of data on who owns what.
+book|wealth|3|Capital in the Twenty-First Century|Piketty, Thomas|2013|Harvard University Press|9780674430006|Two centuries of data on who owns what.
 book|wealth|2|Inequality: What Can Be Done?|Atkinson, Anthony B.|2015|Harvard University Press||Fifteen proposals from the economist who built much of the field.
 paper|wealth|3|Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States|Chetty, Raj; Hendren, Nathaniel; Kline, Patrick; Saez, Emmanuel|2014|The Quarterly Journal of Economics|10.1093/qje/qju022|How much a child's chances depend on the place it grows up in.
 web|wealth|2|World Inequality Report 2022|Chancel, Lucas; Piketty, Thomas; Saez, Emmanuel; Zucman, Gabriel|2022|World Inequality Lab|https://wir2022.wid.world/|The state of income and wealth in every region, free to read.

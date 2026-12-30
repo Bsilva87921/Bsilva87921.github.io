@@ -116,7 +116,9 @@ def marks(T):
 def build(strict=True):
     T, by, e1 = terms(); L, e2 = lessons(by); M, best, e3 = metrics(by); err = e1 + e2 + e3
     if err and strict: sys.exit('Learn data:\n  ' + '\n  '.join(err[:40]))
-    G = dict(t=[[t['n'], t['m'], t['g'], t['a'], t['d'], t['w'], [by[r] for r in t['r'] if r in by]] for t in T], k=marks(T), x=M, p=best)
+    try: wiki = json.load(open(os.path.join(R, 'wiki-ok.json'), encoding='utf-8'))   # word: the title of its encyclopedia article, from pipeline/reads
+    except OSError: wiki = {}
+    G = dict(t=[[t['n'], t['m'], t['g'], t['a'], t['d'], t['w'], [by[r] for r in t['r'] if r in by]] + ([wiki[t['n']]] if wiki.get(t['n']) else []) for t in T], k=marks(T), x=M, p=best)
     used = sorted({l[3] for l in L})
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     return dump(G), dump(dict(ch={c: CH[c] for c in used}, l=L)), err

@@ -1,0 +1,32 @@
+# Where everything in the Sports Lab comes from. Same layout as probable-atlas/source/learn/sources.txt.
+@ Scores, standings and statistics|Read by your own device while you watch, and by the data hub once a day.
+ESPN public feeds|https://www.espn.com/|Scores, schedules, play-by-play, box scores, standings, team and player statistics, rankings and bookmaker prices for every sport here|For personal, noncommercial use. The lab is not affiliated with ESPN or any league.
+Probable Sports Lab||Ratings, chances, simulations, expected goals and the forecast record are worked out here from those feeds|Made for the lab
+Public record||Champions and past titles, collected by hand from the leagues' own histories|Facts
+@ News|Headlines and summaries from their own feeds, with a link to each story.
+ESPN, BBC Sport, Sky Sports, CBS Sports, MLB.com, MMA Fighting, The Athletic and The Guardian||Headlines and their own summaries, with a link|All rights with the publisher
+The Conversation|https://theconversation.com/|Sports science by scholars. Shown whole|CC BY-ND 4.0
+@ Highlights|Official channels of the leagues, tours and broadcasters. They play through YouTube's own player, so views and earnings go to the people who own the pictures.
+=clips
+@ Video lessons|Chosen by hand from teachers and fans who explain well.
+=lessons
+@ Pictures|Nothing here is a photo taken from somebody without credit.
+The sport pictures and Scout||Modeled and rendered for this site in Blender|Made for the lab
+Alex Korolkoff, Nick Jio, Markus Spiske, Wuilmar Matias-Morales, Yente Van Eynde, Ryan Caven, Joel Muniz and Isabela Kronemberger|https://unsplash.com/|The photos behind some cards|Unsplash License
+Team colors and names||Used only to say which team is meant. They belong to the teams|All rights with the teams
+Charts, courts, fields, films and icons||Drawn by the site's own code|Made for the lab
+@ Voice and languages|The narrator is a computer voice. The translations are made by a computer too and checked by rules, so they can be wrong.
+Qwen3-TTS, Alibaba|https://github.com/QwenLM/Qwen3-TTS|The narrator in ten languages|Apache 2.0
+Kokoro, hexgrad|https://huggingface.co/hexgrad/Kokoro-82M|The narrator in Hindi|Apache 2.0
+Chatterbox, Resemble AI|https://github.com/resemble-ai/chatterbox|The narrator in Arabic|MIT
+Whisper, OpenAI|https://github.com/openai/whisper|Listens to each clip and checks the words|MIT
+Gemma, Google|https://ai.google.dev/gemma|The translations|See the terms on its site
+@ Reference and tools|What the reading lists were checked against, and what the site is built with.
+Wikipedia|https://en.wikipedia.org/|The articles behind the glossary|CC BY-SA 4.0
+Open Library, Internet Archive|https://openlibrary.org/|Checks every book, and helps you find a copy|Free to use
+Crossref|https://www.crossref.org/|Checks every paper|Free to use
+OpenAlex|https://openalex.org/|Finds free copies of papers|CC0
+Libre Caslon Condensed, Impallari Type|https://github.com/impallari|The headline letters|SIL Open Font License
+Public Sans, US Web Design System|https://public-sans.digital.gov/|The text letters|SIL Open Font License
+Blender|https://www.blender.org/|The pictures|GNU GPL
+Capacitor and Electron|https://capacitorjs.com/|The phone and desktop apps|MIT

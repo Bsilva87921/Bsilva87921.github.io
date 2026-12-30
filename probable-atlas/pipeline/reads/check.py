@@ -34,6 +34,13 @@ def rows(f):
         if l and l[0] not in '#@': yield l.split('|')
 
 
+def isbn(i, t):
+    """one edition by its number, when the search does not find the book under its English title"""
+    j, _, s = get(f'https://openlibrary.org/isbn/{i}.json')
+    if not j or not covers(t.split(':')[0], j.get('title', '')): return dict(ok=0, s=s, title=(j or {}).get('title'))
+    return dict(ok=1, title=j['title'], by=[], y=int((re.findall(r'\d{4}', j.get('publish_date', '')) or [0])[-1]), key=j['works'][0]['key'], isbn=[i])
+
+
 def book(t, au, y):
     """the edition record that fits best: the same author, and the title nearest to ours"""
     last = au.split(';')[0].split(',')[0].strip(); main = t.split(':')[0]; best = None; plain = re.sub(r"[’'?]", ' ', main)
@@ -113,7 +120,7 @@ for app in APPS:
     res = {}
     for q in rows(READS[app]):
         if len(q) != 9: print('!! parts', len(q), q[:4]); continue
-        k, m, lv, t, au, y, wh, i, why = q; r = book(t, au, y) if k == 'book' else paper(i) if k == 'paper' else page(i); r['kind'] = k
+        k, m, lv, t, au, y, wh, i, why = q; r = (isbn(i, t) if i else book(t, au, y)) if k == 'book' else paper(i) if k == 'paper' else page(i); r['kind'] = k
         if k == 'free' and r['ok']: r['lib'] = book(t, au, y)
         res[t] = r; bad = not r['ok'] or (k == 'paper' and (like(t, r['title']) < 0.7 or str(r['y']) != y)) or (k == 'book' and abs((r.get('y') or 0) - int(y)) > 1); print('??' if bad else 'ok', k, '|', t[:60], '|', y, '|', json.dumps({a: b for a, b in r.items() if a in ('title', 'by', 'y', 'j', 's', 'url')}, ensure_ascii=False)[:260] if bad else ''); time.sleep(0.3)
     json.dump(dict(at=time.strftime('%Y-%m-%d'), reads=res, wiki=dict(ok={}, odd=[])), open(os.path.join(OUT, f'reads-{app}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

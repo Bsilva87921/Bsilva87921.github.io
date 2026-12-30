@@ -1,0 +1,88 @@
+# Where everything comes from. "@ Group|note", then name|address|what it is used for|terms. "=lessons" and "=clips" list the video channels.
+@ Data: economy and markets|Refreshed twice a day from the source itself. Every card names its own.
+Federal Reserve Bank of St. Louis (FRED)|https://fred.stlouisfed.org/|US prices, jobs, rates, credit and markets|Free to use. Some series belong to other agencies, which each series page names.
+World Bank, World Development Indicators|https://data.worldbank.org/|Output, prices, debt, trade, people and health in every country|CC BY 4.0
+World Bank, Worldwide Governance Indicators|https://www.worldbank.org/en/publication/worldwide-governance-indicators|How well countries are governed|CC BY 4.0
+International Monetary Fund, World Economic Outlook|https://www.imf.org/en/Publications/WEO|Forecasts of growth, prices and debt|Free to use with credit
+World Bank, Commodity Price Data (The Pink Sheet)|https://www.worldbank.org/en/research/commodity-markets|Prices of raw materials since 1960|CC BY 4.0
+Yahoo Finance|https://finance.yahoo.com/|Share, fund, currency and futures prices|Personal, noncommercial use
+Robert Shiller, Yale University|https://shillerdata.com/|US stock prices, earnings and valuation since 1871|Free to use with credit
+Kenneth French, Dartmouth College|https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html|Returns by size, value and other factors since 1926|See the terms on its site
+US Energy Information Administration|https://www.eia.gov/|Oil and gas stocks, output and prices|US government work
+US Geological Survey, Mineral Commodity Summaries|https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries|Who mines what|US government work
+Federal Reserve, Distributional Financial Accounts|https://www.federalreserve.gov/releases/z1/dataviz/dfa/|Who holds the wealth of the United States|US government work
+US Census Bureau|https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-income-households.html|Household incomes since 1967|US government work
+World Bank, Poverty and Inequality Platform|https://pip.worldbank.org/|Poverty and inequality in every country|CC BY 4.0
+Economic Policy Uncertainty (Baker, Bloom and Davis)|https://www.policyuncertainty.com/|How uncertain policy looks in the newspapers|Free to use with credit
+Geopolitical Risk Index (Caldara and Iacoviello)|https://www.matteoiacoviello.com/gpr.htm|How often newspapers write about war and tension|Free to use with credit
+New York Fed, Global Supply Chain Pressure Index|https://www.newyorkfed.org/research/policy/gscpi|How strained the world's supply chains are|Free to use with credit
+@ Data: earth, food and health|From weather services, space agencies, health agencies and the United Nations.
+NASA GISTEMP|https://data.giss.nasa.gov/gistemp/|How warm the world is since 1880|US government work
+NOAA Global Monitoring Laboratory|https://gml.noaa.gov/ccgg/trends/|Carbon dioxide and methane in the air|US government work
+NOAA Climate Prediction Center|https://www.cpc.ncep.noaa.gov/|El Niño and La Niña|US government work
+NOAA, daily weather stations (GHCN)|https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily|Records at single weather stations|US government work
+NOAA Laboratory for Satellite Altimetry|https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/|Sea level, measured from space|US government work
+National Snow and Ice Data Center|https://nsidc.org/data/seaice_index|Sea ice at both poles|Free to use with credit
+Open-Meteo|https://open-meteo.com/|The weather now and for the next two weeks, from national weather services|CC BY 4.0
+NASA EONET|https://eonet.gsfc.nasa.gov/|Storms, fires and volcanoes happening now|US government work
+US Geological Survey, earthquakes|https://earthquake.usgs.gov/|Earthquakes of the past weeks|US government work
+Global Carbon Budget|https://globalcarbonbudget.org/|Emissions by country and fuel|CC BY 4.0
+Ember and the Energy Institute|https://ember-energy.org/|Where electricity and energy come from|CC BY 4.0
+EM-DAT, CRED, UCLouvain|https://www.emdat.be/|Disasters since 1900|Free for noncommercial use with credit
+USDA Foreign Agricultural Service|https://apps.fas.usda.gov/psdonline/|Harvests, stocks and trade of every crop|US government work
+US Drought Monitor|https://droughtmonitor.unl.edu/|Drought in the United States, every week|Free to use with credit
+NASA POWER|https://power.larc.nasa.gov/|Rain and heat over the main farm regions|US government work
+FAO|https://www.fao.org/worldfoodsituation/foodpricesindex/en/|World food prices and food price inflation|Free to use with credit
+IPC and Cadre Harmonisé, through the Humanitarian Data Exchange|https://data.humdata.org/|How many people face a food crisis, and where|See the terms on its site
+Centers for Disease Control and Prevention|https://data.cdc.gov/|Flu, COVID-19, overdoses, deaths and measles in the United States|US government work
+World Health Organization|https://www.who.int/emergencies/disease-outbreak-news|Outbreaks around the world|CC BY-NC-SA 3.0 IGO
+openFDA|https://open.fda.gov/|Medicines, shortages and recalls|CC0
+ClinicalTrials.gov|https://clinicaltrials.gov/|What is being tested|Free to use with credit
+@ Data: people, politics, conflict and technology|From universities, archives and public records.
+Our World in Data|https://ourworldindata.org/|Long series on almost everything, with the original source named on each card|CC BY 4.0
+V-Dem Institute, University of Gothenburg|https://www.v-dem.net/|How democratic each country is since 1789|CC BY-SA 4.0
+Voteview, UCLA|https://voteview.com/|How members of Congress vote since 1789|Free to use with credit
+@unitedstates project|https://github.com/unitedstates/congress-legislators|Who sits in Congress|CC0
+Federal Register|https://www.federalregister.gov/|Rules and executive orders|US government work
+Uppsala Conflict Data Program|https://ucdp.uu.se/|Wars and the people killed in them|CC BY 4.0
+VIEWS, Uppsala University and PRIO|https://viewsforecasting.org/|Forecasts of conflict|See the terms on its site
+UNHCR|https://www.unhcr.org/refugee-statistics/|People driven from their homes|CC BY 4.0
+UN OCHA, Financial Tracking Service|https://fts.unocha.org/|Money asked for and given in crises|Free to use with credit
+Epoch AI|https://epoch.ai/data|The size and cost of AI models|CC BY 4.0
+arXiv|https://info.arxiv.org/|Research papers posted each month|Free to use with credit
+GitHub|https://docs.github.com/en/rest/search|Open-source projects|See the terms on its site
+Hacker News|https://news.ycombinator.com/|What engineers are reading|See the terms on its site
+Wikipedia|https://en.wikipedia.org/|Election calendars, and the articles behind the glossary|CC BY-SA 4.0
+Natural Earth|https://www.naturalearthdata.com/|The outlines of the maps and the globe|Public domain
+@ News|Headlines and summaries from their own feeds, with a link to each story. Whole articles are shown only where the publisher's license allows it.
+UN News, FAO, ReliefWeb and WHO|https://news.un.org/|United Nations news|Free to reprint with credit
+The Conversation|https://theconversation.com/|Scholars, edited by journalists. Shown whole|CC BY-ND 4.0
+Global Voices, Mongabay, KFF Health News, Stateline, Carbon Brief and other nonprofit newsrooms|https://www.kffhealthnews.org/|Shown whole where their terms allow it|See each story
+US, UK and EU public bodies, central banks and statistics agencies||Shown whole|Public information
+The Guardian, The New York Times, The Wall Street Journal, The Washington Post, Financial Times, Bloomberg, The Economist||Headlines and their own summaries, with a link|All rights with the publisher
+BBC, NPR, PBS News, CNBC, CBS News, ABC News, Fox News, Al Jazeera, DW, France 24||Headlines and their own summaries, with a link|All rights with the publisher
+Nature, Science, Quanta Magazine, MIT Technology Review, Ars Technica, STAT, The Hill, Politico, Roll Call and others||Headlines and their own summaries, with a link|All rights with the publisher
+@ Video lessons|Chosen by hand. They play through YouTube's own player, so views and earnings go to the people who made them.
+=lessons
+@ News clips and talks|From the channels of newsrooms and public bodies, through YouTube's own player.
+=clips
+@ Pictures|Nothing here is a photo taken from somebody without credit.
+The twelve subject pictures and Mercator||Modeled and rendered for this site in Blender|Made for the Atlas
+NASA Earth Observatory|https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps|The Earth at night, by Joshua Stevens, with data from Miguel Román, NASA GSFC|Public domain
+Suzi Kim, Unsplash|https://unsplash.com/photos/qBhhrtIQk5E|Manhattan at dusk|Unsplash License
+Charts, maps, films and icons||Drawn by the site's own code|Made for the Atlas
+@ Voice and languages|The narrator is a computer voice. The translations are made by a computer too and checked by rules, so they can be wrong.
+Qwen3-TTS, Alibaba|https://github.com/QwenLM/Qwen3-TTS|The narrator in ten languages|Apache 2.0
+Kokoro, hexgrad|https://huggingface.co/hexgrad/Kokoro-82M|The narrator in Hindi|Apache 2.0
+Chatterbox, Resemble AI|https://github.com/resemble-ai/chatterbox|The narrator in Arabic|MIT
+Whisper, OpenAI|https://github.com/openai/whisper|Listens to each clip and checks the words|MIT
+Gemma, Google|https://ai.google.dev/gemma|The translations|See the terms on its site
+@ Reference and tools|What the reading lists were checked against, and what the site is built with.
+Open Library, Internet Archive|https://openlibrary.org/|Checks every book, and helps you find a copy|Free to use
+Crossref|https://www.crossref.org/|Checks every paper|Free to use
+OpenAlex|https://openalex.org/|Finds free copies of papers|CC0
+Libre Caslon Condensed, Impallari Type|https://github.com/impallari|The headline letters|SIL Open Font License
+Public Sans, US Web Design System|https://public-sans.digital.gov/|The text letters|SIL Open Font License
+Blender|https://www.blender.org/|The pictures|GNU GPL
+Capacitor and Electron|https://capacitorjs.com/|The phone and desktop apps|MIT
+GitHub Pages and Actions|https://github.com/|Where the site lives and the data is refreshed|See the terms on its site

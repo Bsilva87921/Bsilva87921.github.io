@@ -59,7 +59,7 @@ DROP = re.compile(r"^(?:ESPN(?: FC| MMA| College Football| College Basketball)?|
 
 def tidy(t):
     """the maker's title in calm type: no emoji, hashtags or shouting, and without the show's and the channel's name"""
-    t = re.sub(r'(?<=[\w)\]])\s*' + '(?:' + EMO.pattern + r')[\s!]*(?=[\w(])', '. ', re.sub(r'[#@][\w.]+', '', t)); t = EMO.sub('', t); P = [p.strip(' -–—!.,:;') for p in re.split(r'\s*(?:\||\bl\b(?= [A-Z])|⎜|•|/{2})\s*', t)]; P = [p for p in P if p]
+    t = re.sub('[‼⁉]️?', '!', t.replace('🆚', 'vs.')); t = re.sub(r'(?<=[\w)\]])\s*' + '(?:' + EMO.pattern + r')[\s!]*(?=[\w(])', '. ', re.sub(r'[#@][\w.]+', '', t)); t = EMO.sub('', t); P = [p.strip(' -–—!.,:;') for p in re.split(r'\s*(?:\||\bl\b(?= [A-Z])|⎜|•|/{2})\s*', t)]; P = [p for p in P if p]
     keep = [p for i, p in enumerate(P) if i == 0 or not DROP.match(p)]; s = ', '.join(keep[:3]) if keep else ''
     s = re.sub(r"\b[A-Z][A-Z'’]{2,}\b", lambda m: m[0] if m[0].rstrip("'’S") in CAPS or m[0] in CAPS else m[0][0] + m[0][1:].lower(), s); s = re.sub(r'\b(Vs?|V)\b\.?(?= )', 'vs.', s); s = re.sub(r'!{1,}|\?!+', lambda m: '?' if '?' in m[0] else '', s); s = re.sub(r'\s*\([^()]*(?:via|IG|TT|ft\.)[^()]*\)', '', s)
     return re.sub(r'\s+([,.?])', r'\1', re.sub(r'\s+', ' ', s)).strip(' -–—,:;')

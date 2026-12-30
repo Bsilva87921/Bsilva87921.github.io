@@ -1,0 +1,103 @@
+# The encyclopedia article for a word, where the word alone does not find it. Word ~ title, or "-" for none. Checked by pipeline/reads/check.py.
+Nowcast ~ Nowcasting (economics)
+Personal consumption expenditures index ~ Personal consumption expenditures price index
+Job openings ~ Job Openings and Labor Turnover Survey
+Average hourly earnings ~ Wage
+Working-age population ~ Dependency ratio
+Labor force participation ~ Workforce
+Financial conditions ~ -
+Net lending ~ -
+Interest outlays ~ National debt of the United States
+Trade-weighted dollar ~ Trade-weighted US dollar index
+Education spending ~ List of countries by spending on education as percentage of GDP
+World Bank ~ World Bank
+Equal weight ~ -
+Sector ~ Global Industry Classification Standard
+Treasury yield ~ United States Treasury security
+Treasury inflation-protected securities ~ Inflation-indexed bond
+Breakeven inflation ~ Inflation-indexed bond
+Real yield ~ Real interest rate
+MOVE index ~ -
+60/40 portfolio ~ Asset allocation
+Quality stock ~ Quality investing
+Low-volatility stock ~ Low-volatility anomaly
+Emerging-market stock ~ Emerging market
+Safe haven ~ -
+Market regime ~ -
+Commodity supercycle ~ 2000s commodities boom
+Distillate ~ Fuel oil
+Spare capacity ~ Swing producer
+Strategic petroleum reserve ~ Strategic Petroleum Reserve (United States)
+Net energy imports ~ Energy independence
+Supply risk ~ Critical raw materials
+Supply concentration ~ Herfindahl–Hirschman index
+Resource rents ~ Economic rent
+Cocoa ~ Cocoa bean
+Reanalysis ~ Meteorological reanalysis
+Consumption-based emissions ~ Greenhouse gas inventory
+Cumulative emissions ~ Carbon budget
+Transient climate response to emissions ~ Transient climate response to cumulative carbon emissions
+Tipping point ~ Tipping points in the climate system
+Area harvested ~ -
+Ending stocks ~ Stocks-to-use ratio
+Food production index ~ -
+Food supply per person ~ List of countries by food energy intake
+Food access ~ Food desert
+Acute food insecurity ~ Integrated Food Security Phase Classification
+Funding gap ~ -
+Coping strategy ~ -
+Resilience ~ Climate resilience
+Lean season ~ -
+Liability ~ Liability (financial accounting)
+Equivalised income ~ Equivalisation
+Top 1% ~ Economic inequality
+Quintile ~ Quantile
+Pre-tax income ~ -
+Usual weekly earnings ~ -
+Household survey ~ -
+Token ~ Large language model
+Fine-tuning ~ Fine-tuning (deep learning)
+Scaling law ~ Neural scaling law
+Benchmark test ~ Language model benchmark
+Internet users ~ Global Internet usage
+Mobile subscription ~ List of countries by number of mobile phones in use
+Battle deaths ~ -
+Internationalized civil war ~ Civil war
+Non-state conflict ~ Violent non-state actor
+One-sided violence ~ -
+Organized violence ~ Uppsala Conflict Data Program
+Deterrence ~ Deterrence theory
+Sanctions ~ International sanctions
+Drone ~ Unmanned combat aerial vehicle
+Conflict forecast ~ -
+Expert survey ~ -
+Electorate ~ Suffrage
+Popular vote ~ -
+Government effectiveness ~ Government effectiveness index
+Voice and accountability ~ Worldwide Governance Indicators
+Runoff ~ Two-round system
+Women in parliament ~ Women in government
+Median age ~ List of countries by median age
+Hospital beds ~ Hospital bed
+Composite index ~ Composite measure
+Contagion ~ Financial contagion
+Cascade ~ Cascading failure
+Tipping risk ~ Global catastrophic risk
+National activity index ~ -
+Per 100,000 people ~ -
+Revision ~ -
+Mode ~ Mode (statistics)
+Range ~ Range (statistics)
+Sample ~ Sampling (statistics)
+Trend ~ Linear trend estimation
+Lead and lag ~ Cross-correlation
+Residual ~ Errors and residuals
+Mann-Kendall test ~ Kendall rank correlation coefficient
+Sen's slope ~ Theil–Sen estimator
+Naive forecast ~ Forecasting
+Theta method ~ -
+Model average ~ Ensemble learning
+Area under the curve ~ Receiver operating characteristic
+Uncertainty band ~ Prediction interval
+Elasticity estimate ~ -
+Data source ~ -

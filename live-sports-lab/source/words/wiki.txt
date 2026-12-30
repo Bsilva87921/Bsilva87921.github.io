@@ -1,0 +1,104 @@
+# The encyclopedia article for a word, where the word alone does not find it. Word ~ title, or "-" for none. Checked by pipeline/reads/check.py.
+Safety (football) ~ Safety (gridiron football score)
+Field position ~ -
+Overtime (football) ~ Overtime (sports)
+QBR ~ Total quarterback rating
+Catch rate ~ -
+Havoc plays ~ -
+Tackle ~ Tackle (football move)
+Point spread ~ Spread betting
+AP Top 25 ~ AP poll
+FPI (Football Power Index) ~ Football Power Index
+Possession ~ Possession (sports)
+Shot clock ~ Shot clock
+Play-in tournament ~ NBA play-in tournament
+Load management ~ Resting the starters
+Pace ~ -
+Net rating ~ -
+Usage rate ~ Basketball statistics
+Free-throw rate ~ Basketball statistics
+Turnover percentage (TOV%) ~ Basketball statistics
+Offensive rebound rate ~ Rebound rate
+Four factors ~ Basketball statistics
+Assist-to-turnover ratio ~ Basketball statistics
+Game Score ~ Basketball statistics
+Plus-minus ~ Plus–minus (sports)
+Per 36 minutes ~ Basketball statistics
+Wild card ~ Wild card (sports)
+wRC+ (weighted runs created plus) ~ Runs created
+Whiff rate ~ Baseball statistics
+K-BB% ~ Strikeout-to-walk ratio
+Sequencing ~ -
+Defensive efficiency ~ Baseball statistics
+Points (hockey) ~ Point (ice hockey)
+Power play ~ Power play (sporting term)
+Penalty kill ~ Penalty (ice hockey)
+Overtime loss (OTL) ~ Overtime (ice hockey)
+Hat trick ~ Hat-trick
+Goals-against average (GAA) ~ Goals against average
+Goals saved above average (GSAA) ~ Analytics in ice hockey
+Shooting percentage ~ Analytics in ice hockey
+PDO ~ Analytics in ice hockey
+Shot share ~ Analytics in ice hockey
+Points per 60 ~ Analytics in ice hockey
+Time on ice (TOI) ~ -
+Plus-minus (hockey) ~ Plus–minus (sports)
+Draw ~ Tie (draw)
+League points ~ Three points for a win
+Goal difference ~ Goal difference
+Goal (soccer) ~ Goal (sports)
+Extra time ~ Overtime (sports)
+Clean sheet ~ Shutout
+Relegation ~ Promotion and relegation
+Promotion ~ Promotion and relegation
+League phase ~ UEFA Champions League
+Knockout match ~ Single-elimination tournament
+Expected points (xPts) ~ Expected goals
+Shots on target ~ Shooting (association football)
+Ball possession ~ Possession (sports)
+Attack strength ~ Statistical association football predictions
+Break of serve ~ Glossary of tennis terms
+Seeding ~ Seeding (sports)
+ATP and WTA ~ Association of Tennis Professionals
+Ranking points ~ ATP rankings
+Serve points won ~ Serve (tennis)
+Surface ~ Tennis court
+Surface Elo ~ Elo rating system
+Markov chain ~ Markov chain
+Stroke ~ Stroke play
+The cut ~ Cut (golf)
+FedEx Cup points ~ FedEx Cup
+Strokes gained ~ -
+Approach play ~ Glossary of golf
+Driving distance ~ Drive (golf)
+Driving accuracy ~ Drive (golf)
+Scrambling ~ Glossary of golf
+Sand save ~ Glossary of golf
+Scoring average ~ Par (score)
+Round ~ Mixed martial arts rules
+Ten-point must system ~ Mixed martial arts rules
+Takedown ~ Takedown (grappling)
+Takedown defense ~ Sprawl (grappling)
+Striking ~ Strike (attack)
+Weight class ~ Mixed martial arts weight classes
+Title defense ~ -
+Interim title ~ Interim championship
+Significant strikes ~ -
+Striking accuracy ~ -
+Finish rate ~ -
+Reach ~ Arm span
+Moneyline ~ Odds
+Favorite ~ Odds
+Vig (bookmaker's margin) ~ Vigorish
+Neutral site ~ Neutral venue
+SRS (Simple Rating System) ~ Sports rating system
+Power rating ~ Sports rating system
+80% range ~ Prediction interval
+Expected score ~ Expected value
+Calibration ~ Forecast verification
+Simulation ~ Monte Carlo method
+Brownian-motion model ~ Brownian motion
+Record ~ Winning percentage
+Clinch ~ Magic number (sports)
+Momentum ~ Hot hand
+Squad depth ~ -

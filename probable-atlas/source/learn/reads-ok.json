@@ -1,0 +1,1300 @@
+{
+"at": "2026-12-30",
+"r": {
+"A Random Walk Down Wall Street": {
+"access": "printdisabled",
+"by": [
+"Burton Gordon Malkiel"
+],
+"isbn": [
+"9780393019995"
+],
+"key": "/works/OL2000283W",
+"kind": "book",
+"n": 25,
+"ok": 1,
+"title": "A Random Walk Down Wall Street",
+"y": 1973
+},
+"A contribution to the mathematical theory of epidemics": {
+"by": [
+"Kermack, William Ogilvy",
+"McKendrick, A. G."
+],
+"i": "772",
+"j": "Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character",
+"kind": "paper",
+"lic": null,
+"oa": "https://royalsocietypublishing.org/doi/pdf/10.1098/rspa.1927.0118",
+"ok": 1,
+"p": "700-721",
+"title": "A contribution to the mathematical theory of epidemics",
+"v": "115",
+"y": 1927
+},
+"Against the Gods: The Remarkable Story of Risk": {
+"access": "printdisabled",
+"by": [
+"Peter L. Bernstein"
+],
+"isbn": [
+"9784532146702"
+],
+"key": "/works/OL3294011W",
+"kind": "book",
+"n": 6,
+"ok": 1,
+"title": "Against the gods: The Remarkable Story of Risk",
+"y": 1996
+},
+"An Edible History of Humanity": {
+"access": "printdisabled",
+"by": [
+"Tom Standage"
+],
+"isbn": [
+"9780802715883"
+],
+"key": "/works/OL1906738W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "An edible history of humanity",
+"y": 2009
+},
+"An Introduction to Statistical Learning": {
+"kind": "free",
+"lib": {
+"access": "no_ebook",
+"by": [
+"Gareth James"
+],
+"isbn": [
+"9781461471387"
+],
+"key": "/works/OL19859252W",
+"n": 4,
+"ok": 1,
+"title": "An Introduction to Statistical Learning",
+"y": 2013
+},
+"ok": 1,
+"s": 200,
+"title": "An Introduction to Statistical Learning",
+"url": "https://www.statlearning.com/"
+},
+"Armed Conflict 1946-2001: A New Dataset": {
+"by": [
+"GLEDITSCH, NILS PETTER",
+"WALLENSTEEN, PETER",
+"ERIKSSON, MIKAEL",
+"SOLLENBERG, MARGARETA",
+"STRAND, HÅVARD"
+],
+"i": "5",
+"j": "Journal of Peace Research",
+"kind": "paper",
+"lic": null,
+"oa": "https://journals.sagepub.com/doi/pdf/10.1177/0022343302039005007",
+"ok": 1,
+"p": "615-637",
+"title": "Armed Conflict 1946-2001: A New Dataset",
+"v": "39",
+"y": 2002
+},
+"Artificial Intelligence: A Guide for Thinking Humans": {
+"access": "no_ebook",
+"by": [
+"Melanie Mitchell"
+],
+"isbn": [
+"9781250758040"
+],
+"key": "/works/OL20666330W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Artificial Intelligence",
+"y": 2019
+},
+"Bad Science": {
+"access": "borrowable",
+"by": [
+"Ben Goldacre"
+],
+"isbn": [
+"9789655453454"
+],
+"key": "/works/OL10951W",
+"kind": "book",
+"n": 20,
+"ok": 1,
+"title": "Bad Science",
+"y": 2008
+},
+"Being Mortal": {
+"access": "borrowable",
+"by": [
+"Atul Gawande"
+],
+"isbn": [
+"9781846685828"
+],
+"key": "/works/OL17079567W",
+"kind": "book",
+"n": 31,
+"ok": 1,
+"title": "Being Mortal",
+"y": 2014
+},
+"Capital in the Twenty-First Century": {
+"kind": "book",
+"ok": 0
+},
+"Chip War": {
+"access": "no_ebook",
+"by": [
+"Chris Miller",
+"Chris Miller"
+],
+"isbn": [
+"9781982172015"
+],
+"key": "/works/OL27846746W",
+"kind": "book",
+"n": 8,
+"ok": 1,
+"title": "Chip War",
+"y": 2022
+},
+"Climate Change 2023: Synthesis Report": {
+"kind": "web",
+"ok": 1,
+"s": 403,
+"title": "",
+"url": "https://www.ipcc.ch/report/ar6/syr/"
+},
+"Common risk factors in the returns on stocks and bonds": {
+"by": [
+"Fama, Eugene F.",
+"French, Kenneth R."
+],
+"i": "1",
+"j": "Journal of Financial Economics",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "3-56",
+"title": "Common risk factors in the returns on stocks and bonds",
+"v": "33",
+"y": 1993
+},
+"Cramming More Components Onto Integrated Circuits": {
+"by": [
+"Moore, G.E."
+],
+"i": "1",
+"j": "Proceedings of the IEEE",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "82-85",
+"title": "Cramming More Components Onto Integrated Circuits",
+"v": "86",
+"y": 1998
+},
+"Crop Yields": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Crop Yields | Our World in Data",
+"url": "https://ourworldindata.org/crop-yields"
+},
+"Democracy Report": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Democracy Reports – V-Dem",
+"url": "https://www.v-dem.net/publications/democracy-reports/"
+},
+"Democracy for Realists": {
+"access": "printdisabled",
+"by": [
+"Christopher H. Achen"
+],
+"isbn": [
+"9781400882731"
+],
+"key": "/works/OL20029883W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Democracy for realists",
+"y": 2016
+},
+"Discretion versus policy rules in practice": {
+"by": [
+"Taylor, John B."
+],
+"i": null,
+"j": "Carnegie-Rochester Conference Series on Public Policy",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "195-214",
+"title": "Discretion versus policy rules in practice",
+"v": "39",
+"y": 1993
+},
+"Energy Explained": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Energy Explained - U.S. Energy Information Administration (EIA)",
+"url": "https://www.eia.gov/energyexplained/"
+},
+"Enough: Why the World's Poorest Starve in an Age of Plenty": {
+"access": "printdisabled",
+"by": [
+"Roger Thurow"
+],
+"isbn": [
+"9780786741557"
+],
+"key": "/works/OL13773452W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "Enough: why the world's poorest starve in an age of plenty",
+"y": 2009
+},
+"Factfulness": {
+"access": "printdisabled",
+"by": [
+"Hans Rosling",
+"Ola Rosling",
+"Anna Rosling Rönnlund"
+],
+"isbn": [
+"9788423429967"
+],
+"key": "/works/OL17877260W",
+"kind": "book",
+"n": 25,
+"ok": 1,
+"title": "Factfulness",
+"y": 2018
+},
+"Famine: A Short History": {
+"access": "no_ebook",
+"by": [
+"Cormac Ó Gráda"
+],
+"isbn": [
+"9780691122373"
+],
+"key": "/works/OL1915512W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Famine",
+"y": 2009
+},
+"Forecasting: Principles and Practice": {
+"kind": "free",
+"lib": {
+"access": "public",
+"by": [
+"Rob J. Hyndman",
+"George Athanasopoulos"
+],
+"isbn": [
+"9780987507105"
+],
+"key": "/works/OL26834224W",
+"n": 2,
+"ok": 1,
+"title": "Forecasting",
+"y": 2014
+},
+"ok": 1,
+"s": 200,
+"title": "Forecasting: Principles and Practice",
+"url": "https://otexts.com/fpp3/"
+},
+"GDP: A Brief but Affectionate History": {
+"access": "printdisabled",
+"by": [
+"Diane Coyle"
+],
+"isbn": [
+"9780691156798"
+],
+"key": "/works/OL19367055W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "GDP: A Brief but Affectionate History",
+"y": 2014
+},
+"Generalized autoregressive conditional heteroskedasticity": {
+"by": [
+"Bollerslev, Tim"
+],
+"i": "3",
+"j": "Journal of Econometrics",
+"kind": "paper",
+"lic": null,
+"oa": "https://www.eeri.eu/documents/wp/EERI_RP_1986_01.pdf",
+"ok": 1,
+"p": "307-327",
+"title": "Generalized autoregressive conditional heteroskedasticity",
+"v": "31",
+"y": 1986
+},
+"Global Inequality: A New Approach for the Age of Globalization": {
+"access": "no_ebook",
+"by": [
+"Branko Milanovic"
+],
+"isbn": [
+"9780674969780"
+],
+"key": "/works/OL21824934W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Global Inequality",
+"y": 2016
+},
+"Global Risks Report": {
+"kind": "web",
+"ok": 1,
+"s": 403,
+"title": "",
+"url": "https://www.weforum.org/publications/series/global-risks-report/"
+},
+"Global Trends": {
+"kind": "web",
+"ok": 1,
+"s": 403,
+"title": "",
+"url": "https://www.unhcr.org/global-trends"
+},
+"How Democracies Die": {
+"access": "printdisabled",
+"by": [
+"Steven Levitsky",
+"Daniel Ziblatt"
+],
+"isbn": [
+"9780241317983"
+],
+"key": "/works/OL18139175W",
+"kind": "book",
+"n": 13,
+"ok": 1,
+"title": "How Democracies Die",
+"y": 2017
+},
+"How the World Really Works": {
+"access": "no_ebook",
+"by": [
+"Vaclav Smil"
+],
+"isbn": [
+"9780241454404"
+],
+"key": "/works/OL25283119W",
+"kind": "book",
+"n": 7,
+"ok": 1,
+"title": "How the World Really Works",
+"y": 2022
+},
+"How to Lie with Statistics": {
+"access": "borrowable",
+"by": [
+"Darrell Huff",
+"Irving Geis"
+],
+"isbn": [
+"9780393094268"
+],
+"key": "/works/OL2975846W",
+"kind": "book",
+"n": 29,
+"ok": 1,
+"title": "How to Lie with Statistics",
+"y": 1954
+},
+"Hunger and Undernourishment": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Hunger and Undernourishment | Our World in Data",
+"url": "https://ourworldindata.org/hunger-and-undernourishment"
+},
+"Identifying Supply and Demand Elasticities of Agricultural Commodities: Implications for the US Ethanol Mandate": {
+"by": [
+"Roberts, Michael J",
+"Schlenker, Wolfram"
+],
+"i": "6",
+"j": "American Economic Review",
+"kind": "paper",
+"lic": null,
+"oa": "https://www.osti.gov/servlets/purl/1079639",
+"ok": 1,
+"p": "2265-2295",
+"title": "Identifying Supply and Demand Elasticities of Agricultural Commodities: Implications for the US Ethanol Mandate",
+"v": "103",
+"y": 2013
+},
+"Inequality: What Can Be Done?": {
+"access": "no_ebook",
+"by": [
+"Anthony B. Atkinson"
+],
+"isbn": [
+"9780674979789"
+],
+"key": "/works/OL21608978W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Inequality",
+"y": 2015
+},
+"Introduction to Investing": {
+"kind": "web",
+"ok": 1,
+"s": 403,
+"title": "",
+"url": "https://www.investor.gov/introduction-investing"
+},
+"Irrational Exuberance": {
+"access": "printdisabled",
+"by": [
+"Robert J. Shiller"
+],
+"isbn": [
+"9781282874169"
+],
+"key": "/works/OL19998816W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "Irrational exuberance",
+"y": 2001
+},
+"Mass Starvation: The History and Future of Famine": {
+"access": "no_ebook",
+"by": [
+"Alexander De Waal"
+],
+"isbn": [
+"9781509524679"
+],
+"key": "/works/OL20586487W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Mass Starvation",
+"y": 2017
+},
+"Material World": {
+"access": "no_ebook",
+"by": [
+"Ed Conway"
+],
+"isbn": [
+"9780753559178"
+],
+"key": "/works/OL29046628W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Material World",
+"y": 2023
+},
+"Measuring Economic Policy Uncertainty": {
+"by": [
+"Baker, Scott R.",
+"Bloom, Nicholas",
+"Davis, Steven J."
+],
+"i": "4",
+"j": "The Quarterly Journal of Economics",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "1593-1636",
+"title": "Measuring Economic Policy Uncertainty*",
+"v": "131",
+"y": 2016
+},
+"Measuring Geopolitical Risk": {
+"by": [
+"Caldara, Dario",
+"Iacoviello, Matteo"
+],
+"i": "4",
+"j": "American Economic Review",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "1194-1225",
+"title": "Measuring Geopolitical Risk",
+"v": "112",
+"y": 2022
+},
+"Mineral Commodity Summaries": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Mineral Commodity Summaries | U.S. Geological Survey",
+"url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries"
+},
+"Naked Economics": {
+"access": "printdisabled",
+"by": [
+"Charles J. Wheelan"
+],
+"isbn": [
+"9780393356946"
+],
+"key": "/works/OL8061775W",
+"kind": "book",
+"n": 7,
+"ok": 1,
+"title": "Naked Economics",
+"y": 2002
+},
+"Naked Statistics": {
+"access": "borrowable",
+"by": [
+"Charles J. Wheelan"
+],
+"isbn": [
+"9785000579534"
+],
+"key": "/works/OL17368478W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Naked Statistics",
+"y": 2014
+},
+"On Democracy": {
+"access": "printdisabled",
+"by": [
+"Robert Alan Dahl"
+],
+"isbn": [
+"9780300076271"
+],
+"key": "/works/OL1890990W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "On democracy",
+"y": 1998
+},
+"On War": {
+"kind": "free",
+"lib": {
+"access": "no_ebook",
+"by": [
+"Carl von Clausewitz"
+],
+"isbn": [
+"9781477651995"
+],
+"key": "/works/OL36780722W",
+"n": 22,
+"ok": 1,
+"title": "On War",
+"y": 1991
+},
+"ok": 1,
+"s": 200,
+"title": "On War by Carl von Clausewitz | Project Gutenberg",
+"url": "https://www.gutenberg.org/ebooks/1946"
+},
+"Only the Dead: The Persistence of War in the Modern Age": {
+"access": "no_ebook",
+"by": [
+"Bear F. Braumoeller"
+],
+"isbn": [
+"9780190849535"
+],
+"key": "/works/OL21184539W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Only the Dead",
+"y": 2019
+},
+"OpenIntro Statistics": {
+"kind": "free",
+"lib": {
+"access": "borrowable",
+"by": [
+"David M. Diez"
+],
+"isbn": [
+"9781943450053"
+],
+"key": "/works/OL24290083W",
+"n": 3,
+"ok": 1,
+"title": "OpenIntro statistics",
+"y": 2012
+},
+"ok": 1,
+"s": 200,
+"title": "OpenIntro Statistics",
+"url": "https://www.openintro.org/book/os/"
+},
+"Poor Economics": {
+"access": "no_ebook",
+"by": [
+"Abhijit V. Banerjee",
+"Esther Duflo"
+],
+"isbn": [
+"9781837312405"
+],
+"key": "/works/OL44556354W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Poor Economics",
+"y": 2025
+},
+"Portfolio Selection": {
+"by": [
+"Markowitz, Harry"
+],
+"i": "1",
+"j": "The Journal of Finance",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "77-91",
+"title": "PORTFOLIO SELECTION*",
+"v": "7",
+"y": 1952
+},
+"Poverty and Famines": {
+"access": "borrowable",
+"by": [
+"Amartya Sen"
+],
+"isbn": [
+"9780198284635"
+],
+"key": "/works/OL116532W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "Poverty and famines",
+"y": 1981
+},
+"Predicting U.S. Recessions: Financial Variables as Leading Indicators": {
+"by": [
+"Estrella, Arturo",
+"Mishkin, Frederic S."
+],
+"i": "1",
+"j": "Review of Economics and Statistics",
+"kind": "paper",
+"lic": null,
+"oa": "https://www.nber.org/papers/w5379.pdf",
+"ok": 1,
+"p": "45-61",
+"title": "Predicting U.S. Recessions: Financial Variables as Leading Indicators",
+"v": "80",
+"y": 1998
+},
+"Solutions for a cultivated planet": {
+"by": [
+"Foley, Jonathan A.",
+"Ramankutty, Navin",
+"Brauman, Kate A.",
+"Cassidy, Emily S.",
+"Gerber, James S.",
+"Johnston, Matt",
+"Mueller, Nathaniel D.",
+"O’Connell, Christine"
+],
+"i": "7369",
+"j": "Nature",
+"kind": "paper",
+"lic": "cc-by",
+"oa": "https://escholarship.org/uc/item/6xw5g085",
+"ok": 1,
+"p": "337-342",
+"title": "Solutions for a cultivated planet",
+"v": "478",
+"y": 2011
+},
+"Statistical Basis for Predicting Technological Progress": {
+"by": [
+"Nagy, Béla",
+"Farmer, J. Doyne",
+"Bui, Quan M.",
+"Trancik, Jessika E."
+],
+"i": "2",
+"j": "PLoS ONE",
+"kind": "paper",
+"lic": "cc-by",
+"oa": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0052669&type=printable",
+"ok": 1,
+"p": "e52669",
+"title": "Statistical Basis for Predicting Technological Progress",
+"v": "8",
+"y": 2013
+},
+"Superforecasting: The Art and Science of Prediction": {
+"access": "printdisabled",
+"by": [
+"Philip E. Tetlock",
+"Dan Gardner"
+],
+"isbn": [
+"9788375568882"
+],
+"key": "/works/OL18233878W",
+"kind": "book",
+"n": 17,
+"ok": 1,
+"title": "Superforecasting: The Art and Science of Prediction",
+"y": 2015
+},
+"Sustainable Energy: Without the Hot Air": {
+"kind": "free",
+"lib": {
+"access": "no_ebook",
+"by": [
+"David J.C. MacKay"
+],
+"isbn": [
+"9781906860103"
+],
+"key": "/works/OL16797804W",
+"n": 4,
+"ok": 1,
+"title": "Sustainable Energy - Without the Hot Air",
+"y": 2009
+},
+"ok": 1,
+"s": 200,
+"title": "David MacKay FRS: : Contents",
+"url": "https://www.withouthotair.com/"
+},
+"The AI Index Report": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "AI Index | Stanford HAI",
+"url": "https://hai.stanford.edu/ai-index"
+},
+"The Art of Statistics": {
+"access": "no_ebook",
+"by": [
+"David Spiegelhalter"
+],
+"isbn": [
+"9780241258750"
+],
+"key": "/works/OL20740482W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "The Art of Statistics",
+"y": 2019
+},
+"The Better Angels of Our Nature": {
+"access": "unclassified",
+"by": [
+"Steven Pinker"
+],
+"isbn": [
+"9788535922325"
+],
+"key": "/works/OL16239379W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "The better angels of our nature",
+"y": 2011
+},
+"The Black Swan": {
+"access": "printdisabled",
+"by": [
+"Nassim Nicholas Taleb"
+],
+"isbn": [
+"9781846140853"
+],
+"key": "/works/OL46941652W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The Black Swan",
+"y": 2007
+},
+"The Dictator's Handbook": {
+"access": "printdisabled",
+"by": [
+"Bruce Bueno de Mesquita",
+"Alastair Smith"
+],
+"isbn": [
+"9781610390453"
+],
+"key": "/works/OL15980652W",
+"kind": "book",
+"n": 9,
+"ok": 1,
+"title": "The dictator's handbook",
+"y": 2011
+},
+"The Economy": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "The Economy 2.0",
+"url": "https://books.core-econ.org/the-economy/index.html"
+},
+"The Emperor of All Maladies": {
+"access": "borrowable",
+"by": [
+"Siddhartha Mukherjee",
+"Nessa Carey"
+],
+"isbn": [
+"9782081323414"
+],
+"key": "/works/OL15540668W",
+"kind": "book",
+"n": 29,
+"ok": 1,
+"title": "The Emperor of All Maladies",
+"y": 2010
+},
+"The Fed Explained: What the Central Bank Does": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Federal Reserve Board - The Fed Explained",
+"url": "https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm"
+},
+"The Federalist Papers": {
+"kind": "free",
+"lib": {
+"access": "borrowable",
+"by": [
+"Alexander Hamilton",
+"Roy P. Fairfield"
+],
+"isbn": [],
+"key": "/works/OL22453065W",
+"n": 2,
+"ok": 1,
+"title": "The Federalist papers",
+"y": 1966
+},
+"ok": 1,
+"s": 200,
+"title": "The Federalist Papers by Alexander Hamilton, John Jay, and James Madison | Project Gutenberg",
+"url": "https://www.gutenberg.org/ebooks/1404"
+},
+"The Great Escape: Health, Wealth, and the Origins of Inequality": {
+"access": "printdisabled",
+"by": [
+"Angus Deaton"
+],
+"isbn": [
+"9780691153544"
+],
+"key": "/works/OL19367028W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The Great Escape: Health, Wealth, and the Origins of Inequality",
+"y": 2013
+},
+"The Great Influenza": {
+"access": "printdisabled",
+"by": [
+"John M. Barry",
+"Amelia Pérez de Villlar",
+"John M. Barry"
+],
+"isbn": [
+"9780241991565"
+],
+"key": "/works/OL7989229W",
+"kind": "book",
+"n": 20,
+"ok": 1,
+"title": "The Great Influenza",
+"y": 2004
+},
+"The Innovator's Dilemma": {
+"access": "printdisabled",
+"by": [
+"Clayton M. Christensen",
+"L J Ganser",
+"Don Leslie"
+],
+"isbn": [
+"9781422196021"
+],
+"key": "/works/OL1999873W",
+"kind": "book",
+"n": 20,
+"ok": 1,
+"title": "The Innovator's Dilemma",
+"y": 1997
+},
+"The Innovators": {
+"access": "borrowable",
+"by": [
+"Walter Isaacson",
+"Francisco José Ramos Mena",
+"Marcos Pérez Sánchez",
+"Inga Pellisa Díaz"
+],
+"isbn": [
+"9781471138799"
+],
+"key": "/works/OL17074268W",
+"kind": "book",
+"n": 18,
+"ok": 1,
+"title": "The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution",
+"y": 2014
+},
+"The Intelligent Investor": {
+"access": "borrowable",
+"by": [
+"Benjamin Graham"
+],
+"isbn": [
+"9788595080805"
+],
+"key": "/works/OL273184W",
+"kind": "book",
+"n": 56,
+"ok": 1,
+"title": "The Intelligent Investor",
+"y": 1949
+},
+"The Little Book of Common Sense Investing": {
+"access": "printdisabled",
+"by": [
+"John C. Bogle"
+],
+"isbn": [
+"9780470435540"
+],
+"key": "/works/OL19728229W",
+"kind": "book",
+"n": 8,
+"ok": 1,
+"title": "The little book of common sense investing",
+"y": 2007
+},
+"The Omnivore's Dilemma": {
+"kind": "book",
+"ok": 0
+},
+"The Precipice": {
+"access": "no_ebook",
+"by": [
+"Toby Ord"
+],
+"isbn": [
+"9780316484893"
+],
+"key": "/works/OL20670327W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "The Precipice",
+"y": 2020
+},
+"The Prize": {
+"access": "printdisabled",
+"by": [
+"Daniel Yergin"
+],
+"isbn": [
+"9780671502485"
+],
+"key": "/works/OL2748135W",
+"kind": "book",
+"n": 29,
+"ok": 1,
+"title": "The Prize",
+"y": 1991
+},
+"The Rules of Contagion": {
+"access": "no_ebook",
+"by": [
+"Adam Kucharski"
+],
+"isbn": [
+"9781541674325"
+],
+"key": "/works/OL20878197W",
+"kind": "book",
+"n": 9,
+"ok": 1,
+"title": "The Rules of Contagion",
+"y": 2020
+},
+"The Signal and the Noise": {
+"access": "printdisabled",
+"by": [
+"Nate Silver"
+],
+"isbn": [
+"9780143125082"
+],
+"key": "/works/OL16700318W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "The Signal and the Noise",
+"y": 2012
+},
+"The State of Food Security and Nutrition in the World": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "The State of Food Security and Nutrition in the World",
+"url": "https://www.fao.org/publications/fao-flagship-publications/the-state-of-food-security-and-nutrition-in-the-world/en"
+},
+"The Thinking Person's Guide to Climate Change": {
+"access": "borrowable",
+"by": [
+"Henson, Robert"
+],
+"isbn": [
+"9781935704737"
+],
+"key": "/works/OL19983204W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The thinking person's guide to climate change",
+"y": 2014
+},
+"The Undercover Economist": {
+"access": "no_ebook",
+"by": [
+"Tim Harford"
+],
+"isbn": [
+"9788484608394"
+],
+"key": "/works/OL8005105W",
+"kind": "book",
+"n": 6,
+"ok": 1,
+"title": "The Undercover Economist",
+"y": 2005
+},
+"The Visual Display of Quantitative Information": {
+"access": "borrowable",
+"by": [
+"Edward R. Tufte"
+],
+"isbn": [
+"9780961392109"
+],
+"key": "/works/OL2824012W",
+"kind": "book",
+"n": 14,
+"ok": 1,
+"title": "The Visual Display of Quantitative Information",
+"y": 1983
+},
+"The Weather Machine": {
+"access": "no_ebook",
+"by": [
+"Andrew Blum"
+],
+"isbn": [
+"9780062792150"
+],
+"key": "/works/OL20799929W",
+"kind": "book",
+"n": 11,
+"ok": 1,
+"title": "The Weather Machine",
+"y": 2018
+},
+"The Wizard and the Prophet": {
+"access": "no_ebook",
+"by": [
+"Charles C. Mann"
+],
+"isbn": [
+"9781509884179"
+],
+"key": "/works/OL17923653W",
+"kind": "book",
+"n": 6,
+"ok": 1,
+"title": "The Wizard and the Prophet",
+"y": 2018
+},
+"The World for Sale": {
+"access": "no_ebook",
+"by": [
+"Javier Blas",
+"Jack Farchy"
+],
+"isbn": [
+"9781473572188"
+],
+"key": "/works/OL21881293W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "World for Sale",
+"y": 2021
+},
+"The quiet revolution of numerical weather prediction": {
+"by": [
+"Bauer, Peter",
+"Thorpe, Alan",
+"Brunet, Gilbert"
+],
+"i": "7567",
+"j": "Nature",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "47-55",
+"title": "The quiet revolution of numerical weather prediction",
+"v": "525",
+"y": 2015
+},
+"Thinking, Fast and Slow": {
+"access": "borrowable",
+"by": [
+"Daniel Kahneman"
+],
+"isbn": [
+"9788934956150"
+],
+"key": "/works/OL15992072W",
+"kind": "book",
+"n": 36,
+"ok": 1,
+"title": "Thinking, Fast and Slow",
+"y": 2011
+},
+"This Time Is Different": {
+"access": "no_ebook",
+"by": [
+"Carmen M. Reinhart"
+],
+"isbn": [
+"9781400831722"
+],
+"key": "/works/OL18666643W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "This time is different",
+"y": 2009
+},
+"What We Know about Climate Change": {
+"access": "no_ebook",
+"by": [
+"Kerry Emanuel",
+"Bob Inglis"
+],
+"isbn": [
+"9781299055773"
+],
+"key": "/works/OL21628155W",
+"kind": "book",
+"n": 7,
+"ok": 1,
+"title": "What We Know about Climate Change",
+"y": 2012
+},
+"Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States": {
+"by": [
+"Chetty, Raj",
+"Hendren, Nathaniel",
+"Kline, Patrick",
+"Saez, Emmanuel"
+],
+"i": "4",
+"j": "The Quarterly Journal of Economics",
+"kind": "paper",
+"lic": null,
+"oa": "https://academic.oup.com/qje/article-pdf/129/4/1553/30631636/qju022.pdf",
+"ok": 1,
+"p": "1553-1623",
+"title": "Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States *",
+"v": "129",
+"y": 2014
+},
+"Why We Fight: The Roots of War and the Paths to Peace": {
+"access": "no_ebook",
+"by": [
+"Christopher Blattman"
+],
+"isbn": [
+"9781984881595"
+],
+"key": "/works/OL24790928W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "Why We Fight",
+"y": 2022
+},
+"World Economic Outlook": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "World Economic Outlook",
+"url": "https://www.imf.org/en/Publications/WEO"
+},
+"World Inequality Report 2022": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "The World InequalityReport 2022 presents the most up-to-date & complete data on inequality worldwide:",
+"url": "https://wir2022.wid.world/"
+},
+"World health statistics": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "World Health Statistics",
+"url": "https://www.who.int/data/gho/publications/world-health-statistics"
+}
+}
+}

@@ -1,0 +1,761 @@
+{
+"at": "2026-12-30",
+"r": {
+"A Brownian Motion Model for the Progress of Sports Scores": {
+"by": [
+"Stern, Hal S."
+],
+"i": "427",
+"j": "Journal of the American Statistical Association",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "1128-1134",
+"title": "A Brownian Motion Model for the Progress of Sports Scores",
+"v": "89",
+"y": 1994
+},
+"A Fighter's Heart": {
+"access": "borrowable",
+"by": [
+"Sam Sheridan"
+],
+"isbn": [
+"9781843547327"
+],
+"key": "/works/OL8688216W",
+"kind": "book",
+"n": 6,
+"ok": 1,
+"title": "A Fighter's Heart",
+"y": 2007
+},
+"A Starting Point for Analyzing Basketball Statistics": {
+"by": [
+"Kubatko, Justin",
+"Oliver, Dean",
+"Pelton, Kevin",
+"Rosenbaum, Dan T"
+],
+"i": "3",
+"j": "Journal of Quantitative Analysis in Sports",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": null,
+"title": "A Starting Point for Analyzing Basketball Statistics",
+"v": "3",
+"y": 2007
+},
+"Assessing Golfer Performance on the PGA TOUR": {
+"by": [
+"Broadie, Mark"
+],
+"i": "2",
+"j": "Interfaces",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "146-165",
+"title": "Assessing Golfer Performance on the PGA TOUR",
+"v": "42",
+"y": 2012
+},
+"Basketball on Paper": {
+"access": "printdisabled",
+"by": [
+"Dean Oliver"
+],
+"isbn": [
+"9781574886870"
+],
+"key": "/works/OL8923828W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Basketball on Paper",
+"y": 2003
+},
+"Ben Hogan's Five Lessons: The Modern Fundamentals of Golf": {
+"access": "printdisabled",
+"by": [
+"Ben Hogan"
+],
+"isbn": [
+"9781668024126"
+],
+"key": "/works/OL37623307W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Ben Hogan's Five Lessons",
+"y": 1957
+},
+"Big Data Baseball": {
+"access": "printdisabled",
+"by": [
+"Travis Sawchik"
+],
+"isbn": [
+"9781250063519"
+],
+"key": "/works/OL20005486W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "Big data baseball",
+"y": 2015
+},
+"Blood in the Cage": {
+"access": "borrowable",
+"by": [
+"L. Jon Wertheim"
+],
+"isbn": [
+"9781299880801"
+],
+"key": "/works/OL6043154W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Blood in the cage",
+"y": 2009
+},
+"Competing process hazard function models for player ratings in ice hockey": {
+"by": [
+"Thomas, A. C.",
+"Ventura, Samuel L.",
+"Jensen, Shane T.",
+"Ma, Stephen"
+],
+"i": "3",
+"j": "The Annals of Applied Statistics",
+"kind": "paper",
+"lic": null,
+"oa": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-7/issue-3/Competing-process-hazard-function-models-for-player-ratings-in-ice/10.1214/13-AOAS646.pdf",
+"ok": 1,
+"p": "1497-1524",
+"title": "Competing process hazard function models for player ratings in ice hockey",
+"v": "7",
+"y": 2013
+},
+"Do Firms Maximize? Evidence from Professional Football": {
+"by": [
+"Romer, David"
+],
+"i": "2",
+"j": "Journal of Political Economy",
+"kind": "paper",
+"lic": null,
+"oa": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=901848",
+"ok": 1,
+"p": "340-365",
+"title": "Do Firms Maximize? Evidence from Professional Football",
+"v": "114",
+"y": 2006
+},
+"Every Shot Counts": {
+"access": "printdisabled",
+"by": [
+"Mark Nathan Broadie"
+],
+"isbn": [
+"9781592407507"
+],
+"key": "/works/OL19978046W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Every shot counts",
+"y": 2014
+},
+"Glossary": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Glossary | MLB.com",
+"url": "https://www.mlb.com/glossary"
+},
+"Harvey Penick's Little Red Book": {
+"access": "no_ebook",
+"by": [
+"Harvey Penick",
+"Bud Shrake"
+],
+"isbn": [
+"9780671993290"
+],
+"key": "/works/OL11078052M",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Harvey Penick's Little Red Book ",
+"y": 1994
+},
+"How often does the best team win? A unified approach to understanding randomness in North American sport": {
+"by": [
+"Lopez, Michael J.",
+"Matthews, Gregory J.",
+"Baumer, Benjamin S."
+],
+"i": "4",
+"j": "The Annals of Applied Statistics",
+"kind": "paper",
+"lic": null,
+"oa": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-12/issue-4/How-often-does-the-best-team-win-A-unified-approach/10.1214/18-AOAS1165.pdf",
+"ok": 1,
+"p": "2483-2516",
+"title": "How often does the best team win? A unified approach to understanding randomness in North American sport",
+"v": "12",
+"y": 2018
+},
+"Inverting the Pyramid": {
+"access": "printdisabled",
+"by": [
+"Jonathan Wilson"
+],
+"isbn": [
+"9781568589633"
+],
+"key": "/works/OL19953961W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "Inverting the pyramid",
+"y": 2009
+},
+"Laws of the Game": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Documents | IFAB",
+"url": "https://www.theifab.com/laws-of-the-game-documents/"
+},
+"Levels of the Game": {
+"access": "printdisabled",
+"by": [
+"John McPhee"
+],
+"isbn": [
+"9780553028904"
+],
+"key": "/works/OL7986802W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "Levels of the Game",
+"y": 1969
+},
+"Mathletics": {
+"access": "no_ebook",
+"by": [
+"Wayne L. Winston"
+],
+"isbn": [
+"9781400830916"
+],
+"key": "/works/OL39137149W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Mathletics",
+"y": 2009
+},
+"Modelling Association Football Scores and Inefficiencies in the Football Betting Market": {
+"by": [
+"Dixon, Mark J.",
+"Coles, Stuart G."
+],
+"i": "2",
+"j": "Journal of the Royal Statistical Society Series C: Applied Statistics",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "265-280",
+"title": "Modelling Association Football Scores and Inefficiencies in the Football Betting Market",
+"v": "46",
+"y": 1997
+},
+"Moneyball": {
+"access": "printdisabled",
+"by": [
+"Michael Lewis"
+],
+"isbn": [
+"9780736698658"
+],
+"key": "/works/OL7944813W",
+"kind": "book",
+"n": 16,
+"ok": 1,
+"title": "Moneyball: The Art of Winning an Unfair Game",
+"y": 2003
+},
+"NFL Rulebook": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "NFL Football Operations | NFL Football Operations",
+"url": "https://operations.nfl.com/rules-officiating/2026-nfl-rulebook"
+},
+"Official Rulebook": {
+"kind": "web",
+"ok": 1,
+"s": 403,
+"title": "",
+"url": "https://official.nba.com/rulebook/"
+},
+"On the Probability of Winning a Football Game": {
+"by": [
+"Stern, Hal"
+],
+"i": "3",
+"j": "The American Statistician",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "179-183",
+"title": "On the Probability of Winning a Football Game",
+"v": "45",
+"y": 1991
+},
+"Open": {
+"access": "printdisabled",
+"by": [
+"Andre Agassi"
+],
+"isbn": [
+"9780307268198"
+],
+"key": "/works/OL18602937W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Open",
+"y": 2009
+},
+"Probability of Winning at Tennis I. Theory and Data": {
+"by": [
+"Newton, Paul K.",
+"Keller, Joseph B."
+],
+"i": "3",
+"j": "Studies in Applied Mathematics",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "241-269",
+"title": "Probability of Winning at Tennis I. Theory and Data",
+"v": "114",
+"y": 2005
+},
+"Rulebook": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "USA Hockey Officiating Rulebook",
+"url": "https://www.usahockeyrulebook.com/"
+},
+"Rules and Regulations": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Tennis Rules and Regulations | ITF",
+"url": "https://www.world.tennis/en/about-us/governance/rules-and-regulations/"
+},
+"Sabermetrics Library": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "Sabermetrics Library",
+"url": "https://library.fangraphs.com/"
+},
+"Scorecasting": {
+"access": "printdisabled",
+"by": [
+"Tobias Moskowitz",
+"L. Jon Wertheim"
+],
+"isbn": [
+"9780307591807"
+],
+"key": "/works/OL20442356W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Scorecasting",
+"y": 2011
+},
+"Soccernomics": {
+"access": "no_ebook",
+"by": [
+"Simon Kuper",
+"Stefan Szymanski"
+],
+"isbn": [
+"9780008811754"
+],
+"key": "/works/OL45032400W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Soccernomics",
+"y": 2015
+},
+"SprawlBall": {
+"access": "no_ebook",
+"by": [
+"Kirk Goldsberry"
+],
+"isbn": [
+"9780358329756"
+],
+"key": "/works/OL20152303W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "SprawlBall",
+"y": 2019
+},
+"Stat Shot: The Ultimate Guide to Hockey Analytics": {
+"access": "no_ebook",
+"by": [
+"Rob Vollman"
+],
+"isbn": [
+"9781773052502"
+],
+"key": "/works/OL20187888W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "Stat Shot",
+"y": 2016
+},
+"Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers": {
+"by": [
+"Miller, Joshua B.",
+"Sanjurjo, Adam"
+],
+"i": "6",
+"j": "Econometrica",
+"kind": "paper",
+"lic": null,
+"oa": "https://osf.io/sv9x2/download",
+"ok": 1,
+"p": "2019-2047",
+"title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+"v": "86",
+"y": 2018
+},
+"Take Your Eye Off the Ball": {
+"access": "no_ebook",
+"by": [
+"Pat Kirwan",
+"David Seigerman",
+"Pete Carroll",
+"Bill Cowher"
+],
+"isbn": [
+"9781617492778"
+],
+"key": "/works/OL27344462W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "Take Your Eye off the Ball",
+"y": 2010
+},
+"The Blind Side": {
+"access": "printdisabled",
+"by": [
+"Michael Lewis"
+],
+"isbn": [
+"9780393640601"
+],
+"key": "/works/OL7944806W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "The Blind Side: Evolution of a Game",
+"y": 2006
+},
+"The Book: Playing the Percentages in Baseball": {
+"access": "no_ebook",
+"by": [
+"Tom M. Tango",
+"Mitchel Lichtman",
+"Andrew Dolphin"
+],
+"isbn": [
+"9781494260170"
+],
+"key": "/works/OL18711881W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "The book",
+"y": 2007
+},
+"The Breaks of the Game": {
+"access": "printdisabled",
+"by": [
+"David Halberstam"
+],
+"isbn": [
+"9780394513096"
+],
+"key": "/works/OL109587W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "The breaks of the game",
+"y": 1981
+},
+"The Expected Goals Philosophy": {
+"access": "no_ebook",
+"by": [
+"James Tippett"
+],
+"isbn": [
+"9781089883180"
+],
+"key": "/works/OL27688619W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The Expected Goals Philosophy",
+"y": 2019
+},
+"The Game": {
+"access": "borrowable",
+"by": [
+"Ken Dryden"
+],
+"isbn": [
+"9782895658641"
+],
+"key": "/works/OL2406616W",
+"kind": "book",
+"n": 25,
+"ok": 1,
+"title": "The game: a thoughtful and provocative look at a life in hockey",
+"y": 1983
+},
+"The Games That Changed the Game": {
+"access": "no_ebook",
+"by": [
+"David Plaut",
+"Greg Cosell",
+"Steve Sabol",
+"Ron Jaworski"
+],
+"isbn": [
+"9780345517968"
+],
+"key": "/works/OL21032306W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Games That Changed the Game",
+"y": 2011
+},
+"The Hidden Game of Football": {
+"access": "no_ebook",
+"by": [
+"Bob Carroll"
+],
+"isbn": [
+"9780446514149"
+],
+"key": "/works/OL2037997W",
+"kind": "book",
+"n": 4,
+"ok": 1,
+"title": "The hidden game of football",
+"y": 1988
+},
+"The Inner Game of Tennis": {
+"access": "borrowable",
+"by": [
+"W. Timothy Gallwey"
+],
+"isbn": [
+"9789997702487"
+],
+"key": "/works/OL2619503W",
+"kind": "book",
+"n": 16,
+"ok": 1,
+"title": "The Inner Game of Tennis",
+"y": 1834
+},
+"The Numbers Game": {
+"access": "printdisabled",
+"by": [
+"Christopher Anderson",
+"David Sally"
+],
+"isbn": [
+"9780670922246"
+],
+"key": "/works/OL16811205W",
+"kind": "book",
+"n": 5,
+"ok": 1,
+"title": "The numbers game",
+"y": 2013
+},
+"The Physics of Baseball": {
+"access": "printdisabled",
+"by": [
+"Robert Kemp Adair"
+],
+"isbn": [
+"9780060964610"
+],
+"key": "/works/OL3592439W",
+"kind": "book",
+"n": 3,
+"ok": 1,
+"title": "The physics of baseball",
+"y": 1990
+},
+"The Physics of Hockey": {
+"access": "no_ebook",
+"by": [
+"Alain Haché"
+],
+"isbn": [
+"9781551925905"
+],
+"key": "/works/OL13594327W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The physics of hockey",
+"y": 2002
+},
+"The Professor in the Cage": {
+"access": "printdisabled",
+"by": [
+"Jonathan Gottschall"
+],
+"isbn": [
+"9780143108054"
+],
+"key": "/works/OL19998747W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "The professor in the cage",
+"y": 2015
+},
+"The Rating of Chessplayers, Past and Present": {
+"access": "borrowable",
+"by": [
+"Arpad E. Elo"
+],
+"isbn": [
+"9780668047210"
+],
+"key": "/works/OL6807294W",
+"kind": "book",
+"n": 2,
+"ok": 1,
+"title": "The rating of chessplayers, past and present",
+"y": 1978
+},
+"The Rules of Golf": {
+"kind": "web",
+"ok": 1,
+"s": 200,
+"title": "The R&A - Rules Of Golf",
+"url": "https://www.randa.org/rog/the-rules-of-golf"
+},
+"The Signal and the Noise": {
+"access": "printdisabled",
+"by": [
+"Nate Silver"
+],
+"isbn": [
+"9780143125082"
+],
+"key": "/works/OL16700318W",
+"kind": "book",
+"n": 10,
+"ok": 1,
+"title": "The Signal and the Noise",
+"y": 2012
+},
+"The Success Equation: Untangling Skill and Luck": {
+"access": "printdisabled",
+"by": [
+"Michael J. Mauboussin"
+],
+"isbn": [
+"9781422184233"
+],
+"key": "/works/OL16637720W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "The success equation",
+"y": 2012
+},
+"The hot hand in basketball: On the misperception of random sequences": {
+"by": [
+"Gilovich, Thomas",
+"Vallone, Robert",
+"Tversky, Amos"
+],
+"i": "3",
+"j": "Cognitive Psychology",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "295-314",
+"title": "The hot hand in basketball: On the misperception of random sequences",
+"v": "17",
+"y": 1985
+},
+"Total MMA: Inside Ultimate Fighting": {
+"access": "borrowable",
+"by": [
+"Jonathan Snowden"
+],
+"isbn": [
+"9781550228465"
+],
+"key": "/works/OL17414422W",
+"kind": "book",
+"n": 1,
+"ok": 1,
+"title": "Total Mma Inside Ultimate Fighting",
+"y": 2008
+},
+"Verification of Forecasts Expressed in Terms of Probability": {
+"by": [
+"BRIER, GLENN W."
+],
+"i": "1",
+"j": "Monthly Weather Review",
+"kind": "paper",
+"lic": null,
+"oa": null,
+"ok": 1,
+"p": "1-3",
+"title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY",
+"v": "78",
+"y": 1950
+}
+}
+}
