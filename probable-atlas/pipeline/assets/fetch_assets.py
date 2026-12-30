@@ -54,7 +54,7 @@ miss = [iso(d) for d in spy if d >= CAL[0] and d not in set(c)][:8]; log('days i
 # ------------------------------------------------------------------ names
 KIND = [('w', r'\bwarrants?\b|\brights?\b|\bunits?\b(?! of| trust)'), ('p', r'preferred|depositary shares? .*(interest|series)|\bnotes? due|% .*(notes|debentures|bonds)|subordinated')]
 def clean(n):
-    n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return re.sub(r'(?<=(?:Inc\.|orp\.)) New$', '', n.strip(' ,-'))
+    n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Capital|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Capital Stock|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return re.sub(r'(?<=(?:Inc\.|orp\.)) New$', '', n.strip(' ,-'))
 DIR = {}
 try:
     for l in get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt').decode('latin1').splitlines()[1:]:
@@ -87,7 +87,7 @@ for reg in ('US', 'HK'):
         for s, ct, ind, sec, emp in db.execute(f"SELECT symbol, country, industry, sector, full_time_employees FROM '{f}'").fetchall(): prof[s] = (ct or '', ind or '', sec or '', emp or 0)
     except Exception as e: log('profile', reg, e)
 # ------------------------------------------------------------------ prices of US and Hong Kong listings
-A, SER = [], {}   # A: rows of the list; SER: symbol -> (first day, returns)
+A, SER, DEAD = [], {}, []   # A: rows of the list; SER: symbol -> (first day, returns); DEAD: the same for stocks that no longer trade, for the tests only
 def series(d, px, div):
     """days and closing prices (dividends on those days) -> first calendar day, returns in ten-thousandths, last price, its day"""
     k = np.isfinite(px) & (px > 0); d, px, div = d[k], px[k], div[k]
@@ -112,24 +112,32 @@ def listings(reg):
     D = {}
     for i, d, a in db.execute(f"SELECT i.id, epoch(CAST(report_date AS DATE))::BIGINT // 86400, amount::DOUBLE FROM '{dv}' v JOIN ids i USING (symbol) WHERE amount > 0").fetchall(): D.setdefault(i, []).append((d, a))
     q = db.execute(f"SELECT i.id id, (epoch(CAST(p.report_date AS DATE))::BIGINT // 86400)::INTEGER d, p.close::DOUBLE c, p.volume::DOUBLE v FROM '{f}' p JOIN ids i USING (symbol) WHERE p.report_date >= '1989-12-01' ORDER BY 1, 2").fetchnumpy(); I, d, px, vo = q['id'], np.asarray(q['d']).astype(np.int64), np.ma.filled(q['c'], np.nan).astype(float), np.ma.filled(q['v'], 0).astype(float)
-    cut = np.searchsorted(I, np.arange(len(S) + 1)); log(reg, len(S), 'symbols', len(I), 'prices, last day', iso(d.max())); last, old, short, fixed = d.max(), 0, 0, 0
+    cut = np.searchsorted(I, np.arange(len(S) + 1)); log(reg, len(S), 'symbols', len(I), 'prices, last day', iso(d.max())); last, old, short, fixed, reuse = d.max(), 0, 0, 0, 0
     for i, s in enumerate(S):
         a, b = cut[i], cut[i + 1]
         if b - a < 30: short += 1; continue
-        if last - d[b - 1] > 21: old += 1; continue
+        gone = last - d[b - 1] > 21; old += gone
+        # a symbol that was handed to another company: a jump of more than 2.7 times and thirty times the trading from that day on
+        with np.errstate(divide='ignore', invalid='ignore'): jump = np.where(np.abs(np.diff(np.log(px[a:b]))) > 1)[0] + 1
+        for j in jump[::-1]:
+            if j > 20 and b - a - j > 5:
+                m0, m1 = np.nanmedian((px[a:b] * vo[a:b])[max(0, j - 60):j]), np.nanmedian((px[a:b] * vo[a:b])[j:j + 60])
+                if m1 > 30 * max(m0, 2e3) and m1 > 1e6: a += j; reuse += 1; break
+        if b - a < 30: short += 1; continue
         di, dd = np.zeros(b - a), D.get(i, [])
         for x, am in dd:
             j = a + np.searchsorted(d[a:b], x)
             if j < b and d[j] - x < 6 and am < px[j] * 0.6: di[j - a] += am
         z = series(d[a:b], px[a:b], di)
         if not z: short += 1; continue
+        if gone: DEAD.append(z[:2]); continue
         fixed += z[4]; SER[s] = z[:2]; tv = float(np.nanmedian(px[max(a, b - 60):b] * vo[max(a, b - 60):b])); dy = sum(am for x, am in dd if x > last - 366); n, etf, ex = DIR.get(s, ('', False, '')); pr = prof.get(s, ('', '', '', 0)); nm = clean(n) or NM.get(s) or s; k = 'e' if etf else 's'
         if not etf:
             for t, rx in KIND:
                 if re.search(rx, n, re.I): k = 'o'; break
             if k == 's' and not pr[2] and not pr[1] and re.search(r'\b(fund|trust|etf|etn)\b', n + ' ' + nm, re.I): k = 'e'
         A.append(dict(s=s, n=nm, k=k, sec=pr[2], ind=pr[1], ct=pr[0] or ('Hong Kong' if reg == 'HK' else ''), cur='HKD' if reg == 'HK' else 'USD', p=z[2], d=z[3], tv=tv, dv=dy))
-    log(reg, 'kept', len([1 for x in A if (x['cur'] == 'HKD') == (reg == 'HK')]), 'too short', short, 'no longer traded', old, 'single wrong prices left out', fixed)
+    log(reg, 'kept', len([1 for x in A if (x['cur'] == 'HKD') == (reg == 'HK')]), 'too short', short, 'no longer traded', old, 'single wrong prices left out', fixed, 'symbols that changed hands', reuse)
 
 
 listings('US')
@@ -242,6 +250,27 @@ for a in A:
     if a['k'] in 'ifx': a['usd'] = 2e10 / (1 + order.get(a['s'], 999) / 4) if a['k'] == 'i' else 4e9 / (1 + order.get(a['s'], 999) / 40)   # what an index or a currency "trades" is not comparable: big ones by the order of the list
     if a['k'] == 's' and a['z'].get('mc'): a['usd'] = max(a['usd'], a['z']['mc'] * 1e6 / 400)
 A.sort(key=lambda a: -a['usd']); log('figures done;', len(A), 'assets')
+# ------------------------------------------------------------------ how far a price can be a year from now, learned from every past year of every series
+try:
+    mj = json.load(open(MK)); b3 = mj['s']['DGS3MO']; bill = np.full(N, 3.0); q = np.cumsum(b3['d']) / b3['k']; bill[b3['s']:b3['s'] + len(q)] = q; bill[b3['s'] + len(q):] = q[-1]; EDGE = [0.12, 0.2, 0.3, 0.45, 0.7, 99]; KS = {k: [SER[a['s']] for a in A if a['k'] == k] for k in 'seifxc'}; KS['s'] = KS['s'] + DEAD; BAND = {}
+    for k, L_ in KS.items():
+        V_, U_, T_ = [], [], []
+        for s0, r in L_:
+            n = len(r)
+            if n < 560: continue
+            x = r.astype(float) / 1e4; L = np.concatenate([[0], np.cumsum(x)]); C1, C2 = L, np.concatenate([[0], np.cumsum(x * x)]); t = np.arange(300, n - 252 + 1, 21)
+            def vol(w): a0 = np.maximum(0, t - w); m = t - a0; return np.sqrt(np.maximum(0, (C2[t] - C2[a0]) - (C1[t] - C1[a0]) ** 2 / m) / (m - 1) * 252)
+            v = np.sqrt((vol(252) ** 2 + vol(1260) ** 2) / 2); ok_ = v > 0.004; t, v = t[ok_], v[ok_]; rf = bill[np.minimum(N - 1, s0 + t)] / 100; V_.append(v); U_.append((L[t + 252] - L[t] - (rf - v * v / 2)) / v); T_.append(s0 + t)
+        if not V_: continue
+        v, u, t = map(np.concatenate, (V_, U_, T_)); cutd = N - 2520; tr = t + 252 < cutd; te = t >= cutd; rows, inside, nt = [], 0, 0
+        for e0, e1 in zip([0] + EDGE, EDGE):
+            m = (v > e0) & (v <= e1)
+            if m.sum() < 300: continue
+            rows.append([e1] + [round(float(x), 3) for x in np.quantile(u[m], [0.1, 0.5, 0.9])])
+            if (m & tr).sum() > 200 and (m & te).sum() > 50: lo, hi = np.quantile(u[m & tr], [0.1, 0.9]); inside += int(((u[m & te] >= lo) & (u[m & te] <= hi)).sum()); nt += int((m & te).sum())
+        if rows: BAND[k] = dict(b=rows, n=int(len(u)), m=len(L_), c=round(inside / nt, 3) if nt else None, t=nt)
+        log('range', k, BAND.get(k))
+except Exception as e: BAND = {}; log('range', type(e).__name__, e)
 # ------------------------------------------------------------------ write
 for f in ('h', 'r', 'f'): os.makedirs(os.path.join(OUT, f), exist_ok=True)
 B = {}
@@ -260,7 +289,7 @@ size = lambda f: sum(os.path.getsize(os.path.join(OUT, f, x)) for x in os.listdi
 def col(key, dp): return [None if a['z'].get(key) is None or not math.isfinite(a['z'][key]) else (round(a['z'][key], dp) if dp else int(round(a['z'][key]))) for a in A]
 def idx(vals): u = sorted(set(vals)); m = {v: i for i, v in enumerate(u)}; return u, [m[v] for v in vals]
 sig = lambda v: float(f'{v:.5g}'); secs, si = idx([a['sec'] for a in A]); inds, ii = idx([a['ind'] for a in A]); cts, ci = idx([a['ct'] for a in A]); curs, ui = idx([a['cur'] for a in A])
-IX = dict(at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), cal=dict(d0=mk['d0'], n=N, last=iso(CAL[-1]), h=H, g=''.join(B36[int(x)] for x in np.diff(CAL)[-400:])), sh=SH, s=[a['s'] for a in A], n=[a['n'] for a in A], k=''.join(a['k'] for a in A), sec=secs, si=si, ind=inds, ii=ii, ct=cts, ci=ci, cur=curs, ui=ui, p=[sig(a['p']) for a in A], ld=[int(CAL[-1] - a['d']) for a in A], a0=[int(SER[a['s']][0]) for a in A])
+IX = dict(at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), cal=dict(d0=mk['d0'], n=N, last=iso(CAL[-1]), h=H, g=''.join(B36[int(x)] for x in np.diff(CAL)[-400:])), sh=SH, s=[a['s'] for a in A], n=[a['n'] for a in A], k=''.join(a['k'] for a in A), sec=secs, si=si, ind=inds, ii=ii, ct=cts, ci=ci, cur=curs, ui=ui, p=[sig(a['p']) for a in A], ld=[int(CAL[-1] - a['d']) for a in A], a0=[int(SER[a['s']][0]) for a in A], band=BAND)
 json.dump(IX, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 SC = dict(at=IX['at'], **{k: col(k, dp) for k, dp in (('d1', 1), ('m1', 1), ('m6', 0), ('yt', 1), ('y1', 0), ('y3', 1), ('y5', 1), ('y10', 1), ('vo', 0), ('dd', 0), ('md', 0), ('be', 2), ('dy', 1), ('pe', 1), ('mc', 0))}, em=[prof.get(a['s'], (0, 0, 0, 0))[3] or None for a in A]); json.dump(SC, open(os.path.join(OUT, 'screen.json'), 'w'), separators=(',', ':'))
 log('index', os.path.getsize(os.path.join(OUT, 'index.json')) // 1024, 'KB, screener', os.path.getsize(os.path.join(OUT, 'screen.json')) // 1024, 'KB')
