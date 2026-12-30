@@ -1,0 +1,157 @@
+# Plain names for indexes, futures and coins, and the words for each currency. "SYMBOL Name"; "$CUR Name"
+^GSPC S&P 500, 500 biggest US companies
+^DJI Dow Jones, 30 big US companies
+^IXIC Nasdaq Composite
+^NDX Nasdaq 100
+^RUT Russell 2000, small US companies
+^RUA Russell 3000, nearly all US companies
+^SOX Chip makers (PHLX Semiconductor)
+^VIX VIX, expected swings of US stocks
+^VVIX VVIX, expected swings of the VIX
+^MOVE MOVE, expected swings of US bonds
+^SKEW SKEW, price of crash insurance
+^FTSE FTSE 100, United Kingdom
+^FTMC FTSE 250, United Kingdom
+^GDAXI DAX, Germany
+^MDAXI MDAX, Germany
+^FCHI CAC 40, France
+^STOXX50E Euro Stoxx 50
+^STOXX Stoxx Europe 600
+^IBEX IBEX 35, Spain
+FTSEMIB.MI FTSE MIB, Italy
+^AEX AEX, Netherlands
+^BFX BEL 20, Belgium
+^SSMI SMI, Switzerland
+^ATX ATX, Austria
+^OMX OMX Stockholm 30, Sweden
+^OMXC25 OMX Copenhagen 25, Denmark
+^OMXH25 OMX Helsinki 25, Finland
+OBX.OL OBX, Norway
+^ISEQ ISEQ, Ireland
+PSI20.LS PSI, Portugal
+XU100.IS BIST 100, Turkey
+^N225 Nikkei 225, Japan
+^HSI Hang Seng, Hong Kong
+^HSCE Hang Seng China Enterprises
+000001.SS Shanghai Composite, China
+399001.SZ Shenzhen Component, China
+^KS11 KOSPI, South Korea
+^KQ11 KOSDAQ, South Korea
+^TWII TAIEX, Taiwan
+^BSESN Sensex, India
+^NSEI Nifty 50, India
+^NSEBANK Nifty Bank, India
+^AXJO ASX 200, Australia
+^AORD All Ordinaries, Australia
+^NZ50 NZX 50, New Zealand
+^STI Straits Times, Singapore
+^KLSE KLCI, Malaysia
+^JKSE Jakarta Composite, Indonesia
+^BVSP Bovespa, Brazil
+^MXX IPC, Mexico
+^GSPTSE S&P/TSX Composite, Canada
+^TA125.TA TA-125, Israel
+^TNX US 10-year yield (times ten in some charts)
+^TYX US 30-year yield
+^FVX US 5-year yield
+^IRX US 3-month yield
+DX-Y.NYB US dollar against six currencies
+ES=F S&P 500 future
+NQ=F Nasdaq 100 future
+YM=F Dow Jones future
+RTY=F Russell 2000 future
+NKD=F Nikkei 225 future
+ZB=F US 30-year bond future
+ZN=F US 10-year note future
+ZF=F US 5-year note future
+ZT=F US 2-year note future
+GC=F Gold
+SI=F Silver
+HG=F Copper
+PL=F Platinum
+PA=F Palladium
+ALI=F Aluminum
+CL=F Oil, US (WTI crude)
+BZ=F Oil, world (Brent crude)
+NG=F Natural gas
+RB=F Gasoline
+HO=F Heating oil
+ZC=F Corn
+ZW=F Wheat
+KE=F Wheat, Kansas
+ZS=F Soybeans
+ZM=F Soybean meal
+ZL=F Soybean oil
+ZO=F Oats
+ZR=F Rice
+KC=F Coffee
+SB=F Sugar
+CC=F Cocoa
+CT=F Cotton
+OJ=F Orange juice
+LBR=F Lumber
+LE=F Cattle, live
+GF=F Cattle, feeder
+HE=F Hogs
+DC=F Milk
+BTC=F Bitcoin future
+ETH=F Ether future
+$USD US dollar
+$EUR Euro
+$GBP British pound
+$AUD Australian dollar
+$NZD New Zealand dollar
+$JPY Japanese yen
+$CHF Swiss franc
+$CAD Canadian dollar
+$CNY Chinese yuan
+$HKD Hong Kong dollar
+$SGD Singapore dollar
+$KRW South Korean won
+$TWD Taiwan dollar
+$INR Indian rupee
+$IDR Indonesian rupiah
+$THB Thai baht
+$MYR Malaysian ringgit
+$PHP Philippine peso
+$VND Vietnamese dong
+$PKR Pakistani rupee
+$BDT Bangladeshi taka
+$LKR Sri Lankan rupee
+$TRY Turkish lira
+$ILS Israeli shekel
+$SAR Saudi riyal
+$AED UAE dirham
+$QAR Qatari riyal
+$KWD Kuwaiti dinar
+$EGP Egyptian pound
+$ZAR South African rand
+$NGN Nigerian naira
+$KES Kenyan shilling
+$GHS Ghanaian cedi
+$MAD Moroccan dirham
+$XOF West African CFA franc
+$ETB Ethiopian birr
+$TZS Tanzanian shilling
+$UGX Ugandan shilling
+$RUB Russian ruble
+$UAH Ukrainian hryvnia
+$PLN Polish zloty
+$CZK Czech koruna
+$HUF Hungarian forint
+$RON Romanian leu
+$SEK Swedish krona
+$NOK Norwegian krone
+$DKK Danish krone
+$ISK Icelandic krona
+$BRL Brazilian real
+$MXN Mexican peso
+$ARS Argentine peso
+$CLP Chilean peso
+$COP Colombian peso
+$PEN Peruvian sol
+$UYU Uruguayan peso
+$DOP Dominican peso
+$CRC Costa Rican colon
+$JMD Jamaican dollar
+$KZT Kazakhstani tenge

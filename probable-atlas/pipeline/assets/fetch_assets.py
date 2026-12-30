@@ -54,7 +54,7 @@ miss = [iso(d) for d in spy if d >= CAL[0] and d not in set(c)][:8]; log('days i
 # ------------------------------------------------------------------ names
 KIND = [('w', r'\bwarrants?\b|\brights?\b|\bunits?\b(?! of| trust)'), ('p', r'preferred|depositary shares? .*(interest|series)|\bnotes? due|% .*(notes|debentures|bonds)|subordinated')]
 def clean(n):
-    n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return n.strip(' ,-')
+    n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return re.sub(r'(?<=(?:Inc\.|orp\.)) New$', '', n.strip(' ,-'))
 DIR = {}
 try:
     for l in get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt').decode('latin1').splitlines()[1:]:
@@ -65,10 +65,20 @@ except Exception as e: log('directory', e)
 log('listed in the directory', len(DIR))
 try: TK = json.load(open(big('US/company_tickers.json')))
 except Exception as e: TK = {}; log('tickers', e)
-tk = list(TK.values()) if isinstance(TK, dict) else TK; log('tickers', len(tk), str(tk[:1])[:300]); NM = {}
+tk = list(TK.values()) if isinstance(TK, dict) else TK
+try: hk = json.load(open(big('HK/company_tickers.json'))); hk = list(hk.values()) if isinstance(hk, dict) else hk; log('Hong Kong names', len(hk), str(hk[:1])[:300]); tk = tk + hk
+except Exception as e: log('Hong Kong names', e)
+NM, PLAIN, CURN = {}, {}, {}
+for l in open(os.path.join(HERE, 'names.txt'), encoding='utf-8'):
+    l = l.strip()
+    if l and l[0] != '#': a, b = l.split(' ', 1); (CURN if a[0] == '$' else PLAIN)[a.lstrip('$')] = b
+def plain(s, n, k):
+    if s in PLAIN: return PLAIN[s]
+    if k == 'x' and s.endswith('=X'): p = s[:-2]; a, b = (p[:3], p[3:]) if len(p) == 6 else ('USD', p); return f'{CURN.get(a, a)} in {re.sub("^(.)", lambda m: m[1], CURN.get(b, b))}{"s" if not CURN.get(b, b).endswith("s") and CURN.get(b) in ("US dollar", "Euro", "Swiss franc", "Australian dollar", "Canadian dollar", "New Zealand dollar") else ""}'
+    return re.sub(r' USD$', '', n) if k == 'c' else n
 for r in tk:
     if isinstance(r, dict):
-        s = r.get('symbol') or r.get('ticker') or ''; n = r.get('title') or r.get('name') or r.get('company_name') or ''
+        s = r.get('symbol') or r.get('ticker') or ''; n = r.get('title') or r.get('name') or r.get('company_name') or r.get('english_name') or ''
         if s and n: NM[s.replace('.', '-')] = n
 prof = {}
 for reg in ('US', 'HK'):
@@ -133,7 +143,12 @@ for l in open(os.path.join(HERE, 'world.txt'), encoding='utf-8'):
     if not l or l[0] == '#': continue
     if l[0] == '@': g = l[2:].split('|')
     else: W += [(s, g[0], g[1]) for s in l.split()]
-US = {a['s'] for a in A if a['cur'] == 'USD'}; W = [w for w in W if w[0] not in US]; W0, END, tick = {w[0] for w in W}, T0 + 60 * float(os.environ.get('WORLD_MINUTES', '35')), [0]; day = lambda x: x.toordinal() - 719163
+US = {a['s'] for a in A if a['cur'] == 'USD'}; W = [w for w in W if w[0] not in US]
+ETF = [s for s, v in DIR.items() if v[1] and s not in US]; FULL = dt.date.today().weekday() == 5 or PREV == '-' or os.environ.get('ALL_FUNDS') == '1'; BIGF = []
+try:
+    pj = json.load(open(os.path.join(PREV, 'index.json'))); hadf = [x for x, k in zip(pj['s'], pj['k']) if k == 'e']; FULL = FULL or len(hadf) < 2000; BIGF = [x for x in hadf if x in set(ETF)][:700]
+except Exception: FULL = True
+W += [(s, 'e', 'Funds') for s in (ETF if FULL else BIGF)]; REST = [] if FULL else [s for s in ETF if s not in set(BIGF)]; log('funds in the directory', len(ETF), 'asked today', len(ETF) if FULL else len(BIGF)); W0, END, tick = {w[0] for w in W}, T0 + 60 * float(os.environ.get('WORLD_MINUTES', '35')), [0]; day = lambda x: x.toordinal() - 719163
 import yfinance as yf
 def chart(w):
     """the whole history of one symbol from Yahoo Finance, through the same library the markets job uses"""
@@ -179,7 +194,10 @@ with cf.ThreadPoolExecutor(4) as ex:
             continue
         SER[s] = r['z'][:2]
         if s in have: have[s].update(p=r['p'], d=r['z'][3], tv=r['tv']); continue   # a big Hong Kong company: the same, with this week's prices
-        A.append(dict(s=s, n=clean(r['n']), k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=r['cur'], p=r['p'], d=r['z'][3], tv=r['tv'], dv=0, g=grp))
+        A.append(dict(s=s, n=clean(DIR[s][0]) if k == 'e' and s in DIR else plain(s, clean(r['n']), k), k='s' if k == 'w' else k, sec='', ind='', ct=SUF.get(suf, '') if k == 'w' else '', cur=r['cur'], p=r['p'], d=r['z'][3], tv=r['tv'], dv=0, g=grp))
+for s in REST:   # the smaller funds are read once a week; in between they keep Saturday's prices
+    i = OLD.get(s); q = old(s) if i is not None else None
+    if q and len(q[1]) > 25: kept += 1; SER[s] = q; A.append(dict(s=s, n=OJ['n'][i], k='e', sec='', ind='', ct='', cur='USD', p=OJ['p'][i], d=ordn(OJ['cal']['last']) - OJ['ld'][i], tv=1e5, dv=0, g='Funds'))
 log('kept from the last run', kept)
 try:   # the open dataset's Hong Kong file can be weeks old: add the days since, a hundred symbols at a time
     HK = [a for a in A if a['cur'] == 'HKD' and a['s'] not in W0 and CAL[-1] - a['d'] > 4]; n = 0
@@ -218,8 +236,12 @@ def stats(a):
     if q and a['k'] == 's' and q[1] and ordn(str(q[0])[:10]) > CAL[-1] - 270: o['pe'] = a['p'] / q[1] if q[1] > 0 else -1
     if a['k'] == 's' and sh.get(a['s']): o['mc'] = sh[a['s']] * a['p'] / 1e6
     return o
-for a in A: a['z'] = stats(a); a['usd'] = a['tv'] / FX.get(a['cur'], 1e9 if a['cur'] else 1)
-A.sort(key=lambda a: (-(a['z'].get('mc') or 0) * 0 - a['usd'])); log('figures done;', len(A), 'assets')
+order = {w[0]: i for i, w in enumerate(W)}
+for a in A:
+    a['z'] = stats(a); a['usd'] = a['tv'] / FX.get(a['cur'], 1e9 if a['cur'] else 1)
+    if a['k'] in 'ifx': a['usd'] = 2e10 / (1 + order.get(a['s'], 999) / 4) if a['k'] == 'i' else 4e9 / (1 + order.get(a['s'], 999) / 40)   # what an index or a currency "trades" is not comparable: big ones by the order of the list
+    if a['k'] == 's' and a['z'].get('mc'): a['usd'] = max(a['usd'], a['z']['mc'] * 1e6 / 400)
+A.sort(key=lambda a: -a['usd']); log('figures done;', len(A), 'assets')
 # ------------------------------------------------------------------ write
 for f in ('h', 'r', 'f'): os.makedirs(os.path.join(OUT, f), exist_ok=True)
 B = {}
@@ -265,7 +287,7 @@ try:
     log('companies with their own figures', nc, f"{size('f'):.1f} MB")
 except Exception as e: log('statements', type(e).__name__, e)
 # ------------------------------------------------------------------ is it right? a few against Yahoo's own adjusted prices
-for s in ('AAPL', 'T', 'KO', 'NVDA', 'TSLA', 'GE', 'SPY', 'BRK-B', 'XOM', 'F', 'QQQ', '0700.HK', '0005.HK'):
+for s in ('AAPL', 'T', 'KO', 'NVDA', 'TSLA', 'GE', 'SPY', 'BRK-B', 'XOM', 'F', 'QQQ', 'VTI', '0700.HK', '0005.HK'):
     if s not in SER: log('check', s, 'missing'); continue
     q = chart((s, 'w', ''))[1]
     if not q: continue

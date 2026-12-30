@@ -31,7 +31,7 @@ jobs:
         run: |
           git fetch -q --depth 1 origin atlas-data && git show FETCH_HEAD:markets.json > /tmp/markets.json
           mkdir -p out prev; git fetch -q --depth 1 origin asset-data && git archive FETCH_HEAD | tar -x -C prev || true
-          python probable-atlas/pipeline/assets/fetch_assets.py out prev /tmp/markets.json
+          WORLD_MINUTES=45 python probable-atlas/pipeline/assets/fetch_assets.py out prev /tmp/markets.json
           du -sh out; test "$(python -c "import json;print(len(json.load(open('out/index.json'))['s']))")" -gt 8000
       - name: Save to the asset-data branch
         run: |
