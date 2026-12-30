@@ -90,11 +90,30 @@ def get(u, tries=3):
         time.sleep(4 * (i + 1))
 
 
+AD = re.compile(r"(subscri|follow (us|the|our)|sign up|download|newsletter|watch (more|live|the full|cna|abc|cbs|nbc|fox)|for more|visit |shop |tickets|https?:|www\.|►|»|➡|➤|©|copyright|stay (up|connected|tuned)|check out|join (us|the)|like us|our (app|website)|get (the|your)|listen (to|on)|instagram|facebook|twitter|tiktok|patreon|sponsor|affiliate|terms of|chapters?:|\d{1,2}:\d\d)", re.I)
+def said(x):
+    """what a channel says about a clip, without the links and the advertising: read by the job that explains the clips (plain/plain.py)"""
+    out = []
+    for l in re.split(r'[\r\n]+', x or ''):
+        l = re.sub(r'https?://\S+|#\w+|[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]', '', l); l = re.sub(r'\s+', ' ', l).strip(' -–|•*')
+        if AD.search(l): l = ' '.join(s for s in re.split(r'(?<=[.!?])\s+', l) if not AD.search(s))
+        if len(l) > 24: out.append(l)
+        if sum(map(len, out)) > 420: break
+    return ' '.join(out)[:420]
+
+
+def texts(name, E, live, prev=PREV, out=OUT):
+    """keeps the descriptions of the clips that are on show"""
+    try: T = json.load(open(os.path.join(prev, name), encoding='utf-8'))
+    except Exception: T = {}
+    T.update({e['i']: e['x'] for e in E if e.get('x')}); json.dump({i: t for i, t in T.items() if i in live}, open(os.path.join(out, name), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+
+
 def feed(q):
     s, t = get('https://www.youtube.com/feeds/videos.xml?' + q); out = []
     for e in re.findall(r'<entry>(.*?)</entry>', t, re.S):
         g = lambda p: html.unescape(html.unescape((re.search(p, e, re.S) or [None, ''])[1]))
-        out.append(dict(i=g(r'<yt:videoId>(.*?)<'), t=re.sub(r'\s+', ' ', g(r'<title>(.*?)</title>')).strip(), d=g(r'<published>(.*?)<')[:16] + 'Z', s=int('/shorts/' in g(r'<link rel="alternate" href="(.*?)"')), x=g(r'<media:description>(.*?)</media:description>')[:240]))
+        out.append(dict(i=g(r'<yt:videoId>(.*?)<'), t=re.sub(r'\s+', ' ', g(r'<title>(.*?)</title>')).strip(), d=g(r'<published>(.*?)<')[:16] + 'Z', s=int('/shorts/' in g(r'<link rel="alternate" href="(.*?)"')), x=said(g(r'<media:description>(.*?)</media:description>'))))
     return s == 200, out
 
 
@@ -204,7 +223,7 @@ def main():
     bad = [i for i in lessons if chk.get(i, [200])[0] != 200]
     J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'slow': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if due else slow, 'ch': {**{k: [n, 'news'] for k, n, _ in NEWS}, **{k: [n, 'learn'] for k, n, _, _ in LEARN}}, 'm': M, 'home': home, 'bad': bad}
     json.dump({'slow': J['slow'], 'deep': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if far and not Y.off else prev.get('deep', ''), 'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
-    json.dump(J, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    json.dump(J, open(os.path.join(OUT, 'videos.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False); texts('videos-text.json', [e for _, _, E in got for e in E], live)
     json.dump({i: v for i, v in chk.items() if i in keep}, open(os.path.join(OUT, 'video-check.json'), 'w'), separators=(',', ':'))
     print(f"feeds {dict(ok)}; kept {len(pool)} videos, {sum(1 for x in pool.values() if x['m'])} in a module; lessons {len(lessons)}, not playable {bad}")
     for m, a in M.items(): print(f"{m:9s}{len(a['v'])} videos, {len(a['s'])} shorts |", '; '.join(f"{x[1][:60]} ({x[2]})" for x in a['v'][:4]), '| S:', '; '.join(f"{x[1][:50]} ({x[2]})" for x in a['s'][:3]))

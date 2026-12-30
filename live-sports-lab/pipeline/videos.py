@@ -147,7 +147,7 @@ def main():
     live = {x[0] for a in M.values() for L in a.values() for x in L}; keep = live | set(lessons) | set(pool); bad = [i for i in lessons if chk.get(i, [200])[0] != 200]
     J = {'at': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), 'ch': {k: [c['n'], 'news'] for k, c in C.items()}, 'm': M, 'home': home, 'yt': {m: [[c['n'], c['id']] for c in C.values() if c['x'] == 1 and c['sp'] == m] for m in SPORTS}, 'bad': bad}
     json.dump({'deep': NOW.isoformat(timespec='minutes').replace('+00:00', 'Z') if far and not V.Y.off else prev.get('deep', ''), 'all': [[x['i'], x['t'], x['c'], x['d'], x['s']] for x in pool.values()]}, open(os.path.join(OUT, 'videos-sports-all.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
-    json.dump(J, open(os.path.join(OUT, 'videos-sports.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    json.dump(J, open(os.path.join(OUT, 'videos-sports.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False); V.texts('videos-sports-text.json', [e for _, _, E in got for e in E], live, PREV, OUT)
     json.dump({i: v for i, v in chk.items() if i in keep}, open(os.path.join(OUT, 'video-check-sports.json'), 'w'), separators=(',', ':'))
     print(f"feeds {dict(ok)}; kept {len(pool)} videos, {sum(1 for x in pool.values() if x['m'])} about a sport; lessons {len(lessons)}, not playable {bad}")
     for m, a in M.items(): print(f"{m:11s}{len(a['v'])} videos {dict(Counter(x[6] for x in a['v']))} {dict(Counter(x[5] for x in a['v']))}, {len(a['s'])} shorts"); [print('   ', x[6], x[5] or '-', x[2], '|', x[1][:100]) for x in a['v'][:60:3]]

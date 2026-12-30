@@ -1,0 +1,76 @@
+# The news in plain words. A few times a day an open model on GitHub's own machine writes what happened and why it matters for every new
+# story and clip, in one or two simple sentences each (probable-atlas/pipeline/plain/plain.py says how, and what is checked). The texts are kept
+# on the single-commit branch "plain-data"; every deploy puts them next to the headlines. No outside service and no cost.
+name: News in plain words
+
+on:
+  schedule:
+    - cron: "34 1,4,7,10,12,14,16,18,20,22 * * *"
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: "Only try it: explain this many stories, print them in the log and save nothing"
+        type: string
+        default: ""
+      minutes:
+        description: "How long the model may write"
+        type: string
+        default: "50"
+      model:
+        description: "Another model to try (address of a GGUF file)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: news-plain-${{ inputs.trial != '' && 'trial' || 'run' }}
+  cancel-in-progress: false
+
+env:
+  MODEL: ${{ inputs.model || 'https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-IQ3_S.gguf' }}
+
+jobs:
+  write:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 110
+    outputs:
+      new: ${{ steps.save.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Bring the headlines and what is already explained
+        run: |
+          mkdir -p news old out
+          git fetch -q --depth=1 origin news-data && git archive FETCH_HEAD | tar -x -C news
+          git fetch -q --depth=1 origin plain-data && git archive FETCH_HEAD | tar -x -C old || true
+      - uses: actions/cache@v4
+        id: lc
+        with: { path: llama.cpp/build/bin, key: llama-arm-1 }
+      - if: steps.lc.outputs.cache-hit != 'true'
+        run: git clone -q --depth 1 https://github.com/ggml-org/llama.cpp lc && mkdir -p llama.cpp && cd lc && cmake -B ../llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16 -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF >/dev/null && cmake --build ../llama.cpp/build --config Release -j 4 --target llama-server >/dev/null
+      - run: curl -sSL --retry 5 -o model.gguf "$MODEL" && ls -la model.gguf
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers sentencepiece tiktoken protobuf
+      - name: Explain the new stories
+        env:
+          TRIAL: ${{ inputs.trial }}
+        run: python probable-atlas/pipeline/plain/plain.py news old out ${{ inputs.minutes || '50' }} || (tail -30 srv.log; exit 1)
+      - name: Save to plain-data branch
+        id: save
+        if: inputs.trial == ''
+        run: |
+          cd out && [ -s plain-atlas.json ] || exit 0; cmp -s plain-atlas.json ../old/plain-atlas.json && cmp -s plain-sports.json ../old/plain-sports.json && exit 0
+          git init -q -b plain-data; git config user.name Claude; git config user.email noreply@anthropic.com; git add -A; git commit -qm "News in plain words $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plain-data && echo "new=1" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: write
+    if: needs.write.outputs.new == '1'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-site.yml
