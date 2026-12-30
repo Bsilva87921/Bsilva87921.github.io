@@ -1,0 +1,113 @@
+# Listening test for the free narrator: open voice models read the same short explanation aloud on GitHub's machines, next to today's narrator.
+# The clips and their measures are kept on the branch voice-try. Nothing on the sites changes. To run it again, change pipeline/voice/lab/run.txt.
+# The jobs that run the model makers' code can only read this repository. The one job that writes to the branch runs none of that code.
+name: Voice test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['probable-atlas/pipeline/voice/lab/run.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-test
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: p
+        run: echo "list=$(grep -v '^#' probable-atlas/pipeline/voice/lab/run.txt | tr -s ' \n' '\n\n' | grep -xE '[a-z0-9]+' | jq -Rnc '[inputs]')" | tee -a "$GITHUB_OUTPUT"
+
+  talk:
+    needs: pick
+    name: ${{ matrix.engine }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    env: { ENGINE: '${{ matrix.engine }}' }
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        engine: ${{ fromJSON(needs.pick.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsndfile1 espeak-ng >/dev/null; pip install -q uv; ALONE=''
+          case "$ENGINE" in
+            today|qwen17) P='qwen-tts';;
+            kokoro) P='kokoro>=0.9.4 misaki[en]';;
+            chatterbox) P='chatterbox-tts';;
+            voxcpm) P='torch==2.8.0 torchaudio==2.8.0 transformers<5 einops inflect wetext pydantic tqdm librosa safetensors huggingface-hub regex pyyaml argbind'; ALONE='voxcpm==2.0.3';;
+            zonos) P='torch torchaudio transformers>=5 accelerate safetensors zyphra-textnorm';;
+            ming) P='torch==2.6.0 torchaudio==2.6.0 transformers==4.46.3 accelerate==1.3.0 x_transformers==2.9.2 diffusers==0.33.0 onnxruntime inflect einops packaging loguru tqdm huggingface_hub'; git clone -q --depth 1 https://github.com/inclusionAI/Ming-3.0-tts ming;;
+            kitten) P='torch==2.8.0 torchaudio==2.8.0 kittenml==0.9.9';;
+            phonon) P='ptts==0.10.2';;
+            supertonic) P='supertonic==1.3.1';;
+          esac
+          uv pip install --system -q --torch-backend cpu $P soundfile numpy; [ -z "$ALONE" ] || uv pip install --system -q --no-deps $ALONE
+          git fetch -q --depth=1 origin voice-data && git archive FETCH_HEAD narrator | tar -x
+      - name: Read aloud
+        run: |
+          sudo systemd-run --scope -q -p MemoryMax=14500M -p MemorySwapMax=4G --uid=$(id -u) --gid=$(id -g) env "PATH=$PATH" "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" "HOME=$HOME" OMP_NUM_THREADS=4 DNNL_DEFAULT_FPMATH_MODE=BF16 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false python probable-atlas/pipeline/voice/lab/talk.py "$ENGINE" 65
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'voices-${{ matrix.engine }}', path: clips, retention-days: 5, if-no-files-found: ignore }
+
+  judge:
+    needs: talk
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'voices-*', path: clips, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 >/dev/null; pip install -q uv
+          uv pip install --system -q --torch-backend cpu torch torchaudio librosa soundfile faster-whisper
+          uv pip install --system -q --torch-backend cpu "utmosv2 @ git+https://github.com/sarulab-speech/UTMOSv2.git" || echo 'the second measure could not be installed'
+      - name: Measure
+        run: python probable-atlas/pipeline/voice/lab/judge.py
+      - uses: actions/upload-artifact@v4
+        with: { name: scores, path: clips/scores.json, retention-days: 5 }
+
+  keep:
+    needs: [talk, judge]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'voices-*', path: new, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: scores, path: scores }
+      - name: Keep the clips on the branch voice-try
+        run: |
+          ls new/*.wav >/dev/null 2>&1 || { echo 'no clips'; exit 0; }
+          (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null; git config --global user.name Claude; git config --global user.email noreply@anthropic.com
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; mkdir -p out; if git clone -q --depth 1 --branch voice-try "$U" old 2>/dev/null; then rm -rf old/.git; cp -r old/. out/; fi
+          # voices tried again replace their old clips; every clip is brought to the same loudness, so that a louder one does not sound better
+          node -e "const fs=require('fs'),rd=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return[]}};let N=rd('scores/scores.json');if(!N.length)N=[].concat(...fs.readdirSync('new').filter(f=>f.endsWith('.json')).map(f=>rd('new/'+f)));const E=new Set(N.map(r=>r.engine)),O=rd('out/scores.json');for(const r of O)if(E.has(r.engine))fs.rmSync('out/'+r.name+'.m4a',{force:true});fs.writeFileSync('out/scores.json',JSON.stringify([...O.filter(r=>!E.has(r.engine)),...N],null,1));console.log(N.length,'new clips')"
+          for f in new/*.wav; do ffmpeg -v error -y -i "$f" -af 'highpass=f=50,loudnorm=I=-17:TP=-1.5:LRA=11' -ac 1 -ar 44100 -c:a aac -b:a 96k -movflags +faststart "out/$(basename "$f" .wav).m4a"; done
+          cd out && git init -q -b voice-try && git add -A && git commit -qm "Voice test: clips and measures" && git push -q -f "$U" voice-try && du -sh --exclude=.git . && ls | wc -l

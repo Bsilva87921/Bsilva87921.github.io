@@ -1,0 +1,2 @@
+# The voices to try in the listening test (talk.py says what each one is). Change the line below to run the test again, for all of them or only some.
+today kokoro chatterbox qwen17 voxcpm zonos ming kitten phonon supertonic
