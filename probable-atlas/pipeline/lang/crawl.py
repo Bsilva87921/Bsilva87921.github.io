@@ -5,7 +5,7 @@ sentences with where they were seen, and next to it (narr-<out.json>) the lines 
 glossary) are added from the files.
 
   crawl.py <address of the site root> <atlas|sports> <out.json> [page ...]"""
-import asyncio, json, os, sys
+import asyncio, json, os, re, sys
 from playwright.async_api import async_playwright
 BASE, APP, OUT = sys.argv[1].rstrip('/'), sys.argv[2], sys.argv[3]; ONLY = sys.argv[4:]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
@@ -22,6 +22,8 @@ DEEP = dict(lab='async()=>{' + Z + '''const go=async t=>{SUITE.opts.onTab(t);awa
 await go('board');for(let i=0;i<8;i++){const g=[...document.querySelectorAll('#view-board .card')][i*3];if(!g)break;LANG.at('lab, one game');g.click();await z(1800);document.querySelectorAll('#spDrawer details').forEach(d=>{d.open=true});for(const q of [...document.querySelectorAll('#spDrawer [role=tab],#spDrawer .seg button')].slice(0,14)){q.click();await z(420)}const x=document.querySelector('#spDrawer [data-close]');if(x)x.click();await z(300)}return 1}''',
   hub='async()=>{' + Z + '''if(typeof SHUB==='undefined')return 0;for(const l of ['nfl','epl','mlb','nba','nhl','pga','atp','wta','ufc','ucl','ncaaf','mls','wnba']){if(late(27))break;ATL.setv('lg',l);await z(1300);for(const b of [...document.querySelectorAll('#tabs button:not([hidden])')].map(b=>b.dataset.tab)){LANG.at('hub, '+b);ATL.go(b);await z(550);for(const a of document.querySelectorAll('#main [data-act^="all:"],#main [data-act^="wall:"],#main [data-act^="call:"],#main [data-act^="nall:"]'))a.click();await z(500);document.querySelectorAll('#main details').forEach(d=>{d.open=true});for(const g of [...document.querySelectorAll('#main .seg button')].slice(0,9)){g.click();await z(260)}}}return 1}''')
 FEEDS = ('https://site.web.api.espn.com/', 'https://site.api.espn.com/', 'https://sports.core.api.espn.com/') if APP == 'sports' and os.environ.get('GITHUB_ACTIONS') else ()   # the same public feeds the page itself reads; only on GitHub's machines
+
+KNOWN = set()   # names of teams and people the pages know
 
 
 async def visit(b, k, path, R, N, phone=False):
@@ -60,6 +62,7 @@ async def visit(b, k, path, R, N, phone=False):
     for q in [] if phone else Q + ['Explain this page', 'What is inflation?']: await js("q=>CH.send&&CH.send(q)", q, 1100)
     if k == 'home' and not phone: await at('films'); print('  films', await js(FILMS, None, 500))
     for key, (w, c) in await pg.evaluate('LANG.seen()'): R.setdefault(key, [w, c, set()])[2].add(k)
+    KNOWN.update(await pg.evaluate('LANG.known()'))
     for kind, line in await pg.evaluate('window.VOICE?VOICE.lines():[]'): N.setdefault(line, kind)
     print(k, len(tabs), 'sections', len(R), 'sentences so far', err[:3], flush=True); await cx.close()
 
@@ -76,5 +79,8 @@ async def main():
                     break
                 except Exception as e: print(k, 'again:', repr(e)[:200], flush=True)
         await b.close()
+    # a family name on its own (the label of a dot in a chart) needs no translation, unless it is also a word of the site
+    last = {n.split(' ', 1)[1] for n in KNOWN if ' ' in n} | {n.split(' ')[-1] for n in KNOWN if ' ' in n}; words = {w for k in R for w in re.findall(r"[a-z][a-z'’-]+", re.sub(r'\{[a-z]\d+\}|<[^>]*>', ' ', k))}
+    gone = [k for k in R if k in last and k.lower() not in words]; [R.pop(k) for k in gone]; print(len(KNOWN), 'names known,', len(gone), 'family names left out')
     out = {k: [w, c, sorted(s)] for k, (w, c, s) in R.items()}; json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=0); json.dump([[k, s] for s, k in N.items() if len(s) > 3], open(os.path.join(os.path.dirname(OUT), 'narr-' + os.path.basename(OUT)), 'w'), ensure_ascii=False, indent=0); print(len(N), 'lines for the narrator,', len(out), 'sentences,', sum(map(len, out)), 'letters')
 asyncio.run(main())
