@@ -148,8 +148,15 @@
 "y": 2014
 },
 "Capital in the Twenty-First Century": {
+"by": [],
+"isbn": [
+"9780674430006"
+],
+"key": "/works/OL16814568W",
 "kind": "book",
-"ok": 0
+"ok": 1,
+"title": "Capital in the Twenty-First Century",
+"y": 2014
 },
 "Chip War": {
 "access": "no_ebook",
@@ -806,7 +813,7 @@
 "kind": "web",
 "ok": 1,
 "s": 200,
-"title": "AI Index | Stanford HAI",
+"title": "",
 "url": "https://hai.stanford.edu/ai-index"
 },
 "The Art of Statistics": {
@@ -1018,8 +1025,15 @@
 "y": 2007
 },
 "The Omnivore's Dilemma": {
+"by": [],
+"isbn": [
+"9781594200823"
+],
+"key": "/works/OL3296483W",
 "kind": "book",
-"ok": 0
+"ok": 1,
+"title": "The Omnivore's Dilemma",
+"y": 2006
 },
 "The Precipice": {
 "access": "no_ebook",

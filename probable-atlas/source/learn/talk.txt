@@ -1,0 +1,157 @@
+# What the narrator says in each explainer film, the way a person explains it to a friend. "@ Word", then the opening and one line for each of
+# the three drawings. The captions on the screen stay short and exact; this is the spoken side. Numbers must agree with the drawing.
+@ Inflation
+Ever feel like your money doesn't go as far as it used to? That's inflation.
+It's when almost everything gets pricier at once. Not just eggs. Eggs, rent, haircuts, gas, all creeping up together.
+Say it's three percent a year. Doesn't sound like much, right? But give it ten years, and your hundred-dollar grocery trip costs a hundred and thirty-four.
+Flip it around: a hundred-dollar bill you hide under the mattress buys only about seventy-four dollars' worth of stuff ten years from now.
+@ Gross domestic product (GDP)
+You hear about GDP on the news all the time. So what is it, really?
+Think of a country as one giant shop. GDP is everything it rang up in a year. Every haircut, every car, every cup of coffee.
+In America, about two thirds of that is just people like you and me buying things. Businesses and the government make up most of the rest.
+And things made abroad don't count. Buy a phone built in another country, and that part goes on their till, not ours.
+@ Yield curve
+This one sounds scary. It isn't. It's just a picture of what borrowing costs.
+Lend the government money for three months, and it pays you a little interest. Lend it for thirty years, and it pays you something else. Line those up, and that's the curve.
+Usually it goes up. Makes sense: if I'm giving you my money for thirty years, I want more for the wait.
+Now and then it flips, and short loans pay more than long ones. It's an odd sign, and it showed up before most American recessions since the sixties.
+@ Supply and demand
+Who decides what a thing costs? Nobody, really. It's a tug of war.
+When lemonade is cheap, everybody wants some. When it's expensive, everybody wants to sell some.
+Somewhere in the middle, buyers and sellers shake hands. That spot is the price.
+Then a heat wave hits. Suddenly the whole street wants lemonade, and the handshake moves up. Same lemons, higher price.
+@ Compounding
+Here's the closest thing to magic in money, and it's just patience.
+You put money away, and it earns a little. Next year, the little bit you earned starts earning too. Money making money, making money.
+Take a thousand dollars at seven percent. If you spend the gains every year, forty years later you've made it to thirty-eight hundred. Not bad.
+But if you never touch the gains? Almost fifteen thousand. Same thousand, same forty years. And most of it shows up right at the end.
+@ Recession
+What's a recession? Picture the whole economy catching a bad cold.
+Most years it grows a bit. A few more jobs, a few more sales.
+In a recession, that goes backward for months. People buy less, so shops earn less, so they hire less. And round it goes.
+The good news: it passes. Since nineteen forty-five, they've lasted about ten months in America. The good years in between last much longer.
+@ Diversification
+Your grandmother was right: don't put all your eggs in one basket.
+Buy just one company, and you're riding a roller coaster with no seat belt. One bad headline, and down you go.
+Buy a whole bunch of different ones, and when some drop, others climb. The bumps start to cancel out.
+You can still have a bad year. But your savings no longer hang on one single company. That's all diversification means.
+@ Volatility
+Volatility is a fancy word for a bumpy ride.
+It doesn't tell you if a price goes up or down. Only how much it jerks around on the way.
+Look at these two. Same start, same finish. But one is a quiet Sunday drive, and the other one spills your coffee.
+And the bumpier the road, the harder it is to know where you'll end up. Could be great. Could be awful.
+@ Drawdown
+If you've ever checked your savings and felt sick, you've met a drawdown.
+It's how far you've fallen from your best moment. From the top of the hill to the bottom of the ditch.
+And here's the cruel part. Lose half, and you don't need to gain half back. You need to double what's left.
+So before you buy anything, don't just ask how much it makes in a good year. Ask how deep the ditch has been.
+@ Bond yield
+Why do bonds lose value when interest rates go up? Let's make it simple.
+You lend a thousand dollars for ten years, and you get forty a year. Four percent. You're happy.
+Next month, the new ones pay sixty a year. So who's going to buy yours for a thousand? Nobody.
+Unless you knock the price down, to around eight hundred and fifty. It's a seesaw: rates go up, old bonds go down.
+@ Greenhouse effect
+Ever get into a car that's been sitting in the sun? Then you already get this one.
+Sunlight comes in through the air and warms the ground. Easy.
+The ground wants to send that heat back out. But certain gases catch some of it and toss it back down, like a blanket.
+We need that blanket. Without it, we'd be about sixty degrees Fahrenheit colder. But make it thicker, and it keeps getting warmer.
+@ El Niño
+El Niño. Everybody blames it for the weather. Here's what's going on.
+Out in the Pacific, steady winds usually push the warm water over to one side, toward Asia. Like blowing on a bowl of soup.
+Some years, the wind gets lazy, and all that warm water sloshes back toward South America.
+And rain follows warm water. So Peru floods, Indonesia and Australia dry out, and the whole world runs a little hotter.
+@ Yield gap
+Two farms, same size, same corn. One grows several times more. Why?
+Take a field about the size of two football fields. In much of Africa south of the Sahara, it gives around two tons of corn.
+Give that farmer good seed, fertilizer and enough water, and the very same field could give several times that.
+That missing corn is the yield gap. Close it, and you feed a lot more people without cutting down a single tree.
+@ Integrated Food Security Phase Classification
+How do you measure something as awful as hunger? Experts use five steps.
+Step one: people have enough. Step five: famine. The higher the step, the worse it is.
+At step three, parents start skipping meals so the kids can eat, or they sell the family's goat. That's when help can't wait.
+Step five is famine. At least one home in five has almost nothing left, and people are dying. That word is never used lightly.
+@ Gini index
+How do you put one number on rich and poor? Somebody found a neat trick.
+Put everybody in a line, poorest first, richest last. Then walk down the line and keep adding up what they earn.
+If everyone earned the same, you'd get a perfectly straight line. In real life, it sags, like a hammock.
+The deeper the hammock, the bigger the gap. Zero means we all earn the same. A hundred means one person has it all.
+@ Median
+This trick fools people every single day. Don't let it fool you.
+Nine people sit in a diner. They each earn around fifty thousand. So the average is fifty thousand. Fair enough.
+Then a guy who earns five million walks in for a coffee.
+Suddenly the average is over half a million, and nobody got a raise! The person in the middle still earns the same. That's the median, and it's usually the honest one.
+@ Learning curve
+Why do new gadgets start out crazy expensive and end up cheap?
+Same reason your tenth pancake beats your first. The more you make, the better you get at it.
+Solar panels are the champion. Every time the world doubled the number it had ever made, the price dropped by about a fifth.
+Do that ten times, and ninety percent of the price is gone. Hardly anything else gets cheaper that reliably.
+@ Logistic growth
+When something takes off, people think it'll never stop. It always does.
+A new thing starts slow, then everybody's cousin gets one. It doubles, and doubles again.
+But there are only so many kitchens to put a fridge in.
+So the curve bends. Slow, then fast, then flat, like a stretched-out letter S. Cars did it. Phones did it. The internet did it.
+@ Neural network
+How does a computer learn? A lot like a kid does: by getting it wrong, a lot.
+Numbers go in one side and get passed along, layer by layer, like a rumor going around a school.
+Every link decides how much to listen to the last one. Some voices get turned up, some get turned down.
+It guesses, it's wrong, it turns the knobs a tiny bit, and tries again. Billions of knobs, over and over, until it gets it right.
+@ Internally displaced person
+When people run from a war, where do they go? Probably not where you think.
+Picture ten of them. Real people, with bags and kids and a door they may never open again.
+Six of the ten never leave their own country. They end up in the next town, or with a relative.
+The other four cross a border. And most of those stop right next door, hoping to go home soon.
+@ Gerrymandering
+Can you win an election with a pencil? Watch this.
+Fifty voters. Thirty like blue, twenty like amber. And there are five seats to win.
+Draw the lines this way, and blue takes every one of them. All five.
+Same people, same votes. Draw them like this, and amber wins three out of five, with fewer votes. That's gerrymandering. The map did the winning.
+@ Herd immunity
+How can a vaccine protect somebody who never got one?
+One sick person walks into a crowd where hardly anybody's protected. It hops from person to person to person.
+Now protect most of that crowd. The bug jumps, and lands on somebody it can't use. Dead end.
+So the baby who's too young for the shot is safer too. For measles, about ninety-five people in a hundred need to be protected.
+@ Reproduction number
+Remember hearing about R during the pandemic? It's one simple question.
+If I'm sick, how many people do I pass it on to? That's it. That's R.
+If it's two, I give it to two, they give it to four, then eight. Ten rounds later, that's over a thousand people.
+Get it below one, and every round is smaller than the last, until it just runs out of people. That's the whole game.
+@ Base rate
+Your test comes back positive, and it's right ninety-five percent of the time. Should you panic? Hold on.
+Take a thousand people. Only ten of them are really sick.
+The test finds nearly all ten. But it also gets it wrong for about fifty healthy people.
+So that's sixty scared people, and only ten are sick. When something's rare, most alarms are false ones. That's why doctors test twice.
+@ Normal distribution
+That hump you see in every statistics book? It's just luck, piling up.
+Take lots of little coin flips and add them up. Most of the time you land near the middle. Way out at the edges? Hardly ever.
+About two out of three land close to the average. Ninety-five in a hundred land within two steps of it.
+People's heights work like that. The stock market doesn't. Its crazy days come far more often than this hump says they should.
+@ Correlation
+Two things go up together. Does one cause the other? Careful.
+Every dot is a country. When the dots are all over the place, knowing one number tells you nothing about the other.
+When they line up like this, it does. The tighter the line, the stronger the link.
+But a link isn't a reason. On days when more ice cream is sold, more people drown. Ice cream isn't dangerous. It's just summer.
+@ Percentile
+Percentile. You may remember it from the baby's doctor.
+Imagine a hundred readings standing in a row, smallest to biggest.
+If today's is at the eighty-fourth spot, it beats eighty-four of them. That's all it means.
+So near fifty is an ordinary day. Near zero or near a hundred? That's rare. Pay attention.
+@ Moving average
+Some numbers jump around like a toddler on sugar. Here's how you calm them down.
+Day by day, it's up, it's down, it's up again, and you can't tell where it's going.
+So instead of one day, take the average of the days around it. Then move along one, and do it again.
+The wiggles vanish, and you see the direction. The only catch: it notices a turn a little late.
+@ Logarithmic scale
+Here's a chart trick that hides, or reveals, almost anything.
+On a normal chart, things that keep doubling look flat forever, and then, boom, they explode.
+On this other kind, every step up means ten times more. One, ten, a hundred, a thousand.
+And look: steady growth turns into a straight line. The steeper it is, the faster it's growing. No more fake explosions.
+@ Prediction interval
+When somebody gives you one exact number for the future, smile and nod.
+That number's only their middle guess. Nobody knows the exact one.
+What you want is the shaded part around it. That's where things will probably land. And the further out you look, the wider it gets.
+If it says eighty percent, it should be wrong one time in five. If it's never wrong, somebody's cheating.
+@ Contango
+Contango. Sounds like a dance. It's about oil.
+You can buy oil right now, or you can agree today on a price for oil that shows up months from now.
+If later costs more, that's contango. There's plenty of oil around, so nobody's rushing.
+If right now costs more, that's backwardation. People want it today, because there isn't enough to go around.

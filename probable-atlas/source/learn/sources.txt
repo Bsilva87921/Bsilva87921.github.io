@@ -71,7 +71,7 @@ The twelve subject pictures and Mercator||Modeled and rendered for this site in 
 NASA Earth Observatory|https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps|The Earth at night, by Joshua Stevens, with data from Miguel Román, NASA GSFC|Public domain
 Suzi Kim, Unsplash|https://unsplash.com/photos/qBhhrtIQk5E|Manhattan at dusk|Unsplash License
 Charts, maps, films and icons||Drawn by the site's own code|Made for the Atlas
-@ Voice and languages|The narrator is a computer voice. The translations are made by a computer too and checked by rules, so they can be wrong.
+@ Voice and languages|The voices are made by computer. The translations are made by a computer too and checked by rules, so they can be wrong.
 Qwen3-TTS, Alibaba|https://github.com/QwenLM/Qwen3-TTS|The narrator in ten languages|Apache 2.0
 Kokoro, hexgrad|https://huggingface.co/hexgrad/Kokoro-82M|The narrator in Hindi|Apache 2.0
 Chatterbox, Resemble AI|https://github.com/resemble-ai/chatterbox|The narrator in Arabic|MIT

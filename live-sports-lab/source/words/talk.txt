@@ -1,0 +1,146 @@
+# What the narrator says in each sports explainer. Same layout as probable-atlas/source/learn/talk.txt.
+@ First down
+Downs. The one word that makes football click. Ready?
+Your team gets the ball, and four tries to move it ten yards. That's about two parked cars, end to end.
+Three yards. Then two. Then six. That's eleven, so you made it. Brand new four tries. Keep going.
+But if you've used three and you're still short, you usually kick it away. Better to hand it over way down there than right here.
+@ Fourth down
+Last try. The whole stadium's holding its breath. What do you do?
+You've got three choices, and not a lot of time to pick one.
+Close to the posts? Kick it through for three points. Far away? Boot it down the field, and make the other team start from way back there.
+Or be brave and go for it. If you only need a yard or two, that's often the smart play. Coaches do it way more than they used to.
+@ Point spread
+Seven-point favorite. What does that even mean?
+People think team A is better by about a touchdown. So the question isn't, will they win? It's, will they win by more than seven?
+They win by three. Great, they won! But against the spread, they fell short.
+Think of it as the line where half the people say more, and half say less. It was never meant to guess the exact score.
+@ Three-pointer
+Why does everybody in the NBA shoot from so far away? It's just math. Easy math.
+Shoot from behind that big arc, and it's worth three. Step inside it, and it's worth two.
+Make thirty-six out of a hundred threes, and you've got a hundred and eight points. From closer in, you'd have to make fifty-four to match that.
+So players either go right to the rim, or way out there. The shots in the middle? They've almost disappeared.
+@ Pace
+Both teams scored a hundred and ten. So they're equally good, right? Not so fast.
+One of them had the ball ninety-five times. The other had it a hundred and ten times. That's fifteen extra chances.
+So make it fair. Give them both a hundred turns. Now it's a hundred and sixteen against a hundred.
+That's why you'll see points per hundred everywhere in here. Playing fast isn't the same as playing well.
+@ Pick and roll
+Basketball's oldest trick, and nobody's ever really stopped it.
+You've got the ball, and somebody's in your face. So your big friend comes over and just stands in his way. That's the pick.
+You run past. And your friend turns and runs to the basket. That's the roll.
+Now two defenders have three problems. You shoot, you pass to him, or you throw it outside. Pick your poison.
+@ Strike zone
+Balls and strikes. It sounds backward, but it's easy.
+Picture a window over the plate, from the knees up to the chest. Throw it through the window, and it's a strike. Miss the window, and it's a ball, as long as the batter leaves it alone.
+But if he swings and misses, it's a strike, wherever it was. His own fault.
+Three strikes, and he sits down. Four balls, and he gets a free walk to first base.
+@ On-base percentage (OBP)
+Here's the number that changed baseball. And it's about doing nothing.
+Ten times at bat. Three hits, one walk, six outs.
+The old number, batting average, acts like the walk never happened. Three out of nine. Three thirty-three.
+But the walk put him on base! Count it, and it's four out of ten. Four hundred. Teams that noticed this got good players cheap.
+@ Offside (hockey)
+Why did the whistle just blow? Probably this.
+See the blue line? Think of it as a front door. The puck has to go in first.
+If a player gets in ahead of the puck, that's rude. Whistle. Offside.
+But once the puck's through, come on in, everybody. That's why they sometimes hover at the door and wait.
+@ Power play
+A power play is hockey's version of the time-out chair.
+Normally it's five against five, plus a goalie on each side.
+Trip somebody, and you go sit in a box for two minutes. Your friends have to manage without you.
+So it's five against four. Loads of room, loads of shots. And still, only about one in five ends in a goal.
+@ Offside
+Offside. People have been arguing about it in pubs forever. Let's settle it.
+Freeze the picture the second the ball is kicked. Now look for the second-to-last defender. The goalie's usually the very last.
+If the striker's closer to the goal than that defender, and in front of the ball, that's a head start. Offside.
+Level is fine. And running past after the kick is fine. It's only about that one frozen moment.
+@ Expected goals (xG)
+Your team lost one-nil, and you swear they were better. This number can back you up.
+Not every shot's the same. A penalty goes in nearly eight times out of ten. A hit-and-hope from way out there? About three in a hundred.
+So give every shot its odds, then add them all up. That's expected goals.
+One point six against a half. They should have won. They didn't. That's soccer. But over a whole season, it usually evens out.
+@ Relegation
+Imagine if the worst team in the NFL got kicked out of the NFL. In soccer, that's real.
+The leagues sit on top of each other, like floors in a building.
+When the season ends, the bottom teams get sent downstairs. In England, it's three of them.
+And the best from downstairs move up. So even the teams at the bottom are fighting for their lives until the last day.
+@ Game (tennis)
+Fifteen, thirty, forty. Who came up with that? Never mind. Here's how it works.
+Win a point, you're on fifteen. Another, thirty. Another, forty. One more, and the game's yours.
+If you're both on forty, it's called deuce. Now you've got to win two in a row. And yes, that can take a while.
+Win six games, by two, and you've got a set. Win two sets, and most of the time, that's the match. Go shake hands.
+@ Break of serve
+If you only watch for one thing in tennis, watch for this.
+Serving's a huge advantage. On the men's tour, they win about four out of five games when they serve.
+So when the other player wins one of those games, it's a big deal. That's a break.
+And if nobody breaks back, that one game decides the whole set. Six-four. Done.
+@ Par
+Golf's the game where you want the smallest number. Here's the code.
+Every hole has a par. That's how many shots a really good player should need. Three, four or five.
+One better is a birdie. Two better, an eagle. One worse, a bogey. And yes, somebody clearly loved birds.
+So at the end of the day, four under beats one under. Lowest score wins.
+@ The cut
+Golf has its own version of getting voted off the island.
+On Thursday, more than a hundred players tee off, all dreaming about Sunday.
+Friday night, a line gets drawn. At most big American tournaments, the best sixty-five and ties get to stay.
+Everybody else packs up and goes home. So that little putt on Friday afternoon? It might be the most nervous one all week.
+@ Strokes gained
+How do you tell if a golfer is good at putting, or just lucky? Like this.
+From eight feet away, the pros need one and a half putts on average. Sometimes one, sometimes two.
+So if you sink it in one, you just beat them by half a shot. Take two, and you lost half a shot.
+Do that for every shot, all day long, and you can see exactly where somebody's winning. Or where it's all going wrong.
+@ Ten-point must system
+The fight's over, nobody got knocked out, and now three people with pencils decide. How?
+They score each round on its own. The better fighter gets ten. The other one gets nine, or less if it was ugly.
+Three rounds, add it up. Twenty-nine to twenty-eight just means you won two rounds and lost one.
+Then it's a vote. Two out of three judges is enough. If they don't agree, you'll hear the words split decision, and then a lot of booing.
+@ Win probability
+Seventy percent to win. So they're going to win, right? Well... not quite.
+Imagine playing tonight's game a hundred times. This team wins about seventy of them.
+But that leaves thirty where they lose. And tonight might be one of those.
+So don't judge it on one game. Take all the seventy percent calls together. If about seven in ten came true, it's a good forecast.
+@ Elo rating
+This one came from chess, and it might be the neatest idea in sports.
+Everybody carries a number. If I'm a hundred points better than you, I should win about sixty-four times in a hundred.
+When we play, the winner takes points from the loser. Beat somebody you should beat, you get a few. Pull off an upset, you get a pile.
+Keep playing, and everybody drifts to where they belong.
+@ Regression to the mean
+Every April, somebody's having the season of his life. By August... not so much.
+After two weeks, a few players look like superheroes.
+Some of that is talent. And some of it's just luck, balls bouncing the right way. Talent sticks around. Luck doesn't.
+So by the end, most of them slide back toward normal. Nobody broke them. That's just how luck works.
+@ Home edge
+Does home field really matter? Yep. Just less than you'd think.
+In the big American leagues, the home team wins about fifty-four games out of a hundred. Better than a coin flip, but not by much.
+No long flight. Your own bed. Your own crowd yelling. And referees, who are human, and hear that crowd too.
+So in here, the home team starts with a tiny head start. After that, the better team usually decides the rest.
+@ Moneyline
+Minus one-fifty. Plus two hundred. Looks like a secret code. Let's crack it.
+Minus means favorite. Minus one-fifty: you'd have to risk a hundred and fifty to win a hundred.
+Plus means underdog. Plus two hundred: risk a hundred, and you'd win two hundred.
+And hiding in there is a chance. Sixty percent for the first one, about a third for the other. That chance is the part we care about here.
+@ Pythagorean expectation
+Ten wins, six losses. Good team? Let's look a little closer.
+They won ten games, each by a single point. Phew. And they lost six, each one by twenty. Ouch.
+Add that up, and they're a hundred and ten points behind. That's not a good team. That's a lucky one.
+So we ask: how many games should they have won with those points? About six. The other four were luck, and luck runs out.
+@ Simulation
+How can a computer know who's making the playoffs? It doesn't. It plays pretend.
+It plays out the rest of the season. Every game's a coin toss, but a bent coin, because some teams are better.
+Then it goes back to today and plays the whole thing again. And again. Thousands of times.
+If a team got in eight thousand two hundred times out of ten thousand, that's an eighty-two percent chance. No crystal ball needed.
+@ Brownian-motion model
+Up six. Can you relax yet? Depends on the clock.
+A lead wanders. Up two, down one, up five. Like a dog on a long leash.
+The more time's left, the further it can wander. Up six at halftime of an NBA game? You'll win about three times out of four.
+Up six with two minutes left? Now the leash is short. That's about ninety-nine out of a hundred. Okay, now you can relax. A little.
+@ Sample size
+Five and oh! They're unstoppable! Or... are they?
+Take a perfectly average team. By pure luck, it'll win its first five games about once in thirty-two tries.
+And in a league with thirty-two teams, that means almost every year, somebody average looks amazing.
+Twenty games tell you a lot more than five. So give it a few weeks before you buy the T-shirt.
+@ Calibration
+Anybody can make predictions. Here's how you catch the fakers.
+Take every game they called sixty percent. Did that team win about sixty times out of a hundred?
+Now do it for seventy, eighty, ninety. If the dots sit on the line, they're telling you the truth.
+We do this to ourselves, every day, out in the open. It's under How it works. Go check on us.

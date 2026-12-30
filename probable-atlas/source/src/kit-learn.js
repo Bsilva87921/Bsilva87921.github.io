@@ -17,7 +17,7 @@ const LEARN = (() => {
   /* ================= loading ================= */
   function load() {
     return gp || (gp = Promise.all([get('glossary.json'), window.LANG ? LANG.more('gloss') : null]).then(([j]) => {
-      const t = j.t.map((r, i) => ({ i, n: r[0], m: r[1], g: r[2], a: r[3].map(x => x.replace(/^\*/, '')), d: r[4], w: r[5], r: r[6] })), by = new Map(), F = new Map();
+      const t = j.t.map((r, i) => ({ i, n: r[0], m: r[1], g: r[2], a: r[3].map(x => x.replace(/^\*/, '')), d: r[4], w: r[5], r: r[6], wp: r[7] || '' })), by = new Map(), F = new Map();
       t.forEach(x => { [x.n, x.n.replace(/\s*\(.*?\)/, '')].concat(x.a).forEach(w => { const k = norm(w); if (k && !by.has(k)) by.set(k, x.i); }); });
       j.k.forEach(([w, i, own, ac]) => { const f = first(w); if (!F.has(f)) F.set(f, []); F.get(f).push({ w, i, own, ac, l: w.length }); }); F.forEach(L => L.sort((a, b) => b.l - a.l));
       if (window.LANG && LANG.on) await0(t);
@@ -89,6 +89,7 @@ const LEARN = (() => {
       <div class="gl-h"><h3>${esc(t.n)}</h3><a class="gl-m" href="${esc(SUITE.url('learn', { at: 'term-' + i }))}"${SUITE.ext()}>${SUITE.icon(modOf(t.m))}${esc(NAMES[t.m] || SUITE.get(t.m).name)}</a></div>
       <p class="gl-p">${esc(t.d)}</p>${t.w ? `<p class="gl-w">${esc(t.w)}</p>` : ''}<button type="button" class="pl-l gl-s" data-glsay="${i}">${SUITE.ui('sound')}<span>Listen</span></button>${liveRow(i)}
       ${L.length || f ? `<div class="gl-l"><h4>Watch</h4>${f ? `<button type="button" class="vd-r" data-gla="film" data-i="${i}"><span class="vd-t film" style="${SUITE.vars(modOf(t.m))}">${SUITE.pic(modOf(t.m), { sizes: '130px' })}${SUITE.ui('play')}</span><span class="vd-x"><b>${esc(t.n)} in half a minute</b><small>${esc(SUITE.CF.explainer || 'Atlas explainer')}</small></span></button>` : ''}${window.VID ? L.map(x => VID.row(x)).join('') : ''}</div>` : ''}
+      ${t.wp ? `<div class="gl-rd"><h4>Read more</h4><button type="button" class="gl-wk" data-wiki="${esc(t.wp)}" data-n="${esc(t.n.replace(/ \(.*\)/, ''))}">${SUITE.ui('book')}<span><b translate="no">${esc(t.wp)}</b><small>The Wikipedia article, right here</small></span></button></div>` : ''}
       ${t.r.length ? `<div class="gl-rl"><h4>Related</h4><div class="gl-cs">${t.r.map(chip).join('')}</div></div>` : ''}
       <div class="gl-f"><button type="button" class="ag-btn sm" data-ask="${esc(`What is ${/^[A-Z]{2,}|^(The|Moore|Sen|Bayes|Mann|Alz)/.test(t.n) ? t.n : t.n.toLowerCase()}, and what does it say right now?`)}" data-shut>${SUITE.face('sm')}${esc(GUIDE.ask)}</button><button type="button" class="ag-btn sm${k ? ' on' : ''}" data-gla="know" data-i="${i}" aria-pressed="${k}">${SUITE.ui('check')}${k ? 'You know this' : 'I know this'}</button><button type="button" class="ag-btn sm" data-gla="off">${on ? 'Stop underlining terms' : 'Underline terms on pages'}</button></div></div>`;
   }
