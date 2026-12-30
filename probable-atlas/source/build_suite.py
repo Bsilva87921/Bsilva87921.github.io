@@ -147,6 +147,14 @@ window.ATLAS_HOSTED = true; window.ATLAS_ROOT = ''; window.ATLAS_DATA_BASE = 'da
 </script>"""
 
 
+def say_elsewhere(kit):
+    """YouTube's player cannot run in the copies inside Claude, so their sentences about videos say where a clip plays."""
+    for f in os.listdir(kit):
+        if f.endswith('.js'):
+            p = os.path.join(kit, f); s = open(p, encoding='utf-8').read(); t = s.replace('They play right here.', 'They open on the live site and play there.')
+            if t != s: open(p, 'w', encoding='utf-8').write(t)
+
+
 def hosted(files, data, out, first):
     """One folder to publish as an artifact: index.html, kit/, pics/, data/ and the 3D bundle. No AVIF, no remote pictures."""
     shutil.rmtree(out, ignore_errors=True)
@@ -181,6 +189,7 @@ def hosted(files, data, out, first):
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(title_of(one))}</title>\n'
         f'<meta name="claude:search" content="{e(about[:590])}">\n{BOOT}<link rel="stylesheet" href="kit/atlas.css"></head><body>{js}</body></html>\n')
+    say_elsewhere(os.path.join(out, 'kit'))
     n = [os.path.join(r, f) for r, _, fs in os.walk(out) for f in fs]; print('hosted copy:', len(n), 'files,', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB, opens at', first)
 
 

@@ -94,6 +94,7 @@ def hosted(data, out):
     js = A.HOSTED.replace("window.ATLAS_HOSTED = true;", "window.ATLAS_HOSTED = true; window.LANG_CONF = { nocountry: 1 }; window.PROBABLE_PHOTOS_URL = 'photos/';").replace('/*PAGES*/', json.dumps(P, ensure_ascii=False).replace('</', '<\\/')).replace('/*FIRST*/', 'lab')
     about = DESC['lab'] + ' This page also holds Learn, which teaches every sport from zero, and a data hub for 17 leagues and tours, with Scout, a guide that answers from the data.'
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(TITLE["lab"])}</title>\n<meta name="claude:search" content="{e(about[:590])}">\n{BOOT}</head><body>{js}</body></html>\n')
+    A.say_elsewhere(os.path.join(out, 'kit'))
     n = [os.path.join(r, f) for r, _, fs in os.walk(out) for f in fs]; print('hosted copy:', len(n), 'files,', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB')
 
 
