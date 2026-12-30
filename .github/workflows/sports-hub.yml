@@ -1,0 +1,35 @@
+# The Sports Lab's data hub. Once a day it reads each league's current season from ESPN's public feeds, keeps the finished seasons it already
+# has, works out the files the page reads, and saves them to the branch sports-hub-data, which every deploy copies into the site.
+name: Sports data hub
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 10 * * *"
+  push:
+    branches: [main]
+    paths: ['live-sports-lab/pipeline/hub*.mjs', 'live-sports-lab/source/words/metrics.txt', '.github/workflows/sports-hub.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sports-hub
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Bring back the seasons already collected
+        run: git fetch -q --depth 1 origin sports-hub-data && mkdir -p out && git archive FETCH_HEAD | tar -x -C out || mkdir -p out
+      - run: node live-sports-lab/pipeline/hub.mjs out
+      - name: Work out the page's files
+        run: if [ -f live-sports-lab/pipeline/hub-build.mjs ]; then node live-sports-lab/pipeline/hub-build.mjs out; fi
+      - name: Save to sports-hub-data branch
+        run: |
+          cd out && rm -rf .git && git init -q -b sports-hub-data && git config user.name Claude && git config user.email noreply@anthropic.com && git add -A && git commit -qm "Sports data hub $(date -u +%F)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sports-hub-data
