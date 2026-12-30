@@ -267,7 +267,7 @@ def sc_lab(s):
     with group((0.92, -1.28, 0.24), (30, 20, 0)): tennis_ball(0.24)
     with group((-0.40, -1.35, 0.0)): puck(0.27)
     with group((1.75, -1.45, 0.14)): golf_ball(0.14)
-    shot(s, 10.4, 2.3, (0.0, 0.2, 1.3), 58, 4.4, (0.1, -0.7, 0.7), tk=1.34, tsy=-0.12)
+    shot(s, 11.6, 2.4, (0.0, 0.2, 1.3), 58, 4.4, (0.1, -0.7, 0.7), sx=-0.19, tk=1.2, tsy=-0.12)
 
 
 def build(name, scale, samples, shape):

@@ -37,10 +37,10 @@ const SUITE = (() => {
   const go = (k, o) => { const u = url(k, o); if (HOSTED) window.ATLAS_GO(u); else if (ext()) window.open(u, '_blank', 'noopener'); else location.href = u; };
 
   /* ---------- pictures: wide for desktops, tall for phones, a tiny blurred copy first ---------- */
-  const PB = () => window.ATLAS_PICS_URL || ROOT().replace(LIVE, 'https://bsilva87921.github.io/probable-atlas/') + 'pics/';
+  const PB = () => window.ATLAS_PICS_URL || (CF.live ? (window.ATLAS_ROOT != null ? window.ATLAS_ROOT : './') : ROOT()).replace(CF.live || LIVE, CF.live || 'https://bsilva87921.github.io/probable-atlas/') + 'pics/';
   const blur = k => CF.blur ? CF.blur(k) : (typeof ATLAS_BLUR !== 'undefined' && ATLAS_BLUR[k]) || '';
   const fmts = () => window.PROBABLE_MEDIA_FORMATS || ['avif', 'webp'];
-  function pic(k, o = {}) { if (CF.pic) return CF.pic(k, o);   // shape: 'hero' (wide or tall by screen), 'wide', 'tall'
+  function pic(k, o = {}) { if (CF.pic) return CF.pic(k, o); if (CF.picKey) k = CF.picKey(k);   // shape: 'hero' (wide or tall by screen), 'wide', 'tall'
     const b = PB(), F = fmts(), shape = o.shape || 'wide', sz = o.sizes || '100vw', pos = o.pos ? `object-position:${o.pos}` : '', inl = window.ATLAS_PIC_DATA && window.ATLAS_PIC_DATA[k];
     const set = (s, f) => s === 'tall' ? `${b}${k}-t5.${f} 480w, ${b}${k}-t.${f} 960w` : `${b}${k}-w8.${f} 800w, ${b}${k}-w.${f} 1600w`;
     const src = [];
