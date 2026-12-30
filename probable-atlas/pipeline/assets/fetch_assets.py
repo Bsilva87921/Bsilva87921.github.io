@@ -55,14 +55,21 @@ miss = [iso(d) for d in spy if d >= CAL[0] and d not in set(c)][:8]; log('days i
 KIND = [('w', r'\bwarrants?\b|\brights?\b|\bunits?\b(?! of| trust)'), ('p', r'preferred|depositary shares? .*(interest|series)|\bnotes? due|% .*(notes|debentures|bonds)|subordinated')]
 def clean(n):
     n = re.sub(r'\s+', ' ', n).strip(); n = re.sub(r' - (Class [A-Z] )?(Common|Capital|Ordinary|American|Depositary|Subordinate|Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r',? (Class [A-Z] )?(Common Stock|Common Shares|Capital Stock|Ordinary Shares?|Common Units?|American Depositary (Shares|Receipts)|Subordinate Voting Shares).*$', lambda m: ' ' + m[1].strip() if m[1] else '', n); n = re.sub(r'\s*\((DE|MD|The|NV|New|Delaware|Maryland)\)', '', n); return re.sub(r'(?<=(?:Inc\.|orp\.)) New$', '', n.strip(' ,-'))
-DIR = {}
-try:
-    for l in get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt').decode('latin1').splitlines()[1:]:
-        f = l.split('|')
-        if len(f) < 9 or f[7] == 'Y': continue
-        DIR[re.sub(r'\$', '-P', f[1]).replace('.', '-').rstrip('-')] = (f[2], f[5] == 'Y', f[3])
-except Exception as e: log('directory', e)
+DIR, NOTE = {}, set()
+for u in ('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt', 'https://ftp.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt', 'https://www.nasdaqtrader.com/dynamic/symdir/nasdaqtraded.txt'):
+    try:
+        for l in get(u, tries=4, timeout=90).decode('latin1').splitlines()[1:]:
+            f = l.split('|')
+            if len(f) < 9 or f[7] == 'Y': continue
+            DIR[re.sub(r'\$', '-P', f[1]).replace('.', '-').rstrip('-')] = (f[2], f[5] == 'Y', f[3])
+    except Exception as e: log('directory', e)
+    if len(DIR) > 5000: break
 log('listed in the directory', len(DIR))
+LAST = {}
+if PREV != '-' and os.path.exists(os.path.join(PREV, 'index.json')):
+    LAST = json.load(open(os.path.join(PREV, 'index.json')))
+    if len(DIR) <= 5000 and sum(k == 'e' for k in LAST['k']) > 2000:   # the directory did not answer: what the last run knew is far better than nothing
+        DIR = {s: (n, k == 'e', '') for s, n, k in zip(LAST['s'], LAST['n'], LAST['k']) if k in 'seo' and '.' not in s}; NOTE = {s for s, k in zip(LAST['s'], LAST['k']) if k == 'o'}; log('names and kinds taken from the last run', len(DIR))
 try: TK = json.load(open(big('US/company_tickers.json')))
 except Exception as e: TK = {}; log('tickers', e)
 tk = list(TK.values()) if isinstance(TK, dict) else TK
@@ -79,12 +86,22 @@ def plain(s, n, k):
 for r in tk:
     if isinstance(r, dict):
         s = r.get('symbol') or r.get('ticker') or ''; n = r.get('title') or r.get('name') or r.get('company_name') or r.get('english_name') or ''
-        if s and n: NM[s.replace('.', '-')] = n
+        if s and n: NM[s if re.search(r'\.[A-Z]{2}$', s) else s.replace('.', '-')] = n
+# the Hong Kong list has short names in capitals ("CKH HOLDINGS"); a company's own description opens with its full name
+FULL = [re.compile(r"^(?:The )?([A-Z0-9][^;]{2,74}?(?:Limited|Ltd\.?|plc|PLC|P\.L\.C\.|Inc\.?|Corporation|Corp\.?|S\.A\.|N\.V\.|SE|AG))(?=[\s,]|$)"), re.compile(r"^(?:The )?([A-Z0-9][^,;]{2,60}?(?:Group|Holdings?|Bank|Company|Trust|Fund|Co\.))(?=[\s,]|$)")]
+def told(t):
+    for rx in FULL:
+        m = rx.match(re.sub(r'\s+', ' ', t or '').strip())
+        if m and not re.search(r'\b(together|through|is|was|provides|engages|engaged|operates|its|an?|develops|manufactures|offers|invests|formerly)\b', m[1]): return m[1].rstrip('.') + ('.' if re.search(r'(Ltd|Inc|Corp|Co|S\.A|N\.V)\.$', m[1]) else '')
+    return ''
 prof = {}
 for reg in ('US', 'HK'):
     try:
         f = big(f'{reg}/stock_profile.parquet'); log(reg, 'profile', db.execute(f"DESCRIBE SELECT * FROM '{f}'").fetchall()[:14])
-        for s, ct, ind, sec, emp in db.execute(f"SELECT symbol, country, industry, sector, full_time_employees FROM '{f}'").fetchall(): prof[s] = (ct or '', ind or '', sec or '', emp or 0)
+        for s, ct, ind, sec, emp, say in db.execute(f"SELECT symbol, country, industry, sector, full_time_employees, left(long_business_summary, 140) FROM '{f}'").fetchall():
+            prof[s] = (ct or '', ind or '', sec or '', emp or 0); w = told(say)
+            if w and (reg == 'HK' or s not in NM): NM[s] = w
+            elif reg == 'HK' and NM.get(s, '').isupper(): NM[s] = ' '.join(p if len(p) < 4 or '-' in p else p.capitalize() for p in NM[s].split())
     except Exception as e: log('profile', reg, e)
 # ------------------------------------------------------------------ prices of US and Hong Kong listings
 A, SER, DEAD = [], {}, []   # A: rows of the list; SER: symbol -> (first day, returns); DEAD: the same for stocks that no longer trade, for the tests only
@@ -134,7 +151,7 @@ def listings(reg):
         fixed += z[4]; SER[s] = z[:2]; tv = float(np.nanmedian(px[max(a, b - 60):b] * vo[max(a, b - 60):b])); dy = sum(am for x, am in dd if x > last - 366); n, etf, ex = DIR.get(s, ('', False, '')); pr = prof.get(s, ('', '', '', 0)); nm = clean(n) or NM.get(s) or s; k = 'e' if etf else 's'
         if not etf:
             for t, rx in KIND:
-                if re.search(rx, n, re.I): k = 'o'; break
+                if s in NOTE or re.search(rx, n, re.I): k = 'o'; break
             if k == 's' and not pr[2] and not pr[1] and re.search(r'\b(fund|trust|etf|etn)\b', n + ' ' + nm, re.I): k = 'e'
         A.append(dict(s=s, n=nm, k=k, sec=pr[2], ind=pr[1], ct=pr[0] or ('Hong Kong' if reg == 'HK' else ''), cur='HKD' if reg == 'HK' else 'USD', p=z[2], d=z[3], tv=tv, dv=dy))
     log(reg, 'kept', len([1 for x in A if (x['cur'] == 'HKD') == (reg == 'HK')]), 'too short', short, 'no longer traded', old, 'single wrong prices left out', fixed, 'symbols that changed hands', reuse)
@@ -290,6 +307,8 @@ def col(key, dp): return [None if a['z'].get(key) is None or not math.isfinite(a
 def idx(vals): u = sorted(set(vals)); m = {v: i for i, v in enumerate(u)}; return u, [m[v] for v in vals]
 sig = lambda v: float(f'{v:.5g}'); secs, si = idx([a['sec'] for a in A]); inds, ii = idx([a['ind'] for a in A]); cts, ci = idx([a['ct'] for a in A]); curs, ui = idx([a['cur'] for a in A])
 IX = dict(at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), cal=dict(d0=mk['d0'], n=N, last=iso(CAL[-1]), h=H, g=''.join(B36[int(x)] for x in np.diff(CAL)[-400:])), sh=SH, s=[a['s'] for a in A], n=[a['n'] for a in A], k=''.join(a['k'] for a in A), sec=secs, si=si, ind=inds, ii=ii, ct=cts, ci=ci, cur=curs, ui=ui, p=[sig(a['p']) for a in A], ld=[int(CAL[-1] - a['d']) for a in A], a0=[int(SER[a['s']][0]) for a in A], band=BAND)
+# a run that lost a good part of the list (a source that did not answer) must not replace a full one
+if LAST and len(IX['s']) < 0.9 * len(LAST['s']) and os.environ.get('ACCEPT_LESS') != '1': log('only', len(IX['s']), 'assets, the last run had', len(LAST['s']), ': not saved'); sys.exit(1)
 json.dump(IX, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 SC = dict(at=IX['at'], **{k: col(k, dp) for k, dp in (('d1', 1), ('m1', 1), ('m6', 0), ('yt', 1), ('y1', 0), ('y3', 1), ('y5', 1), ('y10', 1), ('vo', 0), ('dd', 0), ('md', 0), ('be', 2), ('dy', 1), ('pe', 1), ('mc', 0))}, em=[prof.get(a['s'], (0, 0, 0, 0))[3] or None for a in A]); json.dump(SC, open(os.path.join(OUT, 'screen.json'), 'w'), separators=(',', ':'))
 log('index', os.path.getsize(os.path.join(OUT, 'index.json')) // 1024, 'KB, screener', os.path.getsize(os.path.join(OUT, 'screen.json')) // 1024, 'KB')

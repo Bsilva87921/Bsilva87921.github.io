@@ -19,13 +19,26 @@ const APP = (() => {
     const lab = STATE.scope === 'WLD' ? 'World' : E.name(STATE.scope);
     document.title = `Probable Atlas Economics${STATE.scope === 'WLD' ? '' : ': ' + lab}`; SUITE.syncTab(STATE.tab);
   }
+  /* one country at a time (atlas-country.js): the same tools as in the other subjects, fed from the IMF's and the World Bank's tables */
+  const CODES = [['growth', 'imf', 'NGDP_RPCH', 'Growth of the economy', '%', 1], ['gdppc', 'imf', 'NGDPDPC', 'GDP per person', '$', 1], ['ppppc', 'imf', 'PPPPC', 'GDP per person, adjusted for prices', '$', 1], ['inf', 'imf', 'PCPIPCH', 'Inflation', '%', -1], ['unemp', 'imf', 'LUR', 'Unemployment', '%', -1], ['debt', 'imf', 'GGXWDG_NGDP', 'Government debt, share of GDP', '%', -1], ['bal', 'imf', 'GGXCNL_NGDP', 'Budget balance, share of GDP', '%', 1], ['gdp', 'imf', 'NGDPD', 'Size of the economy', '$', 0, 1e9], ['share', 'imf', 'PPPSH', 'Share of the world economy', '%', 0], ['ca', 'imf', 'BCA_NGDPD', 'Current account, share of GDP', '%', 0], ['youth', 'wb', 'SL.UEM.1524.ZS', 'Unemployment, ages 15 to 24', '%', -1], ['lfp', 'wb', 'SL.TLF.CACT.ZS', 'Adults who work or look for work', '%', 1], ['flfp', 'wb', 'SL.TLF.CACT.FE.ZS', 'Women who work or look for work', '%', 1], ['inv', 'wb', 'NE.GDI.TOTL.ZS', 'Investment, share of GDP', '%', 1], ['sav', 'wb', 'NY.GNS.ICTR.ZS', 'Savings, share of GDP', '%', 1], ['trade', 'wb', 'NE.TRD.GNFS.ZS', 'Trade, share of GDP', '%', 0], ['fdi', 'wb', 'BX.KLT.DINV.WD.GD.ZS', 'Foreign investment coming in, share of GDP', '%', 1], ['tax', 'wb', 'GC.TAX.TOTL.GD.ZS', 'Tax revenue, share of GDP', '%', 0], ['manuf', 'wb', 'NV.IND.MANF.ZS', 'Manufacturing, share of GDP', '%', 0], ['rd', 'wb', 'GB.XPD.RSDV.GD.ZS', 'R&D spending, share of GDP', '%', 1], ['tert', 'wb', 'SE.TER.ENRR', 'College enrollment', '% gross', 1], ['net', 'wb', 'IT.NET.USER.ZS', 'Internet users, share of people', '%', 1], ['gini', 'wb', 'SI.POV.GINI', 'Gini index', '0–100', -1], ['pov', 'wb', 'SI.POV.DDAY', 'Extreme poverty, share of people', '%', -1], ['life', 'wb', 'SP.DYN.LE00.IN', 'Life expectancy', 'years', 1]];
+  /* seven of them live in other subjects of the data hub; the glossary knows the rest by their official names */
+  const AT = { tax: 'pol.tax', rd: 'tech.rd', tert: 'tech.tert', net: 'tech.net', gini: 'wealth.gini', pov: 'wealth.pov3', life: 'health.le' };
+  const SAY = { growth: ['econ', 'Real GDP growth (IMF)'], gdppc: ['econ', 'GDP per capita (IMF)'], ppppc: ['econ', 'GDP per capita, PPP (IMF)'], inf: ['econ', 'Inflation, average consumer prices (IMF)'], unemp: ['econ', 'Unemployment rate (IMF)'], debt: ['econ', 'Government gross debt (IMF)'], bal: ['econ', 'Government net lending/borrowing (IMF)'], gdp: ['econ', 'GDP (IMF)'], share: ['econ', 'Share of world GDP, PPP (IMF)'], ca: ['econ', 'Current account balance (IMF)'], youth: ['econ', 'Youth unemployment'], lfp: ['econ', 'Labor force participation'], flfp: ['econ', 'Female labor force participation'], inv: ['econ', 'Investment'], sav: ['econ', 'Gross savings'], trade: ['econ', 'Trade (exports plus imports)'], fdi: ['econ', 'FDI net inflows'], tax: ['pol', 'Tax revenue, share of GDP'], manuf: ['econ', 'Manufacturing output'], rd: ['tech', 'R&D spending, share of GDP'], tert: ['tech', 'Tertiary enrollment'], net: ['tech', 'Internet users, share of people'], gini: ['wealth', 'Gini index'], pov: ['wealth', 'Living on less than $3 a day'], life: ['health', 'Life expectancy'] };
+  function countryTools() {
+    const c = {}, good = {}, code = {}; for (const [id, b, k, n, u, g, m] of CODES) { const t = E.W[b][k]; if (!t) continue; const d = {}; for (const i in t.d) { const a = t.d[i].slice(0, E.CY - t.y0 + 1); d[i === 'WEOWORLD' ? 'WLD' : i] = m ? a.map(v => ok(v) ? v * m : v) : a; } c[id] = { n, u, s: b, y0: t.y0, d }; good[id] = g; code[id] = k; }
+    const ct = { WLD: ['World'] }; E.COUNTRIES.forEach(q => { const p = E.imf('LP', q.iso, E.CY); ct[q.iso] = [q.name, q.region, q.inc, null, null, ok(p) ? p * 1e6 : E.wbLatest('SP.POP.TOTL', q.iso).v, E.imf('NGDPDPC', q.iso, E.CY) || E.wbLatest('NY.GDP.PCAP.CD', q.iso).v]; });
+    const D = ATL.makeData({ c, s: {}, src: { imf: { n: `International Monetary Fund, ${E.VINT}`, u: 'https://www.imf.org/en/Publications/WEO' }, wb: { n: 'World Bank, World Development Indicators', u: 'https://datatopics.worldbank.org/world-development-indicators/' } } }, ct);
+    CTY.use({ k: 'econ', list: Object.keys(c).map(i => D.c(i)), name: D.name, isos: E.COUNTRIES.filter(q => q.gdp).map(q => q.iso), pop: D.pop, gdp: D.gdp, good, src: D.src, first: 'growth', year: E.CY, a: STATE.scope === 'WLD' ? '' : STATE.scope, hub: p => AT[p.id] || 'econ.' + code[p.id], def: p => SAY[p.id] || ['econ', p.n],
+      show: () => { go({ tab: 'indicators' }); setTimeout(() => { const x = document.getElementById('cyTime'); if (x) x.scrollIntoView({ block: 'start' }); }, 420); }, onA: i => { if (STATE.scope !== 'WLD' && STATE.scope !== i) go({ scope: i }, true); } });
+  }
+  const cty = t => { if (typeof CTY === 'undefined' || !CTY.ready) return ''; if (STATE.scope !== 'WLD') CTY.at(STATE.scope); return CTY.tab(t); };
   function render(keepScroll) {
     const main = $('#main');
     if (STATE.scope !== 'WLD' && !E.BYISO[STATE.scope]) STATE.scope = 'WLD';
     syncScopeUI();
     let html = '';
     try {
-      html = STATE.tab === 'live' ? V.live(STATE) : STATE.tab === 'news' ? VID.section('econ', 'news') + '<div id="newsHost"></div>' : STATE.tab === 'learn' ? LUI.tab('econ') : STATE.tab === 'indicators' ? VI.view(STATE) : STATE.tab === 'models' ? VM.view(STATE) : STATE.tab === 'whatif' ? VW.view(STATE) : STATE.tab === 'recs' ? VR.view(STATE) : STATE.tab === 'history' ? VH.view(STATE) : VH.how();
+      html = STATE.tab === 'live' ? V.live(STATE) : STATE.tab === 'news' ? VID.section('econ', 'news') + '<div id="newsHost"></div>' : STATE.tab === 'learn' ? LUI.tab('econ') : STATE.tab === 'indicators' ? cty('explore') + VI.view(STATE) : STATE.tab === 'models' ? VM.view(STATE) + cty('models') : STATE.tab === 'whatif' ? VW.view(STATE) + cty('whatif') : STATE.tab === 'recs' ? VR.view(STATE) : STATE.tab === 'history' ? VH.view(STATE) : VH.how();
     } catch (e) { console.error(e); html = `<div class="card empty">Something went wrong building this view (${esc(e.message)}). Try another tab or scope.</div>`; }
     main.innerHTML = html;
     C.mount(main); C.gc(); T.gc();
@@ -115,6 +128,7 @@ const APP = (() => {
     CH.init(GUIDEA.wrap('econ', ECHAT.adapter(), { can: 'any of 190 economies, the US recession and inflation models, forecasts and what-if scenarios', own: q => !!ECHAT.indicatorOf(q) || ECHAT.scenario(q), foot: 'Answers come from World Bank, IMF and Federal Reserve data and the models on this page.' }), STATE);
     try { FX.init(STATE); } catch (e) { console.error(e); }
     try { EX.init(STATE); } catch (e) { console.error(e); }
+    try { countryTools(); } catch (e) { console.error(e); }
     render(true); SUITE.landed(STATE.tab);
   }
   return { start, render, openCountry, go };

@@ -1,0 +1,24 @@
+/* One country at a time: the two countries, all their numbers on one scale, and what the speed does */
+.cy-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;max-width:720px;margin:2px 0 18px}.cy-bar.one{grid-template-columns:minmax(0,360px)}
+.cy-f{display:block;min-width:0}.cy-f>span{display:flex;gap:7px;align-items:center;margin:0 0 5px;font:500 14px/1.3 var(--f-sans);color:var(--ink-2)}.cy-f>span i,.cy-k i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--s1)}.cy-f.b>span i,.cy-k.b i{background:var(--s2)}
+.cy-f select{width:100%;min-height:46px;font-size:16px;margin:0}.cy-f.m{max-width:460px;margin:0 0 16px}
+.cy-sw{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:var(--card-2);color:var(--ink-2);cursor:pointer}.cy-sw svg{width:20px;height:20px}.cy-sw:hover{border-color:var(--accent);color:var(--ink)}
+.cy-hd,.cy-r{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.25fr) minmax(104px,.55fr) minmax(104px,.55fr);gap:6px 22px;align-items:center}.cy-hd.one,.cy-r.one{grid-template-columns:minmax(0,1.45fr) minmax(0,1.25fr) minmax(104px,.55fr)}
+.cy-hd{padding:0 4px 8px;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.3;color:var(--muted)}.cy-ax{display:flex;justify-content:space-between;gap:10px}.cy-ax em{font-style:normal}.cy-ax em:last-child{text-align:right}
+.cy-k{display:flex;gap:7px;align-items:center;justify-content:flex-end;text-align:right;font-weight:600;color:var(--ink)}
+.cy-r{width:100%;min-height:64px;padding:11px 4px;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.cy-r:hover{background:var(--card-2)}
+.cy-n b{display:block;font:600 16px/1.3 var(--f-sans)}.cy-n small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.cy-n small.m{color:var(--muted);font-size:13px}.cy-def{margin:-8px 0 16px;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:62ch}
+.cy-t{position:relative;display:block;height:8px;margin:0 9px;border-radius:99px;background:linear-gradient(90deg,var(--line-2),color-mix(in srgb,var(--accent) 45%,var(--line-2)))}
+.cy-t i{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--card-solid,var(--surface));box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .45s cubic-bezier(.2,.8,.2,1)}.cy-t i.a{background:var(--s1);z-index:1}.cy-t i.b{background:var(--s2)}
+.cy-v{display:grid;gap:1px;justify-items:end;text-align:right;font-variant-numeric:tabular-nums}.cy-v b{font:640 17px/1.25 var(--f-sans)}.cy-v small{font-size:12.5px;line-height:1.3;color:var(--muted)}.cy-v em{font-style:normal;font-size:13.5px;color:var(--muted)}
+.cy-ctl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end;margin:0 0 16px}.cy-ctl .ctrl{flex:1 1 300px;max-width:460px;margin:0}.cy-ctl output{white-space:nowrap}.cy-g>span{display:block;margin:0 0 6px;font:500 14px/1.3 var(--f-sans);color:var(--ink-2)}
+.legend .cy-dash,.cy-dash{display:inline-block;width:20px;height:0;margin-right:7px;border-top:2.5px dashed var(--muted);vertical-align:middle}.legend .cy-band,.cy-band{display:inline-block;width:16px;height:12px;margin-right:7px;border-radius:4px;background:color-mix(in srgb,var(--s1) 26%,transparent);vertical-align:-1px}
+.cyr>.pill-row,.cyr+.pill-row{margin-top:14px}.cyr .chart{margin-top:4px}
+@media (max-width:760px){
+  .cy-hd{grid-template-columns:1fr;border:0;padding:0 0 4px}.cy-hd>span:first-child,.cy-hd .cy-k{display:none}
+  .cy-r,.cy-r.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;padding:15px 2px}.cy-n,.cy-t{grid-column:1/-1}
+  .cy-v{justify-items:start;text-align:left;padding-left:18px;position:relative}.cy-v::before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--s1)}.cy-v.b::before{background:var(--s2)}
+  .cy-bar{grid-template-columns:minmax(0,1fr) 44px;gap:10px}.cy-bar .cy-f.b{grid-column:1;grid-row:2}.cy-sw{grid-column:2;grid-row:1/3;align-self:center;margin-top:24px}.cy-sw svg{transform:rotate(90deg)}.cy-bar.one .cy-f.b{grid-row:1}
+}
+@media (prefers-reduced-motion:reduce){.cy-t i{transition:none}}

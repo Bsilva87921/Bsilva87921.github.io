@@ -50,7 +50,7 @@ ATL.define('comm', (() => {
 
   return {
     prep(D) { mins(D).forEach(m => { m.n = m.n.charAt(0) + m.n.slice(1).toLowerCase(); m.top.concat(m.rtop || []).forEach(t => { t[0] = t[0].replace('Congo (Kinshasa)', 'DR Congo').replace('Korea, Republic of', 'South Korea').replace('Burma', 'Myanmar'); }); }); },
-    state: { mv: 'm', mg: 'all', wh: 'p_gasus', sc: 'risk', shC: 'oil', shQ: 5, shR: 0, lm: 'cu', lg: 2.5, lr: 15, la: 0, fcs: 'pc' }, keep: ['mv'],
+    ctyLast: 1, state: { mv: 'm', mg: 'all', wh: 'p_gasus', sc: 'risk', shC: 'oil', shQ: 5, shR: 0, lm: 'cu', lg: 2.5, lr: 15, la: 0, fcs: 'pc' }, keep: ['mv'],
     first: 'e_ren', firstS: 'brent', good: { e_ren: 1, e_fos: -1, e_lce: 1, e_sol: 1, water: -1 }, srcs: ['usgs'],
     find(D) { const F = fut(D), g = F.map(s => [s, s.pc(1)]).filter(x => ok(x[1])).sort((a, b) => b[1] - a[1]), t = g[0], l = g[g.length - 1], u = g.filter(x => x[1] > 0).length; return `${u} of ${g.length} raw materials cost more than a year ago, led by ${t[0].n.split(',')[0].toLowerCase()}`; },
     reads(D, h) { return ['brent', 'gold', 'copper', 'natgas'].map(i => { const s = D.s(i); if (!s) return null; const y = s.pc(1); return { lab: `${{ brent: 'Oil (Brent)', gold: 'Gold', copper: 'Copper', natgas: 'Natural gas' }[i]}, ${h.unit(s.u).replace(/^per /, 'a ').replace('a ounce', 'an ounce')}`, val: h.fv(s.last, s.u), d: h.sg(y, 0) + ' in a year', tone: '', spark: s.tail(120), act: 'series:' + i }; }); },

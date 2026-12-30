@@ -26,6 +26,7 @@ ATL.define('hunger', (() => {
   const COST = { a: ['Emergency food or cash', 134, 'for a year, from the World Food Programme\'s 2027 plan: $12.15 billion for 91 million people'], b: ['Treating severely wasted children', 150, 'a child, all costs included'], c: ['School meals', 64, 'a child a year, an estimate for low-income countries, where costs differ widely'] };
 
   return {
+    cty: { fcty: () => true },
     state: { wC: 5, wH: 3, wP: 2, wF: 3, wD: 2, wT: 2, bn: 10, sa: 60, sb: 15, sc: 25, px: 5, fcty: 'NGA', q: '' }, first: 'pou', good: { pou: -1, fies: -1, fiess: -1, stunt: -1, waste: -1, u5m: -1, diet: -1, kcal: 1, ghi: -1 }, hide: ['pop', 'crop', 'over', 'rural', 'anc'], srcs: ['ipc', 'faocpi'],
     prep(D) { const mo = ipc(D).map(r => { const [m, y] = String(r.an).split(' '); return +y * 12 + K.MON.indexOf(m); }).filter(ok); if (D.src.ipc && mo.length) D.src.ipc.asof = K.mLab(Math.max(...mo)); },
     find(D) { const n = tot(D, 'n3'), w = D.c('nou').last('WLD'); return `${big(n)} people in ${cur(D).length} countries face a food crisis now`; },

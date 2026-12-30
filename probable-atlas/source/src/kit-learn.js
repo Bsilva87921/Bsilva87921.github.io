@@ -35,7 +35,7 @@ const LEARN = (() => {
 
   /* ================= what a measure means ================= */
   const MC = new Map();
-  function metric(m, name) { if (!G) return null; const k = m + '|' + name; if (MC.has(k)) return MC.get(k); let o = null; for (const r of G.x) { if (r.m !== m && r.m !== '*') continue; const q = r.rx.exec(name); if (q) { o = { t: r.t, s: r.s.replace(/\$1/g, q[1] || ''), any: r.m === '*' }; break; } } MC.set(k, o); return o; }
+  function metric(m, name) { if (!G) return null; const k = m + '|' + name; if (MC.has(k)) return MC.get(k); let o = null; for (const r of G.x) { if (r.m !== m && r.m !== '*') continue; const q = r.rx.exec(name); if (q) { o = { t: r.t, s: r.s.replace(/\$1(?!\d)/g, q[1] || ''), any: r.m === '*' }; break; } } MC.set(k, o); return o; }
   const UNIT = u => { let q; if (!u) return ''; if ((q = /^(\d{4}(?:–\d\d(?:\d\d)?)?) = 100/.exec(u))) return `100 is the average of ${q[1]}.`; if (/^\$\/mt|^\$\/t$/.test(u)) return 'The price is for one metric ton.'; if (u === 'ppm') return 'Parts per million: out of a million molecules of air, how many are this gas.'; if (u === 'ppb') return 'Parts per billion: out of a billion molecules of air, how many are this gas.'; if (/PPP|intl/.test(u)) return 'In dollars that buy the same in every country.'; if (/std/.test(u)) return 'Counted in standard deviations from the average.'; return ''; };
   const chip = i => { const t = G.t[i]; return `<button type="button" class="gl-c" data-gl="${i}" style="${SUITE.vars(modOf(t.m))}">${esc(t.n)}</button>`; };
   /* a card for a measure's own page and its drawer; empty until the glossary is here, then filled in place */

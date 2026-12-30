@@ -36,6 +36,26 @@ Ideas that have been tried, with the evidence behind them.
 % Past accuracy | How much closer it came than saying that nothing will change.
 % /^Tests?$/ | How many times we tried it on the past.
 % 80% range | In 8 of 10 cases, the real number should land this close.
+= One country, every number
+Pick a country, and a second one to put beside it. Both stay picked on every page.
+= One country, any number
+Pick a country and a number to see where it is heading.
+= Try it on a country
+Pick two countries and a number, then change the speed.
+= Side by side
+Every number in this subject for the country you picked, next to a second one.
+> The bar runs from the lowest country on the left to the highest on the right. Each dot is one of your countries. Tap a number to see it over the years.
+= One number over the years
+How one number has changed in both countries.
+> Each line is a country. When the lines come closer together, the gap is getting smaller.
+= Where is it heading?
+Where the number may be in a few years, if things go on as they have.
+> The solid line is what happened. The dashed line is the forecast. The colored area is where forecasts like this one ended up eight times out of ten.
+= How long until it catches up?
+How many years until the first country reaches the second one, at a speed you choose.
+> Move the slider to make the first country faster or slower. The dashed lines show where each country would be.
+= What if it had the same number?
+What would change for people in the first country if it had the second country's number.
 = Full history
 Every number we have, from the first one to the newest.
 = Closest in the ranking

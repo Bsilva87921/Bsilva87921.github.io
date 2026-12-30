@@ -369,6 +369,14 @@ Every line starts with the same $1,000 on the same day, so the highest line did 
 The same comparison in numbers.
 = Do they move together?
 Whether they rise and fall on the same days.
+= Stocks of a country
+How the stocks of a whole country have done, next to a second one.
+> Both lines start with $1,000 on the same day, in US dollars. The higher line did better.
+* For someone who buys from abroad, two things matter: what the stocks did, and what the country's money did against the dollar.
+= /^(The two markets|This market) in numbers$/
+Gains and losses over different times, and what the country's money did.
+= /^The biggest companies of (.+)$/
+Tap one to see all about it.
 = What are you looking for?
 Tap a question and see the list that answers it.
 = Your mix
