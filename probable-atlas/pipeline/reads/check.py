@@ -35,17 +35,19 @@ def rows(f):
 
 
 def book(t, au, y):
-    last = au.split(';')[0].split(',')[0].strip(); out = None
-    for q in (dict(title=t.split(':')[0], author=last), dict(q=f'{t.split(":")[0]} {last}')):
-        j, _, _ = get('https://openlibrary.org/search.json?' + urllib.parse.urlencode({**q, 'fields': 'key,title,subtitle,author_name,first_publish_year,publisher,isbn,edition_count,ebook_access,ia', 'limit': 12}))
-        for d in sorted((j or {}).get('docs', []), key=lambda d: -d.get('edition_count', 0)):
-            full = d['title'] + (': ' + d['subtitle'] if d.get('subtitle') else '')
-            if not covers(t.split(':')[0], d['title']) or not any(norm(last)[-1:] == norm(a)[-1:] or set(norm(last)) <= set(norm(a)) for a in d.get('author_name', [])): continue
-            isbn = [x for x in d.get('isbn', []) if len(x) == 13 and x.startswith('978')]
-            out = dict(ok=1, title=full, by=d.get('author_name', [])[:4], y=d.get('first_publish_year'), key=d['key'], isbn=isbn[:1], pub=d.get('publisher', [])[:40], n=d.get('edition_count'), access=d.get('ebook_access')); break
-        if out: break
+    """the edition record that fits best: the same author, and the title nearest to ours"""
+    last = au.split(';')[0].split(',')[0].strip(); main = t.split(':')[0]; best = None; plain = re.sub(r"[’'?]", ' ', main)
+    for q in (dict(title=main, author=last), dict(q=f'{plain} {last}'), dict(title=plain), dict(author=last, q=' '.join(norm(plain)[-3:]))):
+        j, _, _ = get('https://openlibrary.org/search.json?' + urllib.parse.urlencode({**q, 'fields': 'key,title,subtitle,author_name,first_publish_year,publisher,isbn,edition_count,ebook_access', 'limit': 25}))
+        for d in (j or {}).get('docs', []):
+            if not any(norm(last)[-1:] == norm(a)[-1:] or set(norm(last)) <= set(norm(a)) for a in d.get('author_name', [])): continue
+            full = d['title'] + (': ' + d['subtitle'] if d.get('subtitle') else ''); same = norm(d['title'].split(':')[0]) == norm(main); sc = max(like(t, full), like(main, d['title']) - 0.02, 0.97 if same and (':' not in t or len(norm(main)) > 1 or like(t, full) > 0.8) else 0) + min(20, d.get('edition_count', 0)) / 1000
+            if sc > 0.8 and (best is None or sc > best[0]): best = (sc, d, full)
+        if best: break
         time.sleep(0.6)
-    return out or dict(ok=0)
+    if not best: return dict(ok=0)
+    _, d, full = best; isbn = [x for x in d.get('isbn', []) if len(x) == 13 and x.startswith('978')]
+    return dict(ok=1, title=full, by=d.get('author_name', [])[:4], y=d.get('first_publish_year'), key=d['key'], isbn=isbn[:1], n=d.get('edition_count'), access=d.get('ebook_access'))
 
 
 def paper(doi):
@@ -58,7 +60,8 @@ def paper(doi):
 
 def page(u):
     b, f, s = get(u, js=False); t = re.search(r'<title[^>]*>(.*?)</title>', b or '', re.S | re.I)
-    return dict(ok=int(s == 200), s=s, url=f, title=re.sub(r'\s+', ' ', html.unescape(t.group(1))).strip()[:160] if t else '')
+    return dict(ok=int(s in (200, 401, 403)), s=s,   # a page that turns programs away still answers
+                 url=f, title=re.sub(r'\s+', ' ', html.unescape(t.group(1))).strip()[:160] if t else '')
 
 
 # ---------- the encyclopedia ----------
@@ -113,4 +116,6 @@ for app in APPS:
         k, m, lv, t, au, y, wh, i, why = q; r = book(t, au, y) if k == 'book' else paper(i) if k == 'paper' else page(i); r['kind'] = k
         if k == 'free' and r['ok']: r['lib'] = book(t, au, y)
         res[t] = r; bad = not r['ok'] or (k == 'paper' and (like(t, r['title']) < 0.7 or str(r['y']) != y)) or (k == 'book' and abs((r.get('y') or 0) - int(y)) > 1); print('??' if bad else 'ok', k, '|', t[:60], '|', y, '|', json.dumps({a: b for a, b in r.items() if a in ('title', 'by', 'y', 'j', 's', 'url')}, ensure_ascii=False)[:260] if bad else ''); time.sleep(0.3)
+    json.dump(dict(at=time.strftime('%Y-%m-%d'), reads=res, wiki=dict(ok={}, odd=[])), open(os.path.join(OUT, f'reads-{app}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    if not os.path.exists(os.path.join(R, GLOSS[app])): print(app, 'has no glossary yet'); continue
     w = wiki(app); json.dump(dict(at=time.strftime('%Y-%m-%d'), reads=res, wiki=w), open(os.path.join(OUT, f'reads-{app}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(app, len(res), 'reads,', len(w['ok']), 'words with an article,', len(w['odd']), 'without')
