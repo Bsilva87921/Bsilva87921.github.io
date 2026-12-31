@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- iOS / iPhone Fullscreen PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Starlane Run" />
+  <meta name="theme-color" content="#030612" />
+  <title>Starlane Run: Squadron — Hyperrealism Edition</title>
+
+  <!-- Aerospace & Technical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r164 ES Module Importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(10, 16, 30, 0.52);
+      --glass-bg-strong: rgba(8, 13, 25, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.24);
+      --glass-inner: rgba(255, 255, 255, 0.06);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.48);
+      --danger: #f43f5e;
+      --gold: #fbbf24;
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.62);
+    }
+
+    [data-theme="light"] {
+      --glass-bg: rgba(241, 245, 249, 0.62);
+      --glass-bg-strong: rgba(248, 250, 252, 0.84);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --glass-specular: rgba(255, 255, 255, 0.85);
+      --glass-inner: rgba(255, 255, 255, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.35);
+      --danger: #e11d48;
+      --gold: #d97706;
+      --shadow-glass: 0 18px 44px rgba(15, 23, 42, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #02040a;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      color: var(--text-main);
+      touch-action: none;
+    }
+
+    .font-display { font-family: 'Rajdhani', sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Liquid / Frosted Glass Surfaces with Subtle SVG Noise Grain */
+    .glass-panel, .glass-panel-strong {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-specular);
+      border-left-color: var(--glass-specular);
+      box-shadow: var(--shadow-glass), inset 0 1px 1px var(--glass-inner);
+      border-radius: 1.35rem;
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .glass-panel-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(34px) saturate(200%);
+      -webkit-backdrop-filter: blur(34px) saturate(200%);
+    }
+
+    .glass-panel::before, .glass-panel-strong::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Animated Light-Sheen Sweep Glass Buttons */
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-specular);
+      color: var(--text-main);
+      border-radius: 1rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--glass-inner);
+    }
+
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .glass-btn:hover::after { left: 165%; }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .glass-btn:active { transform: scale(0.96); }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(79, 70, 229, 0.85));
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+    }
+
+    .glass-btn-primary:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.96), rgba(99, 102, 241, 0.96));
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.62);
+    }
+
+    .glass-btn-active {
+      border-color: var(--accent) !important;
+      background: rgba(56, 189, 248, 0.24) !important;
+      box-shadow: 0 0 22px var(--accent-glow) !important;
+    }
+
+    /* Safe Area Insets for iPhone Notch / Dynamic Island */
+    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    .safe-left { padding-left: max(0.75rem, env(safe-area-inset-left)); }
+    .safe-right { padding-right: max(0.75rem, env(safe-area-inset-right)); }
+
+    .thin-scroll::-webkit-scrollbar { width: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    @keyframes fadeSpring {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-in { animation: fadeSpring 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: eqBar 0.6s ease-in-out infinite;
+    }
+
+    /* HUD Wing Panels */
+    .hud-wing-left {
+      transform: perspective(600px) rotateY(8deg);
+      border-radius: 1.15rem 0.5rem 1.15rem 0.5rem;
+    }
+    .hud-wing-right {
+      transform: perspective(600px) rotateY(-8deg);
+      border-radius: 0.5rem 1.15rem 0.5rem 1.15rem;
+    }
+
+    /* Reticle, Lock-On & Lead Indicator */
+    #reticle {
+      position: fixed;
+      left: 50%; top: 50%;
+      width: 52px; height: 52px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    #target-bracket {
+      position: fixed;
+      width: 68px; height: 68px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 14;
+      display: none;
+      transition: width 0.18s ease, height 0.18s ease;
+    }
+
+    #target-bracket.acquiring svg {
+      animation: spinSlow 1.8s linear infinite;
+    }
+
+    #target-bracket.locked {
+      width: 60px; height: 60px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #lead-pip {
+      position: fixed;
+      width: 20px; height: 20px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 14;
+      display: none;
+    }
+
+    #lead-line-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 13;
+      display: none;
+    }
+
+    #offscreen-arrow {
+      position: fixed;
+      width: 36px; height: 36px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 15;
+      display: none;
+    }
+
+    #ring-arrow {
+      position: fixed;
+      left: 50%; top: 15%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 16;
+      display: none;
+    }
+
+    /* Radial Boost Speed Lines */
+    #speed-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(56, 189, 248, 0.0) 0deg 6deg,
+        rgba(125, 211, 252, 0.07) 6deg 6.6deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 42%, black 85%);
+      mask-image: radial-gradient(circle, transparent 42%, black 85%);
+    }
+
+    #damage-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      background: radial-gradient(circle, transparent 52%, rgba(244, 63, 94, 0.62) 100%);
+      opacity: 0;
+      transition: opacity 0.14s ease-out;
+    }
+
+    /* Touch Controls */
+    #touch-joystick-base {
+      width: 128px; height: 128px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.36);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      touch-action: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+    #touch-joystick-knob {
+      width: 52px; height: 52px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 32%, rgba(186, 230, 253, 0.95), rgba(14, 165, 233, 0.72));
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .touch-action-btn {
+      width: 60px; height: 60px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      touch-action: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.35);
+      transition: transform 0.1s ease;
+    }
+    .touch-action-btn:active, .touch-action-btn.pressed { transform: scale(0.88); }
+  </style>
+</head>
+<body>
+  <!-- 3D WebGL2 Canvas -->
+  <canvas id="game-canvas"></canvas>
+  <div id="speed-lines"></div>
+  <div id="damage-flash"></div>
+
+  <!-- Top-Right Global Glass Controls -->
+  <div class="fixed top-0 right-0 z-50 safe-top safe-right flex items-center gap-1.5 sm:gap-2 p-3">
+    <button id="btn-cam-toggle" class="glass-btn px-3 py-2 text-xs font-semibold hidden items-center gap-1.5" title="Toggle 3rd-Person / Cockpit Camera (C)">
+      <span>🎥</span><span class="hidden sm:inline font-mono-tech" id="cam-label">CHASE</span>
+    </button>
+    <button id="btn-invert" class="glass-btn px-3 py-2 text-xs font-semibold flex items-center gap-1.5" title="Invert Up/Down Pitch">
+      <span>↕</span><span class="hidden sm:inline" id="invert-label">Pitch: Normal</span>
+    </button>
+    <button id="btn-touch-toggle" class="glass-btn px-3 py-2 text-xs font-semibold flex items-center gap-1.5" title="Toggle On-Screen Touch Controls">
+      <span>🕹️</span><span class="hidden sm:inline" id="touch-label">Touch: Auto</span>
+    </button>
+    <button id="btn-mute" class="glass-btn px-3 py-2 text-xs font-semibold" title="Mute / Unmute Audio">🔊</button>
+    <button id="btn-theme" class="glass-btn px-3 py-2 text-xs font-semibold" title="Switch Light / Dark Glass Theme">🌙</button>
+  </div>
+
+  <!-- ==================== MAIN MENU ==================== -->
+  <div id="screen-menu" class="fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-8 safe-top safe-bottom pointer-events-none">
+    <div class="max-w-xl pointer-events-auto anim-in mt-12 sm:mt-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono-tech font-bold tracking-widest uppercase mb-3 glass-panel"
+           style="color: var(--accent);">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        KESTREL SECTOR • NEBULA CIRCUIT UNIVERSE
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-none mb-2 drop-shadow-2xl">
+        STARLANE RUN
+        <span class="block text-xl sm:text-3xl font-bold tracking-[0.28em] mt-1" style="color: var(--accent);">SQUADRON</span>
+      </h1>
+      <p class="text-xs sm:text-sm max-w-md mb-6 leading-relaxed" style="color: var(--text-muted);">
+        Hyperrealistic squadron combat across 9 story missions, endless wave battles, and the classic 25-ring Kestrel Station time trial.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+        <button id="btn-nav-story" class="glass-btn glass-btn-primary px-5 py-4 text-left flex items-center justify-between">
+          <div>
+            <div class="font-display font-bold text-lg tracking-wider leading-none">STORY MODE</div>
+            <div class="text-[11px] opacity-85 mt-1">9 Missions • Iron Eclipse Finale</div>
+          </div>
+          <span class="text-xl">🚀</span>
+        </button>
+
+        <button id="btn-nav-hangar" class="glass-btn px-5 py-4 text-left flex items-center justify-between">
+          <div>
+            <div class="font-display font-bold text-lg tracking-wider leading-none">HANGAR</div>
+            <div class="text-[11px] mt-1" style="color: var(--text-muted);" id="menu-loadout-summary">K-7 Kestrel • Pulse</div>
+          </div>
+          <span class="text-xl">🛠️</span>
+        </button>
+
+        <button id="btn-nav-battle" class="glass-btn px-5 py-4 text-left flex items-center justify-between">
+          <div>
+            <div class="font-display font-bold text-lg tracking-wider leading-none">SQUADRON BATTLE</div>
+            <div class="text-[11px] mt-1" style="color: var(--text-muted);" id="menu-highscore">Endless Waves • Best: 0</div>
+          </div>
+          <span class="text-xl">⚔️</span>
+        </button>
+
+        <button id="btn-nav-classic" class="glass-btn px-5 py-4 text-left flex items-center justify-between">
+          <div>
+            <div class="font-display font-bold text-lg tracking-wider leading-none">CLASSIC RING RUN</div>
+            <div class="text-[11px] mt-1" style="color: var(--text-muted);">25 Rings • Time Trial Medals</div>
+          </div>
+          <span class="text-xl">⭕</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pointer-events-auto self-start glass-panel px-4 py-2.5 text-[11px] sm:text-xs flex flex-wrap gap-x-4 gap-y-1 max-w-2xl" style="color: var(--text-muted);">
+      <span><strong style="color:var(--text-main)">Steer:</strong> WASD / Arrows</span>
+      <span><strong style="color:var(--text-main)">Boost / Brake:</strong> Space / Shift</span>
+      <span><strong style="color:var(--text-main)">Fire / Missile:</strong> L-Click,F / R-Click,E</span>
+      <span><strong style="color:var(--text-main)">Target Lock:</strong> T / Tab</span>
+      <span><strong style="color:var(--text-main)">Cockpit:</strong> C</span>
+      <span><strong style="color:var(--text-main)">Orders:</strong> 1–4</span>
+    </div>
+  </div>
+
+  <!-- ==================== STORY MODE SELECT ==================== -->
+  <div id="screen-story" class="fixed inset-0 z-30 hidden flex items-center justify-center p-4 safe-top safe-bottom">
+    <div class="glass-panel-strong w-full max-w-4xl max-h-[86vh] flex flex-col p-5 sm:p-7 anim-in">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-wider">STORY CAMPAIGN</h2>
+          <p class="text-xs" style="color: var(--text-muted);">Select a sortie to review tactical briefing and launch with Kestrel Wing.</p>
+        </div>
+        <button class="glass-btn px-4 py-2 text-xs font-bold" onclick="UI.showScreen('menu')">← BACK</button>
+      </div>
+      <div id="story-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto thin-scroll pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MISSION BRIEFING ==================== -->
+  <div id="screen-briefing" class="fixed inset-0 z-40 hidden flex items-center justify-center p-4 safe-top safe-bottom">
+    <div class="glass-panel-strong w-full max-w-xl p-6 sm:p-7 anim-in">
+      <div class="flex items-center justify-between mb-2">
+        <span id="brief-tag" class="text-[11px] font-mono-tech font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+              style="background: rgba(56,189,248,0.2); color: var(--accent);">MISSION 01</span>
+        <span id="brief-diff" class="text-xs font-mono-tech font-semibold" style="color: var(--text-muted);">THREAT: LOW</span>
+      </div>
+      <h2 id="brief-title" class="font-display text-3xl font-bold tracking-wide mb-2">Kestrel Patrol</h2>
+      <p id="brief-desc" class="text-sm leading-relaxed mb-4" style="color: var(--text-muted);"></p>
+
+      <div class="glass-panel p-4 mb-6 text-xs space-y-1.5">
+        <div class="font-mono-tech font-bold uppercase tracking-widest text-[10px]" style="color: var(--accent);">PRIMARY OBJECTIVE</div>
+        <div id="brief-obj" class="font-medium text-sm"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3">
+        <button class="glass-btn px-4 py-2.5 text-xs font-bold" onclick="UI.showScreen('story')">CANCEL</button>
+        <button id="btn-launch-mission" class="glass-btn glass-btn-primary px-6 py-2.5 text-sm font-display font-bold tracking-wider">LAUNCH SORTIE →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLASSIC RUN SETUP ==================== -->
+  <div id="screen-classic" class="fixed inset-0 z-30 hidden flex items-center justify-center p-4 safe-top safe-bottom">
+    <div class="glass-panel-strong w-full max-w-md p-6 sm:p-7 anim-in">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display text-2xl font-bold tracking-wider">CLASSIC RING RUN</h2>
+        <button class="glass-btn px-3.5 py-1.5 text-xs font-bold" onclick="UI.showScreen('menu')">← BACK</button>
+      </div>
+      <p class="text-xs mb-4 leading-relaxed" style="color: var(--text-muted);">
+        Launch from Kestrel Station, thread 25 holographic rings across the sunlit asteroid field and twin-asteroid gap, and finish through the spinning habitat wheel. Missed rings add +3.0s!
+      </p>
+      <div class="mb-4">
+        <div class="text-[10px] font-mono-tech font-bold uppercase tracking-widest mb-2" style="color: var(--accent);">DIFFICULTY</div>
+        <div class="grid grid-cols-3 gap-2" id="classic-diff-btns">
+          <button class="glass-btn py-2 text-xs font-bold" data-diff="easy">EASY</button>
+          <button class="glass-btn py-2 text-xs font-bold glass-btn-active" data-diff="normal">NORMAL</button>
+          <button class="glass-btn py-2 text-xs font-bold" data-diff="hard">HARD</button>
+        </div>
+      </div>
+      <div class="glass-panel p-3.5 mb-5 text-xs flex justify-between text-center">
+        <div><div class="text-[10px]" style="color:var(--text-muted)">🥇 GOLD</div><div id="medal-gold" class="font-mono-tech font-bold text-amber-400">0:50</div></div>
+        <div><div class="text-[10px]" style="color:var(--text-muted)">🥈 SILVER</div><div id="medal-silver" class="font-mono-tech font-bold text-slate-300">0:57</div></div>
+        <div><div class="text-[10px]" style="color:var(--text-muted)">🥉 BRONZE</div><div id="medal-bronze" class="font-mono-tech font-bold text-amber-600">1:08</div></div>
+      </div>
+      <button id="btn-start-classic" class="glass-btn glass-btn-primary w-full py-3 font-display font-bold text-base tracking-widest">START RING RUN →</button>
+    </div>
+  </div>
+
+  <!-- ==================== HANGAR ==================== -->
+  <div id="screen-hangar" class="fixed inset-0 z-30 hidden flex flex-col justify-between p-4 sm:p-6 safe-top safe-bottom pointer-events-none">
+    <div class="flex items-center justify-between pointer-events-auto">
+      <div class="glass-panel px-4 py-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-wider leading-none">SQUADRON HANGAR</h2>
+        <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Live 3D PBR Inspection • Select Chassis & Ordnance</div>
+      </div>
+      <button class="glass-btn px-4 py-2.5 text-xs font-bold" onclick="UI.showScreen('menu')">← DONE</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pointer-events-auto items-end">
+      <div class="lg:col-span-5 glass-panel-strong p-4">
+        <div class="text-[10px] font-mono-tech font-bold uppercase tracking-widest mb-2" style="color: var(--accent);">STARFIGHTER CHASSIS</div>
+        <div id="hangar-ships" class="grid grid-cols-2 gap-2 mb-3"></div>
+        <div class="space-y-2 text-[11px]" id="hangar-stats"></div>
+      </div>
+
+      <div class="lg:col-span-7 glass-panel-strong p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <div class="text-[10px] font-mono-tech font-bold uppercase tracking-widest mb-2" style="color: var(--accent);">PRIMARY CANNON</div>
+          <div id="hangar-primary" class="space-y-1.5"></div>
+        </div>
+        <div>
+          <div class="text-[10px] font-mono-tech font-bold uppercase tracking-widest mb-2" style="color: var(--accent);">SECONDARY ORDNANCE</div>
+          <div id="hangar-secondary" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="screen-hud" class="fixed inset-0 z-20 hidden pointer-events-none">
+    <!-- Center Aerospace Reticle -->
+    <svg id="reticle" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="20" stroke="rgba(56,189,248,0.6)" stroke-width="1.4" stroke-dasharray="8 5" />
+      <circle cx="32" cy="32" r="2" fill="#38bdf8" />
+      <line x1="32" y1="5" x2="32" y2="13" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+      <line x1="32" y1="51" x2="32" y2="59" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+      <line x1="5" y1="32" x2="13" y2="32" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+      <line x1="51" y1="32" x2="59" y2="32" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+    </svg>
+
+    <!-- Target Lock-On Bracket -->
+    <div id="target-bracket">
+      <svg id="target-bracket-svg" viewBox="0 0 64 64" fill="none" class="w-full h-full">
+        <path id="target-corners" d="M18 6 H6 V18 M46 6 H58 V18 M18 58 H6 V46 M46 58 H58 V46" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="target-ring-bg" cx="32" cy="32" r="22" stroke="rgba(251,191,36,0.22)" stroke-width="2"/>
+        <circle id="target-ring-prog" cx="32" cy="32" r="22" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 32 32)"/>
+        <polygon id="target-diamond" points="32,12 52,32 32,52 12,32" stroke="#f43f5e" stroke-width="1.8" fill="rgba(244,63,94,0.08)" style="display:none;"/>
+        <circle id="target-dot" cx="32" cy="32" r="2.8" fill="#fbbf24" />
+      </svg>
+      <div class="flex flex-col items-center -mt-1">
+        <div id="target-label" class="text-[10px] font-mono-tech font-bold text-amber-300 text-center whitespace-nowrap drop-shadow"></div>
+        <div class="w-12 h-1 rounded-full bg-slate-900/80 overflow-hidden mt-0.5 border border-white/15">
+          <div id="target-hp-mini" class="h-full bg-rose-500 transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashed Lead-Indicator Connector Line -->
+    <svg id="lead-line-svg">
+      <line id="lead-line" x1="0" y1="0" x2="0" y2="0" stroke="rgba(251,191,36,0.55)" stroke-width="1.5" stroke-dasharray="5 4" />
+    </svg>
+
+    <!-- Lead-Aiming Pip -->
+    <svg id="lead-pip" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 2" />
+      <circle cx="12" cy="12" r="2" fill="#fbbf24" />
+    </svg>
+
+    <!-- Off-Screen Locked Target Edge Arrow -->
+    <div id="offscreen-arrow">
+      <svg viewBox="0 0 36 36" fill="none" class="w-full h-full drop-shadow">
+        <path d="M18 3 L30 28 L18 22 L6 28 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Classic Ring Directional Arrow -->
+    <div id="ring-arrow" class="flex flex-col items-center">
+      <svg id="ring-arrow-svg" width="40" height="40" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3 L31 29 L18 22 L5 29 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+      <span id="ring-dist-label" class="text-[11px] font-mono-tech font-bold text-sky-300 drop-shadow"></span>
+    </div>
+
+    <!-- Top-Left Mission & Boss Status -->
+    <div class="fixed top-0 left-0 safe-top safe-left p-3 flex flex-col gap-2 max-w-[65vw]">
+      <div class="glass-panel px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
+        <button id="btn-pause" class="glass-btn px-2.5 py-1 text-xs font-bold">⏸</button>
+        <div>
+          <div id="hud-mode-title" class="font-display text-sm sm:text-base font-bold tracking-wider leading-none">KESTREL PATROL</div>
+          <div id="hud-objective" class="text-[11px] font-mono-tech mt-0.5" style="color: var(--accent);">Hostiles: 4</div>
+        </div>
+      </div>
+
+      <div id="hud-boss-bar" class="glass-panel px-3.5 py-2 hidden w-64 sm:w-80">
+        <div class="flex justify-between text-[10px] font-mono-tech font-bold mb-1">
+          <span id="hud-boss-name" class="text-rose-400">IRON ECLIPSE DREADNOUGHT</span>
+          <span id="hud-boss-pct">100%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-900/80 overflow-hidden">
+          <div id="hud-boss-fill" class="h-full bg-gradient-to-r from-rose-500 via-orange-400 to-amber-300 transition-all duration-150" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Glassmorphic Locked Target Telemetry Mini-Panel -->
+    <div id="hud-target-panel" class="fixed top-16 right-0 safe-right m-3 glass-panel px-3.5 py-2.5 w-48 sm:w-56 hidden">
+      <div class="flex items-center justify-between text-[9px] font-mono-tech font-bold tracking-widest mb-1">
+        <span id="hud-target-state" class="text-amber-400">ACQUIRING</span>
+        <span id="hud-target-dist" class="text-slate-300">0m</span>
+      </div>
+      <div id="hud-target-name" class="font-display text-sm font-bold tracking-wider leading-none mb-2 text-white">INTERCEPTOR</div>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[9px] font-mono-tech"><span class="text-sky-400">SHLD</span><span id="hud-target-shld-txt">100%</span></div>
+        <div class="w-full h-1 rounded-full bg-slate-900/80 overflow-hidden"><div id="hud-target-shld-bar" class="h-full bg-sky-400 transition-all duration-100" style="width:100%"></div></div>
+        <div class="flex justify-between text-[9px] font-mono-tech"><span class="text-rose-400">HULL</span><span id="hud-target-hull-txt">100%</span></div>
+        <div class="w-full h-1 rounded-full bg-slate-900/80 overflow-hidden"><div id="hud-target-hull-bar" class="h-full bg-rose-500 transition-all duration-100" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <!-- Animated Glass Radio Comms Toast with Live Audio-Visualizer Bars -->
+    <div id="radio-toast" class="fixed top-20 left-1/2 -translate-x-1/2 glass-panel-strong px-4 py-2.5 max-w-md w-[90vw] hidden items-center gap-3 anim-in">
+      <div class="flex items-end gap-0.5 h-4 shrink-0">
+        <div class="eq-bar" style="animation-delay:0s"></div>
+        <div class="eq-bar" style="animation-delay:0.15s"></div>
+        <div class="eq-bar" style="animation-delay:0.3s"></div>
+        <div class="eq-bar" style="animation-delay:0.1s"></div>
+      </div>
+      <div class="text-xs leading-snug">
+        <span id="radio-sender" class="font-mono-tech font-bold text-sky-400 mr-1.5">VALKYRIE-2:</span>
+        <span id="radio-text"></span>
+      </div>
+    </div>
+
+    <!-- Bottom Angled Glassmorphic Wing Telemetry & Wingman Orders -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 safe-bottom pb-3 flex flex-col items-center gap-2 w-full max-w-xl px-3">
+      <div id="hud-wingmen-bar" class="flex flex-wrap justify-center items-center gap-1.5 pointer-events-auto">
+        <button class="glass-btn px-2.5 py-1 text-[10px] font-mono-tech font-bold" onclick="Game.setWingmanOrder('ATTACK_TARGET')">[1] ATTACK</button>
+        <button class="glass-btn px-2.5 py-1 text-[10px] font-mono-tech font-bold" onclick="Game.setWingmanOrder('FORM_UP')">[2] DEFEND</button>
+        <button class="glass-btn px-2.5 py-1 text-[10px] font-mono-tech font-bold glass-btn-active" onclick="Game.setWingmanOrder('FREE_HUNT')">[3] ENGAGE</button>
+        <button class="glass-btn px-2.5 py-1 text-[10px] font-mono-tech font-bold" onclick="Game.setWingmanOrder('HOLD')">[4] HOLD</button>
+      </div>
+
+      <div class="grid grid-cols-12 gap-2 w-full max-w-lg items-stretch">
+        <!-- Left Wing Panel: Shield & Hull -->
+        <div class="col-span-4 glass-panel hud-wing-left px-3 py-2 flex flex-col justify-center gap-1">
+          <div class="flex justify-between text-[10px] font-mono-tech font-bold"><span class="text-sky-400">SHLD</span><span id="hud-shield-val">100%</span></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-900/80 overflow-hidden"><div id="hud-shield-bar" class="h-full bg-sky-400 transition-all duration-100" style="width:100%"></div></div>
+          <div class="flex justify-between text-[10px] font-mono-tech font-bold"><span class="text-emerald-400">HULL</span><span id="hud-hull-val">100%</span></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-900/80 overflow-hidden"><div id="hud-hull-bar" class="h-full bg-emerald-400 transition-all duration-100" style="width:100%"></div></div>
+        </div>
+
+        <!-- Center Core: Speed & Boost -->
+        <div class="col-span-4 glass-panel px-3 py-2 text-center flex flex-col justify-center">
+          <div class="font-mono-tech text-xl font-bold leading-none" id="hud-speed">145</div>
+          <div class="text-[9px] font-mono-tech tracking-widest uppercase my-0.5" style="color:var(--text-muted)">M/S • BOOST</div>
+          <div class="w-full h-1.5 rounded-full bg-slate-900/80 overflow-hidden"><div id="hud-boost-bar" class="h-full bg-amber-400 transition-all duration-75" style="width:100%"></div></div>
+        </div>
+
+        <!-- Right Wing Panel: Missiles / Time & Heat -->
+        <div class="col-span-4 glass-panel hud-wing-right px-3 py-2 text-right flex flex-col justify-center">
+          <div id="hud-right-label" class="text-[9px] font-mono-tech font-bold uppercase" style="color:var(--text-muted)">ORDNANCE</div>
+          <div id="hud-right-val" class="font-mono-tech text-base font-bold text-amber-400 leading-tight">8</div>
+          <div id="hud-right-sub" class="text-[10px] font-mono-tech" style="color:var(--text-muted)">READY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / iPhone Touch Controls Overlay -->
+    <div id="touch-controls" class="fixed inset-0 pointer-events-none hidden z-25">
+      <div class="fixed bottom-24 left-4 safe-left pointer-events-auto">
+        <div id="touch-joystick-base">
+          <div id="touch-joystick-knob"></div>
+        </div>
+      </div>
+
+      <div class="fixed bottom-24 right-4 safe-right pointer-events-auto grid grid-cols-2 gap-2.5">
+        <button id="tbtn-lock" class="touch-action-btn col-span-2 w-full h-11 rounded-full flex-row gap-1.5" style="background: rgba(251, 191, 36, 0.36);">🎯<span>LOCK TARGET</span></button>
+        <button id="tbtn-boost" class="touch-action-btn" style="background: rgba(245, 158, 11, 0.42);">⚡<span>BOOST</span></button>
+        <button id="tbtn-fire" class="touch-action-btn" style="background: rgba(14, 165, 233, 0.52);">🔫<span>FIRE</span></button>
+        <button id="tbtn-brake" class="touch-action-btn" style="background: rgba(100, 116, 139, 0.42);">🛑<span>BRAKE</span></button>
+        <button id="tbtn-missile" class="touch-action-btn" style="background: rgba(244, 63, 94, 0.52);">🚀<span>MISSILE</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE / RESULT MODAL ==================== -->
+  <div id="screen-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-md">
+    <div class="glass-panel-strong w-full max-w-md p-6 text-center anim-in">
+      <div id="modal-badge" class="text-4xl mb-2">🏆</div>
+      <h2 id="modal-title" class="font-display text-3xl font-bold tracking-wider mb-1">MISSION COMPLETE</h2>
+      <p id="modal-sub" class="text-xs mb-5" style="color: var(--text-muted);"></p>
+      <div id="modal-stats" class="glass-panel p-3.5 mb-5 text-xs font-mono-tech grid grid-cols-2 gap-2 text-left"></div>
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button id="modal-btn-primary" class="glass-btn glass-btn-primary px-5 py-2.5 text-xs font-display font-bold tracking-widest">CONTINUE</button>
+        <button id="modal-btn-secondary" class="glass-btn px-5 py-2.5 text-xs font-bold">RETRY</button>
+        <button id="modal-btn-menu" class="glass-btn px-5 py-2.5 text-xs font-bold">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // 1. CONFIGURATION DATA (4 SCULPTED SHIPS, WEAPONS, 9 STORY MISSIONS)
+    // =========================================================================
+    const SHIPS = [
+      {
+        id: 'kestrel', name: 'K-7 Kestrel', role: 'Balanced Multi-Role',
+        code: 'K-7', baseColor: '#e2e8f0', accentColor: '#06b6d4', engineColor: 0x38bdf8,
+        speed: 148, boostSpeed: 255, agility: 2.35, shields: 100, hull: 100,
+        stats: { Speed: 78, Agility: 84, Shields: 76, Hull: 76 }
+      },
+      {
+        id: 'viper', name: 'V-12 Viper', role: 'Razor Interceptor',
+        code: 'V-12', baseColor: '#1e293b', accentColor: '#e11d48', engineColor: 0xf43f5e,
+        speed: 178, boostSpeed: 295, agility: 2.95, shields: 75, hull: 80,
+        stats: { Speed: 97, Agility: 96, Shields: 60, Hull: 62 }
+      },
+      {
+        id: 'aegis', name: 'A-9 Aegis', role: 'Heavy Strike Gunship',
+        code: 'A-9', baseColor: '#475569', accentColor: '#f59e0b', engineColor: 0xfbbf24,
+        speed: 126, boostSpeed: 220, agility: 1.85, shields: 155, hull: 160,
+        stats: { Speed: 64, Agility: 62, Shields: 98, Hull: 96 }
+      },
+      {
+        id: 'specter', name: 'S-4 Specter', role: 'Stealth Flying-Wing',
+        code: 'S-4', baseColor: '#0f172a', accentColor: '#8b5cf6', engineColor: 0xa78bfa,
+        speed: 165, boostSpeed: 300, agility: 2.65, shields: 118, hull: 92,
+        stats: { Speed: 92, Agility: 89, Shields: 85, Hull: 70 }
+      }
+    ];
+
+    const PRIMARY_WEAPONS = [
+      { id: 'pulse', name: 'Pulse Laser', desc: 'Balanced rapid cyan bolts', damage: 17, fireRate: 0.135, speed: 560, color: 0x38bdf8 },
+      { id: 'plasma', name: 'Heavy Plasma', desc: 'High-impact amber plasma', damage: 36, fireRate: 0.28, speed: 460, color: 0xf59e0b },
+      { id: 'autocannon', name: 'Rapid Autocannon', desc: 'Blistering kinetic rounds', damage: 12, fireRate: 0.082, speed: 640, color: 0xfef08a }
+    ];
+
+    const SECONDARY_WEAPONS = [
+      { id: 'swarm', name: 'Swarm Missiles', desc: 'Agile rapid-lock warheads', damage: 68, ammo: 8, cooldown: 1.05, speed: 280, color: 0x38bdf8 },
+      { id: 'torpedo', name: 'Heavy Torpedo', desc: 'Anti-capital ship warhead', damage: 185, ammo: 4, cooldown: 2.2, speed: 205, color: 0xf43f5e },
+      { id: 'emp', name: 'EMP Shock', desc: 'Disrupts shields & engines', damage: 115, ammo: 6, cooldown: 1.5, speed: 255, color: 0xa855f7 }
+    ];
+
+    const STORY_LEVELS = [
+      { id: 1, title: 'Kestrel Patrol', threat: 'LOW', desc: 'Conduct a routine recon sweep around Kestrel Station. Long-range sensors just flagged a raider scouting wing.', objective: 'Destroy 4 Raider Fighters near Kestrel Station.', enemies: { fighters: 4, gunships: 0, frigates: 0, dreadnought: false }, freighters: 0, chatter: ['KESTREL CONTROL: Welcome to the lane, Lead. Keep your eyes peeled.', 'VALKYRIE-2: Bogeys on scope! Forming on your wing.'] },
+      { id: 2, title: 'Belt Ambush', threat: 'LOW-MED', desc: 'Hostiles are using the sunlit asteroid field to mask their thermal signatures. Flush them out and clear the belt.', objective: 'Eliminate 6 Raider Fighters in the asteroid field.', enemies: { fighters: 6, gunships: 0, frigates: 0, dreadnought: false }, freighters: 0, chatter: ['ROOK-3: Watch those craggy rocks, Lead—sensors are noisy in here.', 'GHOST-4: Engaging hostiles!'] },
+      { id: 3, title: 'Convoy Escort', threat: 'MEDIUM', desc: 'Two allied cargo freighters are transiting the outer rim. Intercept incoming pirate fighters before they breach the convoy.', objective: 'Protect Allied Freighters & destroy 7 Raiders.', enemies: { fighters: 6, gunships: 1, frigates: 0, dreadnought: false }, freighters: 2, chatter: ['FREIGHTER ALPHA: Kestrel Wing, we are under attack!', 'VALKYRIE-2: Stay tight, we will keep them off your hull.'] },
+      { id: 4, title: 'Canyon Run', threat: 'MEDIUM', desc: 'Fast interceptor wings are threading the giant twin-asteroid gap. Match their speed and shut them down.', objective: 'Intercept and destroy 8 Fast Interceptors.', enemies: { fighters: 8, gunships: 0, frigates: 0, dreadnought: false }, freighters: 0, chatter: ['GHOST-4: These vipers are quick—hit your afterburners!', 'VALKYRIE-2: Cutting across the canyon now!'] },
+      { id: 5, title: 'Frigate Strike', threat: 'MED-HIGH', desc: 'An enemy strike frigate is staging an assault on the starlane. Break through its fighter screen and sink the warship.', objective: 'Destroy the Enemy Frigate and its 5 Escorts.', enemies: { fighters: 4, gunships: 1, frigates: 1, dreadnought: false }, freighters: 0, chatter: ['KESTREL CONTROL: Frigate sighted! Hit it with everything you have.', 'ROOK-3: Going in for a torpedo run!'] },
+      { id: 6, title: 'Nebula Ghost', threat: 'HIGH', desc: 'Stealth raiders have ambushed a deep-nebula listening post. Track their signatures and clear the sector.', objective: 'Eliminate 6 Stealth Raiders and 2 Heavy Gunships.', enemies: { fighters: 6, gunships: 2, frigates: 0, dreadnought: false }, freighters: 0, chatter: ['GHOST-4: Stealth contacts popping in and out of the dust!', 'VALKYRIE-2: Lock missiles when they flare!'] },
+      { id: 7, title: 'Station Defense', threat: 'HIGH', desc: 'A heavy strike group is converging on Kestrel Station. Defend the spinning habitat wheel at all costs!', objective: 'Repel the assault force (6 Fighters, 2 Gunships, 1 Frigate).', enemies: { fighters: 6, gunships: 2, frigates: 1, dreadnought: false }, freighters: 0, chatter: ['KESTREL CONTROL: All wings scramble! Defend the wheel!', 'ROOK-3: Not on our watch!'] },
+      { id: 8, title: 'Vanguard Push', threat: 'SEVERE', desc: 'Full squadron assault against dual enemy Frigates guarding the jump point. Break their line!', objective: 'Destroy 2 Enemy Frigates and 6 Escorts.', enemies: { fighters: 5, gunships: 1, frigates: 2, dreadnought: false }, freighters: 0, chatter: ['KESTREL CONTROL: Dual frigates ahead! Coordinate with your wingmen.', 'GHOST-4: Weapons hot—pushing forward!'] },
+      { id: 9, title: 'Iron Eclipse', threat: 'CRITICAL', desc: 'The Iron Eclipse Dreadnought has jumped into Kestrel space. Destroy its defense grid and reactor core to end the war.', objective: 'Destroy the Iron Eclipse Dreadnought and its Escorts.', enemies: { fighters: 5, gunships: 2, frigates: 0, dreadnought: true }, freighters: 0, chatter: ['KESTREL CONTROL: It is enormous... All ships, target the Dreadnought!', 'VALKYRIE-2: For Kestrel Station!'] }
+    ];
+
+    // =========================================================================
+    // 2. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    const Sound = {
+      ctx: null, muted: false,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      playClick() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(920, now);
+        g.gain.setValueAtTime(0.04, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.06);
+      },
+      playLaser(pitch = 720) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(130, now + 0.11);
+        g.gain.setValueAtTime(0.075, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.12);
+      },
+      playMissile() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.25);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.29);
+      },
+      playExplosion(big = false) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const dur = big ? 0.9 : 0.45;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.6);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'lowpass';
+        f.frequency.setValueAtTime(big ? 380 : 620, now); f.frequency.exponentialRampToValueAtTime(48, now + dur);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(big ? 0.28 : 0.17, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start(now);
+      },
+      playShieldHit() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(210, now); osc.frequency.exponentialRampToValueAtTime(80, now + 0.18);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.2);
+      },
+      playRadioBeep() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(1240, now);
+        g.gain.setValueAtTime(0.045, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.09);
+      },
+      playLockAcquire() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(780, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.06);
+        g.gain.setValueAtTime(0.04, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(g); g.connect(this.ctx.destination); osc.start(now); osc.stop(now + 0.08);
+      },
+      playHardLock() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [1180, 1560].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+          g.gain.setValueAtTime(0.075, now + idx * 0.075);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.14);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(now + idx * 0.075); osc.stop(now + idx * 0.075 + 0.15);
+        });
+      },
+      playRing(finish = false) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = finish ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          g.gain.setValueAtTime(0.1, now + idx * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+          osc.connect(g); g.connect(this.ctx.destination); osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.26);
+        });
+      }
+    };
+
+    // =========================================================================
+    // 3. HYPERREALISTIC 1024x1024 PROCEDURAL PBR TEXTURES
+    // =========================================================================
+    const Textures = {
+      createShipPBR(baseHex, accentHex, code) {
+        const size = 1024;
+        const albC = document.createElement('canvas'); albC.width = albC.height = size;
+        const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = size;
+        const rghC = document.createElement('canvas'); rghC.width = rghC.height = size;
+
+        const a = albC.getContext('2d');
+        const b = bmpC.getContext('2d');
+        const r = rghC.getContext('2d');
+
+        // Base Fill
+        a.fillStyle = baseHex; a.fillRect(0, 0, size, size);
+        b.fillStyle = '#808080'; b.fillRect(0, 0, size, size);
+        r.fillStyle = '#686868'; r.fillRect(0, 0, size, size);
+
+        // Subtle Panel Tone & Roughness Variation
+        for (let i = 0; i < 70; i++) {
+          const x = Math.floor(Math.random() * 16) * 64;
+          const y = Math.floor(Math.random() * 16) * 64;
+          const w = (1 + Math.floor(Math.random() * 3)) * 64;
+          const h = (1 + Math.floor(Math.random() * 3)) * 64;
+          a.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.045)';
+          a.fillRect(x, y, w, h);
+          r.fillStyle = i % 2 === 0 ? '#525252' : '#858585';
+          r.fillRect(x, y, w, h);
+        }
+
+        // Livery Stripes & Hazard Chevrons
+        a.fillStyle = accentHex;
+        a.fillRect(0, 112, size, 78);
+        a.fillRect(0, 820, size, 48);
+
+        // Heat-blued scorched titanium band near aft exhausts
+        const heatGrad = a.createLinearGradient(0, 890, 0, size);
+        heatGrad.addColorStop(0, 'rgba(30, 58, 138, 0)');
+        heatGrad.addColorStop(0.5, 'rgba(59, 130, 246, 0.25)');
+        heatGrad.addColorStop(1, 'rgba(180, 83, 9, 0.45)');
+        a.fillStyle = heatGrad;
+        a.fillRect(0, 890, size, 134);
+
+        // Crisp Aerospace Panel Lines & Micro-Rivets
+        a.strokeStyle = 'rgba(15, 23, 42, 0.34)'; a.lineWidth = 2;
+        b.strokeStyle = '#303030'; b.lineWidth = 2.5;
+        for (let p = 0; p < size; p += 128) {
+          a.beginPath(); a.moveTo(p, 0); a.lineTo(p, size); a.stroke();
+          a.beginPath(); a.moveTo(0, p); a.lineTo(size, p); a.stroke();
+          b.beginPath(); b.moveTo(p, 0); b.lineTo(p, size); b.stroke();
+          b.beginPath(); b.moveTo(0, p); b.lineTo(size, p); b.stroke();
+        }
+
+        // Micro-rivets along seams
+        b.fillStyle = '#c8c8c8';
+        for (let x = 16; x < size; x += 32) {
+          for (let y = 12; y < size; y += 128) {
+            b.fillRect(x, y, 3, 3);
+          }
+        }
+
+        // Directional Grime Streaks & Chipped Bare-Metal Edges
+        for (let i = 0; i < 120; i++) {
+          const sx = Math.random() * size, sy = Math.random() * size;
+          a.fillStyle = 'rgba(15, 23, 42, 0.06)';
+          a.fillRect(sx, sy, 3 + Math.random() * 5, 24 + Math.random() * 70);
+        }
+
+        // Stenciled Squadron Markings
+        a.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        a.font = '700 96px Rajdhani, sans-serif';
+        a.fillText(code, 72, 420);
+        a.fillText('07', 640, 680);
+
+        const map = new THREE.CanvasTexture(albC);
+        const bumpMap = new THREE.CanvasTexture(bmpC);
+        const roughnessMap = new THREE.CanvasTexture(rghC);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = bumpMap.anisotropy = 4;
+        return { map, bumpMap, roughnessMap };
+      },
+
+      createRockPBR() {
+        const size = 512;
+        const albC = document.createElement('canvas'); albC.width = albC.height = size;
+        const bmpC = document.createElement('canvas'); bmpC.width = bmpC.height = size;
+        const a = albC.getContext('2d'), b = bmpC.getContext('2d');
+
+        a.fillStyle = '#52493e'; a.fillRect(0, 0, size, size);
+        b.fillStyle = '#787878'; b.fillRect(0, 0, size, size);
+
+        for (let i = 0; i < 1400; i++) {
+          const x = Math.random() * size, y = Math.random() * size, rad = 2 + Math.random() * 18;
+          const v = 42 + Math.floor(Math.random() * 68);
+          a.fillStyle = `rgb(${v + 14},${v + 7},${v - 4})`;
+          a.beginPath(); a.arc(x, y, rad, 0, Math.PI * 2); a.fill();
+          b.fillStyle = `rgb(${v + 40},${v + 40},${v + 40})`;
+          b.beginPath(); b.arc(x, y, rad, 0, Math.PI * 2); b.fill();
+        }
+        const map = new THREE.CanvasTexture(albC);
+        map.colorSpace = THREE.SRGBColorSpace;
+        return { map, bumpMap: new THREE.CanvasTexture(bmpC) };
+      },
+
+      createMoonPBR() {
+        const size = 1024;
+        const albC = document.createElement('canvas'); albC.width = size; albC.height = size / 2;
+        const bmpC = document.createElement('canvas'); bmpC.width = size; bmpC.height = size / 2;
+        const a = albC.getContext('2d'), b = bmpC.getContext('2d');
+
+        a.fillStyle = '#8b95a5'; a.fillRect(0, 0, size, size / 2);
+        b.fillStyle = '#808080'; b.fillRect(0, 0, size, size / 2);
+
+        for (let i = 0; i < 360; i++) {
+          const x = Math.random() * size, y = Math.random() * (size / 2), rad = 3 + Math.random() * 28;
+          a.fillStyle = 'rgba(30, 41, 59, 0.24)';
+          a.beginPath(); a.arc(x, y, rad, 0, Math.PI * 2); a.fill();
+          a.strokeStyle = 'rgba(226, 232, 240, 0.28)'; a.lineWidth = 2;
+          a.beginPath(); a.arc(x - 1, y - 1, rad, 0, Math.PI * 2); a.stroke();
+
+          b.fillStyle = '#404040'; b.beginPath(); b.arc(x, y, rad, 0, Math.PI * 2); b.fill();
+          b.strokeStyle = '#d0d0d0'; b.lineWidth = 3; b.beginPath(); b.arc(x, y, rad, 0, Math.PI * 2); b.stroke();
+        }
+        const map = new THREE.CanvasTexture(albC);
+        map.colorSpace = THREE.SRGBColorSpace;
+        return { map, bumpMap: new THREE.CanvasTexture(bmpC) };
+      },
+
+      createNebulaSkybox() {
+        const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#020510'; ctx.fillRect(0, 0, 2048, 1024);
+
+        const clouds = [
+          { x: 480, y: 420, r: 580, c0: 'rgba(14, 116, 144, 0.24)', c1: 'rgba(0,0,0,0)' },
+          { x: 1380, y: 540, r: 660, c0: 'rgba(55, 48, 163, 0.22)', c1: 'rgba(0,0,0,0)' },
+          { x: 960, y: 340, r: 460, c0: 'rgba(180, 83, 9, 0.16)', c1: 'rgba(0,0,0,0)' },
+          { x: 1720, y: 280, r: 400, c0: 'rgba(6, 182, 212, 0.18)', c1: 'rgba(0,0,0,0)' }
+        ];
+        clouds.forEach(cl => {
+          const g = ctx.createRadialGradient(cl.x, cl.y, 20, cl.x, cl.y, cl.r);
+          g.addColorStop(0, cl.c0); g.addColorStop(1, cl.c1);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 2048, 1024);
+        });
+
+        // Multi-temperature stars
+        const tints = ['#ffffff', '#bae6fd', '#fef08a', '#fed7aa'];
+        for (let i = 0; i < 3200; i++) {
+          ctx.fillStyle = tints[i % tints.length];
+          ctx.globalAlpha = 0.25 + Math.random() * 0.75;
+          const s = Math.random() < 0.88 ? 1.2 : 2.4;
+          ctx.fillRect(Math.random() * 2048, Math.random() * 1024, s, s);
+        }
+        ctx.globalAlpha = 1;
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      },
+
+      createSunFlareTexture() {
+        const c = document.createElement('canvas'); c.width = c.height = 512;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(256, 256, 4, 256, 256, 250);
+        g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        g.addColorStop(0.12, 'rgba(255, 244, 214, 0.85)');
+        g.addColorStop(0.35, 'rgba(56, 189, 248, 0.22)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+        // Anamorphic horizontal streak
+        const streak = ctx.createLinearGradient(0, 256, 512, 256);
+        streak.addColorStop(0, 'rgba(56,189,248,0)');
+        streak.addColorStop(0.5, 'rgba(224,242,254,0.65)');
+        streak.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = streak; ctx.fillRect(0, 250, 512, 12);
+        return new THREE.CanvasTexture(c);
+      }
+    };
+
+    // =========================================================================
+    // 4. CUSTOM GLSL SHADERS & SCULPTED 3D MODELS
+    // =========================================================================
+    const Shaders = {
+      createEnginePlumeMat(colorHex) {
+        return new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+          uniforms: {
+            uColor: { value: new THREE.Color(colorHex) },
+            uTime: { value: 0 }
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColor;
+            uniform float uTime;
+            varying vec2 vUv;
+            void main() {
+              float mach = 0.72 + 0.28 * sin(vUv.y * 28.0 - uTime * 32.0);
+              float core = smoothstep(0.0, 0.85, 1.0 - vUv.y);
+              vec3 col = mix(uColor, vec3(1.0, 0.98, 0.95), core * 0.75) * mach * 1.65;
+              float alpha = pow(1.0 - vUv.y, 1.35) * 0.85;
+              gl_FragColor = vec4(col, alpha);
+            }
+          `
+        });
+      },
+
+      createHexShieldMat() {
+        return new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+          uniforms: {
+            uColor: { value: new THREE.Color(0x38bdf8) },
+            uOpacity: { value: 0.02 },
+            uTime: { value: 0 }
+          },
+          vertexShader: `
+            varying vec3 vNormal; varying vec3 vViewDir; varying vec3 vPos;
+            void main() {
+              vPos = position;
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vNormal = normalize(normalMatrix * normal);
+              vViewDir = normalize(-mv.xyz);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColor; uniform float uOpacity; uniform float uTime;
+            varying vec3 vNormal; varying vec3 vViewDir; varying vec3 vPos;
+            void main() {
+              float fresnel = pow(1.0 - abs(dot(vNormal, vViewDir)), 3.0);
+              float h = abs(sin(vPos.x * 4.2 + uTime) * cos(vPos.y * 4.2) * sin(vPos.z * 4.2));
+              float grid = 1.0 - smoothstep(0.14, 0.28, h);
+              float alpha = (fresnel * 0.9 + grid * 0.35) * uOpacity;
+              gl_FragColor = vec4(uColor * 1.5, alpha);
+            }
+          `
+        });
+      },
+
+      createAtmosphereHalo(radius, colorHex) {
+        return new THREE.Mesh(
+          new THREE.SphereGeometry(radius * 1.12, 36, 28),
+          new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+            uniforms: { uColor: { value: new THREE.Color(colorHex) } },
+            vertexShader: `
+              varying vec3 vNormal;
+              void main() {
+                vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uColor; varying vec3 vNormal;
+              void main() {
+                float intensity = pow(0.64 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.4);
+                gl_FragColor = vec4(uColor * 1.4, clamp(intensity, 0.0, 0.9));
+              }
+            `
+          })
+        );
+      },
+
+      createExplosionFireMat() {
+        return new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: { uAge: { value: 0 }, uSeed: { value: Math.random() * 10 } },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+          `,
+          fragmentShader: `
+            uniform float uAge; uniform float uSeed;
+            varying vec2 vUv;
+            float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+            float noise(vec2 p) {
+              vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+              return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+            }
+            void main() {
+              vec2 uv = vUv - 0.5;
+              float d = length(uv) * 2.0;
+              float n = noise(uv * 6.0 + uSeed + uAge * 2.5) * 0.55 + noise(uv * 13.0 - uAge * 4.0) * 0.3;
+              float mask = smoothstep(1.0, 0.15, d + (n - 0.4) * 0.65);
+              vec3 hot = vec3(1.8, 1.6, 1.0);
+              vec3 fire = vec3(1.4, 0.45, 0.05);
+              vec3 smoke = vec3(0.12, 0.08, 0.06);
+              vec3 col = mix(hot, fire, clamp(uAge * 1.4 + d * 0.5, 0.0, 1.0));
+              col = mix(col, smoke, clamp((uAge - 0.45) * 1.8, 0.0, 1.0));
+              float alpha = mask * (1.0 - smoothstep(0.55, 1.0, uAge));
+              gl_FragColor = vec4(col, alpha);
+            }
+          `
+        });
+      }
+    };
+
+    const Models = {
+      createStarfighter(shipCfg, isEnemy = false) {
+        const group = new THREE.Group();
+        const pbr = Textures.createShipPBR(
+          isEnemy ? '#1f2937' : shipCfg.baseColor,
+          isEnemy ? '#e11d48' : shipCfg.accentColor,
+          isEnemy ? 'X-9' : shipCfg.code
+        );
+
+        const hullMat = new THREE.MeshStandardMaterial({
+          map: pbr.map, bumpMap: pbr.bumpMap, bumpScale: 0.06,
+          roughnessMap: pbr.roughnessMap, roughness: 0.42, metalness: 0.62
+        });
+        const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.88 });
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0x050b14, roughness: 0.08, metalness: 0.1, clearcoat: 1.0, clearcoatRoughness: 0.05, reflectivity: 1.0
+        });
+        const engColor = isEnemy ? 0xf97316 : shipCfg.engineColor;
+        const glowMat = new THREE.MeshBasicMaterial({ color: engColor });
+
+        // Sculpted Chassis per Ship Type
+        if (!isEnemy && shipCfg.id === 'aegis') {
+          [-1.05, 1.05].forEach(x => {
+            const boom = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.82, 5.8), hullMat);
+            boom.position.set(x, 0, 0.1); boom.castShadow = true; group.add(boom);
+          });
+          const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.58, 3.0), darkMetal);
+          bridge.position.set(0, 0.12, 0.25); group.add(bridge);
+        } else if (!isEnemy && shipCfg.id === 'specter') {
+          const wingBody = new THREE.Mesh(new THREE.ConeGeometry(2.8, 7.4, 4), hullMat);
+          wingBody.rotation.x = -Math.PI / 2; wingBody.rotation.y = Math.PI / 4;
+          wingBody.scale.set(1.55, 1.0, 0.24); wingBody.position.set(0, 0, -0.4);
+          wingBody.castShadow = true; group.add(wingBody);
+        } else {
+          // K-7 Kestrel & V-12 Viper sculpted fuselage + beveled nose
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.88, 5.4, 8), hullMat);
+          body.rotation.x = Math.PI / 2; body.scale.set(1.25, 1.0, 0.56); body.position.set(0, 0, 0.2);
+          body.castShadow = true; group.add(body);
+
+          const nose = new THREE.Mesh(new THREE.ConeGeometry(0.68, 3.5, 8), hullMat);
+          nose.rotation.x = -Math.PI / 2; nose.scale.set(1.2, 1.0, 0.52); nose.position.set(0, -0.04, -4.1);
+          group.add(nose);
+
+          // Dorsal Spine Vents
+          const spine = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.25, 2.8), darkMetal);
+          spine.position.set(0, 0.45, 0.8); group.add(spine);
+        }
+
+        // Recessed Cockpit Console + Glossy Canopy
+        const hudGlow = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        hudGlow.position.set(0, 0.36, -1.65); group.add(hudGlow);
+
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 14), glassMat);
+        canopy.scale.set(0.92, 0.72, 2.3); canopy.position.set(0, 0.44, -1.15);
+        group.add(canopy);
+
+        // Swept / Forward-Swept Wings + Nav Strobes
+        const isViper = !isEnemy && shipCfg.id === 'viper';
+        const wingSpan = isViper ? 4.4 : 3.8;
+        const sweep = isViper ? -0.32 : 0.3;
+        [-1, 1].forEach(side => {
+          const wing = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.13, 2.2), hullMat);
+          wing.position.set(side * wingSpan * 0.62, -0.05, 0.75);
+          wing.rotation.y = -side * sweep;
+          wing.castShadow = true;
+          group.add(wing);
+
+          // Wingtip Nav Strobe (Red Port / Green Starboard)
+          const strobe = new THREE.Mesh(
+            new THREE.SphereGeometry(0.12, 8, 8),
+            new THREE.MeshBasicMaterial({ color: side < 0 ? 0xf43f5e : 0x10b981 })
+          );
+          strobe.position.set(side * (wingSpan * 1.12), -0.04, isViper ? -0.1 : 1.35);
+          group.add(strobe);
+        });
+
+        // Twin Canted Vertical Stabilizers
+        [-1, 1].forEach(side => {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.13, 1.55, 1.65), hullMat);
+          fin.position.set(side * 0.98, 0.78, 1.95);
+          fin.rotation.z = -side * 0.28;
+          group.add(fin);
+        });
+
+        // Twin Thruster Bells + Animated Mach-Diamond GLSL Plumes
+        const plumeMat = Shaders.createEnginePlumeMat(engColor);
+        [-0.62, 0.62].forEach(x => {
+          const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.95, 14), darkMetal);
+          bell.rotation.x = Math.PI / 2; bell.position.set(x, -0.05, 2.95);
+          group.add(bell);
+
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.05, 8, 16), glowMat);
+          ring.position.set(x, -0.05, 3.42); group.add(ring);
+
+          const plume = new THREE.Mesh(new THREE.ConeGeometry(0.34, 3.2, 12, 1, true), plumeMat);
+          plume.rotation.x = Math.PI / 2; plume.position.set(x, -0.05, 5.0);
+          plume.name = 'plume';
+          group.add(plume);
+        });
+
+        group.userData.plumeMat = plumeMat;
+        return group;
+      },
+
+      createCockpitOverlay() {
+        const g = new THREE.Group();
+        const strutMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.88 });
+        const holoMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 });
+
+        [-1.32, 1.32].forEach(x => {
+          const strut = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.2, 0.1), strutMat);
+          strut.position.set(x, -0.1, -1.55); strut.rotation.z = x > 0 ? 0.24 : -0.24;
+          g.add(strut);
+        });
+        const dash = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.44, 0.55), strutMat);
+        dash.position.set(0, -1.0, -1.5); g.add(dash);
+        const holo = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.035, 0.035), holoMat);
+        holo.position.set(0, -0.77, -1.4); g.add(holo);
+        g.visible = false;
+        return g;
+      },
+
+      createAsteroidGeo(seed) {
+        const geo = new THREE.IcosahedronGeometry(1, 3);
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+          const n1 = Math.sin(vx * 2.4 + seed) * Math.cos(vy * 2.7 + seed) * Math.sin(vz * 2.3);
+          const n2 = Math.abs(Math.sin(vx * 5.8 + vz * 4.5 + seed)) * 0.22;
+          const ridge = 0.84 + n1 * 0.24 + n2;
+          pos.setXYZ(i, vx * ridge, vy * ridge, vz * ridge);
+        }
+        geo.computeVertexNormals();
+        return geo;
+      },
+
+      createGunship() {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.72 });
+        const trim = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.4, metalness: 0.55 });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(5.5, 2.4, 9.5), mat));
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.6, 4.2), trim);
+        wing.position.set(0, 0, 1.0); g.add(wing);
+        const eng = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 0.4), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        eng.position.set(0, 0, 4.8); g.add(eng);
+        return g;
+      },
+
+      createFreighter() {
+        const g = new THREE.Group();
+        const hull = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.55 });
+        const podMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.42, metalness: 0.4 });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(8, 5, 28), hull));
+        [-5.2, 5.2].forEach(x => [-6, 4].forEach(z => {
+          const pod = new THREE.Mesh(new THREE.BoxGeometry(3.5, 3.8, 7.5), podMat);
+          pod.position.set(x, 0, z); g.add(pod);
+        }));
+        const eng = new THREE.Mesh(new THREE.BoxGeometry(5, 3, 0.6), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        eng.position.set(0, 0, 14.3); g.add(eng);
+        return g;
+      },
+
+      createWarship(isDreadnought = false) {
+        const g = new THREE.Group();
+        const s = isDreadnought ? 2.4 : 1.0;
+        const mat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.78 });
+        const accent = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.4, metalness: 0.6 });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(14 * s, 7 * s, 46 * s), mat));
+        const prow = new THREE.Mesh(new THREE.ConeGeometry(9 * s, 16 * s, 4), accent);
+        prow.rotation.x = -Math.PI / 2; prow.rotation.y = Math.PI / 4; prow.position.set(0, 0, -31 * s); g.add(prow);
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(6 * s, 9 * s, 12 * s), mat);
+        tower.position.set(0, 7 * s, 8 * s); g.add(tower);
+        const core = new THREE.Mesh(new THREE.SphereGeometry(3.8 * s, 16, 12), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+        core.position.set(0, 0, -10 * s); g.add(core);
+        const thr = new THREE.Mesh(new THREE.BoxGeometry(10 * s, 4 * s, 1 * s), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        thr.position.set(0, 0, 23.2 * s); g.add(thr);
+        return g;
+      },
+
+      createKestrelStation() {
+        const g = new THREE.Group();
+        const hullMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.4, metalness: 0.68 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.85 });
+        g.add(new THREE.Mesh(new THREE.CylinderGeometry(10, 14, 92, 16), hullMat));
+        const wheel = new THREE.Group(); wheel.name = 'wheel';
+        wheel.add(new THREE.Mesh(new THREE.TorusGeometry(58, 5.5, 16, 56), hullMat));
+        wheel.add(new THREE.Mesh(new THREE.TorusGeometry(52.5, 0.9, 10, 56), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })));
+        for (let i = 0; i < 4; i++) {
+          const spoke = new THREE.Mesh(new THREE.BoxGeometry(114, 3.2, 3.2), darkMat);
+          spoke.rotation.z = (i * Math.PI) / 4; wheel.add(spoke);
+        }
+        g.add(wheel);
+        return g;
+      }
+    };
+
+    // =========================================================================
+    // 5. CORE GAME ENGINE WITH EFFECTCOMPOSER + UNREALBLOOM + PMREM
+    // =========================================================================
+    const Game = {
+      scene: null, camera: null, renderer: null, composer: null,
+      cockpitMesh: null, cameraMode: 'chase',
+      mode: 'menu', paused: false, running: false,
+      clock: new THREE.Clock(),
+
+      selectedShipIdx: 0, selectedPrimaryIdx: 0, selectedSecondaryIdx: 0,
+      unlockedLevel: 1, currentLevel: 1, highScore: 0,
+      classicDifficulty: 'normal', invertY: false, touchMode: 'auto',
+
+      player: null, shieldMesh: null, shieldFlare: 0,
+      station: null, enemies: [], freighters: [], wingmen: [],
+      projectiles: [], explosions: [], rings: [], ringTrail: null,
+      flashPool: [], flashIdx: 0,
+
+      wingmanOrder: 'FREE_HUNT', lockedTarget: null,
+      manualTarget: null, lockProgress: 0, hardLocked: false, lockChirpCd: 0,
+      missileTrails: [],
+      shake: 0, cinematicTimer: 0, wave: 1, score: 0, kills: 0,
+      ringIndex: 0, ringTimer: 0, ringPenalty: 0,
+      fireCooldown: 0, missileCooldown: 0,
+
+      keys: {}, mouseDownLeft: false,
+      joyX: 0, joyY: 0, touchBoost: false, touchBrake: false, touchFire: false,
+
+      init() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('starlane_hyper_v1') || '{}');
+          if (saved.unlockedLevel) this.unlockedLevel = saved.unlockedLevel;
+          if (saved.highScore) this.highScore = saved.highScore;
+          if (saved.shipIdx !== undefined) this.selectedShipIdx = saved.shipIdx;
+          if (saved.primaryIdx !== undefined) this.selectedPrimaryIdx = saved.primaryIdx;
+          if (saved.secondaryIdx !== undefined) this.selectedSecondaryIdx = saved.secondaryIdx;
+          if (saved.invertY !== undefined) this.invertY = saved.invertY;
+        } catch (e) {}
+
+        const canvas = document.getElementById('game-canvas');
+        this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.12;
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.5, 6500);
+        this.cockpitMesh = Models.createCockpitOverlay();
+        this.camera.add(this.cockpitMesh);
+        this.scene.add(this.camera);
+
+        // Post-Processing: EffectComposer + UnrealBloomPass + OutputPass
+        this.composer = new EffectComposer(this.renderer);
+        this.composer.addPass(new RenderPass(this.scene, this.camera));
+        const bloomPass = new UnrealBloomPass(
+          new THREE.Vector2(window.innerWidth, window.innerHeight),
+          0.62, // strength
+          0.45, // radius
+          0.78  // threshold
+        );
+        this.composer.addPass(bloomPass);
+        this.composer.addPass(new OutputPass());
+
+        this.buildPMREMEnvironment();
+        this.buildWorld();
+        this.buildPlayerShip();
+        this.bindEvents();
+        UI.init();
+
+        window.addEventListener('resize', () => {
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+          this.composer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        this.animate();
+      },
+
+      buildPMREMEnvironment() {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x050a18);
+
+        const addPanel = (color, pos, scale) => {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+          m.position.copy(pos); m.scale.copy(scale); m.lookAt(0, 0, 0); envScene.add(m);
+        };
+        // Sun key, cool cyan nebula fill, warm planet bounce
+        addPanel(0xfff4e0, new THREE.Vector3(12, 8, 8), new THREE.Vector3(8, 8, 1));
+        addPanel(0x0ea5e9, new THREE.Vector3(-12, 4, -8), new THREE.Vector3(14, 10, 1));
+        addPanel(0xd97706, new THREE.Vector3(0, -10, -6), new THREE.Vector3(12, 8, 1));
+
+        this.scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      },
+
+      buildWorld() {
+        // Intense Warm-White Sun Key + Shadows
+        const sun = new THREE.DirectionalLight(0xfff5e4, 2.6);
+        sun.position.set(480, 320, 260);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        this.scene.add(sun);
+
+        // Solar Glare / Anamorphic Lens Flare Sprite
+        const flare = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: Textures.createSunFlareTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        flare.position.set(1800, 1200, 950);
+        flare.scale.set(900, 900, 1);
+        this.scene.add(flare);
+
+        this.scene.add(new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.65));
+        const bounce = new THREE.DirectionalLight(0x38bdf8, 0.75);
+        bounce.position.set(-340, -160, -420);
+        this.scene.add(bounce);
+
+        // Pooled Dynamic PointLights for Explosions & Muzzle Flashes
+        for (let i = 0; i < 4; i++) {
+          const pl = new THREE.PointLight(0xffa94d, 0, 260);
+          this.scene.add(pl);
+          this.flashPool.push({ light: pl, decay: 0 });
+        }
+
+        // Nebula Skybox Dome
+        const sky = new THREE.Mesh(
+          new THREE.SphereGeometry(4800, 36, 24),
+          new THREE.MeshBasicMaterial({ map: Textures.createNebulaSkybox(), side: THREE.BackSide })
+        );
+        this.scene.add(sky);
+
+        // Cratered Moon + Fresnel Atmospheric Rim-Glow Halo
+        const moonPBR = Textures.createMoonPBR();
+        const moonGroup = new THREE.Group();
+        moonGroup.position.set(620, 220, -1750);
+        moonGroup.add(new THREE.Mesh(
+          new THREE.SphereGeometry(280, 40, 32),
+          new THREE.MeshStandardMaterial({ map: moonPBR.map, bumpMap: moonPBR.bumpMap, bumpScale: 4.5, roughness: 0.92, metalness: 0.04 })
+        ));
+        moonGroup.add(Shaders.createAtmosphereHalo(280, 0x38bdf8));
+        this.scene.add(moonGroup);
+
+        // Kestrel Station
+        this.station = Models.createKestrelStation();
+        this.station.position.set(0, -10, -270);
+        this.scene.add(this.station);
+
+        // InstancedMesh Photographic Craggy Asteroid Field (4 unique high-detail geometries)
+        const rockPBR = Textures.createRockPBR();
+        const rockMat = new THREE.MeshStandardMaterial({
+          map: rockPBR.map, bumpMap: rockPBR.bumpMap, bumpScale: 0.85, roughness: 0.92, metalness: 0.06
+        });
+        const dummy = new THREE.Object3D();
+        for (let g = 0; g < 4; g++) {
+          const count = 42;
+          const im = new THREE.InstancedMesh(Models.createAsteroidGeo(g * 13.7), rockMat, count);
+          for (let i = 0; i < count; i++) {
+            const s = 7 + Math.random() * 26;
+            dummy.position.set((Math.random() - 0.5) * 1850, (Math.random() - 0.5) * 580, -320 - Math.random() * 2100);
+            dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            dummy.scale.setScalar(s);
+            dummy.updateMatrix();
+            im.setMatrixAt(i, dummy.matrix);
+          }
+          im.instanceMatrix.needsUpdate = true;
+          this.scene.add(im);
+        }
+      },
+
+      triggerFlash(pos, colorHex, intensity = 16) {
+        const slot = this.flashPool[this.flashIdx % this.flashPool.length];
+        this.flashIdx++;
+        slot.light.position.copy(pos);
+        slot.light.color.setHex(colorHex);
+        slot.light.intensity = intensity;
+        slot.decay = intensity * 2.5;
+      },
+
+      saveProgress() {
+        try {
+          localStorage.setItem('starlane_hyper_v1', JSON.stringify({
+            unlockedLevel: this.unlockedLevel, highScore: this.highScore,
+            shipIdx: this.selectedShipIdx, primaryIdx: this.selectedPrimaryIdx,
+            secondaryIdx: this.selectedSecondaryIdx, invertY: this.invertY
+          }));
+        } catch (e) {}
+      },
+
+      toggleCamera() {
+        if (!this.running) return;
+        this.cameraMode = this.cameraMode === 'chase' ? 'cockpit' : 'chase';
+        this.cockpitMesh.visible = this.cameraMode === 'cockpit';
+        if (this.player && this.player.mesh) this.player.mesh.visible = this.cameraMode === 'chase';
+        document.getElementById('cam-label').textContent = this.cameraMode === 'chase' ? 'CHASE' : 'COCKPIT';
+      },
+
+      buildPlayerShip() {
+        if (this.player && this.player.mesh) this.scene.remove(this.player.mesh);
+        const cfg = SHIPS[this.selectedShipIdx];
+        const mesh = Models.createStarfighter(cfg, false);
+        this.shieldMesh = new THREE.Mesh(new THREE.SphereGeometry(5.2, 28, 20), Shaders.createHexShieldMat());
+        mesh.add(this.shieldMesh);
+        this.scene.add(mesh);
+
+        this.player = {
+          mesh, cfg, pos: new THREE.Vector3(0, 0, 0), quat: new THREE.Quaternion(),
+          speed: cfg.speed, shields: cfg.shields, maxShields: cfg.shields,
+          hull: cfg.hull, maxHull: cfg.hull, boost: 100,
+          ammo: SECONDARY_WEAPONS[this.selectedSecondaryIdx].ammo
+        };
+      },
+
+      clearSession() {
+        this.enemies.forEach(e => this.scene.remove(e.mesh));
+        this.freighters.forEach(f => this.scene.remove(f.mesh));
+        this.wingmen.forEach(w => this.scene.remove(w.mesh));
+        this.projectiles.forEach(p => this.scene.remove(p.mesh));
+        this.missileTrails.forEach(tr => this.scene.remove(tr.mesh));
+        this.explosions.forEach(ex => this.scene.remove(ex.group));
+        this.rings.forEach(r => this.scene.remove(r.mesh));
+        if (this.ringTrail) { this.scene.remove(this.ringTrail); this.ringTrail = null; }
+        this.enemies = []; this.freighters = []; this.wingmen = [];
+        this.projectiles = []; this.missileTrails = []; this.explosions = []; this.rings = [];
+        this.lockedTarget = null; this.manualTarget = null; this.lockProgress = 0; this.hardLocked = false;
+        this.paused = false;
+        this.cameraMode = 'chase'; this.cockpitMesh.visible = false;
+        document.getElementById('cam-label').textContent = 'CHASE';
+        document.getElementById('speed-lines').style.opacity = '0';
+        document.getElementById('hud-target-panel').classList.add('hidden');
+        document.getElementById('target-bracket').style.display = 'none';
+        document.getElementById('lead-pip').style.display = 'none';
+        document.getElementById('lead-line-svg').style.display = 'none';
+        document.getElementById('offscreen-arrow').style.display = 'none';
+      },
+
+      startStoryLevel(levelId) {
+        Sound.init(); this.clearSession();
+        this.mode = 'story'; this.currentLevel = levelId; this.running = true;
+        this.cinematicTimer = 2.0; this.kills = 0; this.score = 0;
+        this.resetPlayerTransform(new THREE.Vector3(0, 12, 80));
+        this.spawnWingmen();
+
+        const lvl = STORY_LEVELS[levelId - 1];
+        this.spawnWaveFromConfig(lvl.enemies);
+        for (let i = 0; i < (lvl.freighters || 0); i++) this.spawnFreighter(i);
+
+        UI.showScreen('hud');
+        document.getElementById('btn-cam-toggle').classList.replace('hidden', 'flex');
+        document.getElementById('hud-mode-title').textContent = `L${lvl.id}: ${lvl.title.toUpperCase()}`;
+        document.getElementById('hud-wingmen-bar').style.display = 'flex';
+        document.getElementById('ring-arrow').style.display = 'none';
+        UI.showRadio(lvl.chatter[0]);
+        setTimeout(() => { if (this.running && this.mode === 'story') UI.showRadio(lvl.chatter[1]); }, 3800);
+      },
+
+      startSquadronBattle() {
+        Sound.init(); this.clearSession();
+        this.mode = 'battle'; this.running = true; this.cinematicTimer = 1.5;
+        this.wave = 1; this.score = 0; this.kills = 0;
+        this.resetPlayerTransform(new THREE.Vector3(0, 10, 80));
+        this.spawnWingmen(); this.spawnBattleWave(1);
+
+        UI.showScreen('hud');
+        document.getElementById('btn-cam-toggle').classList.replace('hidden', 'flex');
+        document.getElementById('hud-mode-title').textContent = 'SQUADRON BATTLE';
+        document.getElementById('hud-wingmen-bar').style.display = 'flex';
+        document.getElementById('ring-arrow').style.display = 'none';
+        UI.showRadio('KESTREL CONTROL: Weapons free! Clear all hostile waves.');
+      },
+
+      startClassicRun() {
+        Sound.init(); this.clearSession();
+        this.mode = 'classic'; this.running = true; this.cinematicTimer = 1.2;
+        this.ringIndex = 0; this.ringTimer = 0; this.ringPenalty = 0;
+        this.resetPlayerTransform(new THREE.Vector3(0, 0, -140));
+        this.buildClassicCourse();
+
+        UI.showScreen('hud');
+        document.getElementById('btn-cam-toggle').classList.replace('hidden', 'flex');
+        document.getElementById('hud-mode-title').textContent = `CLASSIC RUN (${this.classicDifficulty.toUpperCase()})`;
+        document.getElementById('hud-wingmen-bar').style.display = 'none';
+        document.getElementById('hud-boss-bar').classList.add('hidden');
+        document.getElementById('ring-arrow').style.display = 'flex';
+        UI.showRadio('KESTREL TOWER: Green light! Hit all 25 rings and finish through the wheel!');
+      },
+
+      resetPlayerTransform(pos) {
+        this.buildPlayerShip();
+        this.player.pos.copy(pos); this.player.quat.identity();
+        this.player.mesh.position.copy(pos); this.player.mesh.quaternion.identity();
+      },
+
+      spawnWingmen() {
+        const names = ['VALKYRIE-2', 'ROOK-3', 'GHOST-4'];
+        const offsets = [new THREE.Vector3(-22, -4, 18), new THREE.Vector3(22, -4, 18), new THREE.Vector3(0, 14, 30)];
+        names.forEach((name, idx) => {
+          const cfg = SHIPS[(this.selectedShipIdx + idx + 1) % SHIPS.length];
+          const mesh = Models.createStarfighter(cfg, false);
+          const pos = this.player.pos.clone().add(offsets[idx]);
+          mesh.position.copy(pos); this.scene.add(mesh);
+          this.wingmen.push({ name, mesh, pos, offset: offsets[idx], fireCd: 0.5 + Math.random() });
+        });
+      },
+
+      spawnFreighter(idx) {
+        const mesh = Models.createFreighter();
+        const pos = new THREE.Vector3(idx === 0 ? -55 : 55, -12, -160 - idx * 45);
+        mesh.position.copy(pos); this.scene.add(mesh);
+        this.freighters.push({ mesh, pos, hp: 350, maxHp: 350 });
+      },
+
+      spawnWaveFromConfig(cfg) {
+        for (let i = 0; i < cfg.fighters; i++) this.spawnEnemy('fighter');
+        for (let i = 0; i < cfg.gunships; i++) this.spawnEnemy('gunship');
+        for (let i = 0; i < (cfg.frigates || 0); i++) this.spawnEnemy('frigate', i);
+        if (cfg.dreadnought) this.spawnEnemy('dreadnought', 0);
+      },
+
+      spawnBattleWave(w) {
+        this.spawnWaveFromConfig({ fighters: 3 + w * 2, gunships: w >= 2 ? Math.min(3, w - 1) : 0, frigates: w >= 3 && w % 2 === 1 ? 1 : 0, dreadnought: false });
+        UI.showRadio(`KESTREL CONTROL: Wave ${w} inbound!`);
+      },
+
+      spawnEnemy(type, idx = 0) {
+        let mesh, hp, shields, speed, radius, scoreVal, callsign;
+        const pos = new THREE.Vector3((Math.random() - 0.5) * 360, (Math.random() - 0.5) * 140, -360 - Math.random() * 480);
+        if (type === 'fighter') { mesh = Models.createStarfighter(SHIPS[1], true); hp = 55; shields = 30; speed = 115; radius = 6.5; scoreVal = 150; callsign = 'INTERCEPTOR'; }
+        else if (type === 'gunship') { mesh = Models.createGunship(); hp = 185; shields = 90; speed = 62; radius = 10; scoreVal = 400; callsign = 'GUNSHIP'; }
+        else if (type === 'frigate') { mesh = Models.createWarship(false); hp = 650; shields = 300; speed = 24; radius = 26; scoreVal = 1200; callsign = 'FRIGATE'; pos.set(idx === 0 ? -90 : 90, 25, -680); }
+        else { mesh = Models.createWarship(true); hp = 1900; shields = 800; speed = 14; radius = 58; scoreVal = 5000; callsign = 'DREADNOUGHT'; pos.set(0, 40, -820); }
+        mesh.position.copy(pos); this.scene.add(mesh);
+        this.enemies.push({ type, callsign, mesh, pos, vel: new THREE.Vector3(), hp, maxHp: hp, shields, maxShields: shields, speed, radius, scoreVal, fireCd: 1.0 + Math.random() * 1.4 });
+      },
+
+      buildClassicCourse() {
+        const pts = [];
+        for (let i = 0; i < 25; i++) {
+          const t = i / 24, angle = t * Math.PI * 1.85, rad = 340 + Math.sin(t * Math.PI) * 220;
+          let x = Math.sin(angle) * rad, y = Math.sin(t * Math.PI * 3) * 75, z = -260 - Math.cos(angle) * rad - 220;
+          if (i === 24) { x = 0; y = -10; z = -270; }
+          pts.push(new THREE.Vector3(x, y, z));
+        }
+        pts.forEach((p, idx) => {
+          const isFinal = idx === 24;
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(isFinal ? 28 : 18, 1.15, 12, 36),
+            new THREE.MeshBasicMaterial({ color: isFinal ? 0xfbbf24 : 0x38bdf8, transparent: true, opacity: 0.85 })
+          );
+          ring.position.copy(p); if (idx < 24) ring.lookAt(pts[idx + 1]);
+          this.scene.add(ring); this.rings.push({ mesh: ring, pos: p, passed: false, isFinal });
+        });
+        this.ringTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 }));
+        this.scene.add(this.ringTrail);
+      },
+
+      setWingmanOrder(order) {
+        this.wingmanOrder = order;
+        const labels = {
+          ATTACK_TARGET: 'GHOST-4: Focusing fire on your target!',
+          FORM_UP: 'VALKYRIE-2: Roger Lead, forming on your wing.',
+          FREE_HUNT: 'VALKYRIE-2: Weapons free—engaging at will!',
+          HOLD: 'ROOK-3: Holding current sector coordinates.'
+        };
+        UI.showRadio(labels[order]);
+        const map = ['ATTACK_TARGET', 'FORM_UP', 'FREE_HUNT', 'HOLD'];
+        document.querySelectorAll('#hud-wingmen-bar button').forEach((b, i) => b.classList.toggle('glass-btn-active', map[i] === order));
+      },
+
+      firePrimary(fromPos, quat, isEnemy = false, dmgOverride = null, colorOverride = null) {
+        const w = PRIMARY_WEAPONS[this.selectedPrimaryIdx];
+        const color = colorOverride || (isEnemy ? 0xf43f5e : w.color);
+        const geo = new THREE.CylinderGeometry(0.18, 0.18, 4.8, 6); geo.rotateX(Math.PI / 2);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color }));
+        mesh.position.copy(fromPos); mesh.quaternion.copy(quat); this.scene.add(mesh);
+
+        const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(quat);
+        this.projectiles.push({
+          mesh, pos: fromPos.clone(), vel: dir.multiplyScalar(isEnemy ? 295 : w.speed),
+          damage: dmgOverride || (isEnemy ? 9 : w.damage), isEnemy, isMissile: false, life: 2.2, target: null
+        });
+        if (!isEnemy && !dmgOverride) {
+          Sound.playLaser(w.id === 'plasma' ? 380 : 720);
+          this.triggerFlash(fromPos, color, 4.5);
+        }
+      },
+
+      fireMissile() {
+        if (!this.running || this.paused || this.mode === 'classic') return;
+        const sec = SECONDARY_WEAPONS[this.selectedSecondaryIdx];
+        if (this.player.ammo <= 0 || this.missileCooldown > 0) return;
+        this.player.ammo--; this.missileCooldown = sec.cooldown; Sound.playMissile();
+
+        const mesh = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.8, 8), new THREE.MeshBasicMaterial({ color: sec.color }));
+        mesh.rotation.x = -Math.PI / 2; mesh.position.copy(this.player.pos); mesh.quaternion.copy(this.player.quat);
+        this.scene.add(mesh);
+        const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.quat);
+        const homingTarget = (this.hardLocked && this.lockedTarget) ? this.lockedTarget : null;
+        this.projectiles.push({
+          mesh, pos: this.player.pos.clone(), vel: dir.multiplyScalar(sec.speed),
+          damage: sec.damage, isEnemy: false, isMissile: true, life: 6.0,
+          target: homingTarget, trailCd: 0, color: sec.color
+        });
+      },
+
+      cycleTarget() {
+        if (!this.running || this.paused || this.mode === 'classic' || this.enemies.length === 0) return;
+        Sound.init();
+        const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.quat);
+        const sorted = [...this.enemies].sort((a, b) => {
+          const da = a.pos.clone().sub(this.player.pos).normalize().dot(fwd);
+          const db = b.pos.clone().sub(this.player.pos).normalize().dot(fwd);
+          return db - da;
+        });
+        let next = sorted[0];
+        if (this.manualTarget && this.enemies.includes(this.manualTarget)) {
+          const idx = sorted.indexOf(this.manualTarget);
+          next = sorted[(idx + 1) % sorted.length];
+        }
+        this.manualTarget = next;
+        this.lockedTarget = next;
+        this.lockProgress = 1.0;
+        this.hardLocked = true;
+        Sound.playHardLock();
+      },
+
+      spawnExplosion(pos, big = false) {
+        Sound.playExplosion(big);
+        this.triggerFlash(pos, 0xff9f1c, big ? 45 : 20);
+        const group = new THREE.Group(); group.position.copy(pos);
+
+        // Multi-layered Animated FBM Fireball Sprite
+        const fireMat = Shaders.createExplosionFireMat();
+        const firePlane = new THREE.Mesh(new THREE.PlaneGeometry(big ? 48 : 18, big ? 48 : 18), fireMat);
+        group.add(firePlane);
+
+        // Razor-Thin Expanding Shockwave Ring
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(big ? 12 : 4, big ? 13.2 : 4.5, 36),
+          new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.9, side: THREE.DoubleSide })
+        );
+        ring.lookAt(this.camera.position); group.add(ring);
+
+        // Tumbling Glowing Hull Debris
+        const debris = [];
+        for (let i = 0; i < (big ? 14 : 7); i++) {
+          const chunk = new THREE.Mesh(
+            new THREE.BoxGeometry(big ? 2.2 : 0.85, big ? 1.1 : 0.45, big ? 1.9 : 0.75),
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf97316 : 0x475569 })
+          );
+          const vel = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(big ? 105 : 60);
+          group.add(chunk); debris.push({ mesh: chunk, vel });
+        }
+
+        this.scene.add(group);
+        this.explosions.push({ group, firePlane, fireMat, ring, debris, age: 0, maxAge: big ? 1.3 : 0.8 });
+        if (big) this.shake = Math.max(this.shake, 1.5);
+      },
+
+      damagePlayer(amount) {
+        this.shieldFlare = 1.0; this.shake = Math.max(this.shake, 0.55); Sound.playShieldHit();
+        const flash = document.getElementById('damage-flash');
+        flash.style.opacity = '1'; setTimeout(() => flash.style.opacity = '0', 140);
+        if (this.player.shields > 0) this.player.shields = Math.max(0, this.player.shields - amount);
+        else this.player.hull = Math.max(0, this.player.hull - amount);
+        if (this.player.hull <= 0) {
+          this.spawnExplosion(this.player.pos, true);
+          this.endSession(false, 'STARFIGHTER DESTROYED', 'Kestrel Wing lost contact with your ship.');
+        }
+      },
+
+      endSession(victory, title, sub) {
+        this.running = false;
+        if (this.mode === 'battle' && this.score > this.highScore) { this.highScore = this.score; this.saveProgress(); }
+        if (victory && this.mode === 'story' && this.currentLevel >= this.unlockedLevel && this.unlockedLevel < 9) {
+          this.unlockedLevel = this.currentLevel + 1; this.saveProgress();
+        }
+        UI.showResultModal(victory, title, sub);
+      },
+
+      update(dt) {
+        const now = performance.now() * 0.001;
+        if (this.station) {
+          const wheel = this.station.getObjectByName('wheel');
+          if (wheel) wheel.rotation.z += dt * 0.22;
+        }
+
+        // Decay dynamic PointLights
+        this.flashPool.forEach(s => { if (s.light.intensity > 0) s.light.intensity = Math.max(0, s.light.intensity - s.decay * dt); });
+
+        // Animate Player Plume Shader
+        if (this.player && this.player.mesh.userData.plumeMat) {
+          this.player.mesh.userData.plumeMat.uniforms.uTime.value = now;
+        }
+
+        if (!this.running) {
+          const t = now * 0.42;
+          const dist = this.mode === 'hangar' ? 12.8 : 17.5;
+          this.player.mesh.visible = true;
+          this.player.mesh.position.set(0, Math.sin(now * 1.4) * 0.35, 0);
+          this.player.mesh.rotation.set(0, 0, Math.sin(now * 0.8) * 0.08);
+          this.camera.position.set(Math.sin(t) * dist, 4.2 + Math.sin(t * 0.7) * 1.4, Math.cos(t) * dist);
+          this.camera.lookAt(0, 0, 0);
+          return;
+        }
+
+        if (this.paused) return;
+        if (this.cinematicTimer > 0) this.cinematicTimer = Math.max(0, this.cinematicTimer - dt);
+
+        // 1. Player Flight Controls
+        let yaw = 0, pitch = 0;
+        if (this.keys['KeyA'] || this.keys['ArrowLeft']) yaw += 1;
+        if (this.keys['KeyD'] || this.keys['ArrowRight']) yaw -= 1;
+        if (this.keys['KeyW'] || this.keys['ArrowUp']) pitch += 1;
+        if (this.keys['KeyS'] || this.keys['ArrowDown']) pitch -= 1;
+        yaw -= this.joyX; pitch -= this.joyY;
+        if (this.invertY) pitch = -pitch;
+
+        const ag = this.player.cfg.agility;
+        this.player.quat
+          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw * ag * dt))
+          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), pitch * ag * 0.85 * dt))
+          .normalize();
+
+        const boosting = (this.keys['Space'] || this.touchBoost) && this.player.boost > 2;
+        const braking = this.keys['ShiftLeft'] || this.keys['ShiftRight'] || this.touchBrake;
+        let targetSpeed = this.player.cfg.speed;
+        if (boosting) { targetSpeed = this.player.cfg.boostSpeed; this.player.boost = Math.max(0, this.player.boost - 34 * dt); }
+        else { this.player.boost = Math.min(100, this.player.boost + 18 * dt); if (braking) targetSpeed = this.player.cfg.speed * 0.45; }
+        this.player.speed += (targetSpeed - this.player.speed) * Math.min(1, dt * 6);
+
+        document.getElementById('speed-lines').style.opacity = boosting ? '0.85' : '0';
+
+        this.player.mesh.traverse(obj => { if (obj.name === 'plume') obj.scale.y = boosting ? 1.9 : (braking ? 0.5 : 1.0); });
+
+        const targetFov = boosting ? 76 : 64;
+        if (Math.abs(this.camera.fov - targetFov) > 0.1) {
+          this.camera.fov += (targetFov - this.camera.fov) * Math.min(1, dt * 6);
+          this.camera.updateProjectionMatrix();
+        }
+
+        const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.quat);
+        this.player.pos.addScaledVector(forward, this.player.speed * dt);
+        this.player.mesh.position.copy(this.player.pos);
+        this.player.mesh.quaternion.copy(this.player.quat);
+
+        if (this.player.shields < this.player.maxShields) this.player.shields = Math.min(this.player.maxShields, this.player.shields + 4.5 * dt);
+        this.shieldFlare = Math.max(0, this.shieldFlare - dt * 2.4);
+        if (this.shieldMesh) {
+          this.shieldMesh.material.uniforms.uOpacity.value = 0.02 + this.shieldFlare * 0.65;
+          this.shieldMesh.material.uniforms.uTime.value = now * 3;
+        }
+
+        if (this.cameraMode === 'cockpit') {
+          this.camera.position.copy(this.player.pos);
+          this.camera.quaternion.copy(this.player.quat);
+        } else {
+          const camOffset = new THREE.Vector3(0, 4.6, 15.2 + this.cinematicTimer * 8).applyQuaternion(this.player.quat);
+          const desiredCam = this.player.pos.clone().add(camOffset);
+          if (this.shake > 0) {
+            desiredCam.x += (Math.random() - 0.5) * this.shake;
+            desiredCam.y += (Math.random() - 0.5) * this.shake;
+            this.shake = Math.max(0, this.shake - dt * 3.5);
+          }
+          this.camera.position.lerp(desiredCam, Math.min(1, dt * 9));
+          this.camera.lookAt(this.player.pos.clone().addScaledVector(forward, 36));
+        }
+
+        this.fireCooldown = Math.max(0, this.fireCooldown - dt);
+        this.missileCooldown = Math.max(0, this.missileCooldown - dt);
+        if (this.mode !== 'classic' && (this.mouseDownLeft || this.keys['KeyF'] || this.touchFire) && this.fireCooldown <= 0) {
+          const w = PRIMARY_WEAPONS[this.selectedPrimaryIdx];
+          this.fireCooldown = w.fireRate;
+          const lGun = new THREE.Vector3(-2.1, -0.1, -1.5).applyQuaternion(this.player.quat).add(this.player.pos);
+          const rGun = new THREE.Vector3(2.1, -0.1, -1.5).applyQuaternion(this.player.quat).add(this.player.pos);
+          this.firePrimary(lGun, this.player.quat, false);
+          this.firePrimary(rGun, this.player.quat, false);
+        }
+
+        this.freighters.forEach(f => { f.pos.z -= 12 * dt; f.mesh.position.copy(f.pos); });
+        this.updateTargetLock(dt);
+        this.updateWingmen(dt);
+        this.updateEnemies(dt);
+        this.updateProjectiles(dt);
+
+        // Update Explosions
+        for (let i = this.explosions.length - 1; i >= 0; i--) {
+          const ex = this.explosions[i];
+          ex.age += dt;
+          const p = ex.age / ex.maxAge;
+          ex.fireMat.uniforms.uAge.value = p;
+      updateTargetLock(dt) {
+        const bracket = document.getElementById('target-bracket');
+        const leadPip = document.getElementById('lead-pip');
+        const leadLineSvg = document.getElementById('lead-line-svg');
+        const leadLine = document.getElementById('lead-line');
+        const offArrow = document.getElementById('offscreen-arrow');
+        const panel = document.getElementById('hud-target-panel');
+
+        if (this.mode === 'classic' || this.enemies.length === 0) {
+          this.lockedTarget = null; this.manualTarget = null; this.lockProgress = 0; this.hardLocked = false;
+          bracket.style.display = 'none'; leadPip.style.display = 'none'; leadLineSvg.style.display = 'none';
+          offArrow.style.display = 'none'; panel.classList.add('hidden');
+          return;
+        }
+
+        if (this.manualTarget && !this.enemies.includes(this.manualTarget)) {
+          this.manualTarget = null; this.lockedTarget = null; this.lockProgress = 0; this.hardLocked = false;
+        }
+
+        const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.quat);
+        let candidate = this.manualTarget;
+
+        if (!candidate) {
+          let bestScore = Infinity;
+          this.enemies.forEach(e => {
+            const toE = e.pos.clone().sub(this.player.pos);
+            const dist = toE.length();
+            if (dist > 1100) return;
+            const dot = fwd.dot(toE.normalize());
+            if (dot > 0.91 && dist / dot < bestScore) { bestScore = dist / dot; candidate = e; }
+          });
+        }
+
+        if (!candidate) {
+          this.lockedTarget = null; this.lockProgress = 0; this.hardLocked = false;
+          bracket.style.display = 'none'; leadPip.style.display = 'none'; leadLineSvg.style.display = 'none';
+          offArrow.style.display = 'none'; panel.classList.add('hidden');
+          return;
+        }
+
+        if (candidate !== this.lockedTarget) {
+          this.lockedTarget = candidate;
+          this.lockProgress = 0;
+          this.hardLocked = false;
+          this.lockChirpCd = 0;
+        }
+
+        // Progress Soft-to-Hard Lock over 0.65s
+        if (!this.hardLocked) {
+          this.lockProgress = Math.min(1, this.lockProgress + dt / 0.65);
+          this.lockChirpCd -= dt;
+          if (this.lockChirpCd <= 0 && this.lockProgress < 1) {
+            Sound.playLockAcquire();
+            this.lockChirpCd = 0.22;
+          }
+          if (this.lockProgress >= 1) {
+            this.hardLocked = true;
+            Sound.playHardLock();
+          }
+        }
+
+        // Update Telemetry Mini-Panel
+        const dist = candidate.pos.distanceTo(this.player.pos);
+        const shPct = Math.max(0, Math.round((candidate.shields / candidate.maxShields) * 100));
+        const huPct = Math.max(0, Math.round((candidate.hp / candidate.maxHp) * 100));
+        panel.classList.remove('hidden');
+        const stateEl = document.getElementById('hud-target-state');
+        stateEl.textContent = this.hardLocked ? 'LOCKED' : 'ACQUIRING';
+        stateEl.className = this.hardLocked ? 'text-rose-400' : 'text-amber-400';
+        document.getElementById('hud-target-dist').textContent = `${Math.round(dist)}m`;
+        document.getElementById('hud-target-name').textContent = candidate.callsign;
+        document.getElementById('hud-target-shld-txt').textContent = `${shPct}%`;
+        document.getElementById('hud-target-shld-bar').style.width = `${shPct}%`;
+        document.getElementById('hud-target-hull-txt').textContent = `${huPct}%`;
+        document.getElementById('hud-target-hull-bar').style.width = `${huPct}%`;
+
+        // Project 3D Target to 2D Screen
+        const proj = candidate.pos.clone().project(this.camera);
+        const inFront = proj.z < 1;
+        const onScreen = inFront && Math.abs(proj.x) <= 0.94 && Math.abs(proj.y) <= 0.94;
+
+        if (onScreen) {
+          offArrow.style.display = 'none';
+          const sx = (proj.x * 0.5 + 0.5) * window.innerWidth;
+          const sy = (-proj.y * 0.5 + 0.5) * window.innerHeight;
+          bracket.style.display = 'block';
+          bracket.style.left = `${sx}px`;
+          bracket.style.top = `${sy}px`;
+          bracket.classList.toggle('acquiring', !this.hardLocked);
+          bracket.classList.toggle('locked', this.hardLocked);
+
+          const color = this.hardLocked ? '#f43f5e' : '#fbbf24';
+          document.getElementById('target-corners').setAttribute('stroke', color);
+          document.getElementById('target-ring-prog').setAttribute('stroke', color);
+          document.getElementById('target-ring-prog').setAttribute('stroke-dashoffset', `${138.2 * (1 - this.lockProgress)}`);
+          document.getElementById('target-diamond').style.display = this.hardLocked ? 'block' : 'none';
+          document.getElementById('target-dot').setAttribute('fill', color);
+          const lbl = document.getElementById('target-label');
+          lbl.textContent = `${candidate.callsign} ${Math.round(dist)}m`;
+          lbl.style.color = color;
+          document.getElementById('target-hp-mini').style.width = `${huPct}%`;
+
+          // Lead-Aiming Pip + Dashed Connector Line
+          const wSpeed = PRIMARY_WEAPONS[this.selectedPrimaryIdx].speed;
+          const leadProj = candidate.pos.clone().addScaledVector(candidate.vel, dist / wSpeed).project(this.camera);
+          if (leadProj.z < 1) {
+            const lx = (leadProj.x * 0.5 + 0.5) * window.innerWidth;
+            const ly = (-leadProj.y * 0.5 + 0.5) * window.innerHeight;
+            leadPip.style.display = 'block';
+            leadPip.style.left = `${lx}px`;
+            leadPip.style.top = `${ly}px`;
+            leadLineSvg.style.display = 'block';
+            leadLine.setAttribute('x1', sx); leadLine.setAttribute('y1', sy);
+            leadLine.setAttribute('x2', lx); leadLine.setAttribute('y2', ly);
+          } else { leadPip.style.display = 'none'; leadLineSvg.style.display = 'none'; }
+        } else {
+          // Off-Screen Edge Arrow
+          bracket.style.display = 'none'; leadPip.style.display = 'none'; leadLineSvg.style.display = 'none';
+          let ex = inFront ? proj.x : -proj.x;
+          let ey = inFront ? proj.y : -proj.y;
+          const ang = Math.atan2(ey, ex);
+          const padX = window.innerWidth * 0.44, padY = window.innerHeight * 0.42;
+          const ax = window.innerWidth * 0.5 + Math.cos(ang) * padX;
+          const ay = window.innerHeight * 0.5 - Math.sin(ang) * padY;
+          offArrow.style.display = 'block';
+          offArrow.style.left = `${ax}px`;
+          offArrow.style.top = `${ay}px`;
+          offArrow.style.transform = `translate(-50%, -50%) rotate(${Math.PI / 2 - ang}rad)`;
+        }
+      },
+      updateProjectiles(dt) {
+        for (let i = this.projectiles.length - 1; i >= 0; i--) {
+          const p = this.projectiles[i];
+          p.life -= dt;
+          if (p.isMissile) {
+            if (p.target && this.enemies.includes(p.target)) {
+              const desired = p.target.pos.clone().sub(p.pos).normalize().multiplyScalar(p.vel.length());
+              p.vel.lerp(desired, Math.min(1, dt * 8.5));
+              p.mesh.lookAt(p.pos.clone().add(p.vel));
+            }
+            p.trailCd -= dt;
+            if (p.trailCd <= 0) {
+              p.trailCd = 0.03;
+              const puff = new THREE.Mesh(
+                new THREE.SphereGeometry(0.42, 6, 6),
+                new THREE.MeshBasicMaterial({ color: p.color || 0x38bdf8, transparent: true, opacity: 0.75 })
+              );
+              puff.position.copy(p.pos);
+              this.scene.add(puff);
+              this.missileTrails.push({ mesh: puff, age: 0, maxAge: 0.45 });
+            }
+          }
+          p.pos.addScaledVector(p.vel, dt); p.mesh.position.copy(p.pos);
+
+          let hit = false;
+          if (p.isEnemy) {
+            if (p.pos.distanceTo(this.player.pos) < 6.2) { this.damagePlayer(p.damage); hit = true; }
+          } else {
+            for (let j = this.enemies.length - 1; j >= 0; j--) {
+              const e = this.enemies[j];
+              if (p.pos.distanceTo(e.pos) < e.radius + (p.isMissile ? 5.5 : 2.8)) {
+                if (e.shields > 0) {
+                  const overflow = Math.max(0, p.damage - e.shields);
+                  e.shields = Math.max(0, e.shields - p.damage);
+                  e.hp -= overflow;
+                } else {
+                  e.hp -= p.damage;
+                }
+                hit = true;
+                if (e.hp <= 0) {
+                  this.spawnExplosion(e.pos, e.type === 'frigate' || e.type === 'dreadnought');
+                  this.scene.remove(e.mesh); this.enemies.splice(j, 1);
+                  this.kills++; this.score += e.scoreVal; this.checkCombatWin();
+                }
+                break;
+              }
+            }
+          }
+          if (hit || p.life <= 0) { this.scene.remove(p.mesh); this.projectiles.splice(i, 1); }
+        }
+
+        // Fade & shrink missile exhaust trails
+        for (let i = this.missileTrails.length - 1; i >= 0; i--) {
+          const tr = this.missileTrails[i];
+          tr.age += dt;
+          const p = tr.age / tr.maxAge;
+          tr.mesh.scale.setScalar(1 + p * 1.4);
+          tr.mesh.material.opacity = Math.max(0, 0.75 * (1 - p));
+          if (tr.age >= tr.maxAge) { this.scene.remove(tr.mesh); this.missileTrails.splice(i, 1); }
+        }
+      },
+
+      updateClassicRings(dt) {
+        this.ringTimer += dt;
+        const targetRing = this.rings[this.ringIndex];
+        if (!targetRing) return;
+        this.rings.forEach((r, idx) => {
+          r.mesh.material.opacity = idx === this.ringIndex ? 1.0 : (idx < this.ringIndex ? 0.12 : 0.4);
+          if (idx === this.ringIndex) r.mesh.scale.setScalar(1 + Math.sin(performance.now() * 0.008) * 0.06);
+        });
+        const dist = this.player.pos.distanceTo(targetRing.pos);
+        if (dist < (targetRing.isFinal ? 36 : 25)) {
+          targetRing.passed = true; this.ringIndex++; Sound.playRing(targetRing.isFinal);
+          if (this.ringIndex >= this.rings.length) {
+            const total = this.ringTimer + this.ringPenalty;
+            const lim = this.classicDifficulty === 'hard' ? [45, 52, 62] : (this.classicDifficulty === 'easy' ? [56, 64, 76] : [50, 57, 68]);
+            const medal = total < lim[0] ? '🥇 GOLD MEDAL' : (total < lim[1] ? '🥈 SILVER MEDAL' : (total < lim[2] ? '🥉 BRONZE MEDAL' : 'FINISHED'));
+            this.endSession(true, medal, `Completed all 25 rings in ${total.toFixed(2)}s!`);
+          }
+        }
+        const local = targetRing.pos.clone().sub(this.player.pos).applyQuaternion(this.player.quat.clone().invert());
+        document.getElementById('ring-arrow-svg').style.transform = `rotate(${Math.atan2(local.x, -local.y)}rad)`;
+        document.getElementById('ring-dist-label').textContent = `${Math.round(dist)}m`;
+      },
+
+      animate() {
+        requestAnimationFrame(() => this.animate());
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        this.update(dt);
+        this.composer.render();
+      },
+
+      bindEvents() {
+        window.addEventListener('keydown', e => {
+          this.keys[e.code] = true;
+          if (!this.running) return;
+          if (e.code === 'KeyE') this.fireMissile();
+          if (e.code === 'KeyT' || e.code === 'Tab') { e.preventDefault(); this.cycleTarget(); }
+          if (e.code === 'KeyC') this.toggleCamera();
+          if (e.code === 'Digit1') this.setWingmanOrder('ATTACK_TARGET');
+          if (e.code === 'Digit2') this.setWingmanOrder('FORM_UP');
+          if (e.code === 'Digit3') this.setWingmanOrder('FREE_HUNT');
+          if (e.code === 'Digit4') this.setWingmanOrder('HOLD');
+          if (e.code === 'KeyP' || e.code === 'Escape') UI.togglePause();
+        });
+        window.addEventListener('keyup', e => { this.keys[e.code] = false; });
+
+        const canvas = document.getElementById('game-canvas');
+        canvas.addEventListener('mousedown', e => {
+          if (!this.running || this.paused) return;
+          Sound.init();
+          if (e.button === 0) this.mouseDownLeft = true;
+          if (e.button === 2) this.fireMissile();
+        });
+        window.addEventListener('mouseup', e => { if (e.button === 0) this.mouseDownLeft = false; });
+        canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Virtual Thumbstick for iPhone / Touch
+        const base = document.getElementById('touch-joystick-base');
+        const knob = document.getElementById('touch-joystick-knob');
+        let stickId = null;
+        const updateStick = (touch) => {
+          const rect = base.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width * 0.42;
+          let dx = touch.clientX - cx, dy = touch.clientY - cy, d = Math.hypot(dx, dy);
+          if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+          knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+          this.joyX = dx / maxR; this.joyY = dy / maxR;
+        };
+        base.addEventListener('touchstart', e => { e.preventDefault(); Sound.init(); stickId = e.changedTouches[0].identifier; updateStick(e.changedTouches[0]); }, { passive: false });
+        base.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === stickId) updateStick(t); }, { passive: false });
+        const resetStick = () => { stickId = null; this.joyX = 0; this.joyY = 0; knob.style.transform = 'translate(-50%, -50%)'; };
+        base.addEventListener('touchend', resetStick); base.addEventListener('touchcancel', resetStick);
+
+        const bindHold = (id, prop) => {
+          const el = document.getElementById(id);
+          el.addEventListener('touchstart', e => { e.preventDefault(); Sound.init(); this[prop] = true; el.classList.add('pressed'); }, { passive: false });
+          el.addEventListener('touchend', e => { e.preventDefault(); this[prop] = false; el.classList.remove('pressed'); });
+          el.addEventListener('touchcancel', () => { this[prop] = false; el.classList.remove('pressed'); });
+        };
+        bindHold('tbtn-boost', 'touchBoost'); bindHold('tbtn-brake', 'touchBrake'); bindHold('tbtn-fire', 'touchFire');
+        document.getElementById('tbtn-missile').addEventListener('touchstart', e => { e.preventDefault(); Sound.init(); this.fireMissile(); }, { passive: false });
+        document.getElementById('tbtn-lock').addEventListener('touchstart', e => { e.preventDefault(); Sound.init(); this.cycleTarget(); }, { passive: false });
+      }
+    };
+
+    // =========================================================================
+    // 6. UI & LIQUID GLASS CONTROLLER
+    // =========================================================================
+    const UI = {
+      radioTimer: null,
+      init() {
+        document.getElementById('btn-nav-story').onclick = () => { Sound.init(); Sound.playClick(); this.renderStoryGrid(); this.showScreen('story'); };
+        document.getElementById('btn-nav-hangar').onclick = () => { Sound.init(); Sound.playClick(); Game.mode = 'hangar'; this.renderHangar(); this.showScreen('hangar'); };
+        document.getElementById('btn-nav-battle').onclick = () => { Sound.init(); Sound.playClick(); Game.startSquadronBattle(); };
+        document.getElementById('btn-nav-classic').onclick = () => { Sound.init(); Sound.playClick(); this.showScreen('classic'); };
+        document.getElementById('btn-start-classic').onclick = () => Game.startClassicRun();
+        document.getElementById('btn-pause').onclick = () => this.togglePause();
+        document.getElementById('btn-cam-toggle').onclick = () => Game.toggleCamera();
+
+        document.querySelectorAll('#classic-diff-btns button').forEach(btn => {
+          btn.onclick = () => {
+            Game.classicDifficulty = btn.dataset.diff;
+            document.querySelectorAll('#classic-diff-btns button').forEach(b => b.classList.toggle('glass-btn-active', b === btn));
+            const t = Game.classicDifficulty === 'hard' ? ['0:45', '0:52', '1:02'] : (Game.classicDifficulty === 'easy' ? ['0:56', '1:04', '1:16'] : ['0:50', '0:57', '1:08']);
+            document.getElementById('medal-gold').textContent = t[0];
+            document.getElementById('medal-silver').textContent = t[1];
+            document.getElementById('medal-bronze').textContent = t[2];
+          };
+        });
+
+        document.getElementById('btn-theme').onclick = () => {
+          const html = document.documentElement;
+          const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          document.getElementById('btn-theme').textContent = next === 'dark' ? '🌙' : '☀️';
+        };
+        document.getElementById('btn-mute').onclick = () => { Sound.muted = !Sound.muted; document.getElementById('btn-mute').textContent = Sound.muted ? '🔇' : '🔊'; };
+        document.getElementById('btn-invert').onclick = () => {
+          Game.invertY = !Game.invertY; Game.saveProgress();
+          document.getElementById('invert-label').textContent = Game.invertY ? 'Pitch: Inverted' : 'Pitch: Normal';
+        };
+        document.getElementById('invert-label').textContent = Game.invertY ? 'Pitch: Inverted' : 'Pitch: Normal';
+
+        document.getElementById('btn-touch-toggle').onclick = () => {
+          const order = ['auto', 'on', 'off'];
+          Game.touchMode = order[(order.indexOf(Game.touchMode) + 1) % 3];
+          document.getElementById('touch-label').textContent = `Touch: ${Game.touchMode.toUpperCase()}`;
+          this.syncTouchVisibility();
+        };
+
+        this.updateMenuSummary();
+        this.syncTouchVisibility();
+      },
+
+      syncTouchVisibility() {
+        const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        document.getElementById('touch-controls').classList.toggle('hidden', !(Game.touchMode === 'on' || (Game.touchMode === 'auto' && isTouch)));
+      },
+
+      showScreen(name) {
+        ['menu', 'story', 'briefing', 'classic', 'hangar', 'hud', 'modal'].forEach(s => {
+          document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== name);
+        });
+        if (name === 'menu') {
+          Game.running = false; Game.mode = 'menu'; Game.clearSession(); Game.buildPlayerShip();
+          document.getElementById('btn-cam-toggle').classList.replace('flex', 'hidden');
+          this.updateMenuSummary();
+        }
+      },
+
+      updateMenuSummary() {
+        document.getElementById('menu-loadout-summary').textContent = `${SHIPS[Game.selectedShipIdx].name} • ${PRIMARY_WEAPONS[Game.selectedPrimaryIdx].name}`;
+        document.getElementById('menu-highscore').textContent = `Endless Waves • Best: ${Game.highScore}`;
+      },
+
+      renderStoryGrid() {
+        const grid = document.getElementById('story-grid'); grid.innerHTML = '';
+        STORY_LEVELS.forEach(lvl => {
+          const unlocked = lvl.id <= Game.unlockedLevel;
+          const card = document.createElement('button');
+          card.className = `glass-btn p-4 text-left flex flex-col justify-between ${unlocked ? '' : 'opacity-45 cursor-not-allowed'}`;
+          card.innerHTML = `
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-[10px] font-mono-tech font-bold tracking-widest uppercase" style="color:var(--accent)">MISSION 0${lvl.id}</span>
+              <span class="text-[10px] font-mono-tech font-semibold" style="color:var(--text-muted)">${unlocked ? lvl.threat : '🔒 LOCKED'}</span>
+            </div>
+            <div class="font-display font-bold text-base tracking-wide mb-1">${lvl.title}</div>
+            <div class="text-[11px] line-clamp-2" style="color:var(--text-muted)">${lvl.objective}</div>
+          `;
+          if (unlocked) card.onclick = () => this.openBriefing(lvl);
+          grid.appendChild(card);
+        });
+      },
+
+      openBriefing(lvl) {
+        document.getElementById('brief-tag').textContent = `MISSION 0${lvl.id}`;
+        document.getElementById('brief-diff').textContent = `THREAT: ${lvl.threat}`;
+        document.getElementById('brief-title').textContent = lvl.title;
+        document.getElementById('brief-desc').textContent = lvl.desc;
+        document.getElementById('brief-obj').textContent = lvl.objective;
+        document.getElementById('btn-launch-mission').onclick = () => Game.startStoryLevel(lvl.id);
+        this.showScreen('briefing');
+      },
+
+      renderHangar() {
+        const shipsEl = document.getElementById('hangar-ships'); shipsEl.innerHTML = '';
+        SHIPS.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `glass-btn p-2.5 text-left ${idx === Game.selectedShipIdx ? 'glass-btn-active' : ''}`;
+          btn.innerHTML = `<div class="font-display text-sm font-bold tracking-wide">${s.name}</div><div class="text-[10px]" style="color:var(--text-muted)">${s.role}</div>`;
+          btn.onclick = () => { Game.selectedShipIdx = idx; Game.buildPlayerShip(); Game.saveProgress(); this.renderHangar(); };
+          shipsEl.appendChild(btn);
+        });
+
+        const st = SHIPS[Game.selectedShipIdx].stats;
+        document.getElementById('hangar-stats').innerHTML = Object.entries(st).map(([k, v]) => `
+          <div class="flex items-center gap-2">
+            <span class="w-14 font-mono-tech font-semibold" style="color:var(--text-muted)">${k}</span>
+            <div class="flex-1 h-1.5 rounded-full bg-slate-900/70 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-300" style="width:${v}%"></div></div>
+            <span class="w-7 text-right font-mono-tech font-bold">${v}</span>
+          </div>
+        `).join('');
+
+        const pEl = document.getElementById('hangar-primary'); pEl.innerHTML = '';
+        PRIMARY_WEAPONS.forEach((w, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `glass-btn w-full p-2.5 text-left ${idx === Game.selectedPrimaryIdx ? 'glass-btn-active' : ''}`;
+          btn.innerHTML = `<div class="text-xs font-bold">${w.name}</div><div class="text-[10px]" style="color:var(--text-muted)">${w.desc}</div>`;
+          btn.onclick = () => { Game.selectedPrimaryIdx = idx; Game.saveProgress(); this.renderHangar(); };
+          pEl.appendChild(btn);
+        });
+
+        const sEl = document.getElementById('hangar-secondary'); sEl.innerHTML = '';
+        SECONDARY_WEAPONS.forEach((w, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `glass-btn w-full p-2.5 text-left ${idx === Game.selectedSecondaryIdx ? 'glass-btn-active' : ''}`;
+          btn.innerHTML = `<div class="text-xs font-bold">${w.name}</div><div class="text-[10px]" style="color:var(--text-muted)">${w.desc} (${w.ammo}x)</div>`;
+          btn.onclick = () => { Game.selectedSecondaryIdx = idx; Game.saveProgress(); this.renderHangar(); };
+          sEl.appendChild(btn);
+        });
+      },
+
+      showRadio(msg) {
+        Sound.playRadioBeep();
+        const toast = document.getElementById('radio-toast');
+        const parts = msg.split(':');
+        document.getElementById('radio-sender').textContent = parts[0] + ':';
+        document.getElementById('radio-text').textContent = parts.slice(1).join(':');
+        toast.classList.remove('hidden'); toast.classList.add('flex');
+        clearTimeout(this.radioTimer);
+        this.radioTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 3600);
+      },
+
+      updateHUD() {
+        const p = Game.player;
+        const shPct = Math.round((p.shields / p.maxShields) * 100);
+        const huPct = Math.round((p.hull / p.maxHull) * 100);
+        document.getElementById('hud-shield-val').textContent = `${shPct}%`;
+        document.getElementById('hud-shield-bar').style.width = `${shPct}%`;
+        document.getElementById('hud-hull-val').textContent = `${huPct}%`;
+        document.getElementById('hud-hull-bar').style.width = `${huPct}%`;
+        document.getElementById('hud-speed').textContent = Math.round(p.speed);
+        document.getElementById('hud-boost-bar').style.width = `${Math.round(p.boost)}%`;
+
+        if (Game.mode === 'classic') {
+          document.getElementById('hud-objective').textContent = `Ring ${Math.min(Game.ringIndex + 1, 25)} / 25`;
+          document.getElementById('hud-right-label').textContent = 'TIME';
+          document.getElementById('hud-right-val').textContent = `${(Game.ringTimer + Game.ringPenalty).toFixed(1)}s`;
+          document.getElementById('hud-right-sub').textContent = Game.ringPenalty > 0 ? `+${Game.ringPenalty}s PEN` : 'CLEAN RUN';
+        } else {
+          document.getElementById('hud-objective').textContent = Game.mode === 'battle'
+            ? `Wave ${Game.wave} • Score: ${Game.score} • Hostiles: ${Game.enemies.length}`
+            : `Hostiles Remaining: ${Game.enemies.length}`;
+          document.getElementById('hud-right-label').textContent = 'ORDNANCE';
+          document.getElementById('hud-right-val').textContent = p.ammo;
+          document.getElementById('hud-right-sub').textContent = Game.missileCooldown > 0 ? 'RELOADING' : (Game.lockedTarget ? 'LOCKED' : 'READY');
+        }
+      },
+
+      togglePause() {
+        if (!Game.running) return;
+        Game.paused = !Game.paused;
+        if (Game.paused) {
+          document.getElementById('modal-badge').textContent = '⏸️';
+          document.getElementById('modal-title').textContent = 'FLIGHT PAUSED';
+          document.getElementById('modal-sub').textContent = 'Kestrel Wing holding formation.';
+          document.getElementById('modal-stats').innerHTML = `<div>Ship: <strong>${Game.player.cfg.name}</strong></div><div>Kills: <strong>${Game.kills}</strong></div>`;
+          const pBtn = document.getElementById('modal-btn-primary');
+          pBtn.textContent = 'RESUME'; pBtn.onclick = () => this.togglePause();
+          document.getElementById('modal-btn-secondary').textContent = 'RETRY';
+          document.getElementById('modal-btn-secondary').onclick = () => {
+            if (Game.mode === 'story') Game.startStoryLevel(Game.currentLevel);
+            else if (Game.mode === 'battle') Game.startSquadronBattle();
+            else Game.startClassicRun();
+          };
+          document.getElementById('modal-btn-menu').onclick = () => this.showScreen('menu');
+          document.getElementById('screen-modal').classList.remove('hidden');
+        } else document.getElementById('screen-modal').classList.add('hidden');
+      },
+
+      showResultModal(victory, title, sub) {
+        document.getElementById('modal-badge').textContent = victory ? '🏆' : '💥';
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-sub').textContent = sub;
+        document.getElementById('modal-stats').innerHTML = Game.mode === 'classic'
+          ? `<div>Time: <strong>${(Game.ringTimer + Game.ringPenalty).toFixed(2)}s</strong></div><div>Difficulty: <strong>${Game.classicDifficulty.toUpperCase()}</strong></div>`
+          : `<div>Score: <strong>${Game.score}</strong></div><div>Hostiles Down: <strong>${Game.kills}</strong></div>`;
+        const pBtn = document.getElementById('modal-btn-primary');
+        if (victory && Game.mode === 'story' && Game.currentLevel < 9) {
+          pBtn.textContent = 'NEXT MISSION →'; pBtn.onclick = () => Game.startStoryLevel(Game.currentLevel + 1);
+        } else {
+          pBtn.textContent = 'PLAY AGAIN';
+          pBtn.onclick = () => {
+            if (Game.mode === 'story') Game.startStoryLevel(Game.currentLevel);
+            else if (Game.mode === 'battle') Game.startSquadronBattle();
+            else Game.startClassicRun();
+          };
+        }
+        document.getElementById('modal-btn-secondary').textContent = 'HANGAR';
+        document.getElementById('modal-btn-secondary').onclick = () => { Game.mode = 'hangar'; this.renderHangar(); this.showScreen('hangar'); };
+        document.getElementById('modal-btn-menu').onclick = () => this.showScreen('menu');
+        document.getElementById('screen-modal').classList.remove('hidden');
+      }
+    };
+
+    window.UI = UI;
+    window.Game = Game;
+    window.onload = () => Game.init();
+  </script>
+</body>
+</html>
