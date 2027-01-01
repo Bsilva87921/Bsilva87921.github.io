@@ -1,0 +1,5179 @@
+{
+"at": "2027-01-01",
+"reads": {
+"Naked Economics": {
+"ok": 1,
+"title": "Naked Economics",
+"by": [
+"Charles J. Wheelan"
+],
+"y": 2002,
+"key": "/works/OL8061775W",
+"isbn": [
+"9780393356946"
+],
+"n": 7,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Undercover Economist": {
+"ok": 1,
+"title": "The Undercover Economist",
+"by": [
+"Tim Harford"
+],
+"y": 2005,
+"key": "/works/OL8005105W",
+"isbn": [
+"9788484608394"
+],
+"n": 6,
+"access": "no_ebook",
+"kind": "book"
+},
+"GDP: A Brief but Affectionate History": {
+"ok": 1,
+"title": "GDP: A Brief but Affectionate History",
+"by": [
+"Diane Coyle"
+],
+"y": 2014,
+"key": "/works/OL19367055W",
+"isbn": [
+"9780691156798"
+],
+"n": 1,
+"access": "printdisabled",
+"kind": "book"
+},
+"This Time Is Different": {
+"ok": 1,
+"title": "This time is different",
+"by": [
+"Carmen M. Reinhart"
+],
+"y": 2009,
+"key": "/works/OL18666643W",
+"isbn": [
+"9781400831722"
+],
+"n": 4,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Fed Explained: What the Central Bank Does": {
+"ok": 1,
+"s": 200,
+"url": "https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm",
+"title": "Federal Reserve Board - The Fed Explained",
+"kind": "web"
+},
+"The Economy": {
+"ok": 1,
+"s": 200,
+"url": "https://books.core-econ.org/the-economy/index.html",
+"title": "The Economy 2.0",
+"kind": "web"
+},
+"World Economic Outlook": {
+"ok": 1,
+"s": 200,
+"url": "https://www.imf.org/en/Publications/WEO",
+"title": "World Economic Outlook",
+"kind": "web"
+},
+"Discretion versus policy rules in practice": {
+"ok": 1,
+"title": "Discretion versus policy rules in practice",
+"by": [
+"Taylor, John B."
+],
+"y": 1993,
+"j": "Carnegie-Rochester Conference Series on Public Policy",
+"v": "39",
+"i": null,
+"p": "195-214",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Predicting U.S. Recessions: Financial Variables as Leading Indicators": {
+"ok": 1,
+"title": "Predicting U.S. Recessions: Financial Variables as Leading Indicators",
+"by": [
+"Estrella, Arturo",
+"Mishkin, Frederic S."
+],
+"y": 1998,
+"j": "Review of Economics and Statistics",
+"v": "80",
+"i": "1",
+"p": "45-61",
+"oa": "https://www.nber.org/papers/w5379.pdf",
+"lic": null,
+"kind": "paper"
+},
+"The Little Book of Common Sense Investing": {
+"ok": 1,
+"title": "The little book of common sense investing",
+"by": [
+"John C. Bogle"
+],
+"y": 2007,
+"key": "/works/OL19728229W",
+"isbn": [
+"9780470435540"
+],
+"n": 8,
+"access": "printdisabled",
+"kind": "book"
+},
+"A Random Walk Down Wall Street": {
+"ok": 1,
+"title": "A Random Walk Down Wall Street",
+"by": [
+"Burton Gordon Malkiel"
+],
+"y": 1973,
+"key": "/works/OL2000283W",
+"isbn": [
+"9780393019995"
+],
+"n": 25,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Intelligent Investor": {
+"ok": 1,
+"title": "The Intelligent Investor",
+"by": [
+"Benjamin Graham"
+],
+"y": 1949,
+"key": "/works/OL273184W",
+"isbn": [
+"9781418599935"
+],
+"n": 56,
+"access": "borrowable",
+"kind": "book"
+},
+"Irrational Exuberance": {
+"ok": 1,
+"title": "Irrational exuberance",
+"by": [
+"Robert J. Shiller"
+],
+"y": 2001,
+"key": "/works/OL19998816W",
+"isbn": [
+"9781282874169"
+],
+"n": 10,
+"access": "printdisabled",
+"kind": "book"
+},
+"Against the Gods: The Remarkable Story of Risk": {
+"ok": 1,
+"title": "Against the gods: The Remarkable Story of Risk",
+"by": [
+"Peter L. Bernstein"
+],
+"y": 1996,
+"key": "/works/OL3294011W",
+"isbn": [
+"9784532146702"
+],
+"n": 6,
+"access": "printdisabled",
+"kind": "book"
+},
+"Introduction to Investing": {
+"ok": 1,
+"s": 403,
+"url": "https://www.investor.gov/introduction-investing",
+"title": "",
+"kind": "web"
+},
+"Portfolio Selection": {
+"ok": 1,
+"title": "PORTFOLIO SELECTION*",
+"by": [
+"Markowitz, Harry"
+],
+"y": 1952,
+"j": "The Journal of Finance",
+"v": "7",
+"i": "1",
+"p": "77-91",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Common risk factors in the returns on stocks and bonds": {
+"ok": 1,
+"title": "Common risk factors in the returns on stocks and bonds",
+"by": [
+"Fama, Eugene F.",
+"French, Kenneth R."
+],
+"y": 1993,
+"j": "Journal of Financial Economics",
+"v": "33",
+"i": "1",
+"p": "3-56",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Generalized autoregressive conditional heteroskedasticity": {
+"ok": 1,
+"title": "Generalized autoregressive conditional heteroskedasticity",
+"by": [
+"Bollerslev, Tim"
+],
+"y": 1986,
+"j": "Journal of Econometrics",
+"v": "31",
+"i": "3",
+"p": "307-327",
+"oa": "https://www.eeri.eu/documents/wp/EERI_RP_1986_01.pdf",
+"lic": null,
+"kind": "paper"
+},
+"Material World": {
+"ok": 1,
+"title": "Material World",
+"by": [
+"Ed Conway"
+],
+"y": 2023,
+"key": "/works/OL29046628W",
+"isbn": [
+"9780753559178"
+],
+"n": 4,
+"access": "no_ebook",
+"kind": "book"
+},
+"The World for Sale": {
+"ok": 1,
+"title": "World for Sale",
+"by": [
+"Javier Blas",
+"Jack Farchy"
+],
+"y": 2021,
+"key": "/works/OL21881293W",
+"isbn": [
+"9781473572188"
+],
+"n": 5,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Prize": {
+"ok": 1,
+"title": "The Prize",
+"by": [
+"Daniel Yergin"
+],
+"y": 1991,
+"key": "/works/OL2748135W",
+"isbn": [
+"9780671502485"
+],
+"n": 29,
+"access": "printdisabled",
+"kind": "book"
+},
+"Energy Explained": {
+"ok": 1,
+"s": 200,
+"url": "https://www.eia.gov/energyexplained/",
+"title": "Energy Explained - U.S. Energy Information Administration (EIA)",
+"kind": "web"
+},
+"Mineral Commodity Summaries": {
+"ok": 1,
+"s": 200,
+"url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+"title": "Mineral Commodity Summaries | U.S. Geological Survey",
+"kind": "web"
+},
+"Identifying Supply and Demand Elasticities of Agricultural Commodities: Implications for the US Ethanol Mandate": {
+"ok": 1,
+"title": "Identifying Supply and Demand Elasticities of Agricultural Commodities: Implications for the US Ethanol Mandate",
+"by": [
+"Roberts, Michael J",
+"Schlenker, Wolfram"
+],
+"y": 2013,
+"j": "American Economic Review",
+"v": "103",
+"i": "6",
+"p": "2265-2295",
+"oa": "https://www.osti.gov/servlets/purl/1079639",
+"lic": null,
+"kind": "paper"
+},
+"The Weather Machine": {
+"ok": 1,
+"title": "The Weather Machine",
+"by": [
+"Andrew Blum"
+],
+"y": 2018,
+"key": "/works/OL20799929W",
+"isbn": [
+"9780062792150"
+],
+"n": 11,
+"access": "no_ebook",
+"kind": "book"
+},
+"What We Know about Climate Change": {
+"ok": 1,
+"title": "What We Know about Climate Change",
+"by": [
+"Kerry Emanuel",
+"Bob Inglis"
+],
+"y": 2012,
+"key": "/works/OL21628155W",
+"isbn": [
+"9781299055773"
+],
+"n": 7,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Thinking Person's Guide to Climate Change": {
+"ok": 1,
+"title": "The thinking person's guide to climate change",
+"by": [
+"Henson, Robert"
+],
+"y": 2014,
+"key": "/works/OL19983204W",
+"isbn": [
+"9781935704737"
+],
+"n": 1,
+"access": "borrowable",
+"kind": "book"
+},
+"Sustainable Energy: Without the Hot Air": {
+"ok": 1,
+"s": 200,
+"url": "https://www.withouthotair.com/",
+"title": "David MacKay FRS: : Contents",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "Sustainable Energy - Without the Hot Air",
+"by": [
+"David J.C. MacKay"
+],
+"y": 2009,
+"key": "/works/OL16797804W",
+"isbn": [
+"9781906860103"
+],
+"n": 4,
+"access": "no_ebook"
+}
+},
+"Climate Change 2023: Synthesis Report": {
+"ok": 1,
+"s": 403,
+"url": "https://www.ipcc.ch/report/ar6/syr/",
+"title": "",
+"kind": "web"
+},
+"The quiet revolution of numerical weather prediction": {
+"ok": 1,
+"title": "The quiet revolution of numerical weather prediction",
+"by": [
+"Bauer, Peter",
+"Thorpe, Alan",
+"Brunet, Gilbert"
+],
+"y": 2015,
+"j": "Nature",
+"v": "525",
+"i": "7567",
+"p": "47-55",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"The Omnivore's Dilemma": {
+"ok": 1,
+"title": "The Omnivore's Dilemma",
+"by": [],
+"y": 2006,
+"key": "/works/OL3296483W",
+"isbn": [
+"9781594200823"
+],
+"kind": "book"
+},
+"How the World Really Works": {
+"ok": 1,
+"title": "How the World Really Works",
+"by": [
+"Vaclav Smil"
+],
+"y": 2022,
+"key": "/works/OL25283119W",
+"isbn": [
+"9780241454404"
+],
+"n": 7,
+"access": "no_ebook",
+"kind": "book"
+},
+"An Edible History of Humanity": {
+"ok": 1,
+"title": "An edible history of humanity",
+"by": [
+"Tom Standage"
+],
+"y": 2009,
+"key": "/works/OL1906738W",
+"isbn": [
+"9780802715883"
+],
+"n": 2,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Wizard and the Prophet": {
+"ok": 1,
+"title": "The Wizard and the Prophet",
+"by": [
+"Charles C. Mann"
+],
+"y": 2018,
+"key": "/works/OL17923653W",
+"isbn": [
+"9781509884179"
+],
+"n": 6,
+"access": "no_ebook",
+"kind": "book"
+},
+"Crop Yields": {
+"ok": 1,
+"s": 200,
+"url": "https://ourworldindata.org/crop-yields",
+"title": "Crop Yields | Our World in Data",
+"kind": "web"
+},
+"Solutions for a cultivated planet": {
+"ok": 1,
+"title": "Solutions for a cultivated planet",
+"by": [
+"Foley, Jonathan A.",
+"Ramankutty, Navin",
+"Brauman, Kate A.",
+"Cassidy, Emily S.",
+"Gerber, James S.",
+"Johnston, Matt",
+"Mueller, Nathaniel D.",
+"O’Connell, Christine"
+],
+"y": 2011,
+"j": "Nature",
+"v": "478",
+"i": "7369",
+"p": "337-342",
+"oa": "https://escholarship.org/uc/item/6xw5g085",
+"lic": "cc-by",
+"kind": "paper"
+},
+"Enough: Why the World's Poorest Starve in an Age of Plenty": {
+"ok": 1,
+"title": "Enough: why the world's poorest starve in an age of plenty",
+"by": [
+"Roger Thurow"
+],
+"y": 2009,
+"key": "/works/OL13773452W",
+"isbn": [
+"9780786741557"
+],
+"n": 5,
+"access": "printdisabled",
+"kind": "book"
+},
+"Famine: A Short History": {
+"ok": 1,
+"title": "Famine",
+"by": [
+"Cormac Ó Gráda"
+],
+"y": 2009,
+"key": "/works/OL1915512W",
+"isbn": [
+"9780691122373"
+],
+"n": 3,
+"access": "no_ebook",
+"kind": "book"
+},
+"Mass Starvation: The History and Future of Famine": {
+"ok": 1,
+"title": "Mass Starvation",
+"by": [
+"Alexander De Waal"
+],
+"y": 2017,
+"key": "/works/OL20586487W",
+"isbn": [
+"9781509524679"
+],
+"n": 4,
+"access": "no_ebook",
+"kind": "book"
+},
+"Poverty and Famines": {
+"ok": 1,
+"title": "Poverty and famines",
+"by": [
+"Amartya Sen"
+],
+"y": 1981,
+"key": "/works/OL116532W",
+"isbn": [
+"9780198284635"
+],
+"n": 5,
+"access": "borrowable",
+"kind": "book"
+},
+"Poor Economics": {
+"ok": 1,
+"title": "Poor Economics",
+"by": [
+"Abhijit V. Banerjee",
+"Esther Duflo"
+],
+"y": 2025,
+"key": "/works/OL44556354W",
+"isbn": [
+"9781837312405"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"The State of Food Security and Nutrition in the World": {
+"ok": 1,
+"s": 200,
+"url": "https://www.fao.org/publications/fao-flagship-publications/the-state-of-food-security-and-nutrition-in-the-world/en",
+"title": "The State of Food Security and Nutrition in the World",
+"kind": "web"
+},
+"Hunger and Undernourishment": {
+"ok": 1,
+"s": 200,
+"url": "https://ourworldindata.org/hunger-and-undernourishment",
+"title": "Hunger and Undernourishment | Our World in Data",
+"kind": "web"
+},
+"Factfulness": {
+"ok": 1,
+"title": "Factfulness",
+"by": [
+"Hans Rosling",
+"Ola Rosling",
+"Anna Rosling Rönnlund"
+],
+"y": 2018,
+"key": "/works/OL17877260W",
+"isbn": [
+"9788423429967"
+],
+"n": 25,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Great Escape: Health, Wealth, and the Origins of Inequality": {
+"ok": 1,
+"title": "The Great Escape: Health, Wealth, and the Origins of Inequality",
+"by": [
+"Angus Deaton"
+],
+"y": 2013,
+"key": "/works/OL19367028W",
+"isbn": [
+"9780691153544"
+],
+"n": 1,
+"access": "printdisabled",
+"kind": "book"
+},
+"Global Inequality: A New Approach for the Age of Globalization": {
+"ok": 1,
+"title": "Global Inequality",
+"by": [
+"Branko Milanovic"
+],
+"y": 2016,
+"key": "/works/OL21824934W",
+"isbn": [
+"9780674969780"
+],
+"n": 3,
+"access": "no_ebook",
+"kind": "book"
+},
+"Capital in the Twenty-First Century": {
+"ok": 1,
+"title": "Capital in the Twenty-First Century",
+"by": [],
+"y": 2014,
+"key": "/works/OL16814568W",
+"isbn": [
+"9780674430006"
+],
+"kind": "book"
+},
+"Inequality: What Can Be Done?": {
+"ok": 1,
+"title": "Inequality",
+"by": [
+"Anthony B. Atkinson"
+],
+"y": 2015,
+"key": "/works/OL21608978W",
+"isbn": [
+"9780674979789"
+],
+"n": 2,
+"access": "no_ebook",
+"kind": "book"
+},
+"Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States": {
+"ok": 1,
+"title": "Where is the land of Opportunity? The Geography of Intergenerational Mobility in the United States *",
+"by": [
+"Chetty, Raj",
+"Hendren, Nathaniel",
+"Kline, Patrick",
+"Saez, Emmanuel"
+],
+"y": 2014,
+"j": "The Quarterly Journal of Economics",
+"v": "129",
+"i": "4",
+"p": "1553-1623",
+"oa": "https://academic.oup.com/qje/article-pdf/129/4/1553/30631636/qju022.pdf",
+"lic": null,
+"kind": "paper"
+},
+"World Inequality Report 2022": {
+"ok": 1,
+"s": 200,
+"url": "https://wir2022.wid.world/",
+"title": "The World InequalityReport 2022 presents the most up-to-date & complete data on inequality worldwide:",
+"kind": "web"
+},
+"Chip War": {
+"ok": 1,
+"title": "Chip War",
+"by": [
+"Chris Miller",
+"Chris Miller"
+],
+"y": 2022,
+"key": "/works/OL27846746W",
+"isbn": [
+"9781982172015"
+],
+"n": 8,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Innovators": {
+"ok": 1,
+"title": "The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution",
+"by": [
+"Walter Isaacson",
+"Francisco José Ramos Mena",
+"Marcos Pérez Sánchez",
+"Inga Pellisa Díaz"
+],
+"y": 2014,
+"key": "/works/OL17074268W",
+"isbn": [
+"9781471138799"
+],
+"n": 18,
+"access": "borrowable",
+"kind": "book"
+},
+"Artificial Intelligence: A Guide for Thinking Humans": {
+"ok": 1,
+"title": "Artificial Intelligence",
+"by": [
+"Melanie Mitchell"
+],
+"y": 2019,
+"key": "/works/OL20666330W",
+"isbn": [
+"9781250758040"
+],
+"n": 3,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Innovator's Dilemma": {
+"ok": 1,
+"title": "The Innovator's Dilemma",
+"by": [
+"Clayton M. Christensen",
+"L J Ganser",
+"Don Leslie"
+],
+"y": 1997,
+"key": "/works/OL1999873W",
+"isbn": [
+"9781422196021"
+],
+"n": 20,
+"access": "printdisabled",
+"kind": "book"
+},
+"The AI Index Report": {
+"ok": 1,
+"s": 200,
+"url": "https://hai.stanford.edu/ai-index",
+"title": "AI Index | Stanford HAI",
+"kind": "web"
+},
+"Statistical Basis for Predicting Technological Progress": {
+"ok": 1,
+"title": "Statistical Basis for Predicting Technological Progress",
+"by": [
+"Nagy, Béla",
+"Farmer, J. Doyne",
+"Bui, Quan M.",
+"Trancik, Jessika E."
+],
+"y": 2013,
+"j": "PLoS ONE",
+"v": "8",
+"i": "2",
+"p": "e52669",
+"oa": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0052669&type=printable",
+"lic": "cc-by",
+"kind": "paper"
+},
+"Cramming More Components Onto Integrated Circuits": {
+"ok": 1,
+"title": "Cramming More Components Onto Integrated Circuits",
+"by": [
+"Moore, G.E."
+],
+"y": 1998,
+"j": "Proceedings of the IEEE",
+"v": "86",
+"i": "1",
+"p": "82-85",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Why We Fight: The Roots of War and the Paths to Peace": {
+"ok": 1,
+"title": "Why We Fight",
+"by": [
+"Christopher Blattman"
+],
+"y": 2022,
+"key": "/works/OL24790928W",
+"isbn": [
+"9781984881595"
+],
+"n": 5,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Better Angels of Our Nature": {
+"ok": 1,
+"title": "The better angels of our nature",
+"by": [
+"Steven Pinker"
+],
+"y": 2011,
+"key": "/works/OL16239379W",
+"isbn": [
+"9788535922325"
+],
+"n": 10,
+"access": "unclassified",
+"kind": "book"
+},
+"Only the Dead: The Persistence of War in the Modern Age": {
+"ok": 1,
+"title": "Only the Dead",
+"by": [
+"Bear F. Braumoeller"
+],
+"y": 2019,
+"key": "/works/OL21184539W",
+"isbn": [
+"9780190849535"
+],
+"n": 2,
+"access": "no_ebook",
+"kind": "book"
+},
+"On War": {
+"ok": 1,
+"s": 200,
+"url": "https://www.gutenberg.org/ebooks/1946",
+"title": "On War by Carl von Clausewitz | Project Gutenberg",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "On War",
+"by": [
+"Carl von Clausewitz"
+],
+"y": 1991,
+"key": "/works/OL36780722W",
+"isbn": [
+"9781477651995"
+],
+"n": 22,
+"access": "no_ebook"
+}
+},
+"Global Trends": {
+"ok": 1,
+"s": 403,
+"url": "https://www.unhcr.org/global-trends",
+"title": "",
+"kind": "web"
+},
+"Armed Conflict 1946-2001: A New Dataset": {
+"ok": 1,
+"title": "Armed Conflict 1946-2001: A New Dataset",
+"by": [
+"GLEDITSCH, NILS PETTER",
+"WALLENSTEEN, PETER",
+"ERIKSSON, MIKAEL",
+"SOLLENBERG, MARGARETA",
+"STRAND, HÅVARD"
+],
+"y": 2002,
+"j": "Journal of Peace Research",
+"v": "39",
+"i": "5",
+"p": "615-637",
+"oa": "https://journals.sagepub.com/doi/pdf/10.1177/0022343302039005007",
+"lic": null,
+"kind": "paper"
+},
+"Measuring Geopolitical Risk": {
+"ok": 1,
+"title": "Measuring Geopolitical Risk",
+"by": [
+"Caldara, Dario",
+"Iacoviello, Matteo"
+],
+"y": 2022,
+"j": "American Economic Review",
+"v": "112",
+"i": "4",
+"p": "1194-1225",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"How Democracies Die": {
+"ok": 1,
+"title": "How Democracies Die",
+"by": [
+"Steven Levitsky",
+"Daniel Ziblatt"
+],
+"y": 2017,
+"key": "/works/OL18139175W",
+"isbn": [
+"9780241317983"
+],
+"n": 13,
+"access": "printdisabled",
+"kind": "book"
+},
+"On Democracy": {
+"ok": 1,
+"title": "On democracy",
+"by": [
+"Robert Alan Dahl"
+],
+"y": 1998,
+"key": "/works/OL1890990W",
+"isbn": [
+"9780300076271"
+],
+"n": 2,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Dictator's Handbook": {
+"ok": 1,
+"title": "The dictator's handbook",
+"by": [
+"Bruce Bueno de Mesquita",
+"Alastair Smith"
+],
+"y": 2011,
+"key": "/works/OL15980652W",
+"isbn": [
+"9781610390453"
+],
+"n": 9,
+"access": "printdisabled",
+"kind": "book"
+},
+"Democracy for Realists": {
+"ok": 1,
+"title": "Democracy for realists",
+"by": [
+"Christopher H. Achen"
+],
+"y": 2016,
+"key": "/works/OL20029883W",
+"isbn": [
+"9781400882731"
+],
+"n": 4,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Federalist Papers": {
+"ok": 1,
+"s": 200,
+"url": "https://www.gutenberg.org/ebooks/1404",
+"title": "The Federalist Papers by Alexander Hamilton, John Jay, and James Madison | Project Gutenberg",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "The Federalist papers",
+"by": [
+"Alexander Hamilton",
+"Roy P. Fairfield"
+],
+"y": 1966,
+"key": "/works/OL22453065W",
+"isbn": [],
+"n": 2,
+"access": "borrowable"
+}
+},
+"Democracy Report": {
+"ok": 1,
+"s": 200,
+"url": "https://www.v-dem.net/publications/democracy-reports/",
+"title": "Democracy Reports – V-Dem",
+"kind": "web"
+},
+"Measuring Economic Policy Uncertainty": {
+"ok": 1,
+"title": "Measuring Economic Policy Uncertainty*",
+"by": [
+"Baker, Scott R.",
+"Bloom, Nicholas",
+"Davis, Steven J."
+],
+"y": 2016,
+"j": "The Quarterly Journal of Economics",
+"v": "131",
+"i": "4",
+"p": "1593-1636",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"The Emperor of All Maladies": {
+"ok": 1,
+"title": "The Emperor of All Maladies",
+"by": [
+"Siddhartha Mukherjee",
+"Nessa Carey"
+],
+"y": 2010,
+"key": "/works/OL15540668W",
+"isbn": [
+"9782081323414"
+],
+"n": 29,
+"access": "borrowable",
+"kind": "book"
+},
+"Being Mortal": {
+"ok": 1,
+"title": "Being Mortal",
+"by": [
+"Atul Gawande"
+],
+"y": 2014,
+"key": "/works/OL17079567W",
+"isbn": [
+"9781846685828"
+],
+"n": 31,
+"access": "borrowable",
+"kind": "book"
+},
+"Bad Science": {
+"ok": 1,
+"title": "Bad Science",
+"by": [
+"Ben Goldacre"
+],
+"y": 2008,
+"key": "/works/OL10951W",
+"isbn": [
+"9789655453454"
+],
+"n": 20,
+"access": "borrowable",
+"kind": "book"
+},
+"The Great Influenza": {
+"ok": 1,
+"title": "The Great Influenza",
+"by": [
+"John M. Barry",
+"Amelia Pérez de Villlar",
+"John M. Barry"
+],
+"y": 2004,
+"key": "/works/OL7989229W",
+"isbn": [
+"9780241991565"
+],
+"n": 20,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Rules of Contagion": {
+"ok": 1,
+"title": "The Rules of Contagion",
+"by": [
+"Adam Kucharski"
+],
+"y": 2020,
+"key": "/works/OL20878197W",
+"isbn": [
+"9781541674325"
+],
+"n": 9,
+"access": "no_ebook",
+"kind": "book"
+},
+"World health statistics": {
+"ok": 1,
+"s": 200,
+"url": "https://www.who.int/data/gho/publications/world-health-statistics",
+"title": "World Health Statistics",
+"kind": "web"
+},
+"A contribution to the mathematical theory of epidemics": {
+"ok": 1,
+"title": "A contribution to the mathematical theory of epidemics",
+"by": [
+"Kermack, William Ogilvy",
+"McKendrick, A. G."
+],
+"y": 1927,
+"j": "Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character",
+"v": "115",
+"i": "772",
+"p": "700-721",
+"oa": "https://royalsocietypublishing.org/doi/pdf/10.1098/rspa.1927.0118",
+"lic": null,
+"kind": "paper"
+},
+"Superforecasting: The Art and Science of Prediction": {
+"ok": 1,
+"title": "Superforecasting: The Art and Science of Prediction",
+"by": [
+"Philip E. Tetlock",
+"Dan Gardner"
+],
+"y": 2015,
+"key": "/works/OL18233878W",
+"isbn": [
+"9788375568882"
+],
+"n": 17,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Black Swan": {
+"ok": 1,
+"title": "The Black Swan",
+"by": [
+"Nassim Nicholas Taleb"
+],
+"y": 2007,
+"key": "/works/OL46941652W",
+"isbn": [
+"9781846140853"
+],
+"n": 1,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Precipice": {
+"ok": 1,
+"title": "The Precipice",
+"by": [
+"Toby Ord"
+],
+"y": 2020,
+"key": "/works/OL20670327W",
+"isbn": [
+"9780316484893"
+],
+"n": 5,
+"access": "no_ebook",
+"kind": "book"
+},
+"Global Risks Report": {
+"ok": 1,
+"s": 403,
+"url": "https://www.weforum.org/publications/series/global-risks-report/",
+"title": "",
+"kind": "web"
+},
+"The Art of Statistics": {
+"ok": 1,
+"title": "The Art of Statistics",
+"by": [
+"David Spiegelhalter"
+],
+"y": 2019,
+"key": "/works/OL20740482W",
+"isbn": [
+"9780241258750"
+],
+"n": 3,
+"access": "no_ebook",
+"kind": "book"
+},
+"How to Lie with Statistics": {
+"ok": 1,
+"title": "How to Lie with Statistics",
+"by": [
+"Darrell Huff",
+"Irving Geis"
+],
+"y": 1954,
+"key": "/works/OL2975846W",
+"isbn": [
+"9780393094268"
+],
+"n": 29,
+"access": "borrowable",
+"kind": "book"
+},
+"Naked Statistics": {
+"ok": 1,
+"title": "Naked Statistics",
+"by": [
+"Charles J. Wheelan"
+],
+"y": 2014,
+"key": "/works/OL17368478W",
+"isbn": [
+"9785000579534"
+],
+"n": 2,
+"access": "borrowable",
+"kind": "book"
+},
+"The Signal and the Noise": {
+"ok": 1,
+"title": "The Signal and the Noise",
+"by": [
+"Nate Silver"
+],
+"y": 2012,
+"key": "/works/OL16700318W",
+"isbn": [
+"9780143125082"
+],
+"n": 10,
+"access": "printdisabled",
+"kind": "book"
+},
+"Thinking, Fast and Slow": {
+"ok": 1,
+"title": "Thinking, Fast and Slow",
+"by": [
+"Daniel Kahneman"
+],
+"y": 2011,
+"key": "/works/OL15992072W",
+"isbn": [
+"9782081307827"
+],
+"n": 36,
+"access": "borrowable",
+"kind": "book"
+},
+"The Visual Display of Quantitative Information": {
+"ok": 1,
+"title": "The Visual Display of Quantitative Information",
+"by": [
+"Edward R. Tufte"
+],
+"y": 1983,
+"key": "/works/OL2824012W",
+"isbn": [
+"9780961392109"
+],
+"n": 14,
+"access": "borrowable",
+"kind": "book"
+},
+"OpenIntro Statistics": {
+"ok": 1,
+"s": 200,
+"url": "https://www.openintro.org/book/os/",
+"title": "OpenIntro Statistics",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "OpenIntro statistics",
+"by": [
+"David M. Diez"
+],
+"y": 2012,
+"key": "/works/OL24290083W",
+"isbn": [
+"9781943450053"
+],
+"n": 3,
+"access": "borrowable"
+}
+},
+"Forecasting: Principles and Practice": {
+"ok": 1,
+"s": 200,
+"url": "https://otexts.com/fpp3/",
+"title": "Forecasting: Principles and Practice",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "Forecasting",
+"by": [
+"Rob J. Hyndman",
+"George Athanasopoulos"
+],
+"y": 2014,
+"key": "/works/OL26834224W",
+"isbn": [
+"9780987507105"
+],
+"n": 2,
+"access": "public"
+}
+},
+"An Introduction to Statistical Learning": {
+"ok": 1,
+"s": 200,
+"url": "https://www.statlearning.com/",
+"title": "An Introduction to Statistical Learning",
+"kind": "free",
+"lib": {
+"ok": 1,
+"title": "An Introduction to Statistical Learning",
+"by": [
+"Gareth James"
+],
+"y": 2013,
+"key": "/works/OL19859252W",
+"isbn": [
+"9781461471387"
+],
+"n": 4,
+"access": "no_ebook"
+}
+}
+},
+"wiki": {
+"ok": {
+"Gross domestic product (GDP)": [
+"Gross domestic product",
+"Total market value of goods and services produced within a country",
+""
+],
+"Real GDP": [
+"Real gross domestic product",
+"Macroeconomic measure",
+""
+],
+"Economic growth": [
+"Economic growth",
+"Measure of increase in market value of goods",
+""
+],
+"GDP per person": [
+"Gross domestic product",
+"Total market value of goods and services produced within a country",
+"GDP per capita"
+],
+"Purchasing power parity": [
+"Purchasing power parity",
+"Measure of prices in different countries",
+""
+],
+"Nominal": [
+"Real and nominal value",
+"Value in economics and accounting",
+""
+],
+"Real terms": [
+"Real and nominal value",
+"Value in economics and accounting",
+""
+],
+"Annualized rate": [
+"Seasonally adjusted annual rate",
+"",
+""
+],
+"Business cycle": [
+"Business cycle",
+"Intervals of expansion and recession in economic activity",
+""
+],
+"Recession": [
+"Recession",
+"Business cycle contraction",
+""
+],
+"Expansion": [
+"Economic expansion",
+"Upturn in economic activity",
+""
+],
+"Depression": [
+"Economic depression",
+"Sustained downturn in economic activity",
+""
+],
+"NBER": [
+"National Bureau of Economic Research",
+"American private nonprofit research organization",
+""
+],
+"Productivity": [
+"Productivity",
+"Average measure of the efficiency of production",
+""
+],
+"Potential output": [
+"Potential output",
+"",
+""
+],
+"Nowcast": [
+"Nowcasting (economics)",
+"Type of forecasting",
+""
+],
+"Consumer spending": [
+"Consumer spending",
+"Total spending by a set of households",
+""
+],
+"Retail sales": [
+"Retail",
+"Sale of goods and services",
+"Statistics for national retail sales"
+],
+"Investment": [
+"Investment (macroeconomics)",
+"Economic concept",
+""
+],
+"Gross savings": [
+"National saving",
+"Sum of a country's private and public saving",
+""
+],
+"Industrial production": [
+"Industrial production",
+"Measure of the output of a given industrial sector",
+""
+],
+"Capacity utilization": [
+"Capacity utilization",
+"Measure of use of productive capacity",
+""
+],
+"Services": [
+"Service (economics)",
+"Activity for which payment is due",
+""
+],
+"Manufacturing": [
+"Manufacturing",
+"Industrial activity producing goods for sale using labor and machines",
+""
+],
+"Leading indicator": [
+"Economic indicator",
+"Statistic about an economic activity",
+""
+],
+"Lagging indicator": [
+"Economic indicator",
+"Statistic about an economic activity",
+"Lagging indicators"
+],
+"Housing starts": [
+"Housing starts",
+"",
+""
+],
+"Building permits": [
+"Planning permission",
+"Government permission required for construction or expansion",
+""
+],
+"Home price index": [
+"Case-Shiller index",
+"United States house price indices",
+""
+],
+"Inflation": [
+"Inflation",
+"Devaluation of money's purchasing power",
+""
+],
+"Consumer price index": [
+"Consumer price index",
+"Statistic to indicate the change in typical household expenditure",
+""
+],
+"Core inflation": [
+"Core inflation",
+"Type of inflation in economics",
+""
+],
+"Personal consumption expenditures index": [
+"Personal consumption expenditures price index",
+"US indicator of average prices increases",
+""
+],
+"GDP deflator": [
+"GDP deflator",
+"Economic measure",
+""
+],
+"Deflation": [
+"Deflation",
+"Decrease in the general price level",
+""
+],
+"Disinflation": [
+"Disinflation",
+"Economic term",
+""
+],
+"Hyperinflation": [
+"Hyperinflation",
+"Rapidly accelerating inflation",
+""
+],
+"Stagflation": [
+"Stagflation",
+"High inflation, low economic growth, and high unemployment",
+""
+],
+"Inflation expectations": [
+"Inflation",
+"Devaluation of money's purchasing power",
+"Inflation expectations"
+],
+"Cost of living": [
+"Cost of living",
+"Cost to live based on price of necessities",
+""
+],
+"Unemployment rate": [
+"Unemployment",
+"People without work and actively seeking work",
+"Measurement"
+],
+"Underemployment": [
+"Underemployment",
+"Underutilization of workers' talents or skills in employment",
+""
+],
+"Labor force participation": [
+"Workforce",
+"Labour pool in employment",
+""
+],
+"Prime-age employment": [
+"Employment rate",
+"Statistical ratio; proportion of a working age population that is employed",
+""
+],
+"Nonfarm payrolls": [
+"Nonfarm payrolls",
+"American economic employment indicator",
+""
+],
+"Job openings": [
+"JOLTS report",
+"Unemployment report",
+""
+],
+"Initial jobless claims": [
+"Jobless claims",
+"Data issued by U.S. Department of Labor",
+""
+],
+"Real wages": [
+"Real wages",
+"Buying power of income",
+""
+],
+"Average hourly earnings": [
+"Wage",
+"Payment by an employer to an employee for labour",
+""
+],
+"Natural rate of unemployment": [
+"Natural rate of unemployment",
+"Key concept in the study of economic activity",
+""
+],
+"Sahm rule": [
+"Sahm rule",
+"Method of determining when the economy has entered a recession",
+""
+],
+"Phillips curve": [
+"Phillips curve",
+"Economic model relating wages to unemployment",
+""
+],
+"Youth unemployment": [
+"Youth unemployment",
+"Situation of young people who are willing to work but unable to find a job",
+""
+],
+"Working-age population": [
+"Dependency ratio",
+"Age-population ratio of those in the labor force to those not in the labor force",
+""
+],
+"Dependency ratio": [
+"Dependency ratio",
+"Age-population ratio of those in the labor force to those not in the labor force",
+""
+],
+"Central bank": [
+"Central bank",
+"Government body that manages currency and monetary policy",
+""
+],
+"Federal Reserve": [
+"Federal Reserve",
+"Central banking system of the US",
+""
+],
+"Federal Open Market Committee": [
+"Federal Open Market Committee",
+"US body that sets national monetary policy",
+""
+],
+"Federal funds rate": [
+"Federal funds rate",
+"Interest rates to maintain banks' balance",
+""
+],
+"Monetary policy": [
+"Monetary policy",
+"Policy of interest rates or money supply",
+""
+],
+"Quantitative easing": [
+"Quantitative easing",
+"Monetary policy tool",
+""
+],
+"Quantitative tightening": [
+"Quantitative tightening",
+"Monetary policy tool of central banks",
+""
+],
+"Interest rate": [
+"Interest rate",
+"Percentage of a sum of money charged for its use",
+""
+],
+"Real interest rate": [
+"Real interest rate",
+"Interest rate taking inflation into account",
+""
+],
+"Mortgage rate": [
+"Mortgage",
+"Loan secured using real estate",
+""
+],
+"Money supply": [
+"Money supply",
+"Total value of money available in an economy at a specific point in time",
+""
+],
+"Private credit": [
+"Private credit",
+"Non-publicly traded asset",
+""
+],
+"Consumer sentiment": [
+"Consumer confidence index",
+"Economic indicator",
+""
+],
+"Fiscal policy": [
+"Fiscal policy",
+"Use of government revenue collection and expenditure to influence a country's economy",
+""
+],
+"Budget deficit": [
+"Deficit spending",
+"Spending in excess of revenue",
+""
+],
+"Budget surplus": [
+"Balanced budget",
+"Financial plan where revenues equal expenses",
+""
+],
+"Government debt": [
+"Government debt",
+"Total amount of debt owed to lenders by a government/state",
+""
+],
+"Debt-to-GDP ratio": [
+"Debt-to-GDP ratio",
+"Economic assessment of a country's debt",
+""
+],
+"Interest outlays": [
+"National debt of the United States",
+"U.S. federal government debt (United States national debt)",
+""
+],
+"External debt": [
+"External debt",
+"Liabilities owed to nonresidents by residents",
+""
+],
+"Austerity": [
+"Austerity",
+"Economic policies intended to reduce government budget deficits",
+""
+],
+"Exports": [
+"Export",
+"Goods produced in one country that are sold to another country",
+""
+],
+"Imports": [
+"Import",
+"Good brought into a jurisdiction",
+""
+],
+"Trade balance": [
+"Balance of trade",
+"Difference between the monetary value of exports and imports",
+""
+],
+"Current account": [
+"Current account (balance of payments)",
+"Record of imports, exports, and net capital transfers of a country",
+""
+],
+"Tariff": [
+"Tariff",
+"Goods import or export tax",
+""
+],
+"Trade openness": [
+"List of countries by trade-to-GDP ratio",
+"",
+""
+],
+"Exchange rate": [
+"Exchange rate",
+"Rate at which one currency will be exchanged for another",
+""
+],
+"Trade-weighted dollar": [
+"Trade-weighted US dollar index",
+"Measure of the relative value of the US dollar",
+""
+],
+"Devaluation": [
+"Devaluation",
+"Economic term",
+""
+],
+"Foreign reserves": [
+"Foreign exchange reserves",
+"Money held by a central bank to pay debts, if needed",
+""
+],
+"Foreign direct investment": [
+"Foreign direct investment",
+"Cross-border investment giving a foreign investor lasting control of an enterprise",
+""
+],
+"Remittances": [
+"Remittance",
+"Money transfer by a foreign worker to their home country",
+""
+],
+"Globalization": [
+"Globalization",
+"Increasing worldwide interdependence",
+""
+],
+"Emerging market": [
+"Emerging market",
+"Country's economy that was traditionally small, but is currently expanding rapidly",
+""
+],
+"Advanced economy": [
+"Advanced economy",
+"IMF classification",
+""
+],
+"International Monetary Fund": [
+"International Monetary Fund",
+"Financial institution and UN specialized agency",
+""
+],
+"World Bank": [
+"World Bank Group",
+"Group making loans to developing countries",
+""
+],
+"Supply and demand": [
+"Supply and demand",
+"Economic model of price determination in a market",
+""
+],
+"Elasticity": [
+"Elasticity (economics)",
+"Economic principle",
+""
+],
+"Opportunity cost": [
+"Opportunity cost",
+"Benefit lost by a choice between options",
+""
+],
+"Trade-off": [
+"Trade-off",
+"Situational decision",
+""
+],
+"Externality": [
+"Externality",
+"Imposed cost or benefit in economics",
+""
+],
+"Subsidy": [
+"Subsidy",
+"Financial support to an economic sector",
+""
+],
+"Shortage": [
+"Shortage",
+"Economic demand that exceeds supply",
+""
+],
+"Multiplier": [
+"Multiplier (economics)",
+"Concept in economics",
+""
+],
+"Moral hazard": [
+"Moral hazard",
+"Increases in the exposure to risk when insured, or when another bears the cost",
+""
+],
+"Comparative advantage": [
+"Comparative advantage",
+"Lower relative opportunity cost in producing a good",
+""
+],
+"Capital": [
+"Capital (economics)",
+"Already-produced durable goods that are used in production of goods or services",
+""
+],
+"Human capital": [
+"Human capital",
+"Economics concept involving knowledge, skills, and training",
+""
+],
+"Education spending": [
+"List of countries by spending on education as percentage of GDP",
+"",
+""
+],
+"Electricity access": [
+"Electrification",
+"Process of changing something to use electricity",
+"Current extent of electrification"
+],
+"Infrastructure": [
+"Infrastructure and economics",
+"",
+""
+],
+"Stock": [
+"Stock",
+"Shares into which ownership of the corporation is divided",
+""
+],
+"Stock market index": [
+"Stock market index",
+"Financial metric which investors use to determine market performance",
+""
+],
+"S&P 500": [
+"S&P 500",
+"Large-cap American stock market index",
+""
+],
+"Nasdaq": [
+"Nasdaq",
+"American stock exchange",
+""
+],
+"Dow Jones Industrial Average": [
+"Dow Jones Industrial Average",
+"American stock market index composed of 30 industry leaders",
+""
+],
+"Russell 2000": [
+"Russell 2000 Index",
+"U.S. small-cap stock market index",
+""
+],
+"Market capitalization": [
+"Market capitalization",
+"Total value of a public company's outstanding shares",
+""
+],
+"Dividend": [
+"Dividend",
+"Payment made by a corporation to its shareholders",
+""
+],
+"Earnings": [
+"Earnings",
+"Financial term",
+""
+],
+"Price-to-earnings ratio": [
+"Price–earnings ratio",
+"Financial metric",
+""
+],
+"CAPE": [
+"Cyclically adjusted price-to-earnings ratio",
+"Stock market valuation measure",
+""
+],
+"Valuation": [
+"Valuation (finance)",
+"Process of estimating what something is worth, used in the finance industry",
+""
+],
+"Bull market": [
+"Market trend",
+"Perceived financial market movement tendency over time",
+"Bull market"
+],
+"Bear market": [
+"Market trend",
+"Perceived financial market movement tendency over time",
+"Bear market"
+],
+"Correction": [
+"Market correction",
+"New equilibrium price of a commodity",
+""
+],
+"Market crash": [
+"Stock market crash",
+"Sudden widespread decline of stock prices",
+""
+],
+"Bubble": [
+"Economic bubble",
+"Temporary spike in asset prices",
+""
+],
+"Sector": [
+"Global Industry Classification Standard",
+"Industry taxonomy",
+""
+],
+"Rotation": [
+"Rotation",
+"Movement of an object which leaves at least one point unchanged",
+""
+],
+"Initial public offering": [
+"Initial public offering",
+"Type of securities offering in which a private company goes public",
+""
+],
+"Stock buyback": [
+"Share repurchase",
+"Reacquisition by a company of its own shares",
+""
+],
+"Short selling": [
+"Short (finance)",
+"Selling unowned financial securities",
+""
+],
+"Exchange-traded fund": [
+"Exchange-traded fund",
+"Investment fund traded on stock exchanges",
+""
+],
+"Index fund": [
+"Index fund",
+"Type of mutual fund or exchange-traded fund",
+""
+],
+"Expense ratio": [
+"Expense ratio",
+"Measure of a security's administration costs",
+""
+],
+"Bond": [
+"Bond (finance)",
+"Instrument of indebtedness",
+""
+],
+"Bond yield": [
+"Bond (finance)",
+"Instrument of indebtedness",
+"Yield"
+],
+"Coupon": [
+"Coupon (finance)",
+"Interest payment",
+""
+],
+"Maturity": [
+"Maturity (finance)",
+"Date on which the final payment is due on a loan or other financial instrument",
+""
+],
+"Treasury": [
+"Treasury",
+"Place or organization holding wealth",
+""
+],
+"Treasury yield": [
+"United States Treasury security",
+"Government debt instruments",
+""
+],
+"Yield curve": [
+"Yield curve",
+"Relationships among bond yields of different maturities",
+""
+],
+"Inverted yield curve": [
+"Inverted yield curve",
+"Phenomenon when shorter term bonds yield higher interest rates than longer term bonds",
+""
+],
+"Duration": [
+"Duration (finance)",
+"Weighted term of future cash flows",
+""
+],
+"Interest-rate risk": [
+"Interest rate risk",
+"Financial loss due to interest rate changes",
+""
+],
+"Credit spread": [
+"Option-adjusted spread",
+"Type of yield spread",
+""
+],
+"Investment grade": [
+"Bond credit rating",
+"Creditworthiness of corporate or government bonds",
+"Investment grade"
+],
+"High-yield bond": [
+"High-yield debt",
+"Financial product",
+""
+],
+"Credit rating": [
+"Credit rating",
+"Evaluation of the credit risk of a prospective debtor",
+""
+],
+"Default": [
+"Default (finance)",
+"Financial failure to meet legal conditions of a loan",
+""
+],
+"Credit default swap": [
+"Credit default swap",
+"Financial swap agreement in case of default",
+""
+],
+"Treasury inflation-protected securities": [
+"Inflation-indexed bond",
+"Bonds where the principal is indexed to inflation or deflation on a daily basis",
+""
+],
+"Real yield": [
+"Real interest rate",
+"Interest rate taking inflation into account",
+""
+],
+"Breakeven inflation": [
+"Inflation-indexed bond",
+"Bonds where the principal is indexed to inflation or deflation on a daily basis",
+""
+],
+"SOFR": [
+"SOFR",
+"Interbank overnight interest rate and reference rate",
+""
+],
+"Basis point": [
+"Basis point",
+"One hundredth of one percentage point",
+""
+],
+"Risk-free rate": [
+"Risk-free rate",
+"Hypothetical interest rate on a risk-free investment",
+""
+],
+"Repo market": [
+"Repurchase agreement",
+"Form of short-term borrowing",
+""
+],
+"Return": [
+"Rate of return",
+"Finance term; profit on an investment",
+""
+],
+"Total return index": [
+"Total return index",
+"",
+""
+],
+"Compounding": [
+"Compounding",
+"Preparation of a custom medication",
+""
+],
+"Rule of 72": [
+"Rule of 72",
+"Methods of estimating the doubling time of an investment",
+""
+],
+"Volatility": [
+"Volatility (finance)",
+"Degree of variation of a trading price series over time",
+""
+],
+"VIX": [
+"VIX",
+"Chicago Board Options Exchange Volatility index",
+""
+],
+"Risk premium": [
+"Risk premium",
+"Measure of excess",
+""
+],
+"Sharpe ratio": [
+"Sharpe ratio",
+"Formula for measuring financial risk",
+""
+],
+"Drawdown": [
+"Drawdown (economics)",
+"Measure of the decline from a historical peak",
+""
+],
+"Diversification": [
+"Diversification (finance)",
+"Risk reduction technique",
+""
+],
+"Asset allocation": [
+"Asset allocation",
+"Investment strategy",
+""
+],
+"60/40 portfolio": [
+"Asset allocation",
+"Investment strategy",
+""
+],
+"Rebalancing": [
+"Rebalancing investments",
+"Portfolio rebalancing in finance",
+""
+],
+"Beta": [
+"Beta (finance)",
+"Expected change in price of a stock relative to the whole market",
+""
+],
+"Alpha": [
+"Alpha (finance)",
+"Risk-adjusted measure of the so-called active return on an investment",
+""
+],
+"Value at risk": [
+"Value at risk",
+"Estimated potential loss for an investment under a given set of conditions",
+""
+],
+"Expected shortfall": [
+"Expected shortfall",
+"Risk measure estimating the average loss in the worst tail of the distribution",
+""
+],
+"Tail risk": [
+"Tail risk",
+"Risk of statistically extreme events",
+""
+],
+"Risk appetite": [
+"Risk appetite",
+"Type of risk an organization is willing to pursue",
+""
+],
+"Leverage": [
+"Leverage (finance)",
+"Use of borrowed funds in the purchase of an asset",
+""
+],
+"Margin call": [
+"Margin (finance)",
+"Type of financial collateral used to cover credit risk",
+"Margin call"
+],
+"Liquidity": [
+"Liquidity",
+"Index of articles associated with the same name",
+""
+],
+"Bid-ask spread": [
+"Bid–ask spread",
+"Financial markets concept",
+""
+],
+"Hedge": [
+"Hedge (finance)",
+"Investment position used to offset potential losses in another asset",
+""
+],
+"Hedge fund": [
+"Hedge fund",
+"Privately pooled investment fund using diverse strategies to seek high returns",
+""
+],
+"Arbitrage": [
+"Arbitrage",
+"Capitalisation of risk-free opportunities in financial markets",
+""
+],
+"Market efficiency": [
+"Efficient-market hypothesis",
+"Economic theory that asset prices fully reflect all available information",
+""
+],
+"Factor investing": [
+"Factor investing",
+"Investment approach in stock returns",
+""
+],
+"Value stock": [
+"Value investing",
+"Investment paradigm",
+""
+],
+"Growth stock": [
+"Growth stock",
+"Type of equity in finance",
+""
+],
+"Momentum": [
+"Momentum (finance)",
+"Term in finance",
+""
+],
+"Size factor": [
+"Size premium",
+"",
+""
+],
+"Quality stock": [
+"Quality investing",
+"Investment strategy",
+""
+],
+"Low-volatility stock": [
+"Low-volatility anomaly",
+"Finance theory",
+""
+],
+"Derivative": [
+"Derivative (finance)",
+"Type of financial contract",
+""
+],
+"Option": [
+"Option (finance)",
+"Right to buy or sell a certain thing at a later date at an agreed price",
+""
+],
+"Implied volatility": [
+"Implied volatility",
+"Financial mathematical measure",
+""
+],
+"Futures": [
+"Futures contract",
+"Standardised contract to buy or sell an asset at a future date",
+""
+],
+"Swap": [
+"Swap (finance)",
+"Exchange of derivatives or other financial instruments",
+""
+],
+"Foreign exchange": [
+"Foreign exchange market",
+"Global decentralized trading of international currencies",
+""
+],
+"US dollar index": [
+"U.S. Dollar Index",
+"Economic measure of US dollar exchange rates",
+""
+],
+"Reserve currency": [
+"Reserve currency",
+"Currencies held by monetary authorities as part of their foreign exchange reserves",
+""
+],
+"Cryptocurrency": [
+"Cryptocurrency",
+"Digital asset using a distributed ledger",
+""
+],
+"Bitcoin": [
+"Bitcoin",
+"Decentralized digital cryptocurrency",
+""
+],
+"Ether": [
+"Ether",
+"Organic compounds made of alkyl/aryl groups bound to oxygen (R–O–R')",
+""
+],
+"Blockchain": [
+"Blockchain",
+"Distributed data store for digital transactions",
+""
+],
+"Stablecoin": [
+"Stablecoin",
+"Type of cryptocurrency that is reserve backed",
+""
+],
+"Gold": [
+"Gold",
+"Chemical element with atomic number 79 (Au)",
+""
+],
+"Real estate investment trust": [
+"Real estate investment trust",
+"Company that owns income-producing real estate",
+""
+],
+"Emerging-market stock": [
+"Emerging market",
+"Country's economy that was traditionally small, but is currently expanding rapidly",
+""
+],
+"Hidden Markov model": [
+"Hidden Markov model",
+"Statistical Markov model",
+""
+],
+"GARCH model": [
+"Autoregressive conditional heteroskedasticity",
+"Time series model",
+""
+],
+"Monte Carlo simulation": [
+"Monte Carlo method",
+"Probabilistic problem-solving algorithm",
+""
+],
+"Random walk": [
+"Random walk",
+"Process forming a path from many random steps",
+""
+],
+"Dollar-cost averaging": [
+"Dollar-cost averaging",
+"Investment strategy",
+""
+],
+"Portfolio": [
+"Portfolio (finance)",
+"Financial term for a collection of investments",
+""
+],
+"Efficient frontier": [
+"Efficient frontier",
+"Investment portfolio which occupies the \"efficient\" parts of the risk-return spectrum",
+""
+],
+"Commodity": [
+"Commodity",
+"Fungible item produced to satisfy wants or needs",
+""
+],
+"Spot price": [
+"Spot contract",
+"Contract to buy or sell a commodity, security or currency for immediate settlement",
+""
+],
+"Contango": [
+"Contango",
+"Situation when futures prices are above the expected spot price at maturity",
+""
+],
+"Backwardation": [
+"Backwardation",
+"Situation when futures prices are below the spot price",
+""
+],
+"Commodity supercycle": [
+"2000s commodities boom",
+"Rise in commodity prices in the early 2000s",
+""
+],
+"Benchmark price": [
+"Benchmark price",
+"Guideline price for international trade",
+""
+],
+"Commodity index": [
+"Commodity price index",
+"Weighted average of commodity prices",
+""
+],
+"Crude oil": [
+"Petroleum",
+"Naturally occurring combustible liquid",
+""
+],
+"Brent crude": [
+"Brent Crude",
+"Classification of crude oil that serves as a major worldwide benchmark price",
+""
+],
+"WTI crude": [
+"West Texas Intermediate",
+"Grade of crude oil used as a benchmark in oil pricing",
+""
+],
+"Barrel": [
+"Barrel",
+"Hollow cylindrical container",
+""
+],
+"OPEC": [
+"OPEC",
+"International petroleum organization",
+""
+],
+"Spare capacity": [
+"Swing producer",
+"Supplier of a commodity with oligopolistic qualities",
+""
+],
+"Natural gas": [
+"Natural gas",
+"Gaseous fossil fuel",
+""
+],
+"Liquefied natural gas": [
+"Liquefied natural gas",
+"Form of natural gas for easier storage and transport",
+""
+],
+"Million British thermal units": [
+"British thermal unit",
+"Unit of energy",
+""
+],
+"Coal": [
+"Coal",
+"Combustible sedimentary rock composed primarily of carbon",
+""
+],
+"Fossil fuel": [
+"Fossil fuel",
+"Fuel formed naturally from dead plants and animals",
+""
+],
+"Refinery": [
+"Refinery",
+"Production facility for processing raw materials",
+""
+],
+"Crack spread": [
+"Crack spread",
+"Oil industry futures trading approximation of profit margin",
+""
+],
+"Distillate": [
+"Fuel oil",
+"Petroleum product burned to generate motive power or heat",
+""
+],
+"Strategic petroleum reserve": [
+"Strategic Petroleum Reserve (United States)",
+"US strategic petroleum reserve",
+""
+],
+"Fracking": [
+"Fracking",
+"Fracturing bedrock by pressurized liquid",
+""
+],
+"Primary energy": [
+"Primary energy",
+"Energy form not subjected to any human conversion process",
+""
+],
+"Energy mix": [
+"Energy mix",
+"Primary energy sources from which secondary energy for direct use is produced",
+""
+],
+"Renewable energy": [
+"Renewable energy",
+"Energy collected from renewable resources",
+""
+],
+"Low-carbon electricity": [
+"Low-carbon electricity",
+"Power produced with lower carbon dioxide emissions",
+""
+],
+"Nuclear power": [
+"Nuclear power",
+"Power generated from nuclear reactions",
+""
+],
+"Hydropower": [
+"Hydropower",
+"Power generation via movement of water",
+""
+],
+"Energy security": [
+"Energy security",
+"National security considerations of energy availability",
+""
+],
+"Net energy imports": [
+"Energy independence",
+"Freedom from others regarding energy",
+""
+],
+"Gigawatt": [
+"Watt",
+"SI derived unit of power",
+"Gigawatt"
+],
+"Terawatt-hour": [
+"Kilowatt-hour",
+"Unit of energy, often used for electrical billing",
+"Multiples"
+],
+"Watt": [
+"Watt",
+"SI derived unit of power",
+""
+],
+"Critical mineral": [
+"Critical raw materials",
+"Designated by governments as critical for economies",
+""
+],
+"Rare earths": [
+"Rare-earth element",
+"Any of the fifteen lanthanides plus scandium and yttrium",
+""
+],
+"Lithium": [
+"Lithium",
+"Chemical element with atomic number 3 (Li)",
+""
+],
+"Cobalt": [
+"Cobalt",
+"Chemical element with atomic number 27 (Co)",
+""
+],
+"Copper": [
+"Copper",
+"Chemical element with atomic number 29 (Cu)",
+""
+],
+"Gallium": [
+"Gallium",
+"Chemical element with atomic number 31 (Ga)",
+""
+],
+"Base metals": [
+"Base metal",
+"Common and inexpensive metal",
+""
+],
+"Precious metals": [
+"Precious metal",
+"Rare, naturally occurring metallic chemical element of high economic and cultural value",
+""
+],
+"Iron ore": [
+"Iron ore",
+"Ore rich in iron or the element Fe",
+""
+],
+"Steel": [
+"Steel",
+"Alloy of iron and carbon",
+""
+],
+"Aluminum": [
+"Aluminium",
+"Chemical element with atomic number 13 (Al)",
+""
+],
+"Troy ounce": [
+"Troy weight",
+"System of units of mass",
+"Troy ounce (oz t)"
+],
+"Ore grade": [
+"Ore grade",
+"Concentration of a commodity in ore",
+""
+],
+"Mineral reserves": [
+"Proven reserves",
+"Measure of fossil fuel energy reserves",
+""
+],
+"Supply concentration": [
+"Herfindahl–Hirschman index",
+"Measure of the relative size of firms",
+""
+],
+"Supply risk": [
+"Critical raw materials",
+"Designated by governments as critical for economies",
+""
+],
+"Recycling rate": [
+"Recycling rates by country",
+"",
+""
+],
+"Resource rents": [
+"Economic rent",
+"Difference between marginal product and opportunity cost",
+""
+],
+"Resource curse": [
+"Resource curse",
+"Theory that resource wealth slows growth",
+""
+],
+"Soft commodities": [
+"Soft commodity",
+"Raw materials from agricultural production",
+""
+],
+"Cocoa": [
+"Cocoa bean",
+"Fatty seed of Theobroma cacao",
+""
+],
+"Timber": [
+"Lumber",
+"Wood that has been processed into beams and planks",
+""
+],
+"Rubber": [
+"Natural rubber",
+"Polymer harvested from certain trees",
+""
+],
+"Potash": [
+"Potash",
+"Salt mixture",
+""
+],
+"Water stress": [
+"Water scarcity",
+"Situation where there is a shortage of water",
+""
+],
+"Freshwater withdrawal": [
+"Fresh water",
+"Naturally occurring water with low amounts of dissolved salts",
+"Freshwater withdrawal"
+],
+"Aquifer": [
+"Aquifer",
+"Underground water-bearing rock",
+""
+],
+"Stockpile": [
+"Stockpile",
+"Pile or storage location for bulk materials",
+""
+],
+"Price shock": [
+"Shock (economics)",
+"Unexpected event that affects an economy",
+""
+],
+"Weather": [
+"Weather",
+"Short-term state of the atmosphere",
+""
+],
+"Climate": [
+"Climate",
+"Long-term weather pattern of a region",
+""
+],
+"Climate normal": [
+"Climatological normal",
+"30-year average of a weather variable for a given time of year",
+""
+],
+"Weather forecast": [
+"Weather forecasting",
+"Application of science and technology",
+""
+],
+"Ensemble forecast": [
+"Ensemble forecasting",
+"Multiple simulation method for weather forecasting",
+""
+],
+"Chance of rain": [
+"Probability of precipitation",
+"Estimated likelihood of precipitation occurring within a specified forecast region",
+""
+],
+"Air pressure": [
+"Atmospheric pressure",
+"Static pressure exerted by the weight of Earth's atmosphere",
+""
+],
+"Weather front": [
+"Weather front",
+"Boundary separating two masses of air of different densities",
+""
+],
+"Jet stream": [
+"Jet stream",
+"Fast-flowing atmospheric air current",
+""
+],
+"Humidity": [
+"Humidity",
+"Concentration of water vapour in the air",
+""
+],
+"Dew point": [
+"Dew point",
+"Temperature below which condensation occurs",
+""
+],
+"Heat index": [
+"Heat index",
+"Temperature index that accounts for the effects of humidity",
+""
+],
+"Wind chill": [
+"Wind chill",
+"Lowering of body temperature due to the passing flow of lower-temperature air",
+""
+],
+"Precipitation": [
+"Precipitation",
+"Condensed water vapor that falls from clouds",
+""
+],
+"UV index": [
+"Ultraviolet index",
+"Measurement of strength of sunburn-producing ultraviolet (UV) radiation",
+""
+],
+"Air quality index": [
+"Air quality index",
+"Measure of air pollution",
+""
+],
+"Particulate matter": [
+"Particulate matter",
+"Microscopic solid or liquid matter suspended in the Earth's atmosphere",
+""
+],
+"Heat wave": [
+"Heat wave",
+"Prolonged period of excessively hot weather",
+""
+],
+"Drought": [
+"Drought",
+"Period with less precipitation than normal",
+""
+],
+"Flood": [
+"Flood",
+"Water overflow submerging usually-dry land",
+""
+],
+"Hurricane": [
+"Tropical cyclone",
+"Rapidly rotating storm system",
+""
+],
+"Saffir-Simpson scale": [
+"Saffir–Simpson scale",
+"Tropical cyclone intensity scale",
+""
+],
+"Storm surge": [
+"Storm surge",
+"Rise of water associated with a low-pressure weather system",
+""
+],
+"Tornado": [
+"Tornado",
+"Violently rotating column of air",
+""
+],
+"Wildfire": [
+"Wildfire",
+"Uncontrolled fire in forests or open spaces",
+""
+],
+"Natural disaster": [
+"Natural disaster",
+"Type of adverse event",
+""
+],
+"Attribution science": [
+"Extreme event attribution",
+"Field of study in meteorology and climate science",
+""
+],
+"Return period": [
+"Return period",
+"Estimated recurrence time of an event",
+""
+],
+"Climate change": [
+"Climate change",
+"Human-caused changes to climate on Earth",
+""
+],
+"Global temperature": [
+"Global surface temperature",
+"Average temperature of the Earth's surface",
+"Global temperature record"
+],
+"Temperature anomaly": [
+"Temperature anomaly",
+"Difference of a temperature from a reference value",
+""
+],
+"Preindustrial": [
+"Pre-industrial society",
+"Societies before industrialization",
+""
+],
+"Greenhouse effect": [
+"Greenhouse effect",
+"Atmospheric heat retention",
+""
+],
+"Greenhouse gas": [
+"Greenhouse gas",
+"Heat-trapping gas in an atmosphere",
+""
+],
+"Carbon dioxide": [
+"Carbon dioxide",
+"Carbon-oxygen gas",
+""
+],
+"Parts per million": [
+"Parts-per notation",
+"Set of units to describe small values",
+"ppm"
+],
+"Keeling curve": [
+"Keeling Curve",
+"Graph of atmospheric CO2 from 1958 to the present",
+""
+],
+"Methane": [
+"Methane",
+"Hydrocarbon compound (CH4) in natural gas",
+""
+],
+"Nitrous oxide": [
+"Nitrous oxide",
+"Colourless non-flammable greenhouse gas",
+""
+],
+"Carbon dioxide equivalent": [
+"Global warming potential",
+"Potential heat absorbed by a greenhouse gas",
+"Carbon dioxide equivalent"
+],
+"Emissions": [
+"Greenhouse gas emissions",
+"Greenhouse gases emitted from human activities",
+""
+],
+"Consumption-based emissions": [
+"Greenhouse gas inventory",
+"Inventory for emissions of greenhouse gases",
+""
+],
+"Carbon footprint": [
+"Carbon footprint",
+"Concept for greenhouse gas emissions analysis",
+""
+],
+"Cumulative emissions": [
+"Carbon budget",
+"Limit on carbon dioxide emission for a given climate impact",
+""
+],
+"Carbon budget": [
+"Carbon budget",
+"Limit on carbon dioxide emission for a given climate impact",
+""
+],
+"Net zero": [
+"Net-zero emissions",
+"Rate of human-caused greenhouse gas emissions",
+""
+],
+"Carbon removal": [
+"Carbon dioxide removal",
+"Removal of atmospheric carbon dioxide through human activity",
+""
+],
+"Carbon price": [
+"Carbon price",
+"Greenhouse gas emission market",
+""
+],
+"Paris Agreement": [
+"Paris Agreement",
+"2015 international treaty regarding climate change",
+""
+],
+"IPCC": [
+"Intergovernmental Panel on Climate Change",
+"Scientific intergovernmental body",
+""
+],
+"Climate model": [
+"Climate model",
+"Quantitative methods used to simulate climate",
+""
+],
+"Climate sensitivity": [
+"Climate sensitivity",
+"Concept in climate science",
+""
+],
+"Transient climate response to emissions": [
+"Transient climate response",
+"How much global warming depends on atmospheric carbon dioxide",
+""
+],
+"Feedback loop": [
+"Feedback",
+"Process where information about current status is used to influence future status",
+"Positive and negative feedback"
+],
+"Albedo": [
+"Albedo",
+"Ratio of how much light is reflected back from a body",
+""
+],
+"Tipping point": [
+"Tipping points in the climate system",
+"Critical thresholds in climate science",
+""
+],
+"Land-use change": [
+"Land use",
+"Classification of land resources based on what can be built and on its use",
+"Land use change"
+],
+"El Niño": [
+"El Niño–Southern Oscillation",
+"Global climate phenomenon",
+""
+],
+"La Niña": [
+"El Niño–Southern Oscillation",
+"Global climate phenomenon",
+"La Niña phase"
+],
+"Sea ice": [
+"Sea ice",
+"Outcome of seawater as it freezes",
+""
+],
+"Ice sheet": [
+"Ice sheet",
+"Large mass of glacial ice",
+""
+],
+"Glacier": [
+"Glacier",
+"Persistent body of ice that moves downhill under its own weight",
+""
+],
+"Sea level rise": [
+"Sea level rise",
+"Rise in sea levels due to climate change",
+""
+],
+"Ocean heat": [
+"Ocean heat content",
+"Energy stored by oceans",
+""
+],
+"Ocean acidification": [
+"Ocean acidification",
+"Decrease of pH levels in the ocean",
+""
+],
+"Ocean current": [
+"Ocean current",
+"Directional mass flow of oceanic water",
+""
+],
+"Carbon cycle": [
+"Carbon cycle",
+"Natural processes of carbon exchange",
+""
+],
+"Water cycle": [
+"Water cycle",
+"Biogeochemical cycle for movement of water on Earth",
+""
+],
+"Ozone layer": [
+"Ozone layer",
+"Region of the stratosphere",
+""
+],
+"Early warning system": [
+"Early warning system",
+"System for early identification of hazards",
+""
+],
+"Reanalysis": [
+"Atmospheric reanalysis",
+"Scientific procedure for the creation of meteorological data sets",
+""
+],
+"Warming stripes": [
+"Warming stripes",
+"Data visualization graphics depicting trends of annual temperature changes",
+""
+],
+"Climate adaptation": [
+"Climate change adaptation",
+"Process of adjusting to effects of climate change",
+""
+],
+"Climate mitigation": [
+"Climate change mitigation",
+"Actions to reduce net greenhouse gas emissions to limit climate change",
+""
+],
+"Crop yield": [
+"Crop yield",
+"Amount of farm product produced per unit area for a given time",
+""
+],
+"Yield gap": [
+"Yield gap",
+"",
+""
+],
+"Hectare": [
+"Hectare",
+"Metric unit of area",
+""
+],
+"Arable land": [
+"Arable land",
+"Land capable of being ploughed and used to grow crops",
+""
+],
+"Bushel": [
+"Bushel",
+"Imperial and US customary unit",
+""
+],
+"Metric ton": [
+"Tonne",
+"Metric unit of mass equivalent to 1,000 kilograms or 1 megagram",
+""
+],
+"Marketing year": [
+"Marketing year",
+"",
+""
+],
+"Fertilizer": [
+"Fertilizer",
+"Substance added to soil to enhance plant growth",
+""
+],
+"Haber-Bosch process": [
+"Haber–Bosch process",
+"Industrial process for ammonia production",
+""
+],
+"Irrigation": [
+"Irrigation",
+"Agricultural artificial application of water to land",
+""
+],
+"Growing season": [
+"Growing season",
+"Portion of the year in which local conditions permit normal plant growth",
+""
+],
+"Winter wheat": [
+"Winter wheat",
+"Strain of wheat grown over the winter, rather than the summer",
+""
+],
+"Green Revolution": [
+"Green Revolution",
+"Agricultural developments in 1950s–1960s",
+""
+],
+"Genetically modified crop": [
+"Genetically modified crops",
+"Plants used in agriculture",
+""
+],
+"Pest": [
+"Pesticide",
+"Substance used to control pests",
+""
+],
+"Soil health": [
+"Soil health",
+"State of soil, meeting ecosystem functions",
+""
+],
+"Crop rotation": [
+"Crop rotation",
+"Agricultural practice of changing crops",
+""
+],
+"Drought Monitor": [
+"United States Drought Monitor",
+"Collection of measures that allows experts to assess droughts in the US",
+""
+],
+"Livestock": [
+"Livestock",
+"Animals kept to produce material goods",
+""
+],
+"Feed conversion": [
+"Feed conversion ratio",
+"Ratio of animal feed to desired product",
+""
+],
+"Aquaculture": [
+"Aquaculture",
+"Farming of aquatic organisms",
+""
+],
+"Avian influenza": [
+"Avian influenza",
+"Influenza caused by viruses adapted to birds",
+""
+],
+"Grain": [
+"Grain",
+"Edible dry seed",
+""
+],
+"Ending stocks": [
+"Stocks-to-use ratio",
+"",
+""
+],
+"Stocks-to-use ratio": [
+"Stocks-to-use ratio",
+"",
+""
+],
+"FAO Food Price Index": [
+"FAO Food Price Index",
+"Economic index",
+""
+],
+"Food inflation": [
+"Food inflation",
+"Type of inflation",
+""
+],
+"Export ban": [
+"Export restriction",
+"Prohibition of exporting strategic technologies",
+""
+],
+"Breadbasket": [
+"Breadbasket",
+"High productivity agricultural region",
+""
+],
+"Multiple breadbasket failure": [
+"Multiple breadbasket failure",
+"Simultaneous disruption of key food-growing regions",
+""
+],
+"Crop insurance": [
+"Crop insurance",
+"Insurance that protects against the loss of crops or crop related revenues",
+""
+],
+"Farm subsidy": [
+"Agricultural subsidy",
+"Governmental subsidy paid to farmers and agribusinesses",
+""
+],
+"Value chain": [
+"Value chain",
+"Set of activities that a firm performs to deliver a valuable product",
+""
+],
+"Food loss and waste": [
+"Food loss and waste",
+"Food that is discarded, lost or uneaten",
+""
+],
+"Smallholder": [
+"Smallholding",
+"Small farm, often for a single family",
+""
+],
+"Vegetable oil": [
+"Vegetable oil",
+"Oil extracted from seeds or from other parts of plants",
+""
+],
+"Biofuel": [
+"Biofuel",
+"Fuel derived from biological sources",
+""
+],
+"Teleconnection": [
+"Teleconnection",
+"Climate anomalies related at large distances",
+""
+],
+"Water footprint": [
+"Water footprint",
+"Extent of water use in relation to consumption by people",
+""
+],
+"WASDE": [
+"World Agricultural Supply and Demand Estimates",
+"Academic journal",
+""
+],
+"Undernourishment": [
+"Malnutrition",
+"Medical condition caused by receiving too little or too many nutrients",
+""
+],
+"Food insecurity": [
+"Food security",
+"Measure of food availability",
+""
+],
+"Food security": [
+"Food security",
+"Measure of food availability",
+""
+],
+"Integrated Food Security Phase Classification": [
+"Integrated Food Security Phase Classification",
+"1-to-5 scale for food insecurity",
+""
+],
+"Acute food insecurity": [
+"Integrated Food Security Phase Classification",
+"1-to-5 scale for food insecurity",
+""
+],
+"Famine": [
+"Famine",
+"Widespread scarcity of food",
+""
+],
+"Global Hunger Index": [
+"Global Hunger Index",
+"Tool that measures and tracks hunger",
+""
+],
+"Calorie": [
+"Calorie",
+"Unit of energy used in nutrition",
+""
+],
+"Food supply per person": [
+"List of countries by food energy intake",
+"",
+""
+],
+"Hidden hunger": [
+"Micronutrient deficiency",
+"Medical condition",
+""
+],
+"Healthy diet": [
+"Healthy diet",
+"Type of diet",
+""
+],
+"Malnutrition": [
+"Malnutrition",
+"Medical condition caused by receiving too little or too many nutrients",
+""
+],
+"Stunting": [
+"Stunted growth",
+"Reduced growth rate in human development",
+""
+],
+"Wasting": [
+"Wasting",
+"Loss of muscle and fat tissue",
+""
+],
+"First 1,000 days": [
+"First 1,000 days",
+"Childcare concept",
+""
+],
+"Therapeutic food": [
+"Therapeutic food",
+"Foods designed for specific therapeutic purposes",
+""
+],
+"School meals": [
+"School meal",
+"Meal provided to students at school",
+""
+],
+"Food access": [
+"Food desert",
+"Area with low access to nutritious food",
+""
+],
+"Humanitarian aid": [
+"Humanitarian aid",
+"Material or logistical assistance for people in need",
+""
+],
+"Foreign aid": [
+"Aid",
+"Voluntary transfer of resources from one country to another",
+""
+],
+"Cash transfer": [
+"Cash transfer",
+"Direct transfer payment of money to an eligible person",
+""
+],
+"World Food Programme": [
+"World Food Programme",
+"Food-assistance branch of the UN",
+""
+],
+"Food and Agriculture Organization": [
+"Food and Agriculture Organization",
+"Specialized agency of the United Nations",
+""
+],
+"Siege": [
+"Siege",
+"Military land blockade of a location",
+""
+],
+"Resilience": [
+"Climate resilience",
+"Form of adaptive capacity for a socio-ecological system",
+""
+],
+"Rural population": [
+"Rural area",
+"Geographic area outside towns and cities",
+""
+],
+"Income": [
+"Income",
+"Wealth gained over a given time period",
+""
+],
+"Wealth": [
+"Wealth",
+"Abundance of financial assets or possessions",
+""
+],
+"Asset": [
+"Asset",
+"Economic resource, from which future economic benefits are expected",
+""
+],
+"Liability": [
+"Liability (accounting)",
+"Value that a financial entity owes",
+""
+],
+"Median income": [
+"Median income",
+"Macroeconomic indicator",
+""
+],
+"Disposable income": [
+"Disposable income",
+"Total personal income minus current income taxes",
+""
+],
+"Equivalised income": [
+"Equivalisation",
+"Weighting technique in economics",
+""
+],
+"Saving rate": [
+"Saving",
+"Income saved for later use",
+""
+],
+"Household debt payments": [
+"Household debt",
+"Combined debt of all people in a household",
+""
+],
+"Housing affordability": [
+"Affordable housing",
+"Housing affordable to those with a median household income",
+""
+],
+"Inequality": [
+"Income distribution",
+"Distribution of a country's total GDP amongst its population",
+"Income inequality"
+],
+"Gini index": [
+"Gini coefficient",
+"Measure of inequality of a statistical distribution",
+""
+],
+"Lorenz curve": [
+"Lorenz curve",
+"Graph of wealth or income distribution",
+""
+],
+"Top 1%": [
+"Economic inequality",
+"Distribution of income or wealth between different groups",
+""
+],
+"Income share": [
+"Income shares",
+"Formula used by some states to establish the child support amount of each child",
+""
+],
+"Quintile": [
+"Quantile",
+"Statistical method of dividing data into equal-sized intervals for analysis",
+""
+],
+"Decile": [
+"Decile",
+"Quantile dividing data into 10 equal parts",
+""
+],
+"Palma ratio": [
+"Income inequality metrics",
+"Ways inequality is measured",
+"Palma ratio"
+],
+"Redistribution": [
+"Progressive tax",
+"Higher tax on richer sources",
+""
+],
+"Social mobility": [
+"Social mobility",
+"Mobility to move social classes",
+""
+],
+"Great Gatsby curve": [
+"Great Gatsby Curve",
+"Relates income inequality and income mobility",
+""
+],
+"Elephant curve": [
+"Elephant curve",
+"Graph showing unequal income growth",
+""
+],
+"Gender pay gap": [
+"Gender pay gap",
+"Average difference in remuneration amounts between men and women",
+""
+],
+"Poverty line": [
+"Poverty threshold",
+"Minimum income deemed adequate to live in a specific country or place",
+""
+],
+"Extreme poverty": [
+"Extreme poverty",
+"Condition characterized by severe deprivation of basic human needs",
+""
+],
+"Relative poverty": [
+"Poverty threshold",
+"Minimum income deemed adequate to live in a specific country or place",
+"Relative poverty"
+],
+"Multidimensional poverty": [
+"Basic needs",
+"Aspect of poverty measurement",
+""
+],
+"Poverty trap": [
+"Cycle of poverty",
+"Vicious cycle that reinforces poverty",
+""
+],
+"Social protection": [
+"Social protection",
+"Anti-poverty policies and programs",
+""
+],
+"Universal basic income": [
+"Universal basic income",
+"Unconditional social welfare proposal",
+""
+],
+"Minimum wage": [
+"Minimum wage",
+"Lowest remuneration which can be paid legally in a state for working",
+""
+],
+"Earned income tax credit": [
+"Earned income tax credit",
+"Refundable tax credit for low-to-middle class individuals in the U.S.",
+""
+],
+"Child tax credit": [
+"Child tax credit",
+"Tax credit for parents with children",
+""
+],
+"Microfinance": [
+"Microfinance",
+"Provision of microloans to small scale entrepreneurs and small businesses",
+""
+],
+"Financial inclusion": [
+"Financial inclusion",
+"Opportunities to access financial services",
+""
+],
+"Human Development Index": [
+"Human Development Index",
+"Composite statistic of life expectancy, education, and income indices",
+""
+],
+"Informal economy": [
+"Informal economy",
+"Economic activity unregulated by government",
+""
+],
+"Capital gain": [
+"Capital gain",
+"Profit from a sale of a capital asset",
+""
+],
+"Cost-of-living adjustment": [
+"Cost of living",
+"Cost to live based on price of necessities",
+""
+],
+"Artificial intelligence": [
+"Artificial intelligence",
+"Intelligence in machines",
+""
+],
+"Machine learning": [
+"Machine learning",
+"Subset of artificial intelligence",
+""
+],
+"Neural network": [
+"Neural network",
+"Structure in biology and artificial intelligence",
+""
+],
+"Large language model": [
+"Large language model",
+"Type of machine learning model",
+""
+],
+"Transformer": [
+"Transformer",
+"Device to couple energy between circuits",
+""
+],
+"Attention": [
+"Attention",
+"Psychological focus, perception and prioritising discrete information",
+""
+],
+"Token": [
+"Large language model",
+"Type of machine learning model",
+""
+],
+"Context window": [
+"Context window",
+"Token limit for LLM context",
+""
+],
+"Parameter": [
+"Parameter",
+"Variable used for specification",
+""
+],
+"Training": [
+"Training",
+"Acquisition of knowledge, skills, and competencies as a result of teaching or practice",
+""
+],
+"Training compute": [
+"Computing",
+"Activity involving calculations or computing machinery",
+""
+],
+"Inference": [
+"Inference",
+"Steps in reasoning",
+""
+],
+"Scaling law": [
+"Neural scaling law",
+"Statistical law in machine learning",
+""
+],
+"Fine-tuning": [
+"Fine-tuning (deep learning)",
+"Machine learning technique",
+""
+],
+"Reinforcement learning": [
+"Reinforcement learning",
+"Field of machine learning",
+""
+],
+"Generative AI": [
+"Generative AI",
+"AI that generates content",
+""
+],
+"Hallucination": [
+"Hallucination",
+"Perception that only seems real",
+""
+],
+"AI agent": [
+"AI agent",
+"Autonomous artificial intelligence agent",
+""
+],
+"Algorithmic bias": [
+"Algorithmic bias",
+"Technological phenomenon with social implications",
+""
+],
+"Open-weight model": [
+"Open weights",
+"Public availability of AI parameters",
+""
+],
+"Benchmark test": [
+"Language model benchmark",
+"Standardized AI performance test",
+""
+],
+"Computer vision": [
+"Computer vision",
+"Computerized information extraction from images",
+""
+],
+"Artificial general intelligence": [
+"Artificial general intelligence",
+"Type of hypothetical AI with wide-ranging abilities",
+""
+],
+"Semiconductor": [
+"Semiconductor",
+"Material of moderate electrical conductivity",
+""
+],
+"Transistor": [
+"Transistor",
+"Solid-state electrically operated switch also used as an amplifier",
+""
+],
+"Moore's law": [
+"Moore's law",
+"Observation on the growth of integrated circuit capacity",
+""
+],
+"Graphics processing unit": [
+"Graphics processing unit",
+"Specialized electronic circuit that accelerates graphics",
+""
+],
+"Data center": [
+"Data center",
+"Facility used to house computer servers",
+""
+],
+"Cloud computing": [
+"Cloud computing",
+"Form of shared internet-based computing",
+""
+],
+"Supercomputer": [
+"Supercomputer",
+"Type of computer with high performance",
+""
+],
+"Quantum computing": [
+"Quantum computing",
+"Computer hardware technology that uses quantum mechanics",
+""
+],
+"Computer memory": [
+"Computer memory",
+"Component that stores information",
+""
+],
+"Adoption curve": [
+"Technology adoption life cycle",
+"Sociological model",
+""
+],
+"Early adopter": [
+"Early adopter",
+"Early customer of a company, product, or technology",
+""
+],
+"Logistic growth": [
+"Logistic function",
+"S-shaped curve",
+""
+],
+"Exponential growth": [
+"Exponential growth",
+"Growth of quantities at rate proportional to the current amount",
+""
+],
+"Doubling time": [
+"Doubling time",
+"Time required to double a quantity",
+""
+],
+"Learning curve": [
+"Learning curve",
+"Relationship between proficiency and experience",
+""
+],
+"Network effect": [
+"Network effect",
+"Increasing value with increasing participation",
+""
+],
+"General-purpose technology": [
+"General-purpose technology",
+"Technologies that can affect an entire economy at large scale",
+""
+],
+"Automation": [
+"Automation",
+"Use of various control systems for operating equipment",
+""
+],
+"Digital divide": [
+"Digital divide",
+"Inequality of access to information and communication technologies",
+""
+],
+"Broadband": [
+"Broadband",
+"Data transmission concept",
+""
+],
+"Internet users": [
+"Global internet usage",
+"Estimates of how many people use the internet",
+""
+],
+"Mobile subscription": [
+"List of countries by number of mobile numbers in use",
+"",
+""
+],
+"Research and development": [
+"Research and development",
+"General term for activities in connection with corporate or governmental innovation",
+""
+],
+"Patent": [
+"Patent",
+"Type of legal protection for an invention",
+""
+],
+"Preprint": [
+"Preprint",
+"Academic paper prior to journal publication",
+""
+],
+"Peer review": [
+"Peer review",
+"Evaluation by peers with similar expertise",
+""
+],
+"Citation": [
+"Citation",
+"Reference to a source",
+""
+],
+"High-tech exports": [
+"High tech",
+"Most advanced technology available",
+""
+],
+"Venture capital": [
+"Venture capital",
+"Form of private-equity financing",
+""
+],
+"Genome sequencing": [
+"Whole genome sequencing",
+"Sequencing all the DNA of an individual at once",
+""
+],
+"Gene editing": [
+"CRISPR",
+"Family of DNA sequences found in prokaryotic organisms",
+""
+],
+"Satellite": [
+"Satellite",
+"Objects intentionally placed into orbit",
+""
+],
+"Low Earth orbit": [
+"Low Earth orbit",
+"Orbit around Earth between 160 and 2000 km",
+""
+],
+"Solar power": [
+"Solar power",
+"Conversion of energy from sunlight into electricity",
+""
+],
+"Installed capacity": [
+"Nameplate capacity",
+"Registered sustainable power output of an industrial facility",
+""
+],
+"Electric vehicle": [
+"Electric vehicle",
+"Vehicle propelled fully or mostly by electricity",
+""
+],
+"Battery": [
+"Lithium-ion battery",
+"Type of rechargeable battery",
+""
+],
+"Green hydrogen": [
+"Green hydrogen",
+"Hydrogen produced by renewable energy",
+""
+],
+"Nuclear fusion": [
+"Nuclear fusion",
+"Reaction that combines atomic nuclei",
+""
+],
+"Cybersecurity": [
+"Computer security",
+"Protection of computer systems from information disclosure, theft or damage",
+""
+],
+"Encryption": [
+"Encryption",
+"Process of converting plaintext to ciphertext",
+""
+],
+"Armed conflict": [
+"War",
+"Intense armed conflict",
+""
+],
+"War": [
+"War",
+"Intense armed conflict",
+""
+],
+"Interstate war": [
+"List of interstate wars since 1945",
+"Post-1945 military conflicts over territory",
+""
+],
+"Civil war": [
+"Civil war",
+"War within a country",
+""
+],
+"Internationalized civil war": [
+"Civil war",
+"War within a country",
+""
+],
+"Proxy war": [
+"Proxy war",
+"Type of armed conflict between two states or non-state actors",
+""
+],
+"Non-state conflict": [
+"Violent non-state actor",
+"Groups independent of governments which use violence",
+""
+],
+"Organized violence": [
+"Uppsala Conflict Data Program",
+"Data collection program of Uppsala University",
+""
+],
+"Terrorism": [
+"Terrorism",
+"Use of violence to achieve political or ideological aims",
+""
+],
+"Insurgency": [
+"Insurgency",
+"Revolt or uprising by irregular forces",
+""
+],
+"Ceasefire": [
+"Ceasefire",
+"Temporary agreement to stop a war",
+""
+],
+"Peace agreement": [
+"Peace treaty",
+"Agreement between hostile parties",
+""
+],
+"Peacekeeping": [
+"Peacekeeping",
+"Activities intended to create conditions that favour lasting peace",
+""
+],
+"Conflict trap": [
+"Conflict trap",
+"Concept in conflict studies",
+""
+],
+"Homicide rate": [
+"List of countries by intentional homicide rate",
+"",
+""
+],
+"Excess deaths": [
+"Excess mortality",
+"Public health measurements",
+""
+],
+"Refugee": [
+"Refugee",
+"Displaced person",
+""
+],
+"Asylum seeker": [
+"Asylum seeker",
+"Person applying for right of asylum",
+""
+],
+"Internally displaced person": [
+"Internally displaced person",
+"Person forced to leave their home who remains within their country",
+""
+],
+"Displacement": [
+"Forced displacement",
+"Coerced movement of a person or persons away from their home or home region",
+""
+],
+"UNHCR": [
+"United Nations High Commissioner for Refugees",
+"UN agency to protect and support refugees",
+""
+],
+"Statelessness": [
+"Statelessness",
+"Status of not being a national of any country",
+""
+],
+"International humanitarian law": [
+"International humanitarian law",
+"Law of war to protect non-combatants",
+""
+],
+"War crime": [
+"War crime",
+"Act violating the laws of war",
+""
+],
+"Crimes against humanity": [
+"Crimes against humanity",
+"Concept in international law",
+""
+],
+"Genocide": [
+"Genocide",
+"Intentional destruction of a people",
+""
+],
+"International Criminal Court": [
+"International Criminal Court",
+"International tribunal organisation",
+""
+],
+"UN Security Council": [
+"United Nations Security Council",
+"United Nations members responsible for drafting",
+""
+],
+"Sanctions": [
+"International sanctions",
+"Punitive economic measures between nations",
+""
+],
+"Military spending": [
+"Military budget",
+"Financial resources dedicated by a state for purposes of national defense",
+""
+],
+"Arms race": [
+"Arms race",
+"Competition between two or more parties to have superior armed forces",
+""
+],
+"Arms embargo": [
+"Arms embargo",
+"Temporary halt to the trade of weapons punished by sanctions",
+""
+],
+"NATO": [
+"NATO",
+"Intergovernmental military alliance",
+""
+],
+"Deterrence": [
+"Deterrence theory",
+"Military strategy during the Cold War with regard to the use of nuclear weapons",
+""
+],
+"Nuclear warhead": [
+"Nuclear weapon",
+"",
+""
+],
+"Nuclear Non-Proliferation Treaty": [
+"Treaty on the Non-Proliferation of Nuclear Weapons",
+"International treaty",
+""
+],
+"Drone": [
+"Unmanned combat aerial vehicle",
+"Unmanned aerial vehicle that is usually armed",
+""
+],
+"Geopolitical risk index": [
+"Political risk",
+"Probability of adverse effects of political decisions",
+"Geopolitical risk"
+],
+"Fragile state": [
+"Fragile state",
+"Unstable state on the verge of failure",
+""
+],
+"Democracy": [
+"Democracy",
+"Government system where political power lies with the people",
+""
+],
+"Electoral democracy": [
+"Representative democracy",
+"Type of democracy principled on elected representation",
+""
+],
+"Liberal democracy": [
+"Liberal democracy",
+"Form of government",
+""
+],
+"Electoral autocracy": [
+"Electoral autocracy",
+"Hybrid regime with regular but unfair elections",
+""
+],
+"Closed autocracy": [
+"Autocracy",
+"Government where an individual holds absolute power",
+"Types of autocracy"
+],
+"Autocratization": [
+"Democratic backsliding",
+"Drift towards authoritarianism",
+""
+],
+"Democratization": [
+"Democratization",
+"Society becoming more democratic",
+""
+],
+"V-Dem": [
+"V-Dem Institute",
+"Swedish research institute",
+""
+],
+"Federalism": [
+"Federalism",
+"Political concept",
+""
+],
+"Constitution": [
+"Constitution",
+"Fundamental principles that govern a state",
+""
+],
+"Separation of powers": [
+"Separation of powers",
+"Division of a state's government into branches",
+""
+],
+"Civil society": [
+"Civil society",
+"Third sector of society, distinct from government and business",
+""
+],
+"Freedom of expression": [
+"Freedom of speech",
+"Right to communicate one's opinions and ideas",
+""
+],
+"Rule of law": [
+"Rule of law",
+"Political situation in which everyone is subject to the law",
+""
+],
+"Corruption": [
+"Political corruption",
+"Use of power by government officials for illegitimate private gain",
+""
+],
+"Government effectiveness": [
+"Government effectiveness index",
+"World Bank measure of government quality",
+""
+],
+"Regulatory quality": [
+"Regulation",
+"General term for rules, including delegated legislation and self-regulation",
+""
+],
+"Political stability": [
+"Political stability",
+"Smoothly functioning political system",
+""
+],
+"Voice and accountability": [
+"Worldwide Governance Indicators",
+"Measurement of quality of governance",
+""
+],
+"Worldwide Governance Indicators": [
+"Worldwide Governance Indicators",
+"Measurement of quality of governance",
+""
+],
+"Trust in government": [
+"Public trust",
+"Concept in politics",
+""
+],
+"Tax revenue": [
+"Tax revenue",
+"Income collected by governments via tax",
+""
+],
+"Voter turnout": [
+"Voter turnout",
+"Amount of total eligible voters who vote in an election",
+""
+],
+"Electorate": [
+"Suffrage",
+"Right to vote in public and political elections",
+""
+],
+"Primary election": [
+"Primary election",
+"Election that narrows the field of candidates before an election for office",
+""
+],
+"General election": [
+"General election",
+"Election in which all or most members of a given political body are chosen",
+""
+],
+"Midterm election": [
+"Midterm election",
+"Type of election",
+""
+],
+"Runoff": [
+"Two-round system",
+"Voting system",
+""
+],
+"Electoral College": [
+"Electoral college",
+"Set of electors who are selected to elect a candidate to a particular office",
+""
+],
+"Swing state": [
+"Swing state",
+"US state where no party for election has overwhelming support",
+""
+],
+"Gerrymandering": [
+"Gerrymandering",
+"Form of political manipulation",
+""
+],
+"Redistribution of seats": [
+"Apportionment",
+"Fair division in law",
+""
+],
+"Proportional representation": [
+"Proportional representation",
+"Voting system that makes outcomes proportional to vote totals",
+""
+],
+"First past the post": [
+"First-past-the-post voting",
+"Plurality voting system",
+""
+],
+"Coalition": [
+"Coalition",
+"Group that agrees to work together to achieve a common goal",
+""
+],
+"Opinion poll": [
+"Opinion poll",
+"Human research survey of public opinion",
+""
+],
+"Incumbent": [
+"Incumbent",
+"Current holder of a political office",
+""
+],
+"Referendum": [
+"Referendum",
+"Direct vote on a specific proposal",
+""
+],
+"Women in parliament": [
+"Women in government",
+"",
+""
+],
+"Congress": [
+"Congress",
+"Formal meeting of representatives",
+""
+],
+"House of Representatives": [
+"House of representatives",
+"General term for legislative bodies",
+""
+],
+"Senate": [
+"Senate",
+"Upper house of a bicameral legislature",
+""
+],
+"Filibuster": [
+"Filibuster",
+"Political stalling tactic",
+""
+],
+"Veto": [
+"Veto",
+"Legal power to stop an official action",
+""
+],
+"Executive order": [
+"Executive order",
+"Federal administrative instruction issued by a head of state or government",
+""
+],
+"Federal rule": [
+"Rulemaking",
+"Process by which executive branch agencies create regulations",
+""
+],
+"Judicial review": [
+"Judicial review",
+"Ability of courts to review actions by executive and legislatures",
+""
+],
+"Government shutdown": [
+"Government shutdown",
+"Cessation of government functions due to failure to fund",
+""
+],
+"Debt ceiling": [
+"Debt limit",
+"Legislative mechanism restricting borrowing",
+""
+],
+"Lobbying": [
+"Lobbying",
+"Efforts to affect public policy through direct government contact",
+""
+],
+"Parliamentary system": [
+"Parliamentary system",
+"Form of government",
+""
+],
+"Presidential system": [
+"Presidential system",
+"Form of government",
+""
+],
+"Polarization": [
+"Political polarization",
+"Divergence of political attitudes",
+""
+],
+"Affective polarization": [
+"Political polarization",
+"Divergence of political attitudes",
+""
+],
+"DW-NOMINATE": [
+"NOMINATE",
+"Political science scaling method",
+""
+],
+"Economic policy uncertainty": [
+"Policy uncertainty",
+"",
+""
+],
+"Populism": [
+"Populism",
+"Political ideology emphasising the \"common people\"",
+""
+],
+"Life expectancy": [
+"Life expectancy",
+"Measure of average lifespan in a given population",
+""
+],
+"Healthy life expectancy": [
+"Life expectancy",
+"Measure of average lifespan in a given population",
+"Healthy life expectancy"
+],
+"Mortality rate": [
+"Mortality rate",
+"Deaths per 1,000 individuals per year",
+""
+],
+"Age-adjusted rate": [
+"Age adjustment",
+"Technique used to compare populations with different age profiles",
+""
+],
+"Child mortality": [
+"Child mortality",
+"Death rate of infants and young children",
+""
+],
+"Infant mortality": [
+"Infant mortality",
+"Death of children under the age of 1",
+""
+],
+"Maternal mortality": [
+"Maternal death",
+"Aspect of human reproduction and medicine",
+""
+],
+"Median age": [
+"List of countries by median age",
+"Country ranking",
+""
+],
+"Fertility rate": [
+"Total fertility rate",
+"Average lifetime number of children per woman",
+""
+],
+"Population growth": [
+"Population growth",
+"Increase in the number of individuals in a population",
+""
+],
+"Cause of death": [
+"Cause of death",
+"Medical, legal, and statistical determination",
+""
+],
+"Chronic disease": [
+"Chronic condition",
+"Persistent human health condition or disease",
+""
+],
+"Infectious disease": [
+"Infection",
+"Invasion of an organism's body by pathogenic agents",
+""
+],
+"Epidemic": [
+"Epidemic",
+"Rapid spread of disease affecting a large number of people in a short time",
+""
+],
+"Pandemic": [
+"Pandemic",
+"Widespread, often global, epidemic of severe infectious disease",
+""
+],
+"Endemic": [
+"Endemic (epidemiology)",
+"Disease which is constantly present in an area",
+""
+],
+"Epidemiology": [
+"Epidemiology",
+"Study of health and disease within a population",
+""
+],
+"Reproduction number": [
+"Basic reproduction number",
+"Metric in epidemiology",
+""
+],
+"Herd immunity": [
+"Herd immunity",
+"Concept in epidemiology",
+""
+],
+"Incidence": [
+"Incidence (epidemiology)",
+"Chance over time of a medical condition",
+""
+],
+"Prevalence": [
+"Prevalence",
+"Number of disease cases in a given population at a specific time",
+""
+],
+"Case fatality rate": [
+"Case fatality rate",
+"Medical measurement formula",
+""
+],
+"Incubation period": [
+"Incubation period",
+"Time between infection and the onset of disease symptoms",
+""
+],
+"Zoonotic disease": [
+"Zoonosis",
+"Infection by a pathogen of non-human origin",
+""
+],
+"Virus": [
+"Virus",
+"Infectious agent that replicates in cells",
+""
+],
+"Bacteria": [
+"Bacteria",
+"Domain of microorganisms",
+""
+],
+"Antibiotic resistance": [
+"Antimicrobial resistance",
+"Resistance of microbes to drugs directed against them",
+""
+],
+"Influenza": [
+"Influenza",
+"Infectious disease",
+""
+],
+"COVID-19": [
+"COVID-19",
+"Contagious disease caused by SARS-CoV-2",
+""
+],
+"Respiratory syncytial virus": [
+"Respiratory syncytial virus",
+"Species of virus",
+""
+],
+"Tuberculosis": [
+"Tuberculosis",
+"Infectious disease",
+""
+],
+"Malaria": [
+"Malaria",
+"Mosquito-borne disease",
+""
+],
+"HIV": [
+"HIV",
+"Human retrovirus, cause of AIDS",
+""
+],
+"Measles": [
+"Measles",
+"Viral disease affecting humans",
+""
+],
+"Polio": [
+"Polio",
+"Infectious disease caused by poliovirus",
+""
+],
+"Diabetes": [
+"Diabetes",
+"Group of endocrine diseases characterized by high blood sugar levels",
+""
+],
+"Obesity": [
+"Obesity",
+"Medical condition of excess body fat",
+""
+],
+"Heart disease": [
+"Cardiovascular disease",
+"Disease involving heart or blood vessels",
+""
+],
+"Hypertension": [
+"Hypertension",
+"Long-term high blood pressure in the arteries",
+""
+],
+"Cancer": [
+"Cancer",
+"Group of diseases involving cell growth",
+""
+],
+"Alzheimer's disease": [
+"Alzheimer's disease",
+"Most common cause of dementia",
+""
+],
+"Overdose": [
+"Drug overdose",
+"Use of an excessive amount of a drug",
+""
+],
+"Mental health": [
+"Mental health",
+"Level of psychological well-being",
+""
+],
+"Risk factor": [
+"Risk factor",
+"Variable associated with an increased risk of disease or infection",
+""
+],
+"Emergency visits": [
+"Emergency department",
+"Medical treatment facility specializing in emergency medicine",
+""
+],
+"Vaccine": [
+"Vaccine",
+"Preparation for acquired immunity to disease",
+""
+],
+"Immune system": [
+"Immune system",
+"Biological system protecting an organism against disease",
+""
+],
+"DTP vaccine": [
+"DPT vaccine",
+"Combination vaccine",
+""
+],
+"Prenatal care": [
+"Prenatal care",
+"Medical check-ups during pregnancy",
+""
+],
+"Safely managed water": [
+"Drinking water",
+"Water safe for consumption",
+""
+],
+"Universal health coverage": [
+"Universal health care",
+"Type of health care system",
+""
+],
+"Health spending": [
+"Health care",
+"Prevention of disease and promotion of well-being",
+""
+],
+"Out-of-pocket spending": [
+"Out-of-pocket expense",
+"Direct payment of money that may or may not be reimbursed",
+""
+],
+"Hospital beds": [
+"Hospital bed",
+"Bed designed for hospital patients",
+""
+],
+"Public health": [
+"Public health",
+"Promoting health through informed choices",
+""
+],
+"World Health Organization": [
+"World Health Organization",
+"Specialized agency of the United Nations",
+""
+],
+"Centers for Disease Control and Prevention": [
+"Centers for Disease Control and Prevention",
+"US government public health agency",
+""
+],
+"Clinical trial": [
+"Clinical trial",
+"Phase of clinical research in medicine",
+""
+],
+"Randomized controlled trial": [
+"Randomized controlled trial",
+"Form of scientific experiment",
+""
+],
+"Placebo": [
+"Placebo",
+"Substance or treatment of no therapeutic value",
+""
+],
+"Drug approval": [
+"Approved drug",
+"Pharmaceutical product that successfully completed drug approval process",
+""
+],
+"Generic drug": [
+"Generic drug",
+"Pharmaceutical equivalent to a brand-name product",
+""
+],
+"GLP-1 drug": [
+"GLP-1 receptor agonist",
+"Class of medication",
+""
+],
+"Side effect": [
+"Side effect",
+"Outcome that is secondary to the one intended",
+""
+],
+"Efficacy": [
+"Efficacy",
+"Ability to finish a task satisfactorily",
+""
+],
+"Quality-adjusted life year": [
+"Quality-adjusted life year",
+"Measure of disease burden",
+""
+],
+"Cost-effectiveness": [
+"Cost-effectiveness analysis",
+"Type of economic analysis that compares costs and outcomes",
+""
+],
+"World Pulse": [
+"World Pulse",
+"",
+""
+],
+"Composite index": [
+"Composite measure",
+"",
+""
+],
+"Systemic risk": [
+"Systemic risk",
+"Risk of collapse of an entire financial system or entire market",
+""
+],
+"Contagion": [
+"Financial contagion",
+"Scenario in which financial shocks spread to other financial sectors",
+""
+],
+"Cascade": [
+"Cascading failure",
+"Systemic risk of failure",
+""
+],
+"Polycrisis": [
+"Polycrisis",
+"Intersecting global crises with compounding effects across systems",
+""
+],
+"Black swan": [
+"Black swan",
+"Species of waterfowl",
+""
+],
+"Tipping risk": [
+"Global catastrophic risk",
+"Hypothetical global-scale disaster risk",
+""
+],
+"Supply chain": [
+"Supply chain",
+"System involved in supplying a product or service to a consumer",
+""
+],
+"Freight": [
+"Cargo",
+"Goods or produce transported",
+""
+],
+"Chokepoint": [
+"Choke point",
+"Critical military pathway",
+""
+],
+"Risk": [
+"Risk",
+"Possibility of something bad happening",
+""
+],
+"Uncertainty": [
+"Uncertainty",
+"Situations involving imperfect or unknown information",
+""
+],
+"Stress test": [
+"Stress testing",
+"Class of tests going beyond standard operation conditions",
+""
+],
+"Percentage point": [
+"Percentage point",
+"Unit for the arithmetic difference of two percentages",
+""
+],
+"Index number": [
+"Index (economics)",
+"Statistical measure of change",
+""
+],
+"Base year": [
+"Base period",
+"Economic measurement",
+""
+],
+"Year over year": [
+"Year over year",
+"Soft redirect to Wiktionary",
+""
+],
+"Seasonal adjustment": [
+"Seasonal adjustment",
+"Statistical technique",
+""
+],
+"Logarithmic scale": [
+"Logarithmic scale",
+"Measurement scale based on orders of magnitude",
+""
+],
+"Order of magnitude": [
+"Order of magnitude",
+"Scale of numbers with a fixed ratio",
+""
+],
+"Moving average": [
+"Moving average",
+"Type of statistical measure over subsets of a dataset",
+""
+],
+"Trend": [
+"Linear trend estimation",
+"Statistical technique to aid interpretation of data",
+""
+],
+"Outlier": [
+"Outlier",
+"Observation far apart from others in statistics and data science",
+""
+],
+"Real-time data": [
+"Real-time data",
+"Information delivered immediately after collection",
+""
+],
+"Mean": [
+"Average",
+"Number taken as representative of a list of numbers",
+""
+],
+"Median": [
+"Median",
+"Middle quantile of a data set or probability distribution",
+""
+],
+"Mode": [
+"Mode (statistics)",
+"Value that appears most often in a set of data",
+""
+],
+"Percentile": [
+"Percentile",
+"Statistic which divides a data set into 100 parts and analyzes it as a percentage",
+""
+],
+"Standard deviation": [
+"Standard deviation",
+"Measure of variation in statistics",
+""
+],
+"Variance": [
+"Variance",
+"Statistical measure of how far values spread from their average",
+""
+],
+"Z-score": [
+"Standard score",
+"How many standard deviations apart from the mean an observed datum is",
+""
+],
+"Distribution": [
+"Probability distribution",
+"Mathematical function for the probability a given outcome occurs in an experiment",
+""
+],
+"Normal distribution": [
+"Normal distribution",
+"Probability distribution",
+""
+],
+"Skewness": [
+"Skewness",
+"Measure of the asymmetry of random variables",
+""
+],
+"Fat tail": [
+"Fat-tailed distribution",
+"Probability distribution with high skewness or kurtosis",
+""
+],
+"Range": [
+"Range (statistics)",
+"Concept in statistics",
+""
+],
+"Correlation": [
+"Correlation",
+"Statistical relationship",
+""
+],
+"Causation": [
+"Causality",
+"How one process influences another",
+""
+],
+"Confounder": [
+"Confounding",
+"Bias in causal inference",
+""
+],
+"Spearman correlation": [
+"Spearman's rank correlation coefficient",
+"Nonparametric measure of rank correlation",
+""
+],
+"Granger causality": [
+"Granger causality",
+"Statistical hypothesis test for forecasting",
+""
+],
+"Lead and lag": [
+"Cross-correlation",
+"Covariance and correlation",
+""
+],
+"Autocorrelation": [
+"Autocorrelation",
+"Correlation of a signal with a time-shifted copy of itself, as a function of shift",
+""
+],
+"Regression": [
+"Linear regression",
+"Statistical modeling method",
+""
+],
+"R-squared": [
+"Coefficient of determination",
+"Indicator for how well data points fit a line or curve",
+""
+],
+"Residual": [
+"Errors and residuals",
+"Statistics concept",
+""
+],
+"Principal component analysis": [
+"Principal component analysis",
+"Method of data analysis",
+""
+],
+"Cluster analysis": [
+"Cluster analysis",
+"Grouping a set of objects by similarity",
+""
+],
+"Interpolation": [
+"Interpolation",
+"Method for estimating new data within known data points",
+""
+],
+"Statistical significance": [
+"Statistical significance",
+"Concept in inferential statistics",
+""
+],
+"P-value": [
+"P-value",
+"Function of the observed sample results",
+""
+],
+"Effect size": [
+"Effect size",
+"Statistical measure of the magnitude of a phenomenon",
+""
+],
+"Confidence interval": [
+"Confidence interval",
+"Range to estimate an unknown parameter",
+""
+],
+"Margin of error": [
+"Margin of error",
+"Statistic expressing the amount of random sampling error in a survey's results",
+""
+],
+"Sample": [
+"Sampling (statistics)",
+"Selection of data points in statistics",
+""
+],
+"Selection bias": [
+"Selection bias",
+"Bias in a statistical analysis due to non-random selection",
+""
+],
+"Multiple testing": [
+"Multiple comparisons problem",
+"Statistical interpretation with many tests",
+""
+],
+"Null hypothesis": [
+"Statistical hypothesis test",
+"Method of statistical inference",
+"Definition of terms"
+],
+"Mann-Kendall test": [
+"Kendall rank correlation coefficient",
+"Statistic for rank correlation",
+""
+],
+"Sen's slope": [
+"Theil–Sen estimator",
+"Statistical method for fitting a line",
+""
+],
+"Structural break": [
+"Structural break",
+"Econometric term",
+""
+],
+"Stationary series": [
+"Stationary process",
+"Class of stochastic process",
+""
+],
+"Probability": [
+"Probability",
+"Number measuring the chance an event occurs",
+""
+],
+"Base rate": [
+"Base rate",
+"Concept in statistics",
+""
+],
+"Bayes' theorem": [
+"Bayes' theorem",
+"Mathematical rule for inverting probabilities",
+""
+],
+"Expected value": [
+"Expected value",
+"Average value of a random variable",
+""
+],
+"Independent events": [
+"Independence (probability theory)",
+"When the occurrence of one event does not affect the likelihood of another",
+""
+],
+"Law of large numbers": [
+"Law of large numbers",
+"Averages of repeated trials converge to the expected value",
+""
+],
+"Regression to the mean": [
+"Regression toward the mean",
+"Statistical phenomenon",
+""
+],
+"Relative risk": [
+"Relative risk",
+"Measure of association used in epidemiology",
+""
+],
+"Forecast": [
+"Forecasting",
+"Making predictions with available data",
+""
+],
+"Prediction interval": [
+"Prediction interval",
+"Estimate of an interval in which future observations will fall",
+""
+],
+"Backtest": [
+"Backtesting",
+"Testing a predictive model on historical data",
+""
+],
+"Forecast skill": [
+"Forecast skill",
+"Measure of accuracy of predictions",
+""
+],
+"Naive forecast": [
+"Forecasting",
+"Making predictions with available data",
+""
+],
+"Calibration": [
+"Calibration",
+"Check on the accuracy of measurement devices",
+""
+],
+"Brier score": [
+"Brier score",
+"Measure of the accuracy of probabilistic predictions",
+""
+],
+"Mean absolute error": [
+"Mean absolute error",
+"Statistical error measure",
+""
+],
+"Exponential smoothing": [
+"Exponential smoothing",
+"Generates a forecast of future values of a time series",
+""
+],
+"ARIMA": [
+"Autoregressive integrated moving average",
+"Statistical model used in time series analysis",
+""
+],
+"Model average": [
+"Ensemble learning",
+"Statistics and machine learning technique",
+""
+],
+"Overfitting": [
+"Overfitting",
+"Flaw in mathematical modelling",
+""
+],
+"Cross-validation": [
+"Cross-validation",
+"Statistical model validation technique",
+""
+],
+"Logistic regression": [
+"Logistic regression",
+"Statistical model for a binary dependent variable",
+""
+],
+"Gradient boosting": [
+"Gradient boosting",
+"Machine learning technique",
+""
+],
+"Area under the curve": [
+"Receiver operating characteristic",
+"Diagnostic plot of binary classifier ability",
+""
+],
+"Scenario": [
+"Scenario planning",
+"Futures studies / Futures techniques method",
+""
+],
+"Simulation": [
+"Simulation",
+"Imitation of the operation of a real-world process or system over time",
+""
+],
+"Uncertainty band": [
+"Prediction interval",
+"Estimate of an interval in which future observations will fall",
+""
+]
+},
+"odd": []
+}
+}

@@ -1,0 +1,2131 @@
+{
+"at": "2027-01-01",
+"reads": {
+"Take Your Eye Off the Ball": {
+"ok": 1,
+"title": "Take Your Eye off the Ball",
+"by": [
+"Pat Kirwan",
+"David Seigerman",
+"Pete Carroll",
+"Bill Cowher"
+],
+"y": 2010,
+"key": "/works/OL27344462W",
+"isbn": [
+"9781617492778"
+],
+"n": 2,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Blind Side": {
+"ok": 1,
+"title": "The Blind Side: Evolution of a Game",
+"by": [
+"Michael Lewis"
+],
+"y": 2006,
+"key": "/works/OL7944806W",
+"isbn": [
+"9780393640601"
+],
+"n": 10,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Games That Changed the Game": {
+"ok": 1,
+"title": "Games That Changed the Game",
+"by": [
+"David Plaut",
+"Greg Cosell",
+"Steve Sabol",
+"Ron Jaworski"
+],
+"y": 2011,
+"key": "/works/OL21032306W",
+"isbn": [
+"9780345517968"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Hidden Game of Football": {
+"ok": 1,
+"title": "The hidden game of football",
+"by": [
+"Bob Carroll"
+],
+"y": 1988,
+"key": "/works/OL2037997W",
+"isbn": [
+"9780446514149"
+],
+"n": 4,
+"access": "no_ebook",
+"kind": "book"
+},
+"NFL Rulebook": {
+"ok": 1,
+"s": 200,
+"url": "https://operations.nfl.com/rules-officiating/2026-nfl-rulebook",
+"title": "NFL Football Operations | NFL Football Operations",
+"kind": "web"
+},
+"Do Firms Maximize? Evidence from Professional Football": {
+"ok": 1,
+"title": "Do Firms Maximize? Evidence from Professional Football",
+"by": [
+"Romer, David"
+],
+"y": 2006,
+"j": "Journal of Political Economy",
+"v": "114",
+"i": "2",
+"p": "340-365",
+"oa": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=901848",
+"lic": null,
+"kind": "paper"
+},
+"SprawlBall": {
+"ok": 1,
+"title": "SprawlBall",
+"by": [
+"Kirk Goldsberry"
+],
+"y": 2019,
+"key": "/works/OL20152303W",
+"isbn": [
+"9780358329756"
+],
+"n": 3,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Breaks of the Game": {
+"ok": 1,
+"title": "The breaks of the game",
+"by": [
+"David Halberstam"
+],
+"y": 1981,
+"key": "/works/OL109587W",
+"isbn": [
+"9780394513096"
+],
+"n": 3,
+"access": "printdisabled",
+"kind": "book"
+},
+"Basketball on Paper": {
+"ok": 1,
+"title": "Basketball on Paper",
+"by": [
+"Dean Oliver"
+],
+"y": 2003,
+"key": "/works/OL8923828W",
+"isbn": [
+"9781574886870"
+],
+"n": 3,
+"access": "printdisabled",
+"kind": "book"
+},
+"Official Rulebook": {
+"ok": 1,
+"s": 403,
+"url": "https://official.nba.com/rulebook/",
+"title": "",
+"kind": "web"
+},
+"A Starting Point for Analyzing Basketball Statistics": {
+"ok": 1,
+"title": "A Starting Point for Analyzing Basketball Statistics",
+"by": [
+"Kubatko, Justin",
+"Oliver, Dean",
+"Pelton, Kevin",
+"Rosenbaum, Dan T"
+],
+"y": 2007,
+"j": "Journal of Quantitative Analysis in Sports",
+"v": "3",
+"i": "3",
+"p": null,
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"The hot hand in basketball: On the misperception of random sequences": {
+"ok": 1,
+"title": "The hot hand in basketball: On the misperception of random sequences",
+"by": [
+"Gilovich, Thomas",
+"Vallone, Robert",
+"Tversky, Amos"
+],
+"y": 1985,
+"j": "Cognitive Psychology",
+"v": "17",
+"i": "3",
+"p": "295-314",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers": {
+"ok": 1,
+"title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+"by": [
+"Miller, Joshua B.",
+"Sanjurjo, Adam"
+],
+"y": 2018,
+"j": "Econometrica",
+"v": "86",
+"i": "6",
+"p": "2019-2047",
+"oa": "https://osf.io/sv9x2/download",
+"lic": null,
+"kind": "paper"
+},
+"Moneyball": {
+"ok": 1,
+"title": "Moneyball: The Art of Winning an Unfair Game",
+"by": [
+"Michael Lewis"
+],
+"y": 2003,
+"key": "/works/OL7944813W",
+"isbn": [
+"9780736698658"
+],
+"n": 16,
+"access": "printdisabled",
+"kind": "book"
+},
+"Big Data Baseball": {
+"ok": 1,
+"title": "Big data baseball",
+"by": [
+"Travis Sawchik"
+],
+"y": 2015,
+"key": "/works/OL20005486W",
+"isbn": [
+"9781250063519"
+],
+"n": 3,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Book: Playing the Percentages in Baseball": {
+"ok": 1,
+"title": "The book",
+"by": [
+"Tom M. Tango",
+"Mitchel Lichtman",
+"Andrew Dolphin"
+],
+"y": 2007,
+"key": "/works/OL18711881W",
+"isbn": [
+"9781494260170"
+],
+"n": 2,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Physics of Baseball": {
+"ok": 1,
+"title": "The physics of baseball",
+"by": [
+"Robert Kemp Adair"
+],
+"y": 1990,
+"key": "/works/OL3592439W",
+"isbn": [
+"9780060964610"
+],
+"n": 3,
+"access": "printdisabled",
+"kind": "book"
+},
+"Glossary": {
+"ok": 1,
+"s": 200,
+"url": "https://www.mlb.com/glossary",
+"title": "Glossary | MLB.com",
+"kind": "web"
+},
+"Sabermetrics Library": {
+"ok": 1,
+"s": 200,
+"url": "https://library.fangraphs.com/",
+"title": "Sabermetrics Library",
+"kind": "web"
+},
+"The Game": {
+"ok": 1,
+"title": "The game: a thoughtful and provocative look at a life in hockey",
+"by": [
+"Ken Dryden"
+],
+"y": 1983,
+"key": "/works/OL2406616W",
+"isbn": [
+"9782895658641"
+],
+"n": 25,
+"access": "borrowable",
+"kind": "book"
+},
+"The Physics of Hockey": {
+"ok": 1,
+"title": "The physics of hockey",
+"by": [
+"Alain Haché"
+],
+"y": 2002,
+"key": "/works/OL13594327W",
+"isbn": [
+"9781551925905"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"Stat Shot: The Ultimate Guide to Hockey Analytics": {
+"ok": 1,
+"title": "Stat Shot",
+"by": [
+"Rob Vollman"
+],
+"y": 2016,
+"key": "/works/OL20187888W",
+"isbn": [
+"9781773052502"
+],
+"n": 4,
+"access": "no_ebook",
+"kind": "book"
+},
+"Rulebook": {
+"ok": 1,
+"s": 200,
+"url": "https://www.usahockeyrulebook.com/",
+"title": "USA Hockey Officiating Rulebook",
+"kind": "web"
+},
+"Competing process hazard function models for player ratings in ice hockey": {
+"ok": 1,
+"title": "Competing process hazard function models for player ratings in ice hockey",
+"by": [
+"Thomas, A. C.",
+"Ventura, Samuel L.",
+"Jensen, Shane T.",
+"Ma, Stephen"
+],
+"y": 2013,
+"j": "The Annals of Applied Statistics",
+"v": "7",
+"i": "3",
+"p": "1497-1524",
+"oa": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-7/issue-3/Competing-process-hazard-function-models-for-player-ratings-in-ice/10.1214/13-AOAS646.pdf",
+"lic": null,
+"kind": "paper"
+},
+"Soccernomics": {
+"ok": 1,
+"title": "Soccernomics",
+"by": [
+"Simon Kuper",
+"Stefan Szymanski"
+],
+"y": 2015,
+"key": "/works/OL45032400W",
+"isbn": [
+"9780008811754"
+],
+"n": 2,
+"access": "no_ebook",
+"kind": "book"
+},
+"Inverting the Pyramid": {
+"ok": 1,
+"title": "Inverting the pyramid",
+"by": [
+"Jonathan Wilson"
+],
+"y": 2009,
+"key": "/works/OL19953961W",
+"isbn": [
+"9781568589633"
+],
+"n": 5,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Numbers Game": {
+"ok": 1,
+"title": "The numbers game",
+"by": [
+"Christopher Anderson",
+"David Sally"
+],
+"y": 2013,
+"key": "/works/OL16811205W",
+"isbn": [
+"9780670922246"
+],
+"n": 5,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Expected Goals Philosophy": {
+"ok": 1,
+"title": "The Expected Goals Philosophy",
+"by": [
+"James Tippett"
+],
+"y": 2019,
+"key": "/works/OL27688619W",
+"isbn": [
+"9781089883180"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"Laws of the Game": {
+"ok": 1,
+"s": 200,
+"url": "https://www.theifab.com/laws-of-the-game-documents/",
+"title": "Documents | IFAB",
+"kind": "web"
+},
+"Modelling Association Football Scores and Inefficiencies in the Football Betting Market": {
+"ok": 1,
+"title": "Modelling Association Football Scores and Inefficiencies in the Football Betting Market",
+"by": [
+"Dixon, Mark J.",
+"Coles, Stuart G."
+],
+"y": 1997,
+"j": "Journal of the Royal Statistical Society Series C: Applied Statistics",
+"v": "46",
+"i": "2",
+"p": "265-280",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"The Inner Game of Tennis": {
+"ok": 1,
+"title": "The Inner Game of Tennis",
+"by": [
+"W. Timothy Gallwey"
+],
+"y": 1834,
+"key": "/works/OL2619503W",
+"isbn": [
+"9789997702487"
+],
+"n": 16,
+"access": "borrowable",
+"kind": "book"
+},
+"Open": {
+"ok": 1,
+"title": "Open",
+"by": [
+"Andre Agassi"
+],
+"y": 2009,
+"key": "/works/OL18602937W",
+"isbn": [
+"9780307268198"
+],
+"n": 4,
+"access": "printdisabled",
+"kind": "book"
+},
+"Levels of the Game": {
+"ok": 1,
+"title": "Levels of the Game",
+"by": [
+"John McPhee"
+],
+"y": 1969,
+"key": "/works/OL7986802W",
+"isbn": [
+"9780553028904"
+],
+"n": 10,
+"access": "printdisabled",
+"kind": "book"
+},
+"Rules and Regulations": {
+"ok": 1,
+"s": 200,
+"url": "https://www.world.tennis/en/about-us/governance/rules-and-regulations/",
+"title": "Tennis Rules and Regulations | ITF",
+"kind": "web"
+},
+"Probability of Winning at Tennis I. Theory and Data": {
+"ok": 1,
+"title": "Probability of Winning at Tennis I. Theory and Data",
+"by": [
+"Newton, Paul K.",
+"Keller, Joseph B."
+],
+"y": 2005,
+"j": "Studies in Applied Mathematics",
+"v": "114",
+"i": "3",
+"p": "241-269",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Harvey Penick's Little Red Book": {
+"ok": 1,
+"title": "Harvey Penick's Little Red Book ",
+"by": [
+"Harvey Penick",
+"Bud Shrake"
+],
+"y": 1994,
+"key": "/works/OL11078052M",
+"isbn": [
+"9780671993290"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"Ben Hogan's Five Lessons: The Modern Fundamentals of Golf": {
+"ok": 1,
+"title": "Ben Hogan's Five Lessons",
+"by": [
+"Ben Hogan"
+],
+"y": 1957,
+"key": "/works/OL37623307W",
+"isbn": [
+"9781668024126"
+],
+"n": 3,
+"access": "printdisabled",
+"kind": "book"
+},
+"Every Shot Counts": {
+"ok": 1,
+"title": "Every shot counts",
+"by": [
+"Mark Nathan Broadie"
+],
+"y": 2014,
+"key": "/works/OL19978046W",
+"isbn": [
+"9781592407507"
+],
+"n": 1,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Rules of Golf": {
+"ok": 1,
+"s": 200,
+"url": "https://www.randa.org/rog/the-rules-of-golf",
+"title": "The R&A - Rules Of Golf",
+"kind": "web"
+},
+"Assessing Golfer Performance on the PGA TOUR": {
+"ok": 1,
+"title": "Assessing Golfer Performance on the PGA TOUR",
+"by": [
+"Broadie, Mark"
+],
+"y": 2012,
+"j": "Interfaces",
+"v": "42",
+"i": "2",
+"p": "146-165",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"A Fighter's Heart": {
+"ok": 1,
+"title": "A Fighter's Heart",
+"by": [
+"Sam Sheridan"
+],
+"y": 2007,
+"key": "/works/OL8688216W",
+"isbn": [
+"9781843547327"
+],
+"n": 6,
+"access": "borrowable",
+"kind": "book"
+},
+"Blood in the Cage": {
+"ok": 1,
+"title": "Blood in the cage",
+"by": [
+"L. Jon Wertheim"
+],
+"y": 2009,
+"key": "/works/OL6043154W",
+"isbn": [
+"9781299880801"
+],
+"n": 4,
+"access": "borrowable",
+"kind": "book"
+},
+"The Professor in the Cage": {
+"ok": 1,
+"title": "The professor in the cage",
+"by": [
+"Jonathan Gottschall"
+],
+"y": 2015,
+"key": "/works/OL19998747W",
+"isbn": [
+"9780143108054"
+],
+"n": 2,
+"access": "printdisabled",
+"kind": "book"
+},
+"Total MMA: Inside Ultimate Fighting": {
+"ok": 1,
+"title": "Total Mma Inside Ultimate Fighting",
+"by": [
+"Jonathan Snowden"
+],
+"y": 2008,
+"key": "/works/OL17414422W",
+"isbn": [
+"9781550228465"
+],
+"n": 1,
+"access": "borrowable",
+"kind": "book"
+},
+"Scorecasting": {
+"ok": 1,
+"title": "Scorecasting",
+"by": [
+"Tobias Moskowitz",
+"L. Jon Wertheim"
+],
+"y": 2011,
+"key": "/works/OL20442356W",
+"isbn": [
+"9780307591807"
+],
+"n": 2,
+"access": "printdisabled",
+"kind": "book"
+},
+"Mathletics": {
+"ok": 1,
+"title": "Mathletics",
+"by": [
+"Wayne L. Winston"
+],
+"y": 2009,
+"key": "/works/OL39137149W",
+"isbn": [
+"9781400830916"
+],
+"n": 1,
+"access": "no_ebook",
+"kind": "book"
+},
+"The Success Equation: Untangling Skill and Luck": {
+"ok": 1,
+"title": "The success equation",
+"by": [
+"Michael J. Mauboussin"
+],
+"y": 2012,
+"key": "/works/OL16637720W",
+"isbn": [
+"9781422184233"
+],
+"n": 1,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Signal and the Noise": {
+"ok": 1,
+"title": "The Signal and the Noise",
+"by": [
+"Nate Silver"
+],
+"y": 2012,
+"key": "/works/OL16700318W",
+"isbn": [
+"9780143125082"
+],
+"n": 10,
+"access": "printdisabled",
+"kind": "book"
+},
+"The Rating of Chessplayers, Past and Present": {
+"ok": 1,
+"title": "The rating of chessplayers, past and present",
+"by": [
+"Arpad E. Elo"
+],
+"y": 1978,
+"key": "/works/OL6807294W",
+"isbn": [
+"9780668047210"
+],
+"n": 2,
+"access": "borrowable",
+"kind": "book"
+},
+"On the Probability of Winning a Football Game": {
+"ok": 1,
+"title": "On the Probability of Winning a Football Game",
+"by": [
+"Stern, Hal"
+],
+"y": 1991,
+"j": "The American Statistician",
+"v": "45",
+"i": "3",
+"p": "179-183",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"A Brownian Motion Model for the Progress of Sports Scores": {
+"ok": 1,
+"title": "A Brownian Motion Model for the Progress of Sports Scores",
+"by": [
+"Stern, Hal S."
+],
+"y": 1994,
+"j": "Journal of the American Statistical Association",
+"v": "89",
+"i": "427",
+"p": "1128-1134",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"Verification of Forecasts Expressed in Terms of Probability": {
+"ok": 1,
+"title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY",
+"by": [
+"BRIER, GLENN W."
+],
+"y": 1950,
+"j": "Monthly Weather Review",
+"v": "78",
+"i": "1",
+"p": "1-3",
+"oa": null,
+"lic": null,
+"kind": "paper"
+},
+"How often does the best team win? A unified approach to understanding randomness in North American sport": {
+"ok": 1,
+"title": "How often does the best team win? A unified approach to understanding randomness in North American sport",
+"by": [
+"Lopez, Michael J.",
+"Matthews, Gregory J.",
+"Baumer, Benjamin S."
+],
+"y": 2018,
+"j": "The Annals of Applied Statistics",
+"v": "12",
+"i": "4",
+"p": "2483-2516",
+"oa": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-12/issue-4/How-often-does-the-best-team-win-A-unified-approach/10.1214/18-AOAS1165.pdf",
+"lic": null,
+"kind": "paper"
+}
+},
+"wiki": {
+"ok": {
+"Touchdown": [
+"Touchdown",
+"Means of scoring in gridiron football",
+""
+],
+"End zone": [
+"End zone",
+"Scoring area on the field in gridiron football",
+""
+],
+"Down": [
+"Down (gridiron football)",
+"Period in which a play transpires in gridiron football",
+""
+],
+"First down": [
+"Down (gridiron football)",
+"Period in which a play transpires in gridiron football",
+""
+],
+"Third down": [
+"Down (gridiron football)",
+"Period in which a play transpires in gridiron football",
+""
+],
+"Fourth down": [
+"Down (gridiron football)",
+"Period in which a play transpires in gridiron football",
+""
+],
+"Field goal": [
+"Field goal",
+"Means of scoring in gridiron football",
+""
+],
+"Extra point": [
+"Conversion (gridiron football)",
+"Gridiron football scoring play",
+""
+],
+"Two-point conversion": [
+"Two-point conversion",
+"Play in American and Canadian football",
+""
+],
+"Safety (football)": [
+"Safety (gridiron football score)",
+"Scoring play in gridiron football",
+""
+],
+"Punt": [
+"Punt (gridiron football)",
+"Kick downfield to the opposing team in gridiron football",
+""
+],
+"Kickoff": [
+"Kickoff (gridiron football)",
+"Method of starting a drive in gridiron football",
+""
+],
+"Snap": [
+"Snap (gridiron football)",
+"Backward passing of the ball in gridiron football",
+""
+],
+"Line of scrimmage": [
+"Line of scrimmage",
+"Transverse line in American football",
+""
+],
+"Drive": [
+"Glossary of American football terms",
+"",
+"drive"
+],
+"Red zone": [
+"Red zone (gridiron football)",
+"Area within the 20-yard line of the defensive team",
+""
+],
+"Overtime (football)": [
+"Overtime (sports)",
+"Tie-breaking method used in sports",
+""
+],
+"Play clock": [
+"Play clock",
+"Countdown clock in gridiron football",
+""
+],
+"Two-minute drill": [
+"Hurry-up offense",
+"American football offensive style",
+"Two-minute drill"
+],
+"Quarterback": [
+"Quarterback",
+"Position in gridiron football",
+""
+],
+"Running back": [
+"Running back",
+"Position in American and Canadian football",
+""
+],
+"Wide receiver": [
+"Wide receiver",
+"Offensive position in American and Canadian football",
+""
+],
+"Tight end": [
+"Tight end",
+"Position in American and Canadian football",
+""
+],
+"Offensive line": [
+"Lineman (gridiron football)",
+"Player who specializes in play at the line of scrimmage",
+"Offensive line"
+],
+"Linebacker": [
+"Linebacker",
+"Defensive position in American football",
+""
+],
+"Cornerback": [
+"Cornerback",
+"Position in gridiron football",
+""
+],
+"Interception": [
+"Interception",
+"American football play",
+""
+],
+"Pick-six": [
+"Interception",
+"American football play",
+"Gridiron football"
+],
+"Fumble": [
+"Fumble",
+"Live loose ball in gridiron football",
+""
+],
+"Sack": [
+"Quarterback sack",
+"Action in gridiron football",
+""
+],
+"Tackle": [
+"Tackle (football move)",
+"Defensive move in various forms of football",
+""
+],
+"Blitz": [
+"Blitz (gridiron football)",
+"Gridiron football tactic",
+""
+],
+"Play action": [
+"Play-action pass",
+"American football play disguised as a run play, but is actually a passing play",
+""
+],
+"Target (football)": [
+"Glossary of American football terms",
+"",
+"target"
+],
+"Passer rating": [
+"Passer rating",
+"Measure of the performance of passers in gridiron football",
+""
+],
+"QBR": [
+"Total quarterback rating",
+"American football statistic",
+""
+],
+"Completion percentage": [
+"Glossary of American football terms",
+"",
+"completion percentage"
+],
+"Yards per attempt": [
+"Glossary of American football terms",
+"",
+"adjusted yards per passing attempt (ay/a)"
+],
+"ANY/A (adjusted net yards per attempt)": [
+"Glossary of American football terms",
+"",
+"adjusted net yards per passing attempt (any/a)"
+],
+"Yards per carry": [
+"Carry (gridiron football)",
+"Play in American football",
+""
+],
+"Yards after catch": [
+"Yards after catch",
+"Gridiron football statistical measure",
+""
+],
+"Turnover (football)": [
+"Turnover (gridiron football)",
+"Type of loss of possession in gridiron football",
+""
+],
+"Point spread": [
+"Spread betting",
+"Type of wagering where the pay-off is based on the accuracy of the wager",
+""
+],
+"Super Bowl": [
+"Super Bowl",
+"National Football League championship game",
+""
+],
+"College Football Playoff": [
+"College Football Playoff",
+"Playoff tournament in American college football",
+""
+],
+"AP Top 25": [
+"AP poll",
+"College sports weekly ranking",
+""
+],
+"FPI (Football Power Index)": [
+"Football Power Index",
+"ESPN predictive rating system",
+""
+],
+"Field goal (basketball)": [
+"Field goal (basketball)",
+"Type of basket score in basketball",
+""
+],
+"Three-pointer": [
+"Three-point field goal",
+"Basketball field goal made from beyond the designated three-point line (arc)",
+""
+],
+"Free throw": [
+"Free throw",
+"Penalty in basketball",
+""
+],
+"Rebound": [
+"Rebound (basketball)",
+"Statistic awarded to a basketball player who retrieves the ball after a missed shot",
+""
+],
+"Assist (basketball)": [
+"Assist (basketball)",
+"Player who passes the ball to a scoring teammate",
+""
+],
+"Steal": [
+"Steal (basketball)",
+"Term in basketball referring to a legal turnover",
+""
+],
+"Block (basketball)": [
+"Block (basketball)",
+"Defensive action preventing a score",
+""
+],
+"Turnover (basketball)": [
+"Turnover (basketball)",
+"When a basketball team loses possession of the ball to the opposing team",
+""
+],
+"Personal foul": [
+"Personal foul (basketball)",
+"Illegal contact with an opponent in basketball",
+""
+],
+"Bonus (basketball)": [
+"Bonus (basketball)",
+"Situation in basketball",
+""
+],
+"Possession": [
+"Possession (sports)",
+"Control of a ball or implement of play by a sports team",
+""
+],
+"Shot clock": [
+"Shot clock",
+"Clock used for pace of play in sports",
+""
+],
+"Fast break": [
+"Fast break",
+"Offensive strategy in basketball and handball",
+""
+],
+"Pick and roll": [
+"Pick and roll",
+"Offensive play in basketball",
+""
+],
+"Point guard": [
+"Point guard",
+"Basketball position",
+""
+],
+"Center (basketball)": [
+"Center (basketball)",
+"Basketball position",
+""
+],
+"Sixth man": [
+"Sixth man",
+"Non-starter in basketball that frequently substitutes",
+""
+],
+"Double-double": [
+"Double-double",
+"Statistic in basketball",
+""
+],
+"Play-in tournament": [
+"NBA play-in tournament",
+"Professional basketball post-season games",
+""
+],
+"Load management": [
+"Resting the starters",
+"Sports strategy",
+""
+],
+"Offensive rating": [
+"Offensive rating",
+"Basketball statistic",
+""
+],
+"Defensive rating": [
+"Defensive rating",
+"Basketball statistic",
+""
+],
+"Effective field goal percentage (eFG%)": [
+"Effective field goal percentage",
+"Statistic in basketball",
+""
+],
+"True shooting percentage (TS%)": [
+"True shooting percentage",
+"Basketball statistic",
+""
+],
+"Usage rate": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Free-throw rate": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Turnover percentage (TOV%)": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Offensive rebound rate": [
+"Rebound rate",
+"Basketball statistic",
+""
+],
+"Four factors": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Assist-to-turnover ratio": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Game Score": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Efficiency (EFF)": [
+"Efficiency (basketball)",
+"Statistic for comparing the overall value of a basketball player",
+""
+],
+"Plus-minus": [
+"Plus–minus (sports)",
+"Sports statistic used to measure a player's impact on the game",
+""
+],
+"Per 36 minutes": [
+"Basketball statistics",
+"Evaluation performance methods in the sport",
+""
+],
+"Inning": [
+"Inning",
+"Unit of play in baseball, softball, and other similar games",
+""
+],
+"Out": [
+"Out (baseball)",
+"Call by the umpire against a batter or runner",
+""
+],
+"Run": [
+"Run (baseball)",
+"Statistic in baseball",
+""
+],
+"Hit": [
+"Hit (baseball)",
+"When a batter safely reaches base",
+""
+],
+"Home run": [
+"Home run",
+"Four-base hit resulting in a run by the batter in baseball",
+""
+],
+"Grand slam": [
+"Grand slam (baseball)",
+"Term in baseball referring to the highest possible scoring play",
+""
+],
+"Strikeout": [
+"Strikeout",
+"In baseball, a batter called out due to three strikes",
+""
+],
+"Strike": [
+"Strike zone",
+"Target zone for a pitched baseball",
+""
+],
+"Strike zone": [
+"Strike zone",
+"Target zone for a pitched baseball",
+""
+],
+"Walk": [
+"Base on balls",
+"In baseball, reaching base on four balls",
+""
+],
+"Stolen base": [
+"Stolen base",
+"In baseball, when a runner advances one or more bases before the ball has been batted",
+""
+],
+"Double play": [
+"Double play",
+"Making two outs during the same play in baseball",
+""
+],
+"Ground ball": [
+"Batted ball",
+"In baseball and softball, a pitched ball that is contacted by the batter's bat",
+"Ground ball"
+],
+"Bullpen": [
+"Bullpen",
+"Warm-up area for relief pitchers in baseball",
+""
+],
+"Closer": [
+"Closer (baseball)",
+"Baseball relief pitcher who specializes in finishing close games",
+""
+],
+"Starting pitcher": [
+"Starting pitcher",
+"Baseball or softball pitcher who throws the first pitch for their team in a game",
+""
+],
+"Quality start": [
+"Quality start",
+"Baseball statistic",
+""
+],
+"Extra innings": [
+"Extra innings",
+"Extended play of baseball",
+""
+],
+"Designated hitter": [
+"Designated hitter",
+"Offensive position in baseball and softball",
+""
+],
+"Wild card": [
+"Wild card (sports)",
+"Non-qualifier place in a tournament",
+""
+],
+"World Series": [
+"World Series",
+"Major League Baseball championship",
+""
+],
+"Bunt": [
+"Bunt (baseball)",
+"Batting technique in baseball or fastpitch softball",
+""
+],
+"Batting average (AVG)": [
+"Batting average (baseball)",
+"Baseball player's batting statistics",
+""
+],
+"On-base percentage (OBP)": [
+"On-base percentage",
+"Hitting statistic in baseball",
+""
+],
+"Slugging percentage (SLG)": [
+"Slugging percentage",
+"Hitting statistic in baseball",
+""
+],
+"OPS (on-base plus slugging)": [
+"On-base plus slugging",
+"Hitting statistic in baseball",
+""
+],
+"wOBA (weighted on-base average)": [
+"WOBA",
+"Baseball statistic",
+""
+],
+"wRC+ (weighted runs created plus)": [
+"Runs created",
+"Baseball statistic",
+""
+],
+"Isolated power (ISO)": [
+"Isolated power",
+"Sabermetric baseball statistic",
+""
+],
+"Run batted in (RBI)": [
+"Run batted in",
+"Statistic used in baseball and softball",
+""
+],
+"BABIP": [
+"Batting average on balls in play",
+"Term in baseball sabermetrics",
+""
+],
+"Whiff rate": [
+"Baseball statistics",
+"",
+""
+],
+"Earned run average (ERA)": [
+"Earned run average",
+"Baseball statistic",
+""
+],
+"FIP (fielding independent pitching)": [
+"Fielding independent pitching",
+"Type of baseball statistic",
+""
+],
+"WHIP": [
+"Walks plus hits per inning pitched",
+"Baseball statistic measuring the baserunners a pitcher has allowed",
+""
+],
+"K-BB%": [
+"Strikeout-to-walk ratio",
+"Measure in baseball statistics",
+""
+],
+"Run differential": [
+"Run differential",
+"Baseball statistic",
+""
+],
+"BaseRuns": [
+"Base runs",
+"Baseball statistic",
+""
+],
+"Left on base (LOB%)": [
+"Glossary of baseball terms",
+"",
+"left on base"
+],
+"Defensive efficiency": [
+"Baseball statistics",
+"",
+""
+],
+"WAR (wins above replacement)": [
+"Wins above replacement",
+"Baseball statistic",
+""
+],
+"Goal (hockey)": [
+"Goal (ice hockey)",
+"Point scoring in ice hockey",
+""
+],
+"Puck": [
+"Hockey puck",
+"Sports equipment for ice hockey",
+""
+],
+"Assist (hockey)": [
+"Assist (ice hockey)",
+"Point awarded to players whose passes enabled a goal",
+""
+],
+"Points (hockey)": [
+"Point (ice hockey)",
+"Ice hockey statistic summing a player's goals and assists",
+""
+],
+"Power play": [
+"Power play",
+"Period of play in sports in which one team has an advantage",
+""
+],
+"Penalty kill": [
+"Penalty (ice hockey)",
+"Punishment for breaking the rules in ice hockey",
+""
+],
+"Penalty (hockey)": [
+"Penalty (ice hockey)",
+"Punishment for breaking the rules in ice hockey",
+""
+],
+"Goaltender": [
+"Goaltender",
+"Person who tends the goal in ice hockey",
+""
+],
+"Empty net": [
+"Extra attacker",
+"Substitution of goalie for extra player in ice hockey",
+""
+],
+"Faceoff": [
+"Face-off",
+"Method used to begin play in ice hockey and some other sports",
+""
+],
+"Icing": [
+"Icing (ice hockey)",
+"Ice hockey rule",
+""
+],
+"Offside (hockey)": [
+"Offside (ice hockey)",
+"Ice hockey rule",
+""
+],
+"Period": [
+"Ice hockey",
+"Team winter sport",
+"Periods and overtime"
+],
+"Overtime (hockey)": [
+"Overtime (ice hockey)",
+"Additional ice hockey period to break ties",
+""
+],
+"Shootout (hockey)": [
+"Overtime (ice hockey)",
+"Additional ice hockey period to break ties",
+"Shootout"
+],
+"Overtime loss (OTL)": [
+"Overtime (ice hockey)",
+"Additional ice hockey period to break ties",
+""
+],
+"Hat trick": [
+"Hat-trick",
+"Achievement of three consecutive sporting feats",
+""
+],
+"Stanley Cup": [
+"Stanley Cup",
+"National Hockey League championship trophy",
+""
+],
+"Shot on goal": [
+"Shot on goal (ice hockey)",
+"Shot that either results in a goal or is blocked by the goalie",
+""
+],
+"Save percentage (SV%)": [
+"Save percentage",
+"Statistic in hockey, baseball, and lacrosse",
+""
+],
+"Goals-against average (GAA)": [
+"Goals against average",
+"Goalkeeping statistic used by several sports",
+""
+],
+"Goals saved above average (GSAA)": [
+"Analytics in ice hockey",
+"Ice hockey statistics",
+""
+],
+"Shooting percentage": [
+"Analytics in ice hockey",
+"Ice hockey statistics",
+""
+],
+"PDO": [
+"Analytics in ice hockey",
+"Ice hockey statistics",
+""
+],
+"Shot share": [
+"Analytics in ice hockey",
+"Ice hockey statistics",
+""
+],
+"Points per 60": [
+"Analytics in ice hockey",
+"Ice hockey statistics",
+""
+],
+"Plus-minus (hockey)": [
+"Plus–minus (sports)",
+"Sports statistic used to measure a player's impact on the game",
+""
+],
+"Goal (soccer)": [
+"Goal (sports)",
+"Method of scoring in many sports",
+""
+],
+"Draw": [
+"Tie (draw)",
+"Competition finished with identical or inconclusive results",
+""
+],
+"League points": [
+"Three points for a win",
+"Sports leagues standard",
+""
+],
+"Goal difference": [
+"Goal difference",
+"Tiebreaker used to rank sport teams on equal points in a league competition",
+""
+],
+"Offside": [
+"Offside (association football)",
+"Law in association football",
+""
+],
+"Penalty kick": [
+"Penalty kick (association football)",
+"Type of direct free kick in association football",
+""
+],
+"Penalty shootout": [
+"Penalty shoot-out (association football)",
+"Tie-breaking method in association football",
+""
+],
+"Extra time": [
+"Overtime (sports)",
+"Tie-breaking method used in sports",
+""
+],
+"Stoppage time": [
+"Association football",
+"Team sport played with a ball",
+"Duration and tie-breaking methods"
+],
+"Red card": [
+"Fouls and misconduct (association football)",
+"Unfair act by a football player",
+"Red card (dismissal)"
+],
+"Yellow card": [
+"Fouls and misconduct (association football)",
+"Unfair act by a football player",
+"Yellow card (caution)"
+],
+"Foul (soccer)": [
+"Fouls and misconduct (association football)",
+"Unfair act by a football player",
+""
+],
+"Corner kick": [
+"Corner kick",
+"Method of returning the ball in association football",
+""
+],
+"Set piece": [
+"Set piece (football)",
+"Type of play in football",
+""
+],
+"Clean sheet": [
+"Shutout",
+"Game in which one team does not score",
+""
+],
+"Goalkeeper": [
+"Goalkeeper (association football)",
+"Position in association football",
+""
+],
+"Video assistant referee (VAR)": [
+"Video assistant referee",
+"Association football official who reviews decisions",
+""
+],
+"Relegation": [
+"Promotion and relegation",
+"Transfer of teams between divisions in a sports league system",
+""
+],
+"Promotion": [
+"Promotion and relegation",
+"Transfer of teams between divisions in a sports league system",
+""
+],
+"Champions League": [
+"UEFA Champions League",
+"European association football tournament",
+""
+],
+"League phase": [
+"UEFA Champions League",
+"European association football tournament",
+""
+],
+"Knockout match": [
+"Single-elimination tournament",
+"Tournament format in which the loser of each match-up is immediately eliminated",
+""
+],
+"Transfer": [
+"Transfer (association football)",
+"Sports action in which a player moves between clubs",
+""
+],
+"Expected goals (xG)": [
+"Expected goals",
+"Performance metric in football and hockey",
+""
+],
+"Expected points (xPts)": [
+"Expected goals",
+"Performance metric in football and hockey",
+""
+],
+"Shots on target": [
+"Shooting (association football)",
+"Kicking technique in association football",
+""
+],
+"Ball possession": [
+"Possession (sports)",
+"Control of a ball or implement of play by a sports team",
+""
+],
+"Attack strength": [
+"Statistical association football predictions",
+"Method used in sports betting",
+""
+],
+"Point (tennis)": [
+"Point (tennis)",
+"Smallest subdivision of a tennis match",
+""
+],
+"Game (tennis)": [
+"Tennis scoring system",
+"Way to keep track of tennis matches",
+""
+],
+"Set": [
+"Tennis scoring system",
+"Way to keep track of tennis matches",
+"Set score"
+],
+"Tiebreak": [
+"Tennis scoring system",
+"Way to keep track of tennis matches",
+"Scoring a tiebreak game"
+],
+"Serve": [
+"Serve (tennis)",
+"Initial shot to start a point",
+""
+],
+"Ace": [
+"Ace (tennis)",
+"Point-winning serve untouched by the receiver",
+""
+],
+"Double fault": [
+"Double fault (tennis)",
+"Combo of 2 mistakes in tennis",
+""
+],
+"Break of serve": [
+"Glossary of tennis terms",
+"",
+""
+],
+"Unforced error": [
+"Glossary of tennis terms",
+"",
+"unforced error"
+],
+"Winner (tennis)": [
+"Glossary of tennis terms",
+"",
+"Winner"
+],
+"Grand Slam": [
+"Grand Slam (tennis)",
+"Tennis term for winning all four major championships",
+""
+],
+"Seeding": [
+"Seeding (sports)",
+"Preliminary ranking of a tournament competitor for the purposes of the draw",
+""
+],
+"Masters 1000": [
+"ATP Masters 1000 tournaments",
+"Tennis tournaments",
+""
+],
+"ATP and WTA": [
+"Association of Tennis Professionals",
+"Men's professional tennis governing body",
+""
+],
+"Ranking points": [
+"ATP rankings",
+"Association of Tennis Professionals rankings",
+""
+],
+"Serve points won": [
+"Serve (tennis)",
+"Initial shot to start a point",
+""
+],
+"Surface": [
+"Tennis court",
+"Type of sports venue",
+""
+],
+"Surface Elo": [
+"Elo rating system",
+"System for rating game players",
+""
+],
+"Markov chain": [
+"Markov chain",
+"Random process independent of past history",
+""
+],
+"Par": [
+"Par (score)",
+"Expected strokes for a proficient golfer",
+"Par"
+],
+"Stroke": [
+"Stroke play",
+"Scoring system in golf",
+""
+],
+"Birdie": [
+"Par (score)",
+"Expected strokes for a proficient golfer",
+"Birdie"
+],
+"Eagle": [
+"Par (score)",
+"Expected strokes for a proficient golfer",
+"Eagle"
+],
+"Bogey": [
+"Par (score)",
+"Expected strokes for a proficient golfer",
+"Bogey"
+],
+"The cut": [
+"Glossary of golf",
+"",
+"Cut"
+],
+"Fairway": [
+"Golf course",
+"Series of holes designed for the game of golf",
+"Fairway and rough"
+],
+"Rough": [
+"Golf course",
+"Series of holes designed for the game of golf",
+"Fairway and rough"
+],
+"Green": [
+"Golf course",
+"Series of holes designed for the game of golf",
+"Greens"
+],
+"Putt": [
+"Golf swing",
+"Action of a golf player hitting the ball with a golf club",
+"Putt"
+],
+"Bunker": [
+"Golf bunkers and penalty areas",
+"Obstacle on a golf course",
+"Bunker"
+],
+"Major (golf)": [
+"Men's major golf championships",
+"Four prestigious annual tournaments in professional golf",
+""
+],
+"Playoff (golf)": [
+"Playoff (golf)",
+"Means of breaking a tie in a golf tournament",
+""
+],
+"FedEx Cup points": [
+"FedEx Cup",
+"Championship trophy for the PGA Tour",
+""
+],
+"Official World Golf Ranking (OWGR)": [
+"Official World Golf Ranking",
+"Rates male professional golfers",
+""
+],
+"Approach play": [
+"Glossary of golf",
+"",
+""
+],
+"Greens in regulation (GIR)": [
+"Glossary of golf",
+"",
+"G"
+],
+"Driving distance": [
+"Drive (golf)",
+"Type of shot in golf",
+""
+],
+"Driving accuracy": [
+"Drive (golf)",
+"Type of shot in golf",
+""
+],
+"Scrambling": [
+"Glossary of golf",
+"",
+""
+],
+"Sand save": [
+"Glossary of golf",
+"",
+""
+],
+"Scoring average": [
+"Par (score)",
+"Expected strokes for a proficient golfer",
+""
+],
+"Mixed martial arts (MMA)": [
+"Mixed martial arts",
+"Full-contact combat sport",
+""
+],
+"Round": [
+"Mixed martial arts rules",
+"Mixed martial arts competitions rules",
+""
+],
+"Knockout (KO)": [
+"Knockout",
+"Fight-ending, winning criterion in certain full-contact combat sports",
+""
+],
+"Technical knockout (TKO)": [
+"Knockout",
+"Fight-ending, winning criterion in certain full-contact combat sports",
+"Technical knockout"
+],
+"Submission": [
+"Submission (combat sports)",
+"Type of grappling hold",
+""
+],
+"Decision": [
+"Unanimous decision",
+"Winning criterion in several full-contact combat sports",
+""
+],
+"Ten-point must system": [
+"Mixed martial arts rules",
+"Mixed martial arts competitions rules",
+""
+],
+"Takedown": [
+"Takedown (grappling)",
+"Martial arts technique",
+""
+],
+"Takedown defense": [
+"Sprawl (grappling)",
+"Defensive grappling position",
+""
+],
+"Grappling": [
+"Grappling",
+"Range of techniques used in many disciplines, styles and martial arts",
+""
+],
+"Striking": [
+"Strike (attack)",
+"Directed physical attack",
+""
+],
+"Weight class": [
+"Mixed martial arts weight classes",
+"",
+""
+],
+"Weigh-in": [
+"Weight class (boxing)",
+"Measurement weight range for boxers",
+"Weigh-in"
+],
+"Main event": [
+"Card (sports)",
+"List of matches taking place at a combat-sport event",
+"Main event"
+],
+"Fight card": [
+"Card (sports)",
+"List of matches taking place at a combat-sport event",
+""
+],
+"Interim title": [
+"Interim championship",
+"",
+""
+],
+"Pound for pound": [
+"Pound for pound",
+"Ranking used in combat sports",
+""
+],
+"Reach": [
+"Arm span",
+"Distance from finger tips to finger tips",
+""
+],
+"Win probability": [
+"Win probability",
+"",
+""
+],
+"Favorite": [
+"Odds",
+"Ratio of the probability of an event happening versus not happening",
+""
+],
+"Upset": [
+"Upset (competition)",
+"Unexpected result in competition",
+""
+],
+"Moneyline": [
+"Odds",
+"Ratio of the probability of an event happening versus not happening",
+""
+],
+"Implied probability": [
+"Mathematics of bookmaking",
+"Theory of laying bets",
+"Odds and implied probabilities"
+],
+"Vig (bookmaker's margin)": [
+"Vigorish",
+"Fee charged by a bookmaker for accepting a gambler's wager",
+""
+],
+"Over/under": [
+"Over–under",
+"Type of wager at a sportsbook",
+""
+],
+"Home edge": [
+"Home advantage",
+"Advantage a team has playing in home venue",
+""
+],
+"Neutral site": [
+"Home advantage",
+"Advantage a team has playing in home venue",
+"Neutral venues"
+],
+"Rest advantage": [
+"Bye (sports)",
+"Term for missing a match in sports",
+"Bye weeks in football leagues"
+],
+"Power rating": [
+"Sports rating system",
+"",
+""
+],
+"Elo rating": [
+"Elo rating system",
+"System for rating game players",
+""
+],
+"Pythagorean expectation": [
+"Pythagorean expectation",
+"Sports formula",
+""
+],
+"SRS (Simple Rating System)": [
+"Sports rating system",
+"",
+""
+],
+"Strength of schedule": [
+"Strength of schedule",
+"Sports scheduling metric",
+""
+],
+"Regression to the mean": [
+"Regression toward the mean",
+"Statistical phenomenon",
+""
+],
+"Sample size": [
+"Sample size determination",
+"Statistical considerations on how many observations to make",
+""
+],
+"Brier score": [
+"Brier score",
+"Measure of the accuracy of probabilistic predictions",
+""
+],
+"Calibration": [
+"Forecast verification",
+"Term",
+""
+],
+"Backtest": [
+"Backtesting",
+"Testing a predictive model on historical data",
+""
+],
+"Simulation": [
+"Monte Carlo method",
+"Probabilistic problem-solving algorithm",
+""
+],
+"Brownian-motion model": [
+"Brownian motion",
+"Random motion of particles suspended in a fluid",
+""
+],
+"Poisson model": [
+"Poisson regression",
+"Statistical model for count data",
+""
+],
+"80% range": [
+"Prediction interval",
+"Estimate of an interval in which future observations will fall",
+""
+],
+"Expected score": [
+"Expected value",
+"Average value of a random variable",
+""
+],
+"Correlation": [
+"Correlation",
+"Statistical relationship",
+""
+],
+"Percentile": [
+"Percentile",
+"Statistic which divides a data set into 100 parts and analyzes it as a percentage",
+""
+],
+"Parity": [
+"Parity (sports)",
+"Balance of talent between competing teams",
+""
+],
+"Record": [
+"Winning percentage",
+"Sports statistic",
+""
+],
+"Win percentage": [
+"Winning percentage",
+"Sports statistic",
+""
+],
+"Playoffs": [
+"Playoffs",
+"League championship competition after the regular season",
+""
+],
+"Seed": [
+"Seeding (sports)",
+"Preliminary ranking of a tournament competitor for the purposes of the draw",
+""
+],
+"Clinch": [
+"Magic number (sports)",
+"Number used to indicate probability of winning tournaments",
+""
+],
+"Standings": [
+"Standings (sports)",
+"Ongoing rankings of contestants in a sports league or tournament",
+""
+],
+"Garbage time": [
+"Garbage time",
+"Time near the end of a decided sports match",
+""
+],
+"Clutch": [
+"Clutch (sports)",
+"Sports term",
+""
+],
+"Momentum": [
+"Hot hand",
+"Cognitive bias",
+""
+]
+},
+"odd": []
+}
+}
