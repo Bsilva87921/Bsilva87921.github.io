@@ -1,0 +1,222 @@
+gt6w0dxsg	start	这是一个自带“大脑”的实时比分板。它会显示每场比赛的比分，并计算出各队的获胜概率，还能让你通过改变变量来预测赛果。
+v5bt18wxg	start	比分告诉你谁在领先。获胜概率告诉你领先优势有多稳固，以及哪些因素可能扭转战局。
+xdfx1aj06	insight	NCAAF、NBA、NHL
+8jc51ia6h	panel	今日所有比赛尽在一处。每张卡片代表一场比赛。
+94ev1yb00	panel	球队旁边的数字是其胜率柱状图显示了相同的信息：较长部分代表胜率更高的球队
+it481w8ek	panel	你可以一眼看出哪些比赛势均力敌，哪些比赛胜负已定
+r1zp0hqxr	panel	同一场比赛的两种预测：我们的预测，以及博彩赔率的预测。
+vxe00smha	panel	优先展示强强对话
+iy5w1h3dj	panel	名字旁边的数字很小，代表该队伍在其联盟中的排名。
+st3p0fsc9	panel	当前正在进行的比赛。概率会随每次刷新而变化。
+0zk010hg6	panel	队伍下方的文字说明了当前进展：是第几局、第几次进攻，还是第几分钟。
+z69n1s4ct	panel	尚未开始的比赛。
+xupo19xu3	panel	胜率取决于两支球队的实力、主场优势，以及在赛季初期时的博彩赔率
+n9ad19wuz	panel	已结束的比赛。Upset 表示胜率较低的球队赢了。
+kzpk0tzp1	panel	显示的胜率是赛前的预测
+otgo0k4lq	panel	单人参与的体育项目。它们有各自的卡片。
+122v0cwbt	panel	正在进行的比赛，显示盘数与局数。
+ba0g14j3p	panel	类似 6-4 3-2 的盘口表示第一局比分为 6 比 4，第二局比分为 3 比 2。
+1b0j0g95r	panel	下一场或上一场格斗之夜，包含对阵双方。
+02kr1lqsp	panel	锦标赛领先者。
+vdd81u9kd	panel	分数是以相对于标准杆的杆数计算的，因此负值越大越好。E 表示与标准杆持平。
+2jos17lih	panel	实验室如何处理得分：先用通俗语言说明，下方附有详细解释
+va4b0qujd	panel	每场已结束的比赛都会与实验室此前的预测进行比对。无论结果好坏，数据都会被记录。
+optv149hg	panel	如果概率为 70% 的事件大约在 70% 的时间里发生，那么这些概率就代表了其真实含义。
+a6nv1ohs6	panel	任何人都可以做出预测。很少有人能说明旧的数据最终结果如何。
+rc540tyli	panel	比分、表格和统计数据来自 ESPN。比赛进行时，每隔 30 秒会重新读取一次。
+4b7002q5d	panel	本站图片作者
+wiqa0sxcg	panel	实验室如何挑选顶部的焦点赛事：排名最高的球队优先显示。
+ugge0fmn0	panel	球队的表现水平，即比平均水平高出多少分。在比赛场次较少时，短期的连胜或连败权重较低。
+42r60yl88	panel	比分、比赛时间以及双方球队实力如何共同决定胜负概率。
+b2ku0aily	panel	当你改变比分、比赛时间或球队时，情况会如何变化。
+wyvb1fydv	panel	球队和球员数据的来源，以及深度数据的计算方式。
+30wb0vozl	panel	冠军名单的来源。
+642y1g3di	panel	个人运动项目的页面构成。
+kkhj00uix	panel	实验室无法掌握的信息。在过度信任某个数据之前，请先阅读此项。
+xonz1pzxh	panel	各项运动胜率背后的参数设置。
+wf0m062l2	panel	目前为止谁赢得最多，各队的真实实力如何，以及最终可能的排名。
+goh21kzaa	panel	每一行代表一支球队。最后几列显示了在计算机模拟了 1600 次赛季后，球队达到该排名的频率。
+g6gs09qa9	panel	球队在赛季初期可能会运气较好。该评分显示了谁更有可能保持连胜。
+njh00y6qd	panel	修改一支球队或自行决定部分比赛结果，整个表格将重新计算。
+gmub1av2x	panel	向右滑动滑块以提升球队表现。表格中的小数字表示变化量。
+asrt110oz	panel	每支球队比平均水平强多少或弱多少。进度条越高，代表球队实力越强。
+dqge0hy63	panel	零代表平均水平的球队。评分增加 5 的球队，预计会以约 5 的优势击败平均水平的球队。
+zmoj0aucp	panel	将两支球队的数值相减，即可得到预期的分差。
+na671yi3v	panel	请选择联赛，然后选择板块：球队、球员、深度数据或历史。
+a8vw0ahso	panel	点击列标题进行排序。图表 绘制表格，Heat 为其上色。
+ein20g9uh	panel	世界顶尖高尔夫球手及其本赛季数据。
+o1vy0u25j	panel	球员在每种击球方式上，相比他人能多拿多少杆。
+kf3u1b64t	panel	加分是好事。一名球员可能开球很强，但推杆很差
+1wue100te	panel	谁靠长杆取胜，谁靠推杆取胜。
+00p80zc5o	panel	一侧是长距离击球手，另一侧是精准击球手。两者兼备者寥寥无几。
+3ptx0ncsu	panel	哪些技能有助于获得低分。
+w0u71xx2w	panel	谁获得的 majors 冠军最多。
+y0jm1k24h	panel	从首个头衔到最新头衔，每个头衔对应一个标记。你可以查看球队的统治时期。
+qzkc0eocd	panel	本赛季各项赛事的冠军归属。
+rlcd0p43k	panel	各大赛事的冠军，按时间倒序排列。
+38ll0dljl	panel	每年胜场所占的比例
+c82o1q3mq	panel	球队每年平均赢多少分或输多少分
+1bwz1018w	panel	球队在每个赛季的表现
+tzrq0mp38	panel	自首个赛季以来的夺冠、决赛及季后赛年份。
+o9s51obly	panel	所有曾夺冠的球队，按夺冠次数从高到低排列
+snec1tguo	panel	Who won it each year, newest first.
+0o8801tmd	panel	得分、运气以及联盟均衡程度，按赛季排列。
+nhnd12ceg	panel	数值越低，意味着任何球队都有可能击败其他任何球队。数值越高，意味着总有那么几支球队在连胜。
+7nl904zck	panel	在 1.0，结果就像抛硬币一样随机。
+ew8c0dw46	panel	前一年运气好的球队，下一年是否依然好运？通常情况下，并不会。
+jhfx0o8fu	panel	每个点代表一支球队。如果点没有连成线，说明去年的运气对今年没有参考价值。
+b5tm1qyh7	panel	这可以作为一个理由，让你不要盲目信任那些总是在险胜的球队。
+bex41sqyo	panel	输入任意数字，按顺序查看所有球队。
+4eow09t59	panel	输入两个数字，将每位球员以散点形式展示。脱离群体、位置显眼的散点代表表现异常的球员。
+2rbs0dgnj	panel	根据得分差、应得胜率及战绩，为每支球队计算出的综合得分。50 为平均值
+0ji2082tx	panel	球队得分比 50 高出 15 分，说明表现远优于大多数球队旁边的列显示了该评分的具体构成
+4put10azj	panel	哪些球队得分高，哪些球队得分高效且不浪费进攻机会。
+mbj60tvx5	panel	曲线向右上延伸为佳：代表在高质量进攻中获得的分数较多。
+xgx01ojex	panel	球队抢断次数比失误次数多出的次数。
+n21z1h74q	panel	哪些球队的胜场多于或少于其得分表现应有的水平。
+0bca16d33	panel	领先于基准线的球队在势均力敌的比赛中运气较好。以下球队运气欠佳。
+q61c1rz3i	panel	每个点代表一支球队。右上角最强：得分高且失分少
+ngfv0ew9n	panel	根据比赛难度修正后的各队实力
+4tq11uu03	panel	每个点代表一支球队，以每 100 次持球机会为衡量单位。
+8ye51ofag	panel	Up and to the right is best.
+d32h029oz	panel	逐年统计每场比赛所获积分。
+5suc0e5t7	panel	谁的进球数最多。
+uad20l45n	panel	谁的积分高于或低于其进球表现应有的水平。
+1f2o0jo9q	panel	位于基准线以上的球队在势均力敌的比赛中运气较好。以下球队运气欠佳。
+ijro1in6c	panel	自 1968 以来，谁在四大满贯赛事中夺冠次数最多？
+4s7o1vq1v	panel	排名计算的是全年的数据。状态更侧重于近期的比赛表现。
+v9cu1uimv	panel	线上的球员目前表现优于其排名所体现的水平
+zak41efzf	panel	行玩家战胜列玩家的概率。
+6bbd11o0z	panel	指在红土或草地上表现大幅提升或下降的球员。
+fb6h1hiz8	panel	谁从谁手中夺走了金腰带。
+jr9n11r0r	panel	夺冠次数最多的人
+fyvn1nsic	panel	所有冠军及其夺冠与卫冕记录。
+2p2k0n79h	panel	Who holds each belt today.
+p3gy0icn7	panel	整个职业生涯的打击数、摔跤次数和终结次数。
+qaif13ssx	panel	每位选手的获胜方式：站立还是地面。
+8fuf1py10	panel	每位选手规避打击和缠斗摔法的表现。
+ptmj09a4a	panel	每位选手通过击倒、降服或裁判判定获胜的频率。
+q30q0346a	panel	冠军持有时间最长的人
+klly1drz2	panel	How often each belt changes hands.
+d5l216ncy	panel	挑选两支球队，设定比分和比赛时间，查看双方的胜率。
+k27w1sua9	panel	先选择球队，然后修改比分。每一次修改都会立即给出新的答案。
+z48s0bol1	panel	这是最快感受领先优势、明星球员或比赛时间价值的方法。
+p5201v90f	panel	答案：在你设定的比赛条件下，双方各自的胜率。
+f3ek1csgr	panel	每个数字显示的变动，都是将其与初始状态进行对比
+qx7h0huvx	panel	基于你选择的实力设定，在不同领先分差和剩余时间下的胜率。
+nb240wbzt	panel	带框的正方形代表你的比赛颜色越深，代表胜者越确定。
+rszg1ygbn	panel	设置每位球员的发球表现以及当前比分。你将有机会赢得这场比赛。
+hitj1bgf8	panel	在巡回赛中，男子选手在自己发球时大约能赢得 64/100 的分数，女子选手约为 56。
+c3db19sth	panel	如果球员 A 的发球表现变好或变差，胜率会如何变化。
+gta21275b	panel	向右看趋势线：多赢几个发球分就会产生巨大影响。
+1lwz1w8og	panel	两队胜率随时间的变化。
+iv8e0ze1f	panel	设置另一个比分、时间或球队实力，概率将重新计算。
+4swz1907v	panel	先试一下按钮，比如 scores a touchdown。重置可恢复真实比赛。
+7fj215wjk	panel	关于这两支队伍的最新动态。
+hlno1agxe	panel	每回合后两队的胜率变化。大幅波动代表了决定比赛走向的关键回合。
+95ix1yk2u	panel	在每个比分和每一分钟下的获胜机会。
+ld7o02f4y	tour	这是目前体育界最值得关注的大事。下方的方框是关键数据。
+gr0t1q0zp	tour	向左或向右滑动，或者使用箭头。点击卡片即可放大查看。
+ll5a0rcql	tour	这是什么，以及大家常问的问题。点击其中一项，直接获取答案。
+hhjg0mns6	tour	当前比分“统计”板块提供深度数据。“如果……会怎样”让你改变比赛进程。“集锦”板块包含视频片段。
+n9bw1ofsb	tour	点击某个项目或联赛，整个页面都会随之更新。
+4oux0i6q5	tour	两个大数字分别是两支队伍的胜率。点击卡片查看比赛详情。
+24fk1blxx	tour	这里显示你当前所在的网站板块。点击即可跳转到其他板块。
+a5h00ql6q	tour	可以用你自己的话，例如“Who is favored tonight?”
+m5w11t3jn	tour	涵盖所有运动项目、板块及设置
+slei17pp5	start	在这里，你将学会如何看比赛。本站的所有术语都可以在这里找到解释，包括视频课程、一分钟短片、各体育项目的专项课程以及测试题。
+625g1u2sn	start	了解比赛规则，看球才更有趣。没人天生就知道什么是“第三档”。
+tptx0wma1	panel	每个概念一个视频，通过约一分钟的讲解带你逐步理解。
+a4tj1k5ri	panel	从零开始了解各项运动，一课接一课，短小精悍。
+bk880jmnp	panel	网站上的每个术语，都用通俗易懂的语言为你解释。
+b5id11upx	panel	关于各项运动的课程、精彩集锦和短片。
+sb0v03rmo	panel	通过小游戏检测你的知识水平。
+6sws0eils	tour	在开始学习之前，你不需要具备任何基础知识。
+foi41oq0d	tour	入门指南将带你逐步了解各项运动。每个术语都有详细解释。其余内容包括视频、课程、书籍和游戏。
+awkf18y1z	tour	每张卡片都会介绍比赛场地、得分方式以及观赛重点。
+ef8y1yr2p	tour	可以用你自己的话，例如“What is offside?”
+aowf1gzvx	start	这里记录了 Sports Lab 掌握的所有数据：各联赛、球队及赛季的表现，包含图表、统计数据和经过验证的预测。
+r77a0p5cv	start	仅凭一个赛季可能会误导你。通过二十个赛季的数据，你可以看出什么是常态，什么是罕见，以及接下来可能发生什么。
+ecuc0360l	panel	逐一查看各联赛。下方方框内是首先值得了解的事实。
+g4fn0mxu6	panel	点击方框查看背后的图表。要切换联赛，请点击上方行中的另一个名称。
+g6hm0ar4y	panel	在某些运动中，实力更强的队伍几乎总是能领先。而在其他运动中，运气的影响则更大。
+vad11w20e	panel	柱条越长，意味着技术成分越高，运气成分越低。
+2ovn0jvi3	panel	它告诉你，在经历一个赛季后，你能在多大程度上信任该积分榜。
+oga809y6p	panel	每个联赛包含多少个赛季、球队和数据指标。
+12hp1vljn	panel	点击名称可将整个页面切换至该联赛。
+d7i51yk1o	panel	我们收集的所有数据，均按其与胜场数的关联程度排序。
+oxu90kj12	panel	长条表示擅长此项的球队通常会赢得比赛。短条表示该指标对胜负影响不大。
+ji3e0yxe8	panel	如果你想知道谁才是真正的强队，可以参考这项指标。
+lyye1vyot	panel	除了表现糟糕的球队，哪些球队在这方面表现出色？
+igs30xw8r	panel	如果第一个条形比第二个长得多，说明该指标与获胜呈正相关。
+e6g910sqa	panel	有些因素会伴随球队长期存在。而另一些因素则会像天气一样，年年变化。
+bqao08pj8	panel	长条表示：如果某项指标目前表现出色，明年可能也会表现出色。
+e0ux06s0f	panel	柱状图背后的精确数值。
+kc7j0vyey	panel	整个联赛在某一方面是如何变化的。
+ah9k0p0d6	panel	深色线代表平均水平。半数球队处于浅色区域内。
+dpmh1n88u	panel	早期赛季与近期赛季的对比
+biqn05i9e	panel	+ 表示现在更多。负号表示数值更低这并不代表好坏。
+22oe1dmhy	panel	两支队伍，每行显示一项数据。
+bnwz0pzq1	panel	圆点表示各队在其所属赛季中的排名。越靠右表示表现越好。
+5ocu12bqv	panel	你可以一眼看出球队的长处与短处。
+0s320vlxu	panel	该队伍历年的单项数据。
+ula21dlpx	panel	虚线代表球队平均水平这显示了该表现是优于还是劣于大多数情况。
+czq11yeh1	panel	完整历史记录，按赛季由新到旧排列。
+eion1rova	panel	选择要比较的对象及指标。
+axwk01w6w	panel	点击 x 可将其移除。使用下方的列表添加另一支队伍。
+ule00ldt1	panel	按赛季从远到近，每行代表一个赛季。
+jm070i2x2	panel	折线太多，太乱了？点击 3 个赛季的平均值 让线条更平滑。
+1cdh1xn1a	panel	表格形式：包含最佳年份、最差年份及平均值。
+lwjc0352a	panel	一支球队可能仅以微弱优势赢得许多场比赛。这样一来，它的战绩就会看起来比其实际表现更好。
+w7gq1st1p	panel	右侧柱状图：得分高于预期。左侧柱状图：得分低于预期。
+8rw51im5o	panel	运气好的球队通常在下一赛季表现下滑，而运气差的球队通常会回升。
+5bho0dri0	panel	一个赛季后，运气好和运气差的球队发生了什么变化。
+oqq41ks0u	panel	如果每场比赛都像抛硬币一样随机，有些球队仍会比其他球队赢得更多。超出这种随机性的部分，就是实力。
+bkbc1skiu	panel	远超实际得分的纪录
+at3o0tcg8	panel	战绩远低于得分表现的赛季。
+en0u1alz9	panel	我们的预测，按表现优劣排序。
+5es21bhes	panel	点代表预测值。点周围的光条表示 80% 的概率落入的范围。
+xppf074vv	panel	带有范围的预测比单一数字更诚实。
+bwpb1fbcp	panel	我们回溯了过去，在不知道赛季结果的情况下，对往届赛季做了同样的预测。
+fo851p6nf	panel	光条越短，说明预测值与实际情况越接近。
+pmrl15m5w	panel	预测步骤详解。
+bygt16geb	panel	夺冠次数最多的选手，按次数由高到低排列。
+lui3145a4	panel	柱状图越长，代表夺冠次数越多。名字下方的短线表示最近一次夺冠的时间。
+2fqu1wuhl	panel	最成功的选手是如何获得冠军的。
+c3mq1i36y	panel	线条陡峭表示在短时间内多次夺冠。
+wrfl1dzrw	panel	完整列表，按时间倒序排列。
+stj41wybc	panel	输入名称或年份进行查找。
+hxu51picv	panel	每支球队的每个赛季，按单一指标排序。
+yia91092j	panel	点击 最佳 或 最差 可反转列表点击球队查看其整个赛季的表现
+28f61gz18	panel	本赛季出场次数达标的所有球员。
+f50z0so0f	panel	点击标题进行排序。顶部的按钮可显示其他类型的数据。
+m5v81o4ds	panel	从本赛季的球员中任选两人。
+ugyq12f3t	panel	数值越靠右越好，这是相对于联盟所有球员而言的。
+hr860ofxf	panel	每年的联赛领跑者及其成绩。
+wws80b15r	panel	用一句话解释每个数据，适合体育新手阅读。
+ij631b40h	panel	数据的来源以及我们的处理方式。
+t39702oj3	panel	两人的职业生涯成长轨迹。每一步提升都代表在四大赛事之一中获得了一个冠军。
+etjz0mtj0	panel	两人参加过的所有决赛，按时间由新到旧排列。
+ly4w1d0ko	panel	最多选择六位。点击 x 可将其移除。
+gz5q1jtkg	panel	在五年内赢得四大赛事的不同球员人数
+if190o6yi	panel	当线位较高时，竞争非常激烈。当线位较低时，少数巨星会垄断一切。
+xnad18tr8	panel	在每个十年中，三位顶尖球员各自占据了多少份额
+dzpq0dwy7	panel	名单上的新面孔，按十年划分
+5r9a0bbjt	panel	在四大赛事中，个人夺冠次数最多的记录。
+svye13ydm	panel	谁在决赛中失利次数最多？
+z6cq1rh9j	panel	最新的世界排名。
+qdds12y69	panel	网球是在硬地、红土和草地上进行的。不同场地的球落地弹跳效果不同，因此有些球员更偏好某种场地。
+6od717660	panel	进度条越长，代表该球员在该场地上的实力越强。
+6wst08o61	panel	每个国家在百强球员中的人数。
+n9d20ycl4	panel	百强球员在各年龄段的分布情况。
+nd5k1bao2	panel	两人曾获得的所有腰带及其持有时长。
+7iir1i9uu	panel	每年夺得腰带的选手人数
+j4nv1fjhu	panel	夺冠到丢掉腰带之间的平均时长
+xgqm0muq2	panel	横条越长，代表冠军的统治时间越长。
+k8rv0jw05	panel	大多数冠军是在比赛中丢掉腰带的也有人主动放弃或被剥夺头衔
+x83s1757t	panel	所有格斗家列表顶部的按钮可显示其他类型的数据。
+0q1a0g7w3	panel	每个年龄段各有多少名格斗家。
+8smk02xh2	tour	每一项联赛与巡回赛，逐季更新。方框内显示的是统计数值。
+y06k037so	tour	整页内容将随之更新。向左滑动该行以查看更多内容。
+63qj0bd01	tour	谁会获胜？谁运气好？Who will finish on top?每个板块都在回答其中一个问题。
+jbxm0uxyv	tour	可以用你自己的话，例如“棒球界谁运气最好？”

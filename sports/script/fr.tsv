@@ -1,0 +1,225 @@
+gt6w0dxsg	start	Voici un tableau de scores en direct doté d'une intelligence. Pour chaque match, il affiche le score et calcule la chance de victoire de chaque équipe, tout en vous permettant de modifier des variables pour voir l'impact sur le résultat.
+v5bt18wxg	start	Le score indique qui mène. La probabilité de victoire indique la solidité de cette avance et ce qui pourrait encore faire basculer le match.
+xdfx1aj06	insight	NCAAF, NBA, NHL
+8jc51ia6h	panel	Tous les matchs du jour au même endroit. Chaque carte représente un match.
+94ev1yb00	panel	Le chiffre à côté d'une équipe est sa probabilité de victoire. La barre indique la même chose : la partie la plus longue appartient à l'équipe la plus susceptible de gagner.
+it481w8ek	panel	Vous pouvez voir d'un coup d'œil quels matchs sont serrés et lesquels sont presque décidés.
+r1zp0hqxr	panel	Deux prévisions pour le même match : la nôtre et celle des cotes de paris.
+vxe00smha	panel	Les matchs avec les meilleures équipes d'abord
+iy5w1h3dj	panel	Le petit chiffre à côté d'un nom est le rang de l'équipe dans sa ligue.
+st3p0fsc9	panel	Matchs en cours de jeu. Les probabilités changent à chaque actualisation.
+0zk010hg6	panel	Le texte sous les équipes indique l'état du jeu : l'entrée, la distance ou la minute.
+z69n1s4ct	panel	Matchs non commencés.
+xupo19xu3	panel	La probabilité est calculée selon le niveau des deux équipes, l'avantage du terrain et, en début de saison, la cote de paris.
+n9ad19wuz	panel	Matchs terminés. Surprise signifie que l'équipe la moins favorite l'a emporté.
+kzpk0tzp1	panel	La probabilité affichée est celle d'avant le match.
+otgo0k4lq	panel	Sports pour un seul joueur. Ils ont leurs propres cartes.
+122v0cwbt	panel	Matchs en cours, avec sets et jeux.
+ba0g14j3p	panel	Une cote comme 6-4 3-2 signifie que le premier set s'est terminé à 6 à 4 et que le second est à 3 à 2.
+1b0j0g95r	panel	La prochaine soirée de combat, ou la dernière, avec les affiches.
+02kr1lqsp	panel	Leader du tournoi
+vdd81u9kd	panel	Les scores sont exprimés en coups sous le par ; un chiffre négatif plus élevé est donc meilleur. E signifie égal au par.
+2jos17lih	panel	Ce que le laboratoire fait des scores : d'abord en termes simples, puis en détail ci-dessous
+va4b0qujd	panel	Chaque match terminé est comparé aux prédictions du laboratoire. Les chiffres sont conservés, qu'ils soient bons ou mauvais.
+optv149hg	panel	Si des événements ayant 70 % de chances d'arriver surviennent environ 70 % du temps, les probabilités sont exactes.
+a6nv1ohs6	panel	Tout le monde peut faire une prédiction. Peu de gens montrent le résultat de leurs anciennes prédictions.
+rc540tyli	panel	Les scores, tableaux et statistiques proviennent d'ESPN et sont actualisés toutes les 30 secondes pendant les matchs.
+4b7002q5d	panel	Crédits photos du site.
+wiqa0sxcg	panel	Comment le lab choisit le match principal en haut de page : les équipes les mieux classées apparaissent en premier.
+ugge0fmn0	panel	Indique la performance d'une équipe en points par rapport à une équipe moyenne. Les séries de victoires ou défaites courtes comptent moins tant que le nombre de matchs n'est pas suffisant.
+42r60yl88	panel	Comment le score, le temps restant et la force des deux équipes se combinent pour créer une chance de victoire.
+b2ku0aily	panel	Ce qui se passe lorsque vous modifiez le score, le temps ou une équipe.
+wyvb1fydv	panel	Source des données sur les équipes et les joueurs, et méthode de calcul des statistiques avancées.
+30wb0vozl	panel	Source des listes de champions.
+642y1g3di	panel	Composition des pages pour les sports individuels.
+kkhj00uix	panel	Ce que le lab ne sait pas. À lire avant de faire trop confiance à un chiffre.
+xonz1pzxh	panel	Paramètres des probabilités par sport.
+wf0m062l2	panel	Qui a gagné le plus de matchs jusqu'ici, le niveau réel de chaque équipe et sa position probable à la fin.
+goh21kzaa	panel	Chaque ligne correspond à une équipe. Les dernières colonnes indiquent la fréquence à laquelle cette position a été atteinte lors de 1600 simulations de la saison.
+g6gs09qa9	panel	Une équipe peut avoir de la chance en début de saison. L'indice indique qui est susceptible de continuer à gagner.
+njh00y6qd	panel	Modifiez une équipe ou décidez de certains résultats, et tout le tableau se met à jour.
+gmub1av2x	panel	Déplacez le curseur vers la droite pour améliorer l'équipe. Les petits chiffres dans le tableau indiquent les changements.
+asrt110oz	panel	Indique si une équipe est meilleure ou moins bonne qu'une équipe moyenne. La barre la plus haute représente l'équipe la plus forte.
+dqge0hy63	panel	Zéro correspond à une équipe moyenne. Une équipe à plus 5 devrait battre une équipe moyenne d'environ 5.
+zmoj0aucp	panel	Soustrayez les chiffres de deux équipes pour obtenir l'écart attendu.
+na671yi3v	panel	Choisissez une ligue, puis une section : équipes, joueurs, statistiques détaillées ou historique.
+a8vw0ahso	panel	Appuyez sur un en-tête de colonne pour trier. Graphique trace le tableau et Heat le colore.
+ein20g9uh	panel	Les meilleurs golfeurs au monde et leurs statistiques cette saison.
+o1vy0u25j	panel	Nombre de coups gagnés par un joueur par rapport aux autres, selon le type de coup.
+kf3u1b64t	panel	Le plus est le mieux. Un joueur peut être excellent au départ et médiocre sur le green.
+1wue100te	panel	Qui l'emporte avec les longs coups, et qui avec le putter.
+00p80zc5o	panel	Longueurs d'un côté, précision de l'autre. Peu de joueurs font les deux.
+3ptx0ncsu	panel	Compétences liées aux scores bas.
+w0u71xx2w	panel	Qui a remporté le plus de tournois du Grand Chelem ?
+y0jm1k24h	panel	Un repère par titre, du premier au plus récent. Visualisez les périodes de domination d'une équipe.
+qzkc0eocd	panel	Vainqueurs de chaque tournoi cette saison.
+rlcd0p43k	panel	Vainqueurs de chaque major, du plus récent au plus ancien.
+38ll0dljl	panel	Partie des matchs gagnés chaque année.
+c82o1q3mq	panel	Moyenne de points gagnés ou perdus chaque année.
+1bwz1018w	panel	Performances de l'équipe chaque saison.
+tzrq0mp38	panel	Titres, finales et années de playoffs, depuis la première saison.
+o9s51obly	panel	Toutes les équipes championnes, de la plus titrée à la moins titrée.
+snec1tguo	panel	Vainqueur chaque année, du plus récent au plus ancien.
+0o8801tmd	panel	Scores, chance et équilibre de la ligue, saison par saison.
+nhnd12ceg	panel	Un chiffre bas signifie que n'importe quelle équipe peut battre n'importe quelle autre. Un chiffre élevé signifie que les mêmes équipes continuent de gagner.
+7nl904zck	panel	À 1.0, les résultats sont aussi aléatoires qu'un lancer de pièce.
+ew8c0dw46	panel	Si les équipes chanceuses une année le sont aussi la suivante. Généralement non.
+jhfx0o8fu	panel	Chaque point représente une équipe. Si les points ne forment pas de ligne, la chance de l'année dernière ne dit rien sur celle-ci.
+b5tm1qyh7	panel	C'est une bonne raison de ne pas se fier à une équipe qui gagne sans cesse des matchs serrés.
+bex41sqyo	panel	Choisissez un nombre pour voir chaque équipe par ordre.
+4eow09t59	panel	Choisissez deux nombres pour voir chaque joueur sous forme de point. Les points isolés représentent des joueurs atypiques.
+2rbs0dgnj	panel	Un score unique par équipe, basé sur l'écart de points, les victoires méritées et le bilan. 50 est la moyenne.
+0ji2082tx	panel	Une équipe avec 15 points de plus que 50 est bien meilleure que la plupart. Les colonnes adjacentes détaillent la composition du score.
+4put10azj	panel	Qui marque beaucoup, et qui le fait sans gaspiller d'occasions.
+mbj60tvx5	panel	Plus on est haut et à droite, mieux c'est : beaucoup de points sur de bons essais.
+xgx01ojex	panel	Nombre de fois où une équipe récupère le ballon par rapport aux fois où elle le perd.
+n21z1h74q	panel	Qui a gagné plus ou moins souvent que ce que son score permettrait.
+0bca16d33	panel	Les équipes au-dessus de la ligne ont eu de la chance lors des matchs serrés. Celles en dessous ont été malchanceuses.
+q61c1rz3i	panel	Chaque point représente une équipe. La progression vers le haut et la droite est idéale : beaucoup de points marqués et peu de points encaissés.
+ngfv0ew9n	panel	Force de chaque équipe, corrigée selon la difficulté des matchs joués.
+4tq11uu03	panel	Chaque point représente une équipe, mesuré pour chaque 100 fois où elle a le ballon.
+8ye51ofag	panel	Plus la courbe monte vers la droite, meilleur est le score.
+d32h029oz	panel	Points accumulés par match, année par année.
+5suc0e5t7	panel	Qui a marqué le plus ?
+uad20l45n	panel	Qui a plus ou moins de points que ses buts ne le justifieraient.
+1f2o0jo9q	panel	Les équipes au-dessus de la ligne ont eu de la chance lors de matchs serrés. Celles en dessous ont été malchanceuses.
+ijro1in6c	panel	Qui a remporté le plus souvent les quatre plus grands tournois depuis 1968
+4s7o1vq1v	panel	Le classement porte sur une année entière La forme privilégie les matchs récents
+v9cu1uimv	panel	Les joueurs au-dessus de la ligne sont actuellement meilleurs que ne l'indique leur rang.
+zak41efzf	panel	Probabilité que le joueur en ligne batte le joueur en colonne.
+6bbd11o0z	panel	Joueurs dont le niveau s'améliore nettement ou chute sur terre battue ou gazon.
+fb6h1hiz8	panel	Qui a pris la ceinture de qui.
+jr9n11r0r	panel	Qui a remporté le plus de combats pour une ceinture.
+fyvn1nsic	panel	Chaque champion, avec ses mandats et ses défenses.
+2p2k0n79h	panel	Qui détient chaque ceinture aujourd'hui.
+p3gy0icn7	panel	Frappes, projections et finitions sur l'ensemble d'une carrière.
+qaif13ssx	panel	Mode de victoire de chaque combattant : debout ou au sol.
+8fuf1py10	panel	Capacité de chaque combattant à éviter les coups et les projections.
+ptmj09a4a	panel	Fréquence des victoires par KO, par soumission ou décision des juges.
+q30q0346a	panel	Qui a détenu une ceinture le plus longtemps.
+klly1drz2	panel	Fréquence de changement de ceinture.
+d5l216ncy	panel	Choisissez deux équipes, fixez le score et le temps restant, et voyez la chance de victoire de chaque camp.
+k27w1sua9	panel	Choisissez les équipes, puis modifiez le score. Chaque modification donne une réponse immédiate.
+z48s0bol1	panel	C'est le moyen le plus rapide de mesurer la valeur d'une avance, d'une star ou d'une minute.
+p5201v90f	panel	La réponse : la chance de victoire de chaque camp dans le match que vous avez configuré.
+f3ek1csgr	panel	La variation sous chaque chiffre compare la valeur avec votre point de départ.
+qx7h0huvx	panel	La chance de victoire pour chaque avance et chaque temps restant, selon les forces que vous avez choisies.
+nb240wbzt	panel	Le carré en surbrillance est votre match. Une couleur plus intense indique un vainqueur plus probable.
+rszg1ygbn	panel	Efficacité au service de chaque joueur et score actuel Vous avez une chance de gagner le match
+hitj1bgf8	panel	Sur le circuit, les hommes gagnent environ 64 points sur 100 lors de leur propre service et les femmes environ 56.
+c3db19sth	panel	Évolution de la chance si le service de A est meilleur ou moins bon
+gta21275b	panel	Suivez la courbe vers la droite : quelques points de service gagnés en plus font une grande différence.
+1lwz1w8og	panel	Probabilité de victoire de chaque équipe au fil du temps.
+u3fk1d9b3	panel	Quand la cote est haute, l'équipe à domicile est plus susceptible de gagner. Quand elle est basse, c'est le cas pour les visiteurs.
+iv8e0ze1f	panel	Modifiez le score, l'horloge ou la force d'une équipe, et les probabilités sont recalculées.
+4swz1907v	panel	Essayez d'abord un bouton, comme scores a touchdown. La réinitialisation rétablit le vrai match.
+7fj215wjk	panel	Les dernières actualités sur ces deux équipes.
+hlno1agxe	panel	Probabilité de victoire de chaque équipe après chaque action. Les variations majeures correspondent aux actions décisives.
+rgy70arrz	panel	Lorsque la cote est haute, l'équipe à domicile menait. Lorsqu'elle est basse, c'était l'équipe visiteuse.
+95ix1yk2u	panel	La probabilité de victoire à chaque score et à chaque minute.
+ld7o02f4y	tour	Voici l'essentiel de l'actualité sportive en ce moment. Les encadrés ci-dessous présentent les chiffres clés.
+gr0t1q0zp	tour	Balayez vers la gauche ou la droite, ou utilisez les flèches. Appuyez sur une carte pour l'agrandir.
+ll5a0rcql	tour	Le concept et les questions les plus fréquentes. Appuyez sur l'une d'elles pour accéder directement à la réponse.
+hhjg0mns6	tour	Scores : l'actualité en direct. Stats : pour aller plus loin. What if : pour changer le cours d'un match. Highlights : pour les vidéos.
+n9bw1ofsb	tour	Appuyez sur un sport ou une ligue pour mettre toute la page à jour.
+4oux0i6q5	tour	Ces deux chiffres indiquent la probabilité de victoire de chaque équipe. Appuyez sur la carte pour ouvrir le match.
+24fk1blxx	tour	Indique la section du site où vous vous trouvez. Appuyez pour passer à une autre section.
+a5h00ql6q	tour	Utilisez vos propres mots, comme « Who is favored tonight? »
+m5w11t3jn	tour	Tous les sports, toutes les sections et les réglages
+slei17pp5	start	C'est ici que vous apprenez les règles du jeu. Chaque terme du site est expliqué ici, avec des leçons vidéo, des films d'une minute, un cours par sport et un quiz.
+625g1u2sn	start	Le sport est plus amusant quand on sait ce que l'on regarde. Personne ne naît en sachant ce qu'est un troisième essai.
+tptx0wma1	panel	Une idée par sujet, expliquée étape par étape en environ une minute.
+a4tj1k5ri	panel	Chaque sport de zéro, une courte leçon après l'autre.
+bk880jmnp	panel	Chaque terme du site est expliqué en langage simple.
+b5id11upx	panel	Cours, moments forts et courts métrages sur chaque sport.
+sb0v03rmo	panel	Jeux courts pour tester vos connaissances.
+6sws0eils	tour	Aucune connaissance préalable n'est requise pour commencer.
+foi41oq0d	tour	Les présentations introduisent chaque sport étape par étape. Le lexique explique chaque terme. Le reste se compose de vidéos, de cours, de livres et de jeux.
+awkf18y1z	tour	Chaque fiche présente le terrain, la manière de marquer et les points clés à surveiller.
+ef8y1yr2p	tour	Utilisez vos propres mots, comme « What is offside? »
+aowf1gzvx	start	Toutes les données du Sports Lab : performances des ligues, équipes et saisons, avec graphiques, statistiques et prévisions testées.
+r77a0p5cv	start	Une seule saison peut vous induire en erreur. Vingt saisons pour distinguer la norme de la rareté et anticiper les tendances.
+ecuc0360l	panel	Une ligue à la fois. Les encadrés ci-dessous présentent les faits essentiels.
+g4fn0mxu6	panel	Appuyez sur un encadré pour voir le graphique correspondant. Pour changer de ligue, appuyez sur un autre nom dans la rangée ci-dessus.
+g6hm0ar4y	panel	Dans certains sports, la meilleure équipe finit presque toujours en tête. Dans d'autres, la chance joue un rôle plus important.
+vad11w20e	panel	Une barre plus longue signifie plus de compétence et moins de chance.
+2ovn0jvi3	panel	Cela vous indique la fiabilité du classement après une seule saison.
+oga809y6p	panel	Nombre de saisons, d'équipes et de données par ligue.
+12hp1vljn	panel	Appuyez sur un nom pour basculer toute la page sur cette ligue.
+d7i51yk1o	panel	Chaque donnée disponible, classée selon sa corrélation avec la victoire.
+oxu90kj12	panel	Une barre longue signifie que les équipes performantes dans ce domaine gagnent généralement. Une barre courte signifie que cela fait peu de différence.
+ji3e0yxe8	panel	Cela indique les indicateurs à surveiller pour savoir qui est réellement performant.
+lyye1vyot	panel	Équipes performantes dans ce domaine, en plus de celles qui ont échoué.
+igs30xw8r	panel	Si la première barre est beaucoup plus longue que la seconde, ce chiffre est lié à la victoire.
+e6g910sqa	panel	Certains éléments restent stables pour une équipe. D'autres changent d'une année à l'autre, comme la météo.
+bqao08pj8	panel	Une barre longue signifie que celui qui réussit bien aujourd'hui le sera probablement aussi l'année prochaine.
+e0ux06s0f	panel	Chiffres exacts des graphiques.
+kc7j0vyey	panel	L'évolution d'un aspect dans toute la ligue
+ah9k0p0d6	panel	La ligne sombre représente l'équipe moyenne. La moitié des équipes se trouve dans la zone claire.
+dpmh1n88u	panel	Premières saisons enregistrées par rapport aux plus récentes
+biqn05i9e	panel	Un plus signifie une augmentation. Un moins signifie une baisse. L'un comme l'autre ne sont ni bons ni mauvais.
+22oe1dmhy	panel	Deux équipes, avec un chiffre par ligne.
+bnwz0pzq1	panel	Les points indiquent le classement de chaque équipe parmi toutes celles de sa saison. Plus le point est à droite, meilleur est le résultat.
+5ocu12bqv	panel	Vous voyez immédiatement les points forts et les points faibles d'une équipe.
+0s320vlxu	panel	Un chiffre pour cette équipe au fil des ans.
+ula21dlpx	panel	La ligne en pointillés représente l'équipe moyenne. Indique si cette performance était meilleure ou moins bonne que la plupart.
+czq11yeh1	panel	Toute son histoire ici, de la plus récente à la plus ancienne.
+eion1rova	panel	Choisissez les équipes à comparer et l'indicateur.
+axwk01w6w	panel	Appuyez sur le x pour en retirer une. Utilisez la liste ci-dessous pour en ajouter une autre.
+ule00ldt1	panel	Une ligne par équipe, de la saison la plus ancienne à la plus récente.
+jm070i2x2	panel	Trop de zigzags ? Appuyez sur Moyenne de 3 saisons pour des courbes plus lisses.
+1cdh1xn1a	panel	Comme un tableau : la meilleure année, la pire et la moyenne.
+lwjc0352a	panel	Une équipe peut gagner de nombreux matchs d'un cheveu. Son bilan paraît alors meilleur que son niveau de jeu.
+w7gq1st1p	panel	Barres à droite : plus de victoires que ce que les scores auraient dû rapporter. Barres à gauche : moins.
+8rw51im5o	panel	Les équipes chanceuses régressent souvent la saison suivante, tandis que les malchanceuses progressent.
+5bho0dri0	panel	Évolution des équipes chanceuses et malchanceuses une saison plus tard
+oqq41ks0u	panel	Si chaque match était un pile ou face, certaines équipes gagneraient tout de même plus que d'autres. Ce qui dépasse ce constat, c'est le talent.
+bkbc1skiu	panel	Les bilans les plus largement supérieurs aux résultats obtenus.
+at3o0tcg8	panel	Les bilans les plus largement inférieurs aux résultats obtenus.
+en0u1alz9	panel	Nos pronostics pour tous, les meilleurs en premier
+5es21bhes	panel	Le point représente l'estimation. La barre lumineuse autour indique la zone où huit cas sur dix devraient se situer.
+xppf074vv	panel	Une estimation avec une marge est plus honnête qu'un chiffre unique.
+bwpb1fbcp	panel	Nous sommes revenus dans le passé pour appliquer le même pronostic à des saisons précédentes, sans connaître leur issue
+fo851p6nf	panel	Plus la barre est courte, plus l'estimation était proche de la réalité.
+pmrl15m5w	panel	Détail de la méthode de calcul, étape par étape
+bygt16geb	panel	Noms avec le plus de titres, par ordre décroissant
+lui3145a4	panel	Une barre plus longue signifie plus de titres. La petite ligne sous un nom indique la date du dernier titre.
+2fqu1wuhl	panel	Comment les plus grands ont accumulé leurs titres
+c3mq1i36y	panel	Une ligne raide signifie de nombreux titres en peu de temps.
+wrfl1dzrw	panel	Liste complète, de la plus récente à la plus ancienne
+stj41wybc	panel	Tapez un nom ou une année pour rechercher.
+hxu51picv	panel	Chaque saison de chaque équipe, triée par un critère unique
+yia91092j	panel	Appuyez sur Meilleur ou Pire pour inverser la liste Appuyez sur une équipe pour voir sa saison complète
+28f61gz18	panel	Toutes les personnes ayant joué suffisamment pour être comptabilisées cette saison.
+f50z0so0f	panel	Appuyez sur un titre pour trier. Les boutons en haut affichent d'autres types de données.
+m5v81o4ds	panel	Choisissez deux joueurs de cette saison.
+ugyq12f3t	panel	Plus on est à droite, meilleur on est par rapport à l'ensemble de la ligue.
+hr860ofxf	panel	Qui a mené la ligue chaque année, et avec quel score.
+w19l05o94	panel	Toutes les statistiques de cette ligue dans un seul fichier, pour Excel ou Google Sheets.
+wws80b15r	panel	Chaque donnée expliquée en une phrase, pour les néophytes.
+ij631b40h	panel	Provenance des données et traitement effectué.
+t39702oj3	panel	Évolution de leurs deux carrières. Chaque étape franchie correspond à un titre supplémentaire dans l'un des quatre tournois du Grand Chelem.
+etjz0mtj0	panel	Toutes les finales disputées par les deux, de la plus récente à la plus ancienne.
+ly4w1d0ko	panel	Choisissez-en jusqu'à six. Appuyez sur le x pour en retirer une.
+gz5q1jtkg	panel	Nombre de joueurs différents ayant remporté les quatre plus grands tournois en cinq ans
+if190o6yi	panel	Quand la ligne est haute, la course est ouverte. Quand elle est basse, quelques stars raflent tout.
+xnad18tr8	panel	Part de chaque décennie remportée par les trois meilleurs joueurs
+dzpq0dwy7	panel	Nouveaux noms sur la liste, décennie par décennie
+5r9a0bbjt	panel	Nombre maximal de titres remportés par une personne dans chacun des quatre plus grands tournois
+svye13ydm	panel	Qui a perdu le plus de finales
+z6cq1rh9j	panel	Le dernier classement mondial.
+qdds12y69	panel	Le tennis se joue sur dur, sur terre battue et sur gazon. La balle rebondit différemment sur chaque surface, certains joueurs préfèrent donc nettement l'une plutôt que les autres.
+6od717660	panel	Plus la barre est longue, plus le joueur est fort sur cette surface.
+6wst08o61	panel	Nombre de joueurs du top 100 par pays.
+n9d20ycl4	panel	Nombre de joueurs du top 100 par tranche d'âge.
+nd5k1bao2	panel	Chaque ceinture détenue par les deux, et sa durée.
+7iir1i9uu	panel	Nombre de combattants ayant remporté une ceinture chaque année
+j4nv1fjhu	panel	Délai moyen entre la victoire et la perte de la ceinture
+xgqm0muq2	panel	Une barre plus longue signifie des champions restés au sommet plus longtemps.
+k8rv0jw05	panel	La plupart des champions perdent leur ceinture en combat Certains la cèdent ou se la voient retirer
+x83s1757t	panel	Tous les combattants dans une seule liste. Les boutons en haut affichent d'autres types de données.
+0q1a0g7w3	panel	Nombre de combattants par tranche d'âge.
+8smk02xh2	tour	Toutes les ligues et tous les tournois, saison après saison. Les cases indiquent le contenu.
+y06k037so	tour	Toute la page s'actualise. Faites glisser la ligne pour voir la suite.
+63qj0bd01	tour	Qui gagne ? Qui a eu de la chance ? Qui finira en tête ? Chaque section répond à l'une d'elles.
+jbxm0uxyv	tour	Utilisez vos propres mots, comme « Qui a eu de la chance au baseball ? »
